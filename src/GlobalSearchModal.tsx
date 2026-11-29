@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { DETAILED_GUIDES } from "./guidesData";
 import { SERVICES } from "./App";
+import { useLanguage } from "./i18n";
+import { getLocalizedService } from "./zhContent";
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
@@ -36,6 +38,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onClose,
   onOpenCalculator,
 }) => {
+  const { lang, t } = useLanguage();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,10 +84,18 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       {
         id: "tool-calc",
         type: "tool",
-        title: "⚡ Scope & Feasibility Estimator (方案与可行性评估器)",
-        subtitle: "评估荷兰分公司设立、商业影视摄制、欧洲婚礼电影与定制软件的交付范围、配置与周期",
-        keywords: ["测算", "预算", "报价", "计算器", "费用", "周期", "多少钱", "calculator", "price", "estimator"],
-        badge: "Interactive Tool",
+        title: t(
+          "⚡ Scope & Feasibility Estimator",
+          "⚡ 智能方案与可行性评估器",
+          "⚡ Prijs- & Projectcalculator"
+        ),
+        subtitle: t(
+          "Scope Dutch BV setup, commercial film shoots, destination weddings, and custom software",
+          "评估商业影视摄制、荷兰分公司设立、欧洲婚礼电影与定制软件的交付范围与周期",
+          "Bereken indicaties voor videoproductie, NL vestiging/BV, bruiloften en maatwerksoftware"
+        ),
+        keywords: ["测算", "预算", "报价", "计算器", "费用", "周期", "多少钱", "calculator", "price", "estimator", "kosten", "offerte", "tarief"],
+        badge: t("Interactive Tool", "交互工具", "Interactieve Tool"),
         action: () => {
           onClose();
           onOpenCalculator?.();
@@ -93,30 +104,22 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       }
     ];
 
-    // Guides
-    Object.values(DETAILED_GUIDES).forEach(g => {
-      items.push({
-        id: `guide-${g.slug}`,
-        type: "guide",
-        title: g.title,
-        subtitle: `${g.readTime} · ${g.sections.length} 个实操章节深度剖析`,
-        keywords: [...g.keywords.split(","), ...(g.sections.map(s => s.title)), "指南", "实操", "白皮书", "深度"],
-        url: `/guides/${g.slug}`,
-        badge: "Industry Dossier",
-        icon: FileText
-      });
-    });
-
     // Services
-    SERVICES.forEach(s => {
+    SERVICES.forEach(rawService => {
+      const s = getLocalizedService(rawService, lang);
       items.push({
         id: `service-${s.id}`,
         type: "service",
-        title: `${s.number}. ${s.title} (${s.subBrand || "Sovereign Practice"})`,
+        title: `${s.number}. ${s.title}${s.subBrand ? ` (${s.subBrand})` : ""}`,
         subtitle: s.desc,
-        keywords: [s.tagline, ...(s.scopeList.map(item => item.title)), ...(s.faqs.map(f => f.q))],
+        keywords: [
+          rawService.title,
+          s.tagline,
+          ...(s.scopeList.map(item => item.title)),
+          ...(s.faqs.map(f => f.q))
+        ],
         url: `/services/${s.id}`,
-        badge: "Core Practice",
+        badge: t("Core Practice", "核心板块", "Kernpraktijk"),
         icon: s.icon
       });
 
@@ -127,16 +130,30 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           type: "faq",
           title: faq.q,
           subtitle: faq.a.slice(0, 100) + "...",
-          keywords: [s.title, "FAQ", "问答", "常见问题"],
+          keywords: [s.title, rawService.title, "FAQ", "问答", "常见问题", "veelgestelde vragen"],
           url: `/services/${s.id}`,
-          badge: "FAQ Answer",
+          badge: t("FAQ Answer", "常见问题", "FAQ Antwoord"),
           icon: HelpCircle
         });
       });
     });
 
+    // Guides
+    Object.values(DETAILED_GUIDES).forEach(g => {
+      items.push({
+        id: `guide-${g.slug}`,
+        type: "guide",
+        title: g.title,
+        subtitle: `${g.readTime} · ${g.sections.length} ${t("chapters", "个实操章节深度剖析", "hoofdstukken")}`,
+        keywords: [...g.keywords.split(","), ...(g.sections.map(s => s.title)), "指南", "实操", "白皮书", "深度", "gids"],
+        url: `/guides/${g.slug}`,
+        badge: t("Industry Dossier", "行业指南", "Praktijkdossier"),
+        icon: FileText
+      });
+    });
+
     return items;
-  }, [onClose, onOpenCalculator]);
+  }, [lang, onClose, onOpenCalculator]);
 
   // Filter items based on query
   const filteredItems = useMemo(() => {
@@ -192,7 +209,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 setQuery(e.target.value);
                 setSelectedIndex(0);
               }}
-              placeholder="快速搜索业务、出海开分公司、影视拍摄、婚礼跟拍、FAQ问答..."
+              placeholder={t(
+                "Search storytelling & content, Arch Mist, Dutch BV, EPR, technology, DriveViewer...",
+                "快速搜索品牌叙事内容、Arch Mist、荷兰开分公司、EPR、科技开发、DriveViewer...",
+                "Zoek op Storytelling, Content, Arch Mist, BV oprichten, EPR, Technology, DriveViewer..."
+              )}
               className="w-full bg-transparent text-[#141413] placeholder-[#141413]/40 focus:outline-none text-sm font-sans"
             />
             {query && (
@@ -210,16 +231,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
           {/* Quick Filter Tags */}
           <div className="px-5 py-2.5 border-b border-[#141413]/10 bg-[#ECE8DF]/55 flex items-center gap-2 overflow-x-auto text-[11px] font-mono text-[#141413]/65">
-            <span className="text-[#141413]/45">热门搜索:</span>
-            {[
-              "分公司设立",
-              "KvK",
-              "影视拍摄",
-              "婚礼电影",
-              "EPR申报",
-              "高技术移民派遣",
-              "30% ruling"
-            ].map(tag => (
+            <span className="text-[#141413]/45 shrink-0">{t("Popular:", "热门搜索:", "Populair:")}</span>
+            {(lang === "zh"
+              ? ["品牌叙事内容", "Arch Mist", "Woerden", "荷兰开分公司", "EPR", "人员派遣", "DriveViewer"]
+              : lang === "nl"
+              ? ["Storytelling", "Content", "Arch Mist", "Amsterdam RAI", "BV Oprichting", "EPR", "Technology", "DriveViewer"]
+              : ["Storytelling", "Content", "Arch Mist", "Amsterdam RAI", "Dutch BV", "EPR", "Technology", "DriveViewer"]
+            ).map(tag => (
               <button
                 key={tag}
                 onClick={() => {
@@ -237,7 +255,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           <div className="flex-1 overflow-y-auto p-2 divide-y divide-[#141413]/6 max-h-[460px]">
             {filteredItems.length === 0 ? (
               <div className="p-8 text-center text-[#141413]/55 text-xs font-mono">
-                未找到与 "{query}" 相关的业务或指南，您可以直接发邮件至 info@yeah-amsterdam.nl 获得定制解答。
+                {t(
+                  `No matches found for "${query}". Email info@yeah-amsterdam.nl or WhatsApp +31 06 13939949.`,
+                  `未找到与 "${query}" 相关的业务或指南，可直接联系 WhatsApp +31 06 13939949 或微信 yyx9534。`,
+                  `Geen resultaten voor "${query}". Neem direct contact op via WhatsApp +31 06 13939949 of info@yeah-amsterdam.nl.`
+                )}
               </div>
             ) : (
               filteredItems.map((item, index) => {
@@ -285,8 +307,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           {/* Footer Guide */}
           <div className="px-5 py-3 border-t border-[#141413]/10 bg-white flex items-center justify-between text-[11px] font-mono text-[#141413]/55">
             <div className="flex items-center gap-3">
-              <span>↑↓ 切换</span>
-              <span>↵ 确认跳转</span>
+              <span>{t("↑↓ Navigate", "↑↓ 切换", "↑↓ Navigeren")}</span>
+              <span>{t("↵ Open", "↵ 确认跳转", "↵ Openen")}</span>
             </div>
             <div className="text-[#141413]/70">
               YEAH Agency Amsterdam · Global Index

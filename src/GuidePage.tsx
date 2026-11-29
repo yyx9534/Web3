@@ -19,7 +19,10 @@ import {
   Camera,
   Printer,
   Calculator,
-  Download
+  Download,
+  MessageCircle,
+  Copy,
+  Check
 } from "lucide-react";
 import { DETAILED_GUIDES, DetailedGuide } from "./guidesData";
 import {
@@ -28,18 +31,22 @@ import {
   EditorialBlock,
   EditorialSection,
 } from "./CreativeEffects";
+import { useLanguage } from "./i18n";
 
 export const GuidePage: React.FC<{ 
   defaultSlug?: string;
   onOpenCalculator?: (cat?: "consulting" | "video" | "wedding" | "software") => void;
-}> = ({ defaultSlug, onOpenCalculator }) => {
+  onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
+}> = ({ defaultSlug, onOpenCalculator, onOpenContact }) => {
   const params = useParams();
   const navigate = useNavigate();
   const slug = defaultSlug || params.slug;
 
   const guide = DETAILED_GUIDES.find((g) => g.slug === slug);
+  const { t } = useLanguage();
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
+  const [wechatCopied, setWechatCopied] = useState(false);
 
   const getCalcCategory = () => {
     if (guide?.slug.includes("branch-office")) return "consulting";
@@ -149,6 +156,12 @@ export const GuidePage: React.FC<{
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCopyWechat = () => {
+    navigator.clipboard?.writeText("yyx9534");
+    setWechatCopied(true);
+    setTimeout(() => setWechatCopied(false), 2200);
+  };
+
   return (
     <div className="pt-28 md:pt-36 pb-28 px-6 md:px-12 bg-[#F6F4EF] min-h-screen text-[#141413]">
       <div className="max-w-5xl mx-auto">
@@ -159,7 +172,7 @@ export const GuidePage: React.FC<{
             to="/" 
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#141413]/60 hover:text-[#D94E28] transition-colors"
           >
-            <ArrowLeft size={14} /> Back to Agency Home
+            <ArrowLeft size={14} /> {t("Back to Agency Home", "返回事务所首页", "Terug naar Home")}
           </Link>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono text-[#141413]/65 no-print">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[#D94E28] mr-2">
@@ -168,26 +181,26 @@ export const GuidePage: React.FC<{
             <button
               onClick={() => onOpenCalculator?.(getCalcCategory())}
               className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D94E28] hover:bg-[#141413] text-white transition-colors rounded-sm cursor-pointer"
-              title="测算预算与周期"
+              title={t("Estimate Project Scope & Timeline", "测算预算与周期", "Bereken Projectindicatie")}
             >
               <Calculator size={12} />
-              <span>智能测算方案</span>
+              <span>{t("Scope Estimator", "智能测算方案", "Prijscalculator")}</span>
             </button>
             <button
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#ECE8DF] text-[#141413] border border-[#141413]/15 transition-colors rounded-sm cursor-pointer"
-              title="保存/打印为 PDF 备忘录"
+              title={t("Save or Print as PDF", "保存/打印为 PDF 备忘录", "Opslaan als PDF")}
             >
               <Printer size={12} />
-              <span className="hidden sm:inline">导出 PDF</span>
+              <span className="hidden sm:inline">{t("Export PDF", "导出 PDF", "Exporteer PDF")}</span>
             </button>
             <button
               onClick={handleCopyLink}
               className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#ECE8DF] text-[#141413] border border-[#141413]/15 transition-colors rounded-sm cursor-pointer"
-              title="复制分享链接"
+              title={t("Copy share link", "复制分享链接", "Deellink kopiëren")}
             >
               <Share2 size={12} />
-              <span>{copied ? "已复制链接!" : "分享"}</span>
+              <span>{copied ? t("Link Copied!", "已复制链接!", "Link gekopieerd!") : t("Share", "分享", "Delen")}</span>
             </button>
           </div>
         </EditorialBlock>
@@ -219,7 +232,7 @@ export const GuidePage: React.FC<{
               <Calendar size={14} className="text-[#D94E28]" /> {guide.updatedDate}
             </span>
             <span>
-              Practice Lead: <Link to={`/services/${guide.relatedPracticeId}`} className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 ml-1">{guide.relatedPracticeName}</Link>
+              {t("Practice Lead:", "归属部门：", "Vakgebied:")} <Link to={`/services/${guide.relatedPracticeId}`} className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 ml-1">{guide.relatedPracticeName}</Link>
             </span>
           </div>
         </EditorialBlock>
@@ -334,10 +347,10 @@ export const GuidePage: React.FC<{
           <EditorialBlock className="py-14 border-b border-[#141413]/12">
             <div className="mb-8">
               <span className="text-[11px] font-mono text-[#D94E28] uppercase tracking-widest block mb-2">
-                Frequently Addressed Inquiries
+                {t("Frequently Addressed Inquiries", "核心问题解答", "Veelgestelde Vragen")}
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif text-[#141413]">
-                Detailed Practice FAQ
+                {t("Detailed Practice FAQ", "实操常见问题 FAQ", "Praktische FAQ")}
               </h3>
             </div>
 
@@ -380,47 +393,70 @@ export const GuidePage: React.FC<{
         )}
 
         {/* Engagement CTA Banner (Warm Obsidian Editorial Contrast Block) */}
-        <EditorialBlock className="mt-14 p-8 md:p-12 bg-[#161514] text-[#F6F4EF] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <EditorialBlock className="mt-14 p-8 md:p-12 bg-[#161514] text-[#F6F4EF] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-xl">
             <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#D94E28] block mb-2">
-              Operational Liaison in Amsterdam
+              {t(
+                "Operational Liaison in Amsterdam · KVK-nummer: 76958663",
+                "阿姆斯特丹本地执行团队 · KVK-nummer: 76958663",
+                "Operationeel Team in Amsterdam · KVK-nummer: 76958663"
+              )}
             </span>
             <h4 className="text-2xl md:text-3xl font-serif text-white mb-2">
-              Ready to Initiate Your Engagement?
+              {t("Ready to Initiate Your Engagement?", "准备开启您的荷兰项目或拍摄计划？", "Klaar om Uw Project in Amsterdam te Starten?")}
             </h4>
-            <p className="text-xs text-[#F6F4EF]/70 font-light leading-relaxed">
-              Contact our senior practice partners in Amsterdam for bespoke legal assessment, production quotation, or wedding booking availability.
+            <p className="text-xs text-[#F6F4EF]/75 font-light leading-relaxed mb-3">
+              {t(
+                "Contact our senior practice partners in Amsterdam via online inquiry, WhatsApp (+31 06 13939949), or WeChat (yyx9534) for bespoke assessment or production scheduling.",
+                "直接通过在线提交、WhatsApp (+31 06 13939949) 或微信 (yyx9534) 联系我们的阿姆斯特丹团队，获取定制评估与排期确认。",
+                "Neem direct contact op met onze partners in Amsterdam via het formulier, WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+              )}
             </p>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/70">
+              <button
+                type="button"
+                onClick={handleCopyWechat}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-sm transition-colors cursor-pointer"
+              >
+                {wechatCopied ? <Check size={12} className="text-[#D94E28]" /> : <Copy size={12} />}
+                <span>{wechatCopied ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "WeChat gekopieerd: yyx9534") : t("WeChat: yyx9534", "微信号: yyx9534", "WeChat: yyx9534")}</span>
+              </button>
+              <span>WhatsApp: +31 06 13939949</span>
+            </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0 no-print">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0 no-print">
             <button 
+              type="button"
               onClick={() => onOpenCalculator?.(getCalcCategory())}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#D94E28] hover:bg-[#e55b35] text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#D94E28] hover:bg-[#e55b35] text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
             >
               <Calculator size={14} />
-              <span>智能预算测算</span>
+              <span>{t("Scope Estimator", "智能预算测算", "Prijscalculator")}</span>
             </button>
-            <a 
-              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Engagement Inquiry regarding ${guide.title}`)}`}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#F6F4EF] text-[#141413] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap"
+            <button
+              type="button"
+              onClick={() => onOpenContact?.(guide.relatedPracticeId, `Engagement Inquiry regarding ${guide.title}`)}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F6F4EF] text-[#141413] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap cursor-pointer"
             >
               <Mail size={14} />
-              <span>Email Practice</span>
-            </a>
-            <Link
-              to={`/services/${guide.relatedPracticeId}`}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors whitespace-nowrap"
+              <span>{t("Online Inquiry", "在线提交需求", "Online Aanvraag")}</span>
+            </button>
+            <a
+              href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding: ${guide.title}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors whitespace-nowrap"
             >
-              <span>Explore Practice</span>
-              <ArrowRight size={14} />
-            </Link>
+              <MessageCircle size={14} />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </EditorialBlock>
 
         {/* Explore Other Guides */}
         <EditorialBlock className="pt-20">
           <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#141413]/55 block mb-6">
-            Explore Other Practice Dossiers
+            {t("Explore Other Practice Dossiers", "探索其他深度实操指南", "Bekijk Overige Praktijkdossiers")}
           </span>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {DETAILED_GUIDES.filter((g) => g.slug !== guide.slug).map((other) => (

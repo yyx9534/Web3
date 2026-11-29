@@ -10,13 +10,13 @@
 
   <!-- Core Practice Subpages (Clean Canonical URLs — Zero Duplicate Cannibalization) -->
   <url>
-    <loc>https://yeah-amsterdam.nl/services/business-consulting</loc>
+    <loc>https://yeah-amsterdam.nl/services/creative-agency</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://yeah-amsterdam.nl/services/creative-agency</loc>
+    <loc>https://yeah-amsterdam.nl/services/business-consulting</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

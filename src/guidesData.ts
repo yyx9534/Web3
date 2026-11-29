@@ -49,7 +49,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     readTime: "12 分钟深度阅读",
     updatedDate: "2026年10月最新更新",
     relatedPracticeId: "business-consulting",
-    relatedPracticeName: "01. Corporate Consulting (企业咨询)",
+    relatedPracticeName: "02. Corporate Consulting (企业咨询)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/dutch-branch-office-formation",
     highlights: [
       { label: "设立周期", value: "2 - 4 周完成商会登记" },
@@ -151,26 +151,26 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   // 2. Commercial Video Production in Amsterdam & Europe
   {
     slug: "video-production-amsterdam",
-    category: "Video Production · 影视制作",
-    badge: "CINEMA STANDARD · GLASSSHARPFILMS.NL",
+    category: "Storytelling & Content · 品牌叙事与内容",
+    badge: "CINEMA STANDARD · YEAH AGENCY AMSTERDAM",
     title: "Commercial Video Production in Amsterdam & Europe: Full-Cycle Commercials, Reality TV, TVC & Camera Crew Hire",
-    subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade film production agency Glass Sharp Films delivering global commercials, reality television, and luxury corporate films across Europe.",
-    metaTitle: "Commercial Video Production Amsterdam | Glass Sharp Films Cinema Agency & Crew Hire",
-    metaDescription: "Premier video production company based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
-    keywords: "video production Amsterdam, commercial video production Netherlands, Amsterdam RAI event videographer, restaurant promo video The Hague Eindhoven, e-bike commercial Amsterdam, B2B customer interview video Europe, architectural film production Netherlands, wedding videographer Woerden Utrecht, Glass Sharp Films, 4K video crew Europe, DaVinci Resolve color grading Amsterdam, bedrijfsfilm Amsterdam, horeca promotievideo Den Haag",
+    subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
+    metaTitle: "Commercial Video & Storytelling Amsterdam | YEAH Agency Content Studio",
+    metaDescription: "Full-service brand storytelling and commercial video production studio based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
+    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, Amsterdam RAI event videographer, restaurant promo video The Hague Eindhoven, e-bike commercial Amsterdam, B2B customer interview video Europe, architectural film production Netherlands, wedding videographer Woerden Utrecht, YEAH Agency Amsterdam, 4K video crew Europe, DaVinci Resolve color grading Amsterdam, bedrijfsfilm Amsterdam, horeca promotievideo Den Haag",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
     readTime: "9 min read",
     updatedDate: "October 2026 Edition",
     relatedPracticeId: "creative-agency",
-    relatedPracticeName: "02. Video Production (视频制作)",
+    relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/video-production-amsterdam",
     highlights: [
-      { label: "Agency Label", value: "Glass Sharp Films (Amsterdam)" },
+      { label: "Studio Division", value: "YEAH Agency Storytelling & Content (Amsterdam)" },
       { label: "Camera Standard", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
       { label: "Turnaround", value: "2 - 4 Weeks Full Cycle Delivery" },
       { label: "Locations Covered", value: "Amsterdam, Rotterdam, Paris & Pan-Europe" }
     ],
-    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Glass Sharp Films (glasssharpfilms.nl) operates as the dedicated cinema and commercial video production practice of YEAH Agency Amsterdam. From international broadcast brand campaigns and extreme-sports digital films to original reality television series like 'Tram Dating' and Olympic champion visual profiles, we engineer moving images that command cultural attention.",
+    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam's dedicated cinema and commercial video production practice delivers international broadcast brand campaigns, extreme-sports digital films, original reality television series like 'Tram Dating', and Olympic champion visual profiles that command cultural attention.",
     sections: [
       {
         title: "1. Full-Cycle Production Capabilities: Commercial, Broadcast & Corporate",
@@ -204,11 +204,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "Proven track record with multinational brands, Olympic athletes, and broadcast formats.",
         content: "Our work demonstrates creative agility and relentless execution across demanding briefs:",
         bulletPoints: [
-          "Urban Mobility & E-Commerce Commercials: Produced the Aspadz Fatbike Amsterdam e-bike commercial and Ymoas Pet Supplies D2C product ad, alongside global campaigns for Toobit x Chris Sharma (2.5M+ views) and Fixico x MyWheels.",
-          "Enterprise Customer Testimonials & Architectural Cinema: Dispatched European production units to Budapest for global retail leader Hanshow's store case study film, and delivered the Arch Mist spatial architecture film.",
-          "Streaming Documentary & Culinary Storytelling: Directed the Chinese Restaurant Documentary concept trailer, Amazing Chinese Restaurants opening title sequence, and official iQIYI Teaser 2.",
-          "Amsterdam RAI Trade Shows & Local Hospitality Promos: Covered live exhibitions at Amsterdam RAI, produced culinary commercials for Hotking in The Hague (Den Haag) and ramen hospitality brands in Eindhoven, plus bilingual wedding films in Woerden and Amsterdam.",
-          "Reality TV & Olympic Profiles: Produced original series 'Tram Dating' aboard moving Amsterdam heritage trams and filmed the 120fps documentary portrait of Dutch Olympic Champion Hermijntje Drenth."
+          "Architectural Cinema, Weddings & Amsterdam RAI Exhibitions: Produced the Arch Mist spatial architecture film, the Woerden documentary wedding short film, and fast-turnaround exhibition coverage at Amsterdam RAI.",
+          "Urban Mobility, Hospitality & E-Commerce Commercials: Produced the Aspadz Fatbike Amsterdam e-bike commercial, Eindhoven Ramen culinary commercial, and Ymoas Pet Supplies D2C product ad.",
+          "Enterprise Customer Testimonials & Documentary Storytelling: Dispatched European production units to Budapest for global retail leader Hanshow's store case study film, and edited the Chinese Restaurant Documentary concept trailer & Amazing Chinese Restaurants opening title sequence.",
+          "Reality Television Production: Produced original unscripted series 'Tram Dating' aboard moving Amsterdam heritage trams across historic Dutch transit corridors."
         ]
       },
       {
@@ -221,16 +220,41 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Waterborne production clearances for dedicated camera boats on the Keizersgracht, Prinsengracht, and IJ River.",
           "Location scouting, multilingual casting calls (Dutch, English, Mandarin, Spanish, French), and professional talent contracts."
         ]
+      },
+      {
+        title: "5. Transparent Starting Rates & Deliverable Guarantees (Excl. 21% BTW)",
+        subtitle: "Clear Amsterdam B2B starting brackets, shoot-only crew day rates, and transparent Ring A10 travel rules.",
+        content: "All package pricing is quoted as Starting From / Vanaf (excl. 21% Dutch VAT / BTW) and includes 2 revision rounds, commercial music licensing, and 7-business-day delivery for standard packages:",
+        tableData: {
+          headers: ["Service Category", "Starting Price (Excl. 21% BTW)", "Typical Deliverables & Scope"],
+          rows: [
+            ["Social Media & Commercial Shorts (Reels / TikTok / Ads)", "€850 – €1,500+", "Half-day (~4 hrs) single-cam shoot with core lighting & audio; 1–3 vertical cutdowns (15–60s), color grading & licensed music"],
+            ["Event & Conference Aftermovie", "€950 – €1,800+", "Half-day to full-day live coverage; 1 high-impact 60–90s Aftermovie + social highlight clips"],
+            ["Corporate Film & Client Testimonial", "€1,800 – €3,500+", "Script & storyboarding, dual-cam interview lighting & audio, B-roll; 2–3 min brand story or testimonial film"],
+            ["Video Podcast & Monthly Series (Retainer)", "€1,500 – €2,500+ / session", "Studio or on-location multi-cam recording; full master episode + 3–5 short highlight clips"],
+            ["Shoot-Only Half-Day Crew & Gear (≤4 hrs)", "€500 – €750", "Cinema/mirrorless body, core lens kit & audio gear for agencies with internal editors"],
+            ["Shoot-Only Full-Day Crew & Gear (≤8 hrs)", "€850 – €1,300", "Amsterdam senior cinematographer/DoP standard day rate (complex lighting or specialty gimbals quoted separately)"],
+            ["Post-Production & Color Grading", "€75 – €110 / hr or €550 – €800 / day", "Offline/online edit, DaVinci Resolve color grading & audio mastering"]
+          ]
+        },
+        calloutBox: {
+          type: "tip",
+          text: "Included Guarantees & Travel Boundary: Standard packages include 2 free revision rounds, commercial music license, and 7-business-day delivery. Travel within Amsterdam & Ring A10 is free (€0); outside Ring A10 is billed at €0.23–€0.35 per km."
+        }
       }
     ],
     faqs: [
+      {
+        q: "How much does video production cost in Amsterdam (starting rates & day rates)?",
+        a: "Project packages (excl. 21% BTW) start from €850–€1,500+ for Social & Commercial Shorts, €950–€1,800+ for Event Aftermovies, €1,800–€3,500+ for Corporate/Testimonial films, and €1,500–€2,500+ per session for Video Podcasts. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. All turnkey packages include 2 revision rounds, commercial music rights, 7-business-day turnaround, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)."
+      },
       {
         q: "What is the typical production timeline from initial brief to final delivery?",
         a: "A standard commercial or corporate brand film takes approximately 3 to 4 weeks: 1 week for creative treatment, storyboarding, and location permits; 2-3 shoot days; and 10-14 days for offline edit, DaVinci Resolve color grading, sound design, and client revisions. Fast-track delivery is available upon request."
       },
       {
         q: "Can you provide local production fixers and camera crew hire for foreign film teams?",
-        a: "Yes. Glass Sharp Films regularly acts as the Amsterdam and European production fixer for international agencies and film studios from the US, UK, China, and Asia. We provide Director of Photography (DoP), gaffers, sound recordists, gear rental, transit logistics, and bilingual production coordinators."
+        a: "Yes. YEAH Agency Amsterdam regularly acts as the Amsterdam and European production fixer for international agencies and film studios from the US, UK, China, and Asia. We provide Director of Photography (DoP), gaffers, sound recordists, gear rental, transit logistics, and bilingual production coordinators."
       },
       {
         q: "How do you deliver final video masters for multi-platform broadcasting?",
@@ -253,7 +277,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     readTime: "8 min read",
     updatedDate: "2026/2027 Booking Season",
     relatedPracticeId: "creative-agency",
-    relatedPracticeName: "02. Video Production (视频制作 · Glass Sharp Films)",
+    relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam",
     highlights: [
       { label: "Style", value: "Timeless Editorial & Cinematic Documentary" },
@@ -261,7 +285,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       { label: "Cinematography", value: "Dual 4K Cinema Cameras & Aerial Drone" },
       { label: "Delivery", value: "Curated High-Res Gallery + 4K Cinema Film" }
     ],
-    introduction: "Amsterdam's romantic 17th-century canal rings, historic wooden bridges, atmospheric brick courtyards, and ethereal golden hour light make it one of the world's most enchanting destinations for couples in love. Combined with the majestic windmill landscapes of Zaanse Schans, spring tulip gardens of Keukenhof, and fairytale historic castles such as Kasteel De Haar, the Netherlands offers a cinematic backdrop unlike anywhere else in Europe. Under YEAH Agency's visual division (Glass Sharp Films), our wedding photography and cinematography collective brings cinema-grade visual storytelling to luxury destination weddings, elopements, and bespoke pre-wedding portrait sessions.",
+    introduction: "Amsterdam's romantic 17th-century canal rings, historic wooden bridges, atmospheric brick courtyards, and ethereal golden hour light make it one of the world's most enchanting destinations for couples in love. Combined with the majestic windmill landscapes of Zaanse Schans, spring tulip gardens of Keukenhof, and fairytale historic castles such as Kasteel De Haar, the Netherlands offers a cinematic backdrop unlike anywhere else in Europe. Under YEAH Agency Amsterdam's dedicated cinema division, our wedding photography and cinematography collective brings cinema-grade visual storytelling to luxury destination weddings, elopements, and bespoke pre-wedding portrait sessions.",
     sections: [
       {
         title: "1. The Visual Approach: Documentary Emotion Meets Fashion Editorial",
@@ -341,7 +365,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     readTime: "8 min read",
     updatedDate: "November 2026 Edition",
     relatedPracticeId: "business-consulting",
-    relatedPracticeName: "01. Corporate Consulting (企业咨询)",
+    relatedPracticeName: "02. Corporate Consulting (企业咨询)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/dutch-epr-packaging-weee-compliance",
     highlights: [
       { label: "Packaging Authority", value: "Verpact / Afvalfonds Verpakkingen" },
@@ -360,7 +384,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           rows: [
             ["Packaging (荷兰包装法)", "Verpact (formerly Afvalfonds Verpakkingen)", "Primary shipping cartons, plastics, glass, wood, SUP single-use plastics; annual declaration required above 50,000 kg (mandatory SUP reporting regardless of weight for covered single-use items)"],
             ["Electronics / WEEE (电子电器)", "Nationaal (W)EEE Register & Stichting OPEN", "All consumer/B2B electronics, LED lighting, chargers, smart home devices, cables (mandatory from unit #1 sold)"],
-            ["Batteries (电池法)", "Stichting Stibat Services / EU Battery Regulation", "Loose batteries, lithium-ion packs, EV/e-bike cells, and batteries embedded inside electronics (mandatory EU Battery Passport readiness)"]
+            ["New Energy Batteries (新能源电池法)", "Stichting Stibat Services / EU Battery Regulation (EU 2023/1542)", "EV & e-bike lithium-ion packs, energy storage systems (ESS), industrial & loose batteries (mandatory EU Battery Passport, Authorized Representative & carbon footprint readiness)"]
           ]
         },
         calloutBox: {
@@ -406,7 +430,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     readTime: "7 min read",
     updatedDate: "November 2026 Edition",
     relatedPracticeId: "business-consulting",
-    relatedPracticeName: "01. Corporate Consulting (企业咨询)",
+    relatedPracticeName: "02. Corporate Consulting (企业咨询)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/netherlands-personnel-dispatch-kennismigrant",
     highlights: [
       { label: "IND Turnaround", value: "~21 Business Days Visa Approval" },
@@ -458,18 +482,18 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   // 6. DriveViewer iOS & Enterprise GDPR Cloud Engineering in Amsterdam
   {
     slug: "driveviewer-ios-enterprise-software-amsterdam",
-    category: "Software Development · 企业系统研发与 DriveViewer",
-    badge: "PROPRIETARY SOFTWARE · DRIVEVIEWER IOS & ENTERPRISE CLOUD",
-    title: "DriveViewer iOS & Enterprise Software Engineering in Amsterdam: GDPR Cloud Systems & Douane EDI ERP",
+    category: "Technology · 企业科技研发与 DriveViewer",
+    badge: "PROPRIETARY TECHNOLOGY · DRIVEVIEWER IOS & ENTERPRISE CLOUD",
+    title: "DriveViewer iOS & Enterprise Technology Engineering in Amsterdam: GDPR Cloud Systems & Douane EDI ERP",
     subtitle: "How YEAH Agency Amsterdam engineers proprietary iOS SaaS platforms—including DriveViewer on the Apple App Store—alongside GDPR-compliant multi-region cloud systems and Dutch Customs EDI ERPs.",
-    metaTitle: "DriveViewer iOS & Enterprise Software Amsterdam | YEAH Agency",
+    metaTitle: "DriveViewer iOS & Enterprise Technology Amsterdam | YEAH Agency",
     metaDescription: "Explore DriveViewer iOS for Dutch driving schools (46-point CBR exam tracking), GDPR EU cloud architectures, and automated Dutch Customs (Douane EDI) ERPs built in Amsterdam.",
-    keywords: "DriveViewer iOS, driving school software Netherlands, rijschool app DriveViewer, software development Amsterdam, GDPR cloud architecture Europe, Douane EDI ERP Rotterdam, 荷兰定制软件开发, DriveViewer 驾校软件",
+    keywords: "Technology Amsterdam, DriveViewer iOS, driving school software Netherlands, rijschool app DriveViewer, software development Amsterdam, GDPR cloud architecture Europe, Douane EDI ERP Rotterdam, 荷兰科技与软件工程, 荷兰定制软件开发, DriveViewer 驾校软件",
     heroImage: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop",
     readTime: "7 min read",
     updatedDate: "November 2026 Edition",
     relatedPracticeId: "custom-it-services",
-    relatedPracticeName: "03. Software Development (软件开发)",
+    relatedPracticeName: "03. Technology (科技与软件工程)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/driveviewer-ios-enterprise-software-amsterdam",
     highlights: [
       { label: "Flagship iOS App", value: "DriveViewer (App Store ID 6765847978)" },
@@ -519,37 +543,36 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   // 7. 荷兰视频拍摄与商业广告制作全流程指南（中文SEO专题）
   {
     slug: "netherlands-video-production-zh",
-    category: "Video Production · 荷兰视频拍摄与商业制作",
-    badge: "2026 荷兰本土影视工作室 · GLASS SHARP FILMS",
-    title: "荷兰视频拍摄与商业制作全流程指南：阿姆斯特丹宣传片、RAI展会跟拍、中文摄制组与无人机许可",
-    subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展视频拍摄的实操方案：本地中文/双语制片团队（Glass Sharp Films）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
-    metaTitle: "荷兰视频拍摄指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
-    metaDescription: "专业荷兰视频拍摄团队（Glass Sharp Films）：承接阿姆斯特丹企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
-    keywords: "荷兰视频拍摄, 阿姆斯特丹视频拍摄, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, 荷兰餐饮宣传片拍摄, 海牙餐馆宣传片, 埃因霍温美食广告拍摄, 荷兰电动车广告拍摄, 荷兰产品TVC广告制作, 荷兰婚礼短片跟拍, Woerden婚礼摄影摄像, 建筑设计宣传片拍摄, 欧洲B2B客户采访拍摄, 荷兰无人机航拍许可, Glass Sharp Films, video production Netherlands Chinese crew",
+    category: "Storytelling & Content · 荷兰品牌内容与商业视频制作",
+    badge: "2026 阿姆斯特丹直营内容工作室 · YEAH AGENCY AMSTERDAM",
+    title: "荷兰视频拍摄与商业内容制作全流程指南：阿姆斯特丹宣传片、RAI展会跟拍、中文摄制组与无人机许可",
+    subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展商业内容制作与视频拍摄的实操方案：阿姆斯特丹本地中文/双语制片团队（YEAH Agency Amsterdam）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
+    metaTitle: "荷兰视频拍摄与内容制作指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
+    metaDescription: "阿姆斯特丹全案品牌叙事与商业视频拍摄团队（YEAH Agency Amsterdam）：承接企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
+    keywords: "荷兰视频拍摄, 品牌叙事与内容, 阿姆斯特丹视频拍摄, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, 荷兰餐饮宣传片拍摄, 海牙餐馆宣传片, 埃因霍温美食广告拍摄, 荷兰电动车广告拍摄, 荷兰产品TVC广告制作, 荷兰婚礼短片跟拍, Woerden婚礼摄影摄像, 建筑设计宣传片拍摄, 欧洲B2B客户采访拍摄, 荷兰无人机航拍许可, YEAH Agency Amsterdam, video production Netherlands Chinese crew",
     heroImage: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
     readTime: "10 分钟深度阅读",
     updatedDate: "2026年11月最新更新",
     relatedPracticeId: "creative-agency",
-    relatedPracticeName: "02. Video Production (视频制作 · Glass Sharp Films)",
+    relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/netherlands-video-production-zh",
     highlights: [
-      { label: "核心制作品牌", value: "Glass Sharp Films（阿姆斯特丹）" },
+      { label: "制片主体", value: "YEAH Agency Amsterdam（阿姆斯特丹）" },
       { label: "摄影机标准", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
       { label: "语言沟通", value: "普通话、粤语、英语、荷兰语本地全语种团队" },
       { label: "覆盖区域", value: "阿姆斯特丹、鹿特丹、海牙、埃因霍温及全欧" }
     ],
-    introduction: "对于中国出海企业、跨境品牌、欧洲会展参展商以及海外婚礼客户而言，在荷兰直接跨国派遣全套国内摄制组不仅差旅与器材清关成本高昂，还极易因不熟悉欧盟无人机法规及市政拍摄许可而延误工期。YEAH Agency Amsterdam 旗下专职影视制作厂牌 Glass Sharp Films（glasssharpfilms.nl）扎根阿姆斯特丹，由精通中、英、荷多语种的本地导演、摄影指导（DoP）与制片团队组成，提供从创意策划、实地勘景、市政报批到 DaVinci Resolve 院线级调色的一站式荷兰视频拍摄服务。",
+    introduction: "对于中国出海企业、跨境品牌、欧洲会展参展商以及海外婚礼客户而言，在荷兰直接跨国派遣全套国内摄制组不仅差旅与器材清关成本高昂，还极易因不熟悉欧盟无人机法规及市政拍摄许可而延误工期。YEAH Agency Amsterdam（野禾阿姆斯特丹事务所）扎根阿姆斯特丹，由精通中、英、荷多语种的本地导演、摄影指导（DoP）与制片团队组成，提供从创意策划、实地勘景、市政报批到 DaVinci Resolve 院线级调色的一站式荷兰视频拍摄服务。",
     sections: [
       {
         title: "一、我们在荷兰承接哪些核心视频拍摄业务？",
         subtitle: "从跨国品牌 TVC 广告、荷兰 RAI 国际展会跟拍到本地企业落地纪录片。",
-        content: "无论是国内总部远程统筹委托，还是团队亲赴欧洲出差拍摄，Glass Sharp Films 均可灵活匹配本地直执行制作方案或国际联拍制片支援（Production Fixer）：",
+        content: "无论是国内总部远程统筹委托，还是团队亲赴欧洲出差拍摄，YEAH Agency Amsterdam 均可灵活匹配本地直执行制作方案或国际联拍制片支援（Production Fixer）：",
         bulletPoints: [
-          "欧洲本地品牌与餐饮商业广告（Commercial Ads）：在阿姆斯特丹街头实地摄制 Aspadz Fatbike 电动助力车广告片，在海牙（Hotking）、埃因霍温（Eindhoven Ramen）打造高食欲感餐饮品牌宣传片，并服务宠物用品品牌 Ymoas、Toobit × 世界攀岩冠军 Chris Sharma（250万+播放）及 Fixico × MyWheels。",
-          "建筑设计与跨国企业客户深度访谈：拍摄《Arch Mist》建筑空间设计美学短片，并赴匈牙利布达佩斯为全球智慧零售龙头汉朔（Hanshow）制作超市落地客户访谈纪录片。",
-          "文化饮食与流媒体纪录片制作：摄制海外中餐文化纪录片《中国餐馆》概念预告片、爱奇艺（iQIYI）官方系列预告片 Teaser 2 及《Amazing Chinese Restaurants》系列片头剪辑。",
-          "阿姆斯特丹 RAI / 鹿特丹展会与企业出海跟拍（Event & Expo Coverage）：为荷兰及国际参展企业提供 Amsterdam RAI 国际展会双机位快速采编、高管访谈与活动花絮宣传片。",
-          "真人秀综艺与高规格荷兰本地婚礼纪实：原创摄制海外亚裔恋爱真人秀《Tram Dating》，为荷兰奥运冠军 Hermijntje Drenth 拍摄纪实短片，并在 Woerden、阿姆斯特丹运河、De Haar 古堡及欧洲各地提供双语婚礼短片摄制。"
+          "建筑设计美学、荷兰婚礼短片与阿姆斯特丹 RAI 国际展会跟拍：拍摄《Arch Mist》建筑空间设计短片、Woerden 纪实婚礼短片，并为荷兰及国际参展企业提供 Amsterdam RAI 国际展会双机位快速采编与活动花絮宣传片。",
+          "欧洲本地品牌与餐饮商业广告（Commercial Ads）：在阿姆斯特丹街头实地摄制 Aspadz Fatbike 电动助力车广告片，在埃因霍温（Eindhoven Ramen）打造高食欲感餐饮品牌宣传片，并服务宠物用品品牌 Ymoas。",
+          "跨国企业客户深度访谈与文化饮食纪录片：赴匈牙利布达佩斯为全球智慧零售龙头汉朔（Hanshow）制作超市落地客户访谈纪录片，并制作《中国餐馆》纪录片概念预告片及《Amazing Chinese Restaurants》系列片头剪辑。",
+          "真人秀综艺摄制：原创摄制海外亚裔恋爱真人秀《Tram Dating》，配备移动轨道防抖系统穿梭阿姆斯特丹电车与历史街区。"
         ]
       },
       {
@@ -592,16 +615,41 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "第 3 阶段（剪辑、DaVinci 调色与交付，7-14 天）：粗剪确认结构后，在专业校色监视器上用 DaVinci Resolve 进行电影级调色（DI）与空间声效混音。",
           "多比例多语言成品包：同步交付 16:9 4K ProRes 422 HQ/MP4 横版母带（用于官网、YouTube、展厅大屏）以及 9:16 竖屏特调版本（直接适配微信视频号、小红书、抖音、Instagram Reels 与 TikTok），附带精准中英双语字幕。"
         ]
+      },
+      {
+        title: "五、荷兰视频拍摄透明参考起步价与纯拍日薪基准（Excl. 21% BTW）",
+        subtitle: "清晰锚定阿姆斯特丹本地项目预算区间、交付承诺及交通费计算边界。",
+        content: "所有报价均标注参考起步价（Starting from / Vanaf，不含 21% 荷兰 BTW 增值税）。打包项目制默认包含 2 轮免费修改、正版商用音乐授权与 7 个工作日内交付，阿姆斯特丹市区及环线（Ring A10）内免收交通费（超出按 €0.23–€0.35/公里计费）：",
+        tableData: {
+          headers: ["服务类别", "参考起步价区间 (Excl. BTW)", "典型交付内容与适用场景"],
+          rows: [
+            ["社媒与商业短视频 (Reels / TikTok / 广告短片)", "€850 – €1,500 起", "半天（约 4 小时）单机位拍摄，含基础灯光收音，交付 1–3 条竖屏成片（15–60 秒）、调色与配乐"],
+            ["活动与会议跟拍 (Event Aftermovie)", "€950 – €1,800 起", "半天至全天现场抓拍，交付 1 条 60–90 秒高燃回顾短片（Aftermovie）及若干社媒切片"],
+            ["企业宣传与人物访谈 (Corporate / Testimonial)", "€1,800 – €3,500 起", "含脚本与分镜策划、双机位采访布光收音、空镜拍摄，交付 2–3 分钟品牌故事或客户证言片"],
+            ["视频播客与系列内容 (Video Podcast / 月度打包)", "€1,500 – €2,500+ / 场", "棚拍或上门多机位录制，含完整长视频剪辑及 3–5 条短视频高光切片（适合按月打包）"],
+            ["纯拍摄半天档期（4 小时内，无复杂后期）", "€500 – €750", "含电影机/无反机身、基础镜头组与收音设备（适合代理商或自带后期团队）"],
+            ["纯拍摄全天档期（8 小时内，无复杂后期）", "€850 – €1,300", "阿姆斯特丹资深摄影师标准日薪（复杂灯光或特殊稳定器另计）"],
+            ["独立后期剪辑与调色 (Post-production)", "€75 – €110 / 小时 或 €550 – €800 / 天", "精剪、DaVinci Resolve 调色、商用混音与双语字幕"]
+          ]
+        },
+        calloutBox: {
+          type: "tip",
+          text: "交付与差旅保障：所有打包套餐默认包含 2 轮免费修改、商用音乐版权及 7 个工作日内交付；阿姆斯特丹市区及 Ring A10 环线内免交通费，超出环线按每公里 €0.23–€0.35 透明计费。"
+        }
       }
     ],
     faqs: [
+      {
+        q: "在荷兰阿姆斯特丹拍一条商业短视频、活动跟拍或企业宣传片大概多少钱？",
+        a: "项目制参考起步价（不含 21% BTW）为：社媒商业短视频 €850–€1,500 起；活动与会议 Aftermovie €950–€1,800 起；企业宣传与双机位访谈 €1,800–€3,500 起；视频播客与系列内容 €1,500–€2,500+ / 场。包含 2 轮免费修改、商用音乐版权及 7 个工作日内交付，阿姆斯特丹 Ring A10 环线内免交通费（超出按 €0.23–€0.35/公里收取）。若需纯拍摄团队配合，半天 €500–€750，全天 €850–€1,300，后期剪辑调色 €75–€110/小时 或 €550–€800/天。"
+      },
       {
         q: "在国内找你们拍荷兰视频，需要我们团队亲自飞去阿姆斯特丹吗？",
         a: "完全不需要。我们超过半数的跨境项目均采用“远程监拍”模式：您只需与我们的阿姆斯特丹中文导演和制片人对齐脚本、景别要求与品牌视觉规范，现场拍摄时我们可以开启低延迟片场直播流，让您在微信或飞书/Zoom 上实时看监视器画面并即时微调细节，大大节省跨国机酒费用。"
       },
       {
         q: "只缺一两位本地摄影师、灯光师或租借本地器材（Production Fixer），可以合作吗？",
-        a: "可以。如果您的国内核心主创团队已经飞往荷兰参展或拍摄，Glass Sharp Films 同样提供灵活的“本地协同支持”服务——按天为您匹配熟悉阿姆斯特丹地形的中文/双语摄影指导（DoP）、摄影助理、灯光师、持证无人机飞手及全套 ARRI/RED/Sony 摄影器材与车辆后勤。"
+        a: "可以。如果您的国内核心主创团队已经飞往荷兰参展或拍摄，YEAH Agency Amsterdam 同样提供灵活的“本地协同支持”服务——按天为您匹配熟悉阿姆斯特丹地形的中文/双语摄影指导（DoP）、摄影助理、灯光师、持证无人机飞手及全套 ARRI/RED/Sony 摄影器材与车辆后勤。"
       },
       {
         q: "在荷兰阿姆斯特丹拍企业片或活动跟拍，一般提前多久预约比较合适？",

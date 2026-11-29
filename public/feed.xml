@@ -3,7 +3,7 @@
   <channel>
     <title>YEAH Agency Amsterdam | Authoritative Practice Dossiers &amp; Market Entry Insights</title>
     <link>https://yeah-amsterdam.nl/</link>
-    <description>Structured practice dossiers, Dutch corporate formation &amp; EPR briefings, Glass Sharp Films commercial cinema productions, destination wedding guides, and DriveViewer iOS engineering updates from YEAH Agency Amsterdam.</description>
+    <description>Structured practice dossiers, Dutch corporate formation &amp; EPR briefings, YEAH Agency commercial cinema productions, destination wedding guides, and DriveViewer iOS engineering updates from YEAH Agency Amsterdam (KVK-nummer: 76958663).</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 24 Nov 2026 12:00:00 +0100</lastBuildDate>
     <atom:link href="https://yeah-amsterdam.nl/feed.xml" rel="self" type="application/rss+xml" />
@@ -18,12 +18,12 @@
     </item>
 
     <item>
-      <title>Commercial Video Production in Amsterdam &amp; Europe | Glass Sharp Films Cinema Studio</title>
+      <title>Commercial Video Production in Amsterdam &amp; Europe | YEAH Agency Cinema Studio</title>
       <link>https://yeah-amsterdam.nl/guides/video-production-amsterdam</link>
       <guid>https://yeah-amsterdam.nl/guides/video-production-amsterdam</guid>
       <pubDate>Tue, 24 Nov 2026 09:00:00 +0100</pubDate>
-      <description>Glass Sharp Films guide to commercial filmmaking, reality series (Tram Dating), documentary direction, and camera crew hire in Amsterdam. Covers ARRI Alexa Mini LF &amp; RED V-Raptor 8K cinema equipment packages, RDW-certified Amsterdam drone cinematography, and DaVinci Resolve HDR color grading.</description>
-      <category>Video Production</category>
+      <description>YEAH Agency Amsterdam guide to commercial filmmaking, reality series (Tram Dating), documentary direction, and camera crew hire in Amsterdam. Covers ARRI Alexa Mini LF &amp; RED V-Raptor 8K cinema equipment packages, RDW-certified Amsterdam drone cinematography, and DaVinci Resolve HDR color grading.</description>
+      <category>Storytelling &amp; Content</category>
     </item>
 
     <item>
@@ -36,38 +36,38 @@
     </item>
 
     <item>
-      <title>Practice 01: Corporate Consulting — Dutch BV Formation, EPR &amp; Kennismigrant Dispatch</title>
-      <link>https://yeah-amsterdam.nl/services/business-consulting</link>
-      <guid>https://yeah-amsterdam.nl/services/business-consulting</guid>
-      <pubDate>Tue, 24 Nov 2026 08:00:00 +0100</pubDate>
-      <description>Turnkey advisory for multinational firms establishing operations in the Netherlands: KvK registration, Afvalfonds Verpakkingen / Verpact EPR compliance, third-party personnel dispatch (EOR), and IND Kennismigrant visas in ~21 business days.</description>
-      <category>Services</category>
-    </item>
-
-    <item>
-      <title>Practice 02: Video Production &amp; Destination Weddings — Glass Sharp Films Amsterdam</title>
+      <title>Practice 01: Storytelling &amp; Content (Video &amp; Destination Weddings) — YEAH Agency Amsterdam</title>
       <link>https://yeah-amsterdam.nl/services/creative-agency</link>
       <guid>https://yeah-amsterdam.nl/services/creative-agency</guid>
       <pubDate>Tue, 24 Nov 2026 08:00:00 +0100</pubDate>
-      <description>Production banner behind the Tram Dating reality series, Toobit x Chris Sharma (2.5M+ views), Fixico x MyWheels, Hermijntje Drenth Olympic profile, and luxury European wedding cinematography.</description>
+      <description>Production banner behind Arch Mist architectural film, Woerden wedding short film, Amsterdam RAI exhibition coverage, Aspadz Fatbike, Hanshow Budapest, Ymoas, Eindhoven Ramen, and the Tram Dating reality series.</description>
       <category>Services</category>
     </item>
 
     <item>
-      <title>Practice 03: Software Development — DriveViewer iOS &amp; GDPR Enterprise Cloud Architecture</title>
-      <link>https://yeah-amsterdam.nl/services/custom-it-services</link>
-      <guid>https://yeah-amsterdam.nl/services/custom-it-services</guid>
+      <title>Practice 02: Corporate Consulting — Dutch Branch Office, Immigration &amp; New Energy Battery Compliance</title>
+      <link>https://yeah-amsterdam.nl/services/business-consulting</link>
+      <guid>https://yeah-amsterdam.nl/services/business-consulting</guid>
       <pubDate>Tue, 24 Nov 2026 08:00:00 +0100</pubDate>
-      <description>Full-stack software engineering from Amsterdam: DriveViewer iOS app on the Apple App Store for Dutch driving schools (46-point CBR grading), EU GDPR multi-region cloud systems, and Douane EDI automated customs ERP handling €45M+ annual volume.</description>
-      <category>Software Development</category>
+      <description>Turnkey advisory for foreign firms opening Dutch branch offices (Bijkantoor) &amp; BVs, IND corporate immigration &amp; Kennismigrant visas (~21 business days), and EU New Energy Battery Regulation (2023/1542 / Stibat) &amp; EPR compliance.</description>
+      <category>Services</category>
     </item>
 
     <item>
-      <title>Netherlands EPR Registration Guide 2026: Afvalfonds Verpakkingen (Verpact), WEEE &amp; Batteries</title>
+      <title>Practice 03: Technology — DriveViewer iOS &amp; GDPR Enterprise Cloud Architecture</title>
+      <link>https://yeah-amsterdam.nl/services/custom-it-services</link>
+      <guid>https://yeah-amsterdam.nl/services/custom-it-services</guid>
+      <pubDate>Tue, 24 Nov 2026 08:00:00 +0100</pubDate>
+      <description>Full-stack technology and software engineering from Amsterdam: DriveViewer iOS app on the Apple App Store for Dutch driving schools (46-point CBR grading), EU GDPR multi-region cloud systems, and Douane EDI automated customs ERP handling €45M+ annual volume.</description>
+      <category>Technology</category>
+    </item>
+
+    <item>
+      <title>Netherlands New Energy Battery (EU 2023/1542) &amp; EPR Compliance Guide 2026: Stibat, Verpact &amp; WEEE</title>
       <link>https://yeah-amsterdam.nl/guides/dutch-epr-packaging-weee-compliance</link>
       <guid>https://yeah-amsterdam.nl/guides/dutch-epr-packaging-weee-compliance</guid>
       <pubDate>Tue, 24 Nov 2026 10:00:00 +0100</pubDate>
-      <description>Complete Netherlands EPR compliance guide covering Verpact (Afvalfonds Verpakkingen), Stichting OPEN WEEE electronics, and Stibat EU Batteries registration thresholds for e-commerce brands and importers.</description>
+      <description>Complete Netherlands new energy battery and EPR compliance guide covering EU Battery Regulation 2023/1542 (Stibat), Verpact (Afvalfonds Verpakkingen), and Stichting OPEN WEEE electronics for manufacturers and importers.</description>
       <category>Corporate Consulting</category>
     </item>
 
@@ -86,16 +86,16 @@
       <guid>https://yeah-amsterdam.nl/guides/driveviewer-ios-enterprise-software-amsterdam</guid>
       <pubDate>Tue, 24 Nov 2026 11:00:00 +0100</pubDate>
       <description>Engineering DriveViewer iOS (Apple App Store ID 6765847978) for Dutch driving schools alongside multi-region GDPR cloud systems and Rotterdam Douane EDI customs ERPs.</description>
-      <category>Software Development</category>
+      <category>Technology</category>
     </item>
 
     <item>
-      <title>荷兰视频拍摄与商业制作全流程指南 | 阿姆斯特丹宣传片、RAI展会跟拍与中文摄制组</title>
+      <title>荷兰视频拍摄与商业内容制作全流程指南 | 阿姆斯特丹宣传片、RAI展会跟拍与中文摄制组</title>
       <link>https://yeah-amsterdam.nl/guides/netherlands-video-production-zh</link>
       <guid>https://yeah-amsterdam.nl/guides/netherlands-video-production-zh</guid>
       <pubDate>Tue, 24 Nov 2026 11:30:00 +0100</pubDate>
-      <description>阿姆斯特丹本地影视厂牌 Glass Sharp Films 荷兰视频拍摄实操手册：涵盖企业宣传片、商业广告 TVC、RAI/鹿特丹国际展会跟拍、中英荷双语摄制组、ARRI/RED 电影机、市政许可与 RDW 无人机合规航拍。</description>
-      <category>Video Production</category>
+      <description>阿姆斯特丹本地影视与内容团队 YEAH Agency Amsterdam 荷兰视频拍摄实操手册：涵盖企业宣传片、商业广告 TVC、RAI/鹿特丹国际展会跟拍、中英荷双语摄制组、ARRI/RED 电影机、市政许可与 RDW 无人机合规航拍。</description>
+      <category>Storytelling &amp; Content</category>
     </item>
   </channel>
 </rss>

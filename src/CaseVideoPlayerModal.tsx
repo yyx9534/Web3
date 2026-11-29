@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ExternalLink, ChevronLeft, ChevronRight, Loader2, Play } from "lucide-react";
 import type { CaseStudy } from "./App";
+import { useLanguage } from "./i18n";
 
 interface CaseVideoPlayerModalProps {
   activeCase: CaseStudy | null;
@@ -30,12 +31,40 @@ const resolveEmbedSrc = (rawUrl: string): string => {
   return rawUrl;
 };
 
-const getPlatformHint = (url?: string): string => {
-  if (!url) return "Direct Cinema Player";
-  if (/vimeo\.com/i.test(url)) return "Direct Vimeo Stream · No Login Required";
-  if (/youtube\.com|youtu\.be/i.test(url)) return "Direct YouTube Stream · No Login Required";
-  if (isDirectVideoFile(url)) return "Direct HTML5 Master Playback";
-  return "Interactive Showcase Player";
+const getPlatformHint = (url: string | undefined, lang: "en" | "nl" | "zh"): string => {
+  if (!url) {
+    return lang === "zh"
+      ? "直连影院播放器"
+      : lang === "nl"
+      ? "Directe Cinema Speler"
+      : "Direct Cinema Player";
+  }
+  if (/vimeo\.com/i.test(url)) {
+    return lang === "zh"
+      ? "Vimeo 高清直连播放 · 无需登录"
+      : lang === "nl"
+      ? "Directe Vimeo Stream · Geen Login Vereist"
+      : "Direct Vimeo Stream · No Login Required";
+  }
+  if (/youtube\.com|youtu\.be/i.test(url)) {
+    return lang === "zh"
+      ? "YouTube 高清直连播放 · 无需登录"
+      : lang === "nl"
+      ? "Directe YouTube Stream · Geen Login Vereist"
+      : "Direct YouTube Stream · No Login Required";
+  }
+  if (isDirectVideoFile(url)) {
+    return lang === "zh"
+      ? "HTML5 原生母带播放"
+      : lang === "nl"
+      ? "Directe HTML5 Master Playback"
+      : "Direct HTML5 Master Playback";
+  }
+  return lang === "zh"
+    ? "交互展映播放器"
+    : lang === "nl"
+    ? "Interactieve Showcase Speler"
+    : "Interactive Showcase Player";
 };
 
 export const CaseVideoPlayerModal = ({
@@ -44,6 +73,7 @@ export const CaseVideoPlayerModal = ({
   onSelectCase,
   onClose,
 }: CaseVideoPlayerModalProps) => {
+  const { lang, t } = useLanguage();
   const [isFrameLoading, setIsFrameLoading] = useState(true);
 
   useEffect(() => {
@@ -159,7 +189,7 @@ export const CaseVideoPlayerModal = ({
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0D0D0C] text-[#F6F4EF]/70">
                       <Loader2 size={24} className="animate-spin text-[#D94E28]" />
                       <span className="text-[11px] font-mono uppercase tracking-widest">
-                        Loading Cinema Stream...
+                        {t("Loading Cinema Stream...", "正在加载高清视频流...", "Video stream laden...")}
                       </span>
                     </div>
                   )}
@@ -188,7 +218,7 @@ export const CaseVideoPlayerModal = ({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-[#F6F4EF]/80 hover:text-white hover:border-[#D94E28] transition-colors cursor-pointer"
                     >
                       <ChevronLeft size={13} />
-                      <span>Prev</span>
+                      <span>{t("Prev", "上一部", "Vorige")}</span>
                     </button>
                     <span className="text-[11px] font-mono text-[#F6F4EF]/50 tabular-nums px-1">
                       {String(currentIndex + 1).padStart(2, "0")} / {String(playableCases.length).padStart(2, "0")}
@@ -198,7 +228,7 @@ export const CaseVideoPlayerModal = ({
                       onClick={handleNext}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/15 text-[11px] font-mono uppercase tracking-wider text-[#F6F4EF]/80 hover:text-white hover:border-[#D94E28] transition-colors cursor-pointer"
                     >
-                      <span>Next</span>
+                      <span>{t("Next", "下一部", "Volgende")}</span>
                       <ChevronRight size={13} />
                     </button>
                   </>
@@ -207,7 +237,7 @@ export const CaseVideoPlayerModal = ({
 
               <div className="flex flex-wrap items-center gap-4 ml-auto">
                 <span className="hidden md:inline text-[11px] font-mono text-[#F6F4EF]/45">
-                  {getPlatformHint(activeCase.embedUrl)} · Press ESC to close
+                  {getPlatformHint(activeCase.embedUrl, lang)} · {t("Press ESC to close", "按 ESC 键关闭", "Druk op ESC om te sluiten")}
                 </span>
                 {activeCase.externalLink && (
                   <a

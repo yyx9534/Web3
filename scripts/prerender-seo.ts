@@ -51,62 +51,35 @@ interface ServicePreRenderMeta {
 
 const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
   {
-    id: "business-consulting",
-    aliases: ["business-consulting"],
-    number: "01",
-    title: "Corporate Consulting: Dutch BV Formation, EPR & Personnel Dispatch",
-    shortTitle: "Corporate Consulting | YEAH Agency Amsterdam",
-    badge: "DUTCH BV FORMATION · EPR COMPLIANCE · PERSONNEL DISPATCH",
-    tagline:
-      "Turnkey Dutch corporate landing, EPR environmental compliance, personnel dispatch visas, and European fiscal governance.",
-    description:
-      "Turnkey Dutch BV & Branch Office setup in Amsterdam: KvK registration, Verpact EPR packaging & WEEE compliance, and EOR Kennismigrant visas in ~21 business days.",
-    keywords:
-      "Corporate Consulting Amsterdam, Dutch BV Formation, Netherlands Branch Office, KvK Registration, EPR Registration Netherlands, Verpact Afvalfonds Verpakkingen, WEEE Stichting OPEN, Personnel Dispatch Kennismigrant Visa, 荷兰开分公司, 荷兰BV注册, 荷兰EPR注册, 第三方人员派遣",
-    heroImage:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
-    highlights: [
-      "Dutch BV Incorporation & Foreign Branch Office (Bijkantoor / 荷兰开分公司) KvK Registration in 2–5 weeks",
-      "Extended Producer Responsibility (EPR / 荷兰包装法 Verpact, WEEE Stichting OPEN & Batteries Stibat)",
-      "Third-Party Personnel Dispatch (EOR) & IND Kennismigrant Work Visas in ~21 business days",
-      "Dutch Belastingdienst BTW (VAT), EU EORI Customs Number, Article 23 Deferment & 30% Tax Ruling",
-    ],
-    faqs: [
-      {
-        q: "How does third-party personnel dispatch work for companies without a Dutch IND sponsor entity?",
-        a: "Through accredited Dutch IND Recognized Sponsor partners, YEAH Agency legally employs and dispatches your specialists to Amsterdam with valid Kennismigrant work and residence permits in approximately 21 business days.",
-      },
-      {
-        q: "What is EPR registration in the Netherlands and who must comply?",
-        a: "Companies placing packaged goods, electronics, or batteries onto the Dutch market must comply with Verpact (Afvalfonds Verpakkingen), Nationaal (W)EEE Register / Stichting OPEN, and Stibat battery reporting to avoid marketplace suspensions and customs fines.",
-      },
-    ],
-  },
-  {
     id: "creative-agency",
     aliases: ["video-production", "creative-agency"],
-    number: "02",
-    title: "Video Production & Destination Weddings — Glass Sharp Films",
-    shortTitle: "Video Production | Glass Sharp Films Amsterdam",
-    badge: "COMMERCIAL CINEMATOGRAPHY, REALITY TV & WEDDINGS",
+    number: "01",
+    title: "Storytelling & Content (Video & Weddings) — YEAH Agency Amsterdam",
+    shortTitle: "Storytelling & Content | YEAH Agency Amsterdam",
+    badge: "BRAND STORYTELLING, COMMERCIAL CONTENT & WEDDINGS",
     tagline:
-      "Commercial brand campaigns, broadcast reality series ('Tram Dating'), and luxury destination wedding cinematography across Europe.",
+      "Commercial brand storytelling, content campaigns, broadcast reality series ('Tram Dating'), and luxury destination wedding cinematography across Europe.",
     description:
-      "Amsterdam video production studio Glass Sharp Films: commercial TVCs, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Amsterdam RAI events, The Hague & Eindhoven restaurant promos, Woerden weddings & documentary films.",
+      "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Arch Mist architectural film, Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Video Production Amsterdam, Glass Sharp Films, Commercial Film Production Netherlands, Amsterdam RAI Event Videographer, Restaurant Promo Video The Hague Eindhoven, E-bike Commercial Amsterdam, B2B Customer Interview Video Europe, Architectural Film Production, Wedding Videographer Woerden Amsterdam, iQIYI Documentary Production Europe, Bedrijfsfilm Amsterdam, Horeca Video Den Haag Eindhoven, Evenementen Video RAI, 荷兰视频拍摄, 阿姆斯特丹商业广告拍摄, 荷兰RAI展会跟拍, 荷兰餐饮宣传片, 荷兰婚礼短片跟拍",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, YEAH Agency Amsterdam, Architectural Film Production, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Restaurant Promo Video Eindhoven, E-bike Commercial Amsterdam, B2B Customer Interview Video Europe, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 品牌叙事与内容制作, 荷兰视频拍摄, 建筑设计宣传片拍摄, 荷兰婚礼短片跟拍, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
-      "Commercial Brand Campaigns (Toobit x Chris Sharma 2.5M+ views, Fixico x MyWheels, Olympic athlete documentaries)",
+      "Arch Mist Architectural Film, Woerden Destination Wedding Short Film & Amsterdam RAI Exhibition Coverage",
+      "Commercial Brand Campaigns (Aspadz Fatbike Amsterdam, Ymoas, Eindhoven Ramen & Hanshow Budapest)",
       "Original Broadcast Reality Series Production ('Tram Dating' filmed aboard heritage Amsterdam trams)",
       "ARRI Alexa Mini LF, RED V-Raptor 8K & EASA/RDW-Certified Amsterdam Canal Aerial Drone Packages",
-      "Bilingual Luxury Destination Wedding Photography & 4K Cinema Films (English, Mandarin, Cantonese, Dutch)",
+      "Transparent Starting Rates (excl. 21% BTW): Social Shorts from €850–€1,500+, Event Aftermovie from €950–€1,800+, Corporate/Testimonial from €1,800–€3,500+, Video Podcast from €1,500–€2,500+ (incl. 2 revisions, music license, 7-day delivery & free Amsterdam Ring A10 travel)",
     ],
     faqs: [
       {
-        q: "What commercial work has Glass Sharp Films produced in the Netherlands?",
-        a: "Glass Sharp Films produced global campaigns for Toobit featuring Chris Sharma, commercial films for Fixico x MyWheels, a documentary portrait of Dutch Olympic Champion Hermijntje Drenth, and the reality dating series Tram Dating.",
+        q: "How much does commercial video production or event filming cost in Amsterdam?",
+        a: "Starting rates (excl. 21% BTW): Social & Commercial Shorts from €850–€1,500+; Event Aftermovies from €950–€1,800+; Corporate Films & Testimonials from €1,800–€3,500+; Video Podcasts from €1,500–€2,500+ per session. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. Includes 2 revisions, commercial music license, 7-business-day delivery, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside).",
+      },
+      {
+        q: "What commercial work has YEAH Agency Amsterdam produced in the Netherlands?",
+        a: "YEAH Agency Amsterdam produced the Arch Mist architectural film, Woerden documentary wedding short film, Amsterdam RAI trade expo aftermovie, Aspadz Fatbike and Ymoas commercials, Hanshow Budapest B2B interviews, Eindhoven Ramen promo, and the reality dating series Tram Dating.",
       },
       {
         q: "Do you handle Amsterdam municipal filming permits and aerial drone approvals?",
@@ -115,18 +88,50 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     ],
   },
   {
+    id: "business-consulting",
+    aliases: ["business-consulting"],
+    number: "02",
+    title: "Corporate Consulting: Dutch Branch Office, Immigration & New Energy Battery Compliance",
+    shortTitle: "Corporate Consulting | YEAH Agency Amsterdam",
+    badge: "DUTCH BRANCH OFFICE & BV · IMMIGRATION · BATTERY COMPLIANCE",
+    tagline:
+      "Helping overseas companies establish Dutch branch offices & BVs, handle corporate immigration, and achieve EU new energy battery & EPR compliance.",
+    description:
+      "Dutch Branch Office (Bijkantoor) & BV setup for foreign companies, IND corporate immigration & Kennismigrant visas (~21 days), and EU New Energy Battery Regulation (2023/1542) & EPR compliance.",
+    keywords:
+      "Corporate Consulting Amsterdam, Netherlands Branch Office Bijkantoor, Dutch BV Formation, KvK Registration, Netherlands Corporate Immigration, Kennismigrant Visa, EU Battery Regulation 2023/1542 Compliance, Stibat Battery Registration Netherlands, EPR Registration Netherlands, Verpact Afvalfonds Verpakkingen, WEEE Stichting OPEN, 荷兰开分公司, 荷兰BV注册, 荷兰移民与工作签证, 欧盟新能源电池合规, 荷兰EPR注册",
+    heroImage:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
+    highlights: [
+      "Foreign Enterprise Dutch Branch Office (Bijkantoor / 荷兰开分公司) & BV Subsidiary KvK Registration in 2–5 weeks",
+      "Corporate Immigration, IND Recognized Sponsor Status & ~21-Day Kennismigrant Work Visas (30% Ruling)",
+      "EU New Energy Battery Regulation (2023/1542) & Stibat EV/ESS Lithium Battery Compliance + Verpact & WEEE EPR",
+      "Dutch Belastingdienst BTW (VAT), EU EORI Customs Number, Article 23 Deferment & Tier-1 EU Banking",
+    ],
+    faqs: [
+      {
+        q: "How can an overseas company open a Dutch Branch Office (Bijkantoor) and relocate staff?",
+        a: "YEAH Agency assists foreign companies remotely with Apostille legalization, KvK Branch Office or BV registration (2–5 weeks), BTW/EORI numbers, and corporate immigration—securing IND Recognized Sponsor status or ~21-day Kennismigrant visas via accredited dispatch.",
+      },
+      {
+        q: "What compliance is required for new energy batteries, energy storage systems, and goods sold in the Netherlands?",
+        a: "Under the EU Battery Regulation (2023/1542) and Dutch EPR rules, manufacturers and importers of EV/e-bike/ESS lithium batteries, electronics, and packaged products must register with Stichting Stibat Services, Nationaal (W)EEE Register / Stichting OPEN, and Verpact (Afvalfonds Verpakkingen) and maintain Battery Passport & annual reporting readiness.",
+      },
+    ],
+  },
+  {
     id: "custom-it-services",
     aliases: ["custom-it-services", "enterprise-it"],
     number: "03",
-    title: "Software Development — DriveViewer iOS & Enterprise GDPR Cloud",
-    shortTitle: "Software Development | DriveViewer & Cloud Systems",
-    badge: "PROPRIETARY IOS PLATFORMS & ENTERPRISE SYSTEMS",
+    title: "Technology — DriveViewer iOS & Enterprise GDPR Cloud | YEAH Agency Amsterdam",
+    shortTitle: "Technology | DriveViewer & Enterprise Systems",
+    badge: "ENTERPRISE TECHNOLOGY & PROPRIETARY IOS PLATFORMS",
     tagline:
-      "Resilient EU GDPR cloud architectures, Dutch Customs (Douane EDI) ERPs, and DriveViewer iOS on the Apple App Store.",
+      "Resilient EU GDPR cloud technology, Dutch Customs (Douane EDI) ERPs, and DriveViewer iOS on the Apple App Store.",
     description:
-      "Amsterdam software development agency behind DriveViewer iOS for Dutch driving schools, EU GDPR multi-region cloud systems, and Douane EDI customs trade ERPs.",
+      "Amsterdam technology & software engineering agency behind DriveViewer iOS for Dutch driving schools, EU GDPR multi-region cloud systems, and Douane EDI customs trade ERPs.",
     keywords:
-      "Software Development Amsterdam, DriveViewer iOS, Rijschool Software Netherlands, Enterprise Cloud Architecture Europe, GDPR Compliant Software Amsterdam, Douane EDI ERP Rotterdam, 荷兰定制软件开发, 驾校软件 DriveViewer",
+      "Technology Agency Amsterdam, Software Development Amsterdam, DriveViewer iOS, Rijschool Software Netherlands, Enterprise Cloud Architecture Europe, GDPR Compliant Software Amsterdam, Douane EDI ERP Rotterdam, 荷兰科技与软件工程, 荷兰定制软件开发, 驾校软件 DriveViewer",
     heroImage:
       "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop",
     highlights: [
@@ -147,10 +152,10 @@ const renderSiteHeaderNav = (): string => `
       <header style="padding: 20px 24px; background: #F6F4EF; color: #141413; border-bottom: 1px solid #E2DDD3;">
         <nav aria-label="Primary Site Navigation">
           <a href="/" style="font-weight: 600; color: #141413; text-decoration: none; margin-right: 16px;">YEAH Agency Amsterdam</a>
-          <a href="/services/business-consulting" style="color: #D94E28; margin-right: 14px;">01. Corporate Consulting</a>
-          <a href="/services/creative-agency" style="color: #D94E28; margin-right: 14px;">02. Video Production</a>
-          <a href="/services/custom-it-services" style="color: #D94E28; margin-right: 14px;">03. Software Development</a>
-          <a href="/guides/dutch-branch-office-formation" style="color: #141413; margin-right: 12px;">Dossiers</a>
+          <a href="/services/creative-agency" style="color: #D94E28; margin-right: 14px;">01. Storytelling &amp; Content</a>
+          <a href="/services/business-consulting" style="color: #D94E28; margin-right: 14px;">02. Corporate Consulting</a>
+          <a href="/services/custom-it-services" style="color: #D94E28; margin-right: 14px;">03. Technology</a>
+          <a href="/guides/video-production-amsterdam" style="color: #141413; margin-right: 12px;">Dossiers</a>
           <a href="/llms-full.txt" style="color: #141413;">llms-full.txt</a>
         </nav>
       </header>`;
@@ -195,6 +200,12 @@ const buildServiceRoute = (
           name: "YEAH Agency Amsterdam",
           url: `${BASE_ORIGIN}/`,
           email: "info@yeah-amsterdam.nl",
+          telephone: "+31613939949",
+          identifier: {
+            "@type": "PropertyValue",
+            name: "KVK-nummer",
+            value: "76958663",
+          },
           address: {
             "@type": "PostalAddress",
             addressLocality: "Amsterdam",
@@ -416,7 +427,7 @@ const buildGuideRoute = (
           </section>`
               : ""
           }
-          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · Contact: <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a></p>
+          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · WhatsApp: <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · Email: info@yeah-amsterdam.nl · KVK-nummer: 76958663</p>
         </article>
       </main>`;
 

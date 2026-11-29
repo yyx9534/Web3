@@ -44,12 +44,129 @@ export const toCanonicalVideoEmbedUrl = (rawUrl: string): string => {
 
 export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
   {
+    id: "case-arch-mist-youtube",
+    title: "Arch Mist — Architectural & Spatial Design Film",
+    clientCategory: "Architecture & Spatial Design · Documentary Showcase",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "01 · ARCHITECTURE FILM · ARCH MIST",
+    summary:
+      "Atmospheric architectural design showcase film translating contemporary spatial geometry, natural light, and serene materiality into cinema.",
+    challenge:
+      "Revealing architectural proportion, surface texture, and quiet spatial rhythm without distracting camera movement or artificial staging.",
+    solution:
+      "Filmed controlled dawn lighting windows with precision stabilized glides, wide-format cinema framing, and minimalist ambient soundscapes.",
+    deliverables: [
+      "Architectural & spatial project promo film (4K Cinema Master)",
+      "Stabilized architectural tracking and environmental atmosphere sequences",
+      "Custom minimal sound design & DaVinci Resolve color grading",
+      "Portfolio and design exhibition digital delivery",
+    ],
+    outcome:
+      "Elevated the architectural project's international visual presentation with an evocative, gallery-grade cinema piece.",
+    image: "https://i.ytimg.com/vi/VBlEo_ARWkw/maxresdefault.jpg",
+    embedUrl: "https://youtu.be/VBlEo_ARWkw",
+    videoMeta: {
+      uploadDate: "2026-11-26T00:00:00+01:00",
+    },
+    seoKeywords: [
+      "Architectural video production Amsterdam",
+      "Architecture design showcase film Europe",
+      "Spatial & real estate videographer",
+      "Architectuur video laten maken",
+      "建筑设计宣传片拍摄",
+      "空间美学影像制作",
+    ],
+    externalLink: {
+      label: "Watch on YouTube",
+      url: "https://youtu.be/VBlEo_ARWkw",
+    },
+  },
+  {
+    id: "case-wedding-woerden",
+    title: "Woerden Destination Wedding — Documentary Short Film",
+    clientCategory: "Couples & Wedding Cinematography · Woerden, Netherlands",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "02 · WEDDING SHORT FILM · WOERDEN",
+    summary:
+      "Intimate documentary wedding short film captured in Woerden, the Netherlands, preserving unscripted vows, warm natural daylight, and joyful celebration.",
+    challenge:
+      "Documenting every authentic emotional beat discreetly across indoor historic ceremony spaces and open Dutch countryside estates.",
+    solution:
+      "Used compact full-frame cinema cameras with fast prime optics and discreet wireless ceremony audio to craft an unobtrusive, filmic keepsake.",
+    deliverables: [
+      "Signature destination wedding highlight short film",
+      "Ceremony vows & environmental live audio integration",
+      "Warm editorial DaVinci Resolve film emulation grade",
+      "Multi-device master delivery for sharing and archive",
+    ],
+    outcome:
+      "Delivered an emotionally timeless wedding film celebrating an unforgettable celebration in the heart of Holland.",
+    image: "https://i.ytimg.com/vi/bgHHhahhqHs/maxresdefault.jpg",
+    embedUrl: "https://youtu.be/bgHHhahhqHs",
+    videoMeta: {
+      uploadDate: "2026-11-26T00:00:00+01:00",
+    },
+    seoKeywords: [
+      "Wedding videographer Woerden Utrecht",
+      "Destination wedding film Netherlands",
+      "Bilingual wedding videography Amsterdam",
+      "Bruiloft videograaf Woerden Utrecht",
+      "荷兰婚礼短片跟拍",
+      "荷兰中文婚礼摄影摄像",
+    ],
+    externalLink: {
+      label: "Watch on YouTube",
+      url: "https://youtu.be/bgHHhahhqHs",
+    },
+  },
+  {
+    id: "case-event-rai-amsterdam",
+    title: "Amsterdam RAI — International Trade Expo & Event Aftermovie",
+    clientCategory: "B2B Exhibition & Live Event Coverage · Amsterdam RAI",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "03 · EVENT COVERAGE · AMSTERDAM RAI",
+    summary:
+      "High-tempo exhibition coverage and corporate aftermovie filmed at Amsterdam RAI, capturing keynote energy, booth engagement, and live product showcases.",
+    challenge:
+      "Navigating crowded international convention halls with fast turnaround requirements while isolating crisp spoken interviews from venue noise.",
+    solution:
+      "Deployed an agile gimbal cinema unit with directional wireless mics and rhythmic post-production pacing built for immediate B2B social rollout.",
+    deliverables: [
+      "Amsterdam RAI conference & exhibition highlight aftermovie",
+      "Executive booth interviews & live crowd atmosphere B-roll",
+      "Fast-turnaround LinkedIn & corporate recap edits",
+      "Broadcast-level audio leveling and color matching",
+    ],
+    outcome:
+      "Captured the scale and momentum of the Amsterdam RAI showcase for immediate post-event marketing and stakeholder reporting.",
+    image: "https://i.ytimg.com/vi/-pzFrK7J8fE/maxresdefault.jpg",
+    embedUrl: "https://youtu.be/-pzFrK7J8fE",
+    videoMeta: {
+      uploadDate: "2026-11-26T00:00:00+01:00",
+    },
+    seoKeywords: [
+      "Amsterdam RAI event videographer",
+      "Trade show aftermovie Amsterdam",
+      "IBC & exhibition video crew RAI",
+      "Evenementen video Amsterdam RAI",
+      "阿姆斯特丹RAI展会跟拍",
+      "荷兰国际展会活动视频制作",
+    ],
+    externalLink: {
+      label: "Watch on YouTube",
+      url: "https://youtu.be/-pzFrK7J8fE",
+    },
+  },
+  {
     id: "case-aspadz-fatbike",
     title: "Aspadz Fatbike Amsterdam — Urban E-Mobility Commercial",
     clientCategory: "Electric Mobility & Lifestyle · Amsterdam, Netherlands",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "01 · COMMERCIAL AD · ASPADZ AMSTERDAM",
+    serviceName: "Storytelling & Content",
+    tag: "04 · COMMERCIAL AD · ASPADZ AMSTERDAM",
     summary:
       "High-energy urban e-bike commercial filmed across Amsterdam streets and canals for Aspadz Fatbike, showcasing power, ride agility, and contemporary Dutch commuter style.",
     challenge:
@@ -89,8 +206,8 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     title: "Hanshow Budapest — Enterprise Customer Interview & Retail Tech Film",
     clientCategory: "Smart Retail IoT & Global Enterprise · Budapest, Hungary",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "02 · CUSTOMER INTERVIEW · HANSHOW EUROPE",
+    serviceName: "Storytelling & Content",
+    tag: "05 · CUSTOMER INTERVIEW · HANSHOW EUROPE",
     summary:
       "Pan-European B2B customer testimonial film shot on-site in Budapest for global digital retail leader Hanshow, documenting live electronic shelf label deployment in active supermarket aisles.",
     challenge:
@@ -130,8 +247,8 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     title: "Ymoas Pet Supplies — E-Commerce Brand & Product Commercial",
     clientCategory: "Consumer Pet Products · D2C Brand Commercial",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "03 · PRODUCT COMMERCIAL · YMOAS PET",
+    serviceName: "Storytelling & Content",
+    tag: "06 · PRODUCT COMMERCIAL · YMOAS PET",
     summary:
       "Playful, tactile commercial spot for pet lifestyle brand Ymoas highlighting durable dog toy design, joyful pet interaction, and clean studio-to-lifestyle storytelling.",
     challenge:
@@ -167,12 +284,51 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     },
   },
   {
+    id: "case-eindhoven-ramen",
+    title: "Eindhoven Ramen — Craft Culinary & Kitchen Commercial",
+    clientCategory: "Japanese Culinary Brand · Eindhoven, Netherlands",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "07 · RESTAURANT COMMERCIAL · EINDHOVEN",
+    summary:
+      "Sensory-rich restaurant promo film shot in Eindhoven, celebrating slow-simmered broth, open-kitchen precision, and authentic Japanese hospitality.",
+    challenge:
+      "Balancing tight kitchen working quarters and steamy ambient heat while preserving sharp culinary highlights and rich contrast.",
+    solution:
+      "Utilized high-speed macro cinema lenses, compact key lighting, and ASMR-inspired kitchen acoustics to immerse viewers in the craft.",
+    deliverables: [
+      "Hero hospitality commercial video master",
+      "High-frame-rate macro noodle, broth & chef motion shots",
+      "Rhythmic kitchen sound design & cinematic color grading",
+      "Multi-platform restaurant marketing cutdowns",
+    ],
+    outcome:
+      "Delivered an atmospheric commercial asset elevating the Eindhoven restaurant's digital dining presence.",
+    image: "https://i.ytimg.com/vi/ieOTR_5LKdQ/maxresdefault.jpg",
+    embedUrl: "https://youtu.be/ieOTR_5LKdQ",
+    videoMeta: {
+      uploadDate: "2026-11-26T00:00:00+01:00",
+    },
+    seoKeywords: [
+      "Restaurant commercial video Eindhoven",
+      "Japanese ramen food videography Netherlands",
+      "Hospitality brand film Brabant",
+      "Horeca bedrijfsvideo Eindhoven",
+      "埃因霍温餐馆宣传片拍摄",
+      "荷兰餐饮探店广告制作",
+    ],
+    externalLink: {
+      label: "Watch on YouTube",
+      url: "https://youtu.be/ieOTR_5LKdQ",
+    },
+  },
+  {
     id: "case-chinese-restaurant-trailer",
     title: "Chinese Restaurant Documentary — Concept Trailer",
     clientCategory: "Culinary & Cultural Documentary · Original Production",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "04 · DOCUMENTARY TRAILER · CULINARY",
+    serviceName: "Storytelling & Content",
+    tag: "08 · DOCUMENTARY TRAILER · CULINARY",
     summary:
       "Atmospheric concept trailer exploring the culinary heritage, kitchen craft, and diaspora stories behind overseas Chinese restaurants.",
     challenge:
@@ -212,8 +368,8 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     title: "Amazing Chinese Restaurants — Documentary Title Sequence & Opening Edit",
     clientCategory: "Culinary Documentary Series · Opening Montage",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "05 · DOCUMENTARY INTRO · TITLE EDIT",
+    serviceName: "Storytelling & Content",
+    tag: "09 · DOCUMENTARY INTRO · TITLE EDIT",
     summary:
       "Signature 49-second documentary opening sequence and rhythmic montage for 'Amazing Chinese Restaurants', blending steam, flame, knife precision, and narrative pacing.",
     challenge:
@@ -249,252 +405,18 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     },
   },
   {
-    id: "case-arch-mist-youtube",
-    title: "Arch Mist — Architectural & Spatial Design Film",
-    clientCategory: "Architecture & Spatial Design · Documentary Showcase",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "06 · ARCHITECTURE FILM · ARCH MIST",
-    summary:
-      "Atmospheric architectural design showcase film translating contemporary spatial geometry, natural light, and serene materiality into cinema.",
-    challenge:
-      "Revealing architectural proportion, surface texture, and quiet spatial rhythm without distracting camera movement or artificial staging.",
-    solution:
-      "Filmed controlled dawn lighting windows with precision stabilized glides, wide-format cinema framing, and minimalist ambient soundscapes.",
-    deliverables: [
-      "Architectural & spatial project promo film (4K Cinema Master)",
-      "Stabilized architectural tracking and environmental atmosphere sequences",
-      "Custom minimal sound design & DaVinci Resolve color grading",
-      "Portfolio and design exhibition digital delivery",
-    ],
-    outcome:
-      "Elevated the architectural project's international visual presentation with an evocative, gallery-grade cinema piece.",
-    image: "https://i.ytimg.com/vi/VBlEo_ARWkw/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/VBlEo_ARWkw",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Architectural video production Amsterdam",
-      "Architecture design showcase film Europe",
-      "Spatial & real estate videographer",
-      "Architectuur video laten maken",
-      "建筑设计宣传片拍摄",
-      "空间美学影像制作",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/VBlEo_ARWkw",
-    },
-  },
-  {
-    id: "case-chinese-restaurant-iqiyi-teaser2",
-    title: "Chinese Restaurant Documentary Series — Official Teaser 2 (iQIYI)",
-    clientCategory: "Streaming Documentary Series · iQIYI Platform",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "07 · DOCUMENTARY TEASER 2 · IQIYI",
-    summary:
-      "Second official documentary series teaser produced for streaming release on iQIYI, diving deeper into overseas Chinese gastronomy, family resilience, and cultural memory.",
-    challenge:
-      "Expanding the emotional arc beyond the first concept trailer to build streaming audience anticipation across multiple culinary stories.",
-    solution:
-      "Intercut visceral wok-kitchen momentum with intimate character soundbites and evocative musical scoring tailored for major streaming distribution.",
-    deliverables: [
-      "Series Documentary Teaser 2 (iQIYI streaming release edit)",
-      "Multi-location culinary documentary cinematography",
-      "Broadcast-standard stereo sound mix & subtitle mastering",
-      "Platform promotional cutdowns",
-    ],
-    outcome:
-      "Delivered an emotionally resonant streaming teaser driving viewer anticipation for the full documentary series on iQIYI.",
-    image: "https://i.ytimg.com/vi/1S55-AqVIP4/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/1S55-AqVIP4",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "iQIYI documentary production Europe",
-      "Streaming food documentary Netherlands",
-      "International bilingual film crew",
-      "Food documentaire productie",
-      "爱奇艺纪录片欧洲摄制",
-      "海外中餐系列纪录片拍摄",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/1S55-AqVIP4",
-    },
-  },
-  {
-    id: "case-wedding-woerden",
-    title: "Woerden Destination Wedding — Documentary Short Film",
-    clientCategory: "Couples & Wedding Cinematography · Woerden, Netherlands",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "08 · WEDDING SHORT FILM · WOERDEN",
-    summary:
-      "Intimate documentary wedding short film captured in Woerden, the Netherlands, preserving unscripted vows, warm natural daylight, and joyful celebration.",
-    challenge:
-      "Documenting every authentic emotional beat discreetly across indoor historic ceremony spaces and open Dutch countryside estates.",
-    solution:
-      "Used compact full-frame cinema cameras with fast prime optics and discreet wireless ceremony audio to craft an unobtrusive, filmic keepsake.",
-    deliverables: [
-      "Signature destination wedding highlight short film",
-      "Ceremony vows & environmental live audio integration",
-      "Warm editorial DaVinci Resolve film emulation grade",
-      "Multi-device master delivery for sharing and archive",
-    ],
-    outcome:
-      "Delivered an emotionally timeless wedding film celebrating an unforgettable celebration in the heart of Holland.",
-    image: "https://i.ytimg.com/vi/bgHHhahhqHs/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/bgHHhahhqHs",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Wedding videographer Woerden Utrecht",
-      "Destination wedding film Netherlands",
-      "Bilingual wedding videography Amsterdam",
-      "Bruiloft videograaf Woerden Utrecht",
-      "荷兰婚礼短片跟拍",
-      "荷兰中文婚礼摄影摄像",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/bgHHhahhqHs",
-    },
-  },
-  {
-    id: "case-event-rai-amsterdam",
-    title: "Amsterdam RAI — International Trade Expo & Event Aftermovie",
-    clientCategory: "B2B Exhibition & Live Event Coverage · Amsterdam RAI",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "09 · EVENT COVERAGE · AMSTERDAM RAI",
-    summary:
-      "High-tempo exhibition coverage and corporate aftermovie filmed at Amsterdam RAI, capturing keynote energy, booth engagement, and live product showcases.",
-    challenge:
-      "Navigating crowded international convention halls with fast turnaround requirements while isolating crisp spoken interviews from venue noise.",
-    solution:
-      "Deployed an agile gimbal cinema unit with directional wireless mics and rhythmic post-production pacing built for immediate B2B social rollout.",
-    deliverables: [
-      "Amsterdam RAI conference & exhibition highlight aftermovie",
-      "Executive booth interviews & live crowd atmosphere B-roll",
-      "Fast-turnaround LinkedIn & corporate recap edits",
-      "Broadcast-level audio leveling and color matching",
-    ],
-    outcome:
-      "Captured the scale and momentum of the Amsterdam RAI showcase for immediate post-event marketing and stakeholder reporting.",
-    image: "https://i.ytimg.com/vi/-pzFrK7J8fE/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/-pzFrK7J8fE",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Amsterdam RAI event videographer",
-      "Trade show aftermovie Amsterdam",
-      "IBC & exhibition video crew RAI",
-      "Evenementen video Amsterdam RAI",
-      "阿姆斯特丹RAI展会跟拍",
-      "荷兰国际展会活动视频制作",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/-pzFrK7J8fE",
-    },
-  },
-  {
-    id: "case-hotking-the-hague",
-    title: "Hotking The Hague — Restaurant Brand & Culinary Promo Film",
-    clientCategory: "Hospitality & Culinary Commercial · The Hague (Den Haag)",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "10 · RESTAURANT PROMO · THE HAGUE",
-    summary:
-      "Appetite-forward commercial promo video produced for Hotking in The Hague, spotlighting signature spicy dishes, dynamic plating, and vibrant dining room energy.",
-    challenge:
-      "Showcasing bold culinary textures and bubbling table-side presentation inside an active Den Haag dining venue.",
-    solution:
-      "Paired close-up macro food cinematography and warm accent lighting with energetic culinary sound design and snappy montage editing.",
-    deliverables: [
-      "Commercial restaurant brand film for The Hague hospitality market",
-      "Macro dish plating & steam motion sequences",
-      "Dynamic culinary sound design & warm film color grade",
-      "Social media promotional formats for Dutch dining audiences",
-    ],
-    outcome:
-      "Equipped Hotking The Hague with a standout visual showcase boosting local brand appeal across digital channels.",
-    image: "https://i.ytimg.com/vi/IswjQdAJxMQ/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/IswjQdAJxMQ",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Restaurant promo video The Hague",
-      "Horeca video Den Haag",
-      "Food & hospitality commercial Netherlands",
-      "Restaurant promotievideo Den Haag",
-      "海牙餐馆宣传片拍摄",
-      "荷兰餐饮美食广告视频",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/IswjQdAJxMQ",
-    },
-  },
-  {
-    id: "case-eindhoven-ramen",
-    title: "Eindhoven Ramen — Craft Culinary & Kitchen Commercial",
-    clientCategory: "Japanese Culinary Brand · Eindhoven, Netherlands",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "11 · RESTAURANT COMMERCIAL · EINDHOVEN",
-    summary:
-      "Sensory-rich restaurant promo film shot in Eindhoven, celebrating slow-simmered broth, open-kitchen precision, and authentic Japanese hospitality.",
-    challenge:
-      "Balancing tight kitchen working quarters and steamy ambient heat while preserving sharp culinary highlights and rich contrast.",
-    solution:
-      "Utilized high-speed macro cinema lenses, compact key lighting, and ASMR-inspired kitchen acoustics to immerse viewers in the craft.",
-    deliverables: [
-      "Hero hospitality commercial video master",
-      "High-frame-rate macro noodle, broth & chef motion shots",
-      "Rhythmic kitchen sound design & cinematic color grading",
-      "Multi-platform restaurant marketing cutdowns",
-    ],
-    outcome:
-      "Delivered an atmospheric commercial asset elevating the Eindhoven restaurant's digital dining presence.",
-    image: "https://i.ytimg.com/vi/ieOTR_5LKdQ/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/ieOTR_5LKdQ",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Restaurant commercial video Eindhoven",
-      "Japanese ramen food videography Netherlands",
-      "Hospitality brand film Brabant",
-      "Horeca bedrijfsvideo Eindhoven",
-      "埃因霍温餐馆宣传片拍摄",
-      "荷兰餐饮探店广告制作",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/ieOTR_5LKdQ",
-    },
-  },
-  {
     id: "case-tram-dating",
     title: "Tram Dating — Reality Dating Series (In Active Production)",
     clientCategory: "Original Asian Reality Dating Series · The Netherlands",
     serviceId: "creative-agency",
-    serviceName: "Video Production",
+    serviceName: "Storytelling & Content",
     tag: "REALITY SERIES · IN PRODUCTION",
     summary:
       "Principal photography and technical cinematography for 'Tram Dating', an original reality dating series capturing Asian singles dating aboard historic and scenic trams across the Netherlands.",
     challenge:
       "Designing multi-camera mobile cinema rigs inside moving heritage trams, capturing authentic unscripted romantic chemistry under changing urban natural light and ambient transit acoustics.",
     solution:
-      "Glass Sharp Films engineered custom vibration-damped cinema camera mounts, wireless multi-channel lavalier audio arrays, and dynamic street-level tracking alongside Dutch municipal transit authorities.",
+      "YEAH Agency Amsterdam engineered custom vibration-damped cinema camera mounts, wireless multi-channel lavalier audio arrays, and dynamic street-level tracking alongside Dutch municipal transit authorities.",
     deliverables: [
       "Custom multi-camera mobile tram cinema rig and wireless audio capture",
       "Principal photography across Amsterdam and Dutch transit networks",
@@ -513,143 +435,6 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
       "阿姆斯特丹电车综艺摄制",
     ],
   },
-  {
-    id: "case-fixico-mywheels",
-    title: "Fixico x MyWheels Commercial Campaign & Customer Testimonial",
-    clientCategory: "European Automotive & Fleet Technology Leaders",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "COMMERCIAL CAMPAIGN · GLASSSHARPFILMS.NL",
-    summary:
-      "Produced an impactful commercial customer testimonial video for automotive repair platform Fixico in collaboration with shared mobility leader MyWheels in Amsterdam.",
-    challenge:
-      "Showcasing technical fleet repair management while maintaining an engaging, human narrative centered on urban sustainability and mobility innovation.",
-    solution:
-      "Glass Sharp Films directed dynamic multi-camera footage across Amsterdam locations, capturing real-world fleet maintenance with crisp cinematography, pacing, and color science.",
-    deliverables: [
-      "Commercial brand customer testimonial video master",
-      "Multi-platform social media campaign cutdowns (16:9 & 9:16)",
-      "High-fidelity sound design and licensed acoustic soundtrack",
-      "Bilingual English and Dutch subtitled delivery",
-    ],
-    outcome:
-      "Featured prominently across European B2B automotive channels and corporate keynotes; drove high stakeholder engagement for both brands.",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070&auto=format&fit=crop",
-    seoKeywords: [
-      "Automotive commercial Amsterdam",
-      "EV fleet case study video Netherlands",
-      "B2B corporate video agency Amsterdam",
-      "Zakelijke video laten maken Amsterdam",
-      "荷兰新能源汽车商业片拍摄",
-    ],
-    externalLink: {
-      label: "View on glasssharpfilms.nl",
-      url: "https://glasssharpfilms.nl/",
-    },
-  },
-  {
-    id: "case-hermijntje-drenth",
-    title: "Hermijntje Drenth — Dutch Olympic Champion Cinematic Film",
-    clientCategory: "Olympic Gold Medalist & Elite Athletic Profile",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "OLYMPIC PROFILE · CINEMATIC DOCUMENTARY",
-    summary:
-      "Crafted a cinematic visual portrait for Dutch Olympic rowing champion Hermijntje Drenth, highlighting the rigorous mental and physical discipline of world-class athletics.",
-    challenge:
-      "Capturing intense on-water training sessions under variable Dutch weather while capturing intimate, emotionally resonant audio and close-up cinematic portraiture.",
-    solution:
-      "Deployed cinema cameras with water-resistant stabilized rigs, specialized telephoto lenses, and drone tracking along rowing courses, coupled with deep personal voiceover interviews.",
-    deliverables: [
-      "Cinematic documentary athlete profile film",
-      "High-speed 120fps water cinematography and aerial footage",
-      "DaVinci Resolve dramatic color grade emphasizing dawn light",
-      "International festival and digital showcase masters",
-    ],
-    outcome:
-      "Widely acclaimed in Dutch sports media and athletic foundation presentations for its artistic depth and cinematic storytelling.",
-    image:
-      "https://images.unsplash.com/photo-1544919982-b61976f0ba43?q=80&w=2070&auto=format&fit=crop",
-    seoKeywords: [
-      "Sports documentary filmmaker Netherlands",
-      "Olympic athlete profile video",
-      "High-speed 120fps cinematography Amsterdam",
-      "Sportdocumentaire laten maken",
-      "荷兰奥运冠军人物纪录片",
-    ],
-    externalLink: {
-      label: "View on glasssharpfilms.nl",
-      url: "https://glasssharpfilms.nl/",
-    },
-  },
-  {
-    id: "case-toobit-sharma",
-    title: "Toobit Global Commercial featuring Chris Sharma",
-    clientCategory: "Global Cryptocurrency Platform & Action Sports",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "GLOBAL COMMERCIAL · TOOBIT X CHRIS SHARMA",
-    summary:
-      "Directed and produced an international online commercial campaign for crypto platform Toobit starring world champion rock climber Chris Sharma.",
-    challenge:
-      "Filming in high-exposure cliffside outdoor locations while maintaining commercial brand discipline, safety protocols, and intense visual pacing.",
-    solution:
-      "Assembled a specialized extreme-sports camera team, utilizing lightweight RED cinema rigs and precision drone flight paths to parallel the climber's ascent with brand themes of resilience.",
-    deliverables: [
-      "High-energy global digital commercial (4K Cinema Master)",
-      "Ad-set vertical video variations for global digital advertising",
-      "Custom sound effects and cinematic sound score mixing",
-      "Full international broadcast license packaging",
-    ],
-    outcome:
-      "Surpassed 2.5M+ global impressions across international markets, cementing Toobit's campaign as a high-performing digital brand commercial.",
-    image:
-      "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=2070&auto=format&fit=crop",
-    seoKeywords: [
-      "Global brand commercial production Europe",
-      "Action sports TVC director",
-      "Fintech & crypto campaign film",
-      "Internationale commercial productie",
-      "全球品牌TVC广告导演制作",
-    ],
-    externalLink: {
-      label: "View on glasssharpfilms.nl",
-      url: "https://glasssharpfilms.nl/",
-    },
-  },
-  {
-    id: "case-destination-wedding",
-    title: "European Destination Wedding & Historic Canal Heritage Film",
-    clientCategory: "Luxury International Couple & High-End Wedding Planner",
-    serviceId: "creative-agency",
-    serviceName: "Video Production",
-    tag: "LUXURY WEDDING · CANAL HERITAGE",
-    summary:
-      "Cinematic destination wedding film capturing ceremonies along UNESCO-listed Amsterdam canals and a 17th-century country estate using dual 4K cinema cameras and aerial drone flights.",
-    challenge:
-      "Coordinating waterborne canal cruise shoots, estate historic preservation rules, and civil aviation drone clearances across a tight 3-day multi-cultural celebration.",
-    solution:
-      "Glass Sharp Films deployed dual RED/Sony Cine camera teams, secured Dutch civil aviation permits, and employed wireless audio arrays to create a deeply emotional film.",
-    deliverables: [
-      "12-minute feature wedding documentary film",
-      "60-second cinematic preview trailer (delivered within 48 hours)",
-      "Multi-camera synchronized ceremony and banquet archives",
-      "Custom DaVinci Resolve color science grading",
-    ],
-    outcome:
-      "Delivered to glowing praise from the couple and premier European wedding planners; over 500,000 views across digital platforms.",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
-    seoKeywords: [
-      "Luxury destination wedding videographer Amsterdam",
-      "Canal heritage wedding film Netherlands",
-      "4K aerial drone wedding cinema Europe",
-      "Trouwfilm Amsterdam",
-      "阿姆斯特丹运河婚礼跟拍",
-      "欧洲城堡海外婚礼摄影",
-    ],
-  },
 ];
 
 export const buildVideoObjectSchemas = () =>
@@ -665,7 +450,7 @@ export const buildVideoObjectSchemas = () =>
     keywords: c.seoKeywords?.join(", "),
     publisher: {
       "@type": "Organization",
-      name: "Glass Sharp Films — YEAH Agency Amsterdam",
+      name: "YEAH Agency Amsterdam",
       url: "https://yeah-amsterdam.nl/services/creative-agency",
     },
   }));

@@ -9,6 +9,7 @@ import {
   useTransform,
   type Variants,
 } from "motion/react";
+import { useLanguage } from "./i18n";
 
 /**
  * Editorial Motion Choreography Primitives (Warm Ivory Gallery Feel)
@@ -160,6 +161,7 @@ export const ScrollProgressHairline: React.FC = () => {
  * Live Amsterdam (Europe/Amsterdam CET/CEST) digital clock for hero editorial dateline
  */
 export const AmsterdamLiveClock: React.FC = () => {
+  const { lang } = useLanguage();
   const [timeStr, setTimeStr] = useState<string>(() =>
     new Intl.DateTimeFormat("en-GB", {
       timeZone: "Europe/Amsterdam",
@@ -186,7 +188,11 @@ export const AmsterdamLiveClock: React.FC = () => {
     return () => window.clearInterval(timer);
   }, []);
 
-  return <span className="tabular-nums">{timeStr} AMS</span>;
+  return (
+    <span className="tabular-nums">
+      {timeStr} {lang === "zh" ? "阿姆斯特丹" : lang === "nl" ? "AMS (NL)" : "AMS"}
+    </span>
+  );
 };
 
 /**
@@ -340,25 +346,66 @@ export const AmbientGalleryMesh: React.FC = () => {
 /**
  * Editorial Marquee Ribbon showcasing agency works, brands & Amsterdam coordinates
  */
-const MARQUEE_ITEMS = [
+const MARQUEE_ITEMS_EN = [
   "AMSTERDAM · 52.3676° N, 4.9041° E",
-  "GLASS SHARP FILMS",
+  "KVK-NUMMER: 76958663",
+  "ARCH MIST ARCHITECTURE FILM",
+  "WOERDEN WEDDING SHORT FILM",
+  "AMSTERDAM RAI EXPO COVERAGE",
+  "ASPADZ FATBIKE COMMERCIAL",
+  "HANSHOW BUDAPEST INTERVIEW",
   "TRAM DATING REALITY SERIES",
-  "TOOBIT × CHRIS SHARMA",
-  "FIXICO × MYWHEELS",
-  "HERMIJNTJE DRENTH OLYMPIC PROFILE",
-  "EUROPEAN DESTINATION WEDDING CINEMA",
-  "DUTCH BV & KVK FORMATION",
-  "EPR & KENNISMIGRANT DISPATCH",
+  "DUTCH BRANCH OFFICE & BV SETUP",
+  "IND IMMIGRATION & KENNISMIGRANT VISAS",
+  "EU NEW ENERGY BATTERY COMPLIANCE & EPR",
   "DRIVEVIEWER IOS APP",
   "ENTERPRISE GDPR CLOUD ARCHITECTURE",
 ];
 
+const MARQUEE_ITEMS_ZH = [
+  "阿姆斯特丹 · 52.3676° N, 4.9041° E",
+  "KVK 商会注册号：76958663",
+  "ARCH MIST 建筑美学短片",
+  "WOERDEN 荷兰目的地婚礼短片",
+  "阿姆斯特丹 RAI 国际展会影像",
+  "ASPADZ 电动胖胎车商业广告",
+  "HANSHOW 布达佩斯企业专访",
+  "TRAM DATING 原创电车恋爱真人秀",
+  "荷兰分公司设立与 BV 注册",
+  "荷兰高技术移民与工作签证",
+  "欧盟新能源电池合规与 EPR 注册",
+  "DRIVEVIEWER 驾校管理 IOS 应用",
+  "企业级 GDPR 云架构定制开发",
+];
+
+const MARQUEE_ITEMS_NL = [
+  "AMSTERDAM · 52.3676° N, 4.9041° E",
+  "KVK-NUMMER: 76958663",
+  "ARCH MIST ARCHITECTUURFILM",
+  "WOERDEN BRUILOFT KORTE FILM",
+  "AMSTERDAM RAI BEURS-AFTERMOVIE",
+  "ASPADZ FATBIKE COMMERCIAL",
+  "HANSHOW BOEDAPEST KLANTINTERVIEW",
+  "TRAM DATING REALITYSERIE",
+  "NL VESTIGING & BV OPRICHTEN",
+  "IND KENNISMIGRANTEN & VISUMS",
+  "EU BATTERIJVERORDENING & EPR",
+  "DRIVEVIEWER IOS APP",
+  "ENTERPRISE AVG/GDPR CLOUDARCHITECTUUR",
+];
+
 export const EditorialMarquee: React.FC = () => {
+  const { lang } = useLanguage();
+  const items =
+    lang === "zh"
+      ? MARQUEE_ITEMS_ZH
+      : lang === "nl"
+      ? MARQUEE_ITEMS_NL
+      : MARQUEE_ITEMS_EN;
   return (
     <div className="relative w-full overflow-hidden border-y border-[#141413]/12 bg-[#ECE8DF]/75 py-3.5 select-none">
       <div className="animate-marquee flex items-center gap-8 text-[11px] font-mono uppercase tracking-[0.22em] text-[#141413]/75">
-        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+        {[...items, ...items].map((item, idx) => (
           <React.Fragment key={idx}>
             <span className="whitespace-nowrap">{item}</span>
             <span className="text-[#D94E28] text-xs" aria-hidden="true">

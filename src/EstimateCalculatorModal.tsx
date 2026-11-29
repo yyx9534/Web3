@@ -6,7 +6,6 @@ import {
   Clock, 
   CheckCircle2, 
   Copy, 
-  Mail, 
   Check, 
   Sparkles,
   Building2,
@@ -15,8 +14,13 @@ import {
   Code2,
   Globe,
   Layers,
-  FileText
+  MessageCircle,
+  MessageSquare,
+  Send,
+  Loader2
 } from "lucide-react";
+
+import { useLanguage } from "./i18n";
 
 export type EstimatorLanguage = "en" | "nl" | "zh";
 
@@ -36,21 +40,27 @@ const I18N = {
     modalSubtitle: "YEAH Agency Amsterdam · Tailored Engagement & Production Planning",
     scopeTierLabel: "Engagement Tier & Scale",
     pricingModelLabel: "Pricing Structure",
+    startingRateLabel: "Starting Rate (Excl. 21% BTW)",
     itemizedQuoteNote: "Itemized Quote on Brief Review",
     estimatedTimelineLabel: "Estimated Turnaround",
     crewAllocationLabel: "Team & Resource Allocation",
     deliverablesLabel: "Key Deliverables & Specifications",
     itemsUnit: "modules",
-    copyButton: "Copy Project Brief (Direct Clipboard)",
-    copiedButton: "Brief Copied to Clipboard!",
-    defaultMailButton: "Default Email Client",
-    webGmailButton: "Web Gmail Compose",
-    disclaimer: "* Formal line-item quotations are issued within 24 business hours following review of specific project briefs.",
+    copyButton: "Copy Project Brief",
+    copiedButton: "Brief Copied!",
+    whatsappButton: "Send on WhatsApp",
+    wechatButton: "WeChat: yyx9534",
+    wechatCopiedButton: "WeChat Copied: yyx9534",
+    contactPlaceholder: "Your Email / WeChat / WhatsApp to receive quote",
+    sendOnlineButton: "Send Brief Online",
+    sentConfirmation: "Brief sent! Amsterdam partners will reply within 24h.",
+    sendError: "Could not relay online — please use WhatsApp or copy WeChat ID.",
+    disclaimer: "* KVK-nummer: 76958663 · Formal line-item quotations are issued within 24 business hours.",
     tabs: {
-      consulting: "01. NL Corporate & KvK",
-      video: "02. Commercial Film & TVC",
-      wedding: "03. European Wedding & Film",
-      software: "04. Digital Systems & Code"
+      video: "01. Storytelling & Content",
+      wedding: "02. European Wedding & Film",
+      consulting: "03. NL Corporate & KvK",
+      software: "04. Technology & Platforms"
     },
     consulting: {
       entityTypeTitle: "Legal Entity Form in the Netherlands",
@@ -65,31 +75,31 @@ const I18N = {
       addressSub: "Zuidas / Canal Ring legal address with official KvK mail receipt",
       visaLabel: "IND Sponsor Accreditation & Executive Visas",
       visaSub: "Intra-company transfer (ICT) or highly skilled migrant visas",
-      eprLabel: "EPR Environmental Compliance & Packaging Code",
-      eprSub: "Afvalfonds waste registry & WEEE cross-border compliance",
+      eprLabel: "New Energy Battery (EU 2023/1542) & EPR Compliance",
+      eprSub: "EV/ESS lithium battery Stibat, Verpact packaging & WEEE compliance",
       urgencyTitle: "Project Urgency & Schedule",
       urgencyStandard: "Standard Schedule (2-4 Weeks)",
       urgencyUrgent: "Priority Fast-Track (1-2 Weeks)"
     },
     video: {
-      typeTitle: "Production Format & Objective",
-      commercialLabel: "Brand Commercial & TVC",
-      commercialSub: "High-impact cinematic campaign",
-      documentaryLabel: "Corporate Documentary",
-      documentarySub: "Brand story & thought leadership",
-      eventLabel: "European Summit & Event",
-      eventSub: "Multi-cam live & recap package",
-      interviewLabel: "Executive Dialogue",
-      interviewSub: "Studio lighting & 4K broadcast",
-      daysTitle: "Principal Photography Days",
-      dayUnit: "Day(s) On-Set",
-      addonsTitle: "Production Rig & Crew Add-ons",
+      typeTitle: "Production Format & Starting Tier (Excl. 21% BTW)",
+      commercialLabel: "Social & Ad Shorts",
+      commercialSub: "From €850–€1,500 (Reels/TikTok)",
+      documentaryLabel: "Corporate & Testimonial",
+      documentarySub: "From €1,800–€3,500 (2–3 min film)",
+      eventLabel: "Event Aftermovie",
+      eventSub: "From €950–€1,800 (60–90s highlight)",
+      interviewLabel: "Video Podcast / Series",
+      interviewSub: "From €1,500–€2,500+ / session",
+      daysTitle: "Principal Photography Duration",
+      dayUnit: "Day(s) On-Set (Half-day €500–750 / Full-day €850–1,300)",
+      addonsTitle: "Production Rig, Delivery & Travel Standards",
       cinemaGearLabel: "ARRI / RED Cinema Rig + Prime Lenses",
-      cinemaGearSub: "Cinema prime glass vs. Sony FX documentary setup",
+      cinemaGearSub: "Cinema prime glass vs. Sony FX/mirrorless core kit",
       droneLabel: "EASA Certified Aerial Drone Recording",
-      droneSub: "Licensed European drone pilot with flight permissions",
-      colorGradingLabel: "DaVinci Resolve Cinema Color & Sound Master",
-      colorGradingSub: "High-end color grading and acoustic mastering"
+      droneSub: "Licensed European drone pilot with Amsterdam flight permits",
+      colorGradingLabel: "DaVinci Resolve Color & Audio (€75–110/hr or €550–800/day)",
+      colorGradingSub: "Includes 2 revision rounds, commercial music license & 7-day delivery"
     },
     wedding: {
       packageTitle: "Wedding & Elopement Collection",
@@ -127,21 +137,27 @@ const I18N = {
     modalSubtitle: "YEAH Agency Amsterdam · Maatwerk Productie- en Vestigingsplanning",
     scopeTierLabel: "Projectniveau & Schaal",
     pricingModelLabel: "Tarievenstructuur",
+    startingRateLabel: "Vanaf-tarief (Excl. 21% BTW)",
     itemizedQuoteNote: "Gespecificeerde Offerte op Aanvraag",
     estimatedTimelineLabel: "Geschatte Doorlooptijd",
     crewAllocationLabel: "Team- & Middelenallocatie",
     deliverablesLabel: "Kernopleveringen & Specificaties",
     itemsUnit: "modules",
-    copyButton: "Kopieer Projectbriefing (Klembord)",
-    copiedButton: "Briefing Gekopieerd naar Klembord!",
-    defaultMailButton: "Standaard E-mailclient",
-    webGmailButton: "Web Gmail Openen",
-    disclaimer: "* Bindende offertes met uitsplitsing worden binnen 24 kantooruren verstrekt na ontvangst van de specifieke projectbriefing.",
+    copyButton: "Kopieer Projectbriefing",
+    copiedButton: "Briefing Gekopieerd!",
+    whatsappButton: "Stuur via WhatsApp",
+    wechatButton: "WeChat: yyx9534",
+    wechatCopiedButton: "WeChat Gekopieerd: yyx9534",
+    contactPlaceholder: "Uw e-mail / WeChat / WhatsApp voor offerte",
+    sendOnlineButton: "Verstuur Briefing Online",
+    sentConfirmation: "Briefing verzonden! Wij reageren binnen 24 kantooruren.",
+    sendError: "Online verzenden mislukt — gebruik WhatsApp of kopieer WeChat.",
+    disclaimer: "* KVK-nummer: 76958663 · Bindende offertes met uitsplitsing binnen 24 kantooruren.",
     tabs: {
-      consulting: "01. NL Vestiging & KvK",
-      video: "02. Commerciële Film & TVC",
-      wedding: "03. Bruiloft & Elopement",
-      software: "04. Digitale Systemen & Code"
+      video: "01. Storytelling & Content",
+      wedding: "02. Bruiloft & Elopement",
+      consulting: "03. NL Vestiging & KvK",
+      software: "04. Technology & Platformen"
     },
     consulting: {
       entityTypeTitle: "Rechtsvorm in Nederland",
@@ -156,31 +172,31 @@ const I18N = {
       addressSub: "Zuidas / Grachtengordel adres inclusief officiële postverwerking",
       visaLabel: "IND Erkend Referent & Expatsvisum",
       visaSub: "Kennismigrantenregeling & intra-concern overplaatsing",
-      eprLabel: "EPR Milieuregelgeving & Afvalfonds",
-      eprSub: "Verpakkingsbeheer & WEEE-milieunummers",
+      eprLabel: "Nieuwe Energie Batterijverordening (EU 2023/1542) & EPR",
+      eprSub: "Stibat lithium-/EV-batterijregistratie, Verpact & WEEE-naleving",
       urgencyTitle: "Prioriteit & Planning",
       urgencyStandard: "Standaard Traject (2-4 Weken)",
       urgencyUrgent: "Prioriteit Spoedtraject (1-2 Weken)"
     },
     video: {
-      typeTitle: "Productieformaat & Doelstelling",
-      commercialLabel: "Merkfilm & Commerciële TVC",
-      commercialSub: "Impactvolle filmische merkcampagne",
-      documentaryLabel: "Bedrijfsdocumentaire",
-      documentarySub: "Authentiek bedrijfsverhaal & thought leadership",
-      eventLabel: "Europese Topconferentie & Event",
-      eventSub: "Meercamera verslaggeving & aftermovie",
-      interviewLabel: "Executive & Leiderschapsinterview",
-      interviewSub: "Studiobelichting & 4K uitzendkwaliteit",
+      typeTitle: "Productieformaat & Vanaf-prijs (Excl. 21% BTW)",
+      commercialLabel: "Social & Ad Shorts",
+      commercialSub: "Vanaf €850–€1.500 (Reels/TikTok)",
+      documentaryLabel: "Bedrijfsfilm & Testimonial",
+      documentarySub: "Vanaf €1.800–€3.500 (2–3 min film)",
+      eventLabel: "Event Aftermovie",
+      eventSub: "Vanaf €950–€1.800 (60–90s recap)",
+      interviewLabel: "Video Podcast / Serie",
+      interviewSub: "Vanaf €1.500–€2.500+ / sessie",
       daysTitle: "Aantal Draaidagen",
-      dayUnit: "Draaidag(en) op Locatie",
-      addonsTitle: "Camera-uitrusting & Crew Modules",
+      dayUnit: "Draaidag(en) (Halve dag €500–750 / Hele dag €850–1.300)",
+      addonsTitle: "Uitrusting, Levering & Reiskosten",
       cinemaGearLabel: "ARRI / RED Cinema Rig + Prime Lenzen",
-      cinemaGearSub: "Cinema prime lenzen t.o.v. Sony FX serie",
+      cinemaGearSub: "Cinema prime lenzen t.o.v. Sony FX basisset",
       droneLabel: "EASA Gecertificeerde Drone Luchtbeelden",
       droneSub: "Gelicentieerde piloot met Europese vluchtvergunning",
-      colorGradingLabel: "DaVinci Resolve Kleur- & Geluidsnabewerking",
-      colorGradingSub: "Bioscoopkwaliteit kleurcorrectie & audio mastering"
+      colorGradingLabel: "DaVinci Resolve Montage & Kleur (€75–110/uur of €550–800/dag)",
+      colorGradingSub: "Incl. 2 revisierondes, muzieklicentie & levering binnen 7 werkdagen"
     },
     wedding: {
       packageTitle: "Bruiloft & Elopement Collectie",
@@ -218,21 +234,27 @@ const I18N = {
     modalSubtitle: "YEAH Agency Amsterdam · 荷兰出海方案与高端制作规划",
     scopeTierLabel: "项目定位与规模等级",
     pricingModelLabel: "报价核算模式",
+    startingRateLabel: "参考起步价 (不含 21% BTW)",
     itemizedQuoteNote: "需求评估后出具明细核算单",
     estimatedTimelineLabel: "预估交付/办理周期",
     crewAllocationLabel: "专业团队与资源配置",
     deliverablesLabel: "核心交付成果与要点清单",
     itemsUnit: "项",
-    copyButton: "一键复制方案简报 (直接粘贴发我)",
-    copiedButton: "方案简报已复制到剪贴板！",
-    defaultMailButton: "默认邮件客户端发送",
-    webGmailButton: "网页 Gmail 发送",
-    disclaimer: "* 本测算仅作为项目可行性与交付范围框架。收到具体需求简报后，阿姆斯特丹事务所将在 24 小时内出具正式明细报价单，按实际工时与专业资源透明核算。",
+    copyButton: "复制方案简报",
+    copiedButton: "方案已复制！",
+    whatsappButton: "WhatsApp 发送",
+    wechatButton: "微信: yyx9534",
+    wechatCopiedButton: "已复制微信: yyx9534",
+    contactPlaceholder: "填写您的邮箱 / 微信号 / WhatsApp 接收详细报价",
+    sendOnlineButton: "在线提交需求简报",
+    sentConfirmation: "需求简报已直接送达阿姆斯特丹事务所！24 小时内响应。",
+    sendError: "在线提交暂不可用，请点击 WhatsApp 发送或复制微信号 yyx9534。",
+    disclaimer: "* KVK-nummer: 76958663 · 收到简报后，阿姆斯特丹事务所将在 24 小时内出具明细报价。",
     tabs: {
-      consulting: "01. 荷兰设立与 KvK",
-      video: "02. 商业影视与纪录片",
-      wedding: "03. 欧洲婚礼与电影",
-      software: "04. 企业软件与系统开发"
+      video: "01. 品牌叙事与内容制作",
+      wedding: "02. 欧洲婚礼与电影",
+      consulting: "03. 荷兰设立与 KvK",
+      software: "04. 科技与企业系统"
     },
     consulting: {
       entityTypeTitle: "设立法律主体类型",
@@ -247,31 +269,31 @@ const I18N = {
       addressSub: "Zuidas / 运河商圈法定地址，含官方信函代收",
       visaLabel: "荷兰移民局 IND 担保资质 / 跨国派遣签证",
       visaSub: "高技术移民雇主资质认证及核心骨干签证",
-      eprLabel: "荷兰环保包装法 (Afvalfonds) 及 WEEE 申报代码",
-      eprSub: "跨境贸易与欧陆合规准入法定备案",
+      eprLabel: "欧盟新能源电池合规 (EU 2023/1542) 及 EPR 注册",
+      eprSub: "储能/动力锂电池 Stibat 合规、荷兰包装法与 WEEE 法定备案",
       urgencyTitle: "办理优先级与排期",
       urgencyStandard: "标准推进流程 (2-4 周)",
       urgencyUrgent: "加急绿色通道 (1-2 周)"
     },
     video: {
-      typeTitle: "影视拍摄形式与传播目标",
-      commercialLabel: "品牌商业广告 TVC",
-      commercialSub: "高质感视觉大片与品牌主视觉",
-      documentaryLabel: "企业深度纪录片",
-      documentarySub: "品牌创业历程与思想领袖访谈",
-      eventLabel: "欧洲峰会盛典记录",
-      eventSub: "多机位大会直播与快剪精华短片",
-      interviewLabel: "高管思想专访",
-      interviewSub: "专业演播室布光与 4K 广播级收音",
-      daysTitle: "拍摄执行天数",
-      dayUnit: "天 现场实拍",
-      addonsTitle: "影视级设备与团队增配",
+      typeTitle: "拍摄形式与参考起步价 (不含 21% BTW)",
+      commercialLabel: "社媒与商业短视频",
+      commercialSub: "€850–€1,500 起 (半天拍 1–3 条竖屏)",
+      documentaryLabel: "企业宣传与人物访谈",
+      documentarySub: "€1,800–€3,500 起 (含策划/双机位 2–3 分钟)",
+      eventLabel: "活动与会议跟拍",
+      eventSub: "€950–€1,800 起 (60–90 秒 Aftermovie)",
+      interviewLabel: "视频播客与系列",
+      interviewSub: "€1,500–€2,500+ / 场 (长片+3–5 条切片)",
+      daysTitle: "现场拍摄天数（支持纯拍档期）",
+      dayUnit: "天（纯拍参考：半天 €500–750 / 全天 €850–1,300）",
+      addonsTitle: "摄影配置、交付保障与交通条款",
       cinemaGearLabel: "ARRI / RED 电影机系统 + 电影定焦镜头组",
-      cinemaGearSub: "顶级电影质感 vs. 索尼 FX 系列机动配置",
+      cinemaGearSub: "高阶电影定焦 vs. 索尼全画幅机动基础套装",
       droneLabel: "欧洲民航 EASA 认证专业航拍执飞",
       droneSub: "持证飞手与合法空域申报许可",
-      colorGradingLabel: "DaVinci Resolve 达芬奇电影级调色与母带混音",
-      colorGradingSub: "胶片级色彩科学与声音工程母带"
+      colorGradingLabel: "后期剪辑与达芬奇调色 (€75–110/小时 或 €550–800/天)",
+      colorGradingSub: "含 2 轮免费修改、正版商用音乐及 7 个工作日内交付"
     },
     wedding: {
       packageTitle: "婚礼与旅拍微电影套餐",
@@ -309,11 +331,15 @@ const I18N = {
 export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = ({
   isOpen,
   onClose,
-  defaultCategory = "consulting",
+  defaultCategory = "video",
 }) => {
-  const [lang, setLang] = useState<EstimatorLanguage>("en");
+  const { lang: siteLang } = useLanguage();
+  const [lang, setLang] = useState<EstimatorLanguage>(siteLang);
   const [category, setCategory] = useState<ServiceCategory>(defaultCategory);
   const [copied, setCopied] = useState(false);
+  const [wechatCopied, setWechatCopied] = useState(false);
+  const [quickContact, setQuickContact] = useState("");
+  const [sendingStatus, setSendingStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   // Consulting options
   const [entityType, setEntityType] = useState<"branch" | "bv" | "liaison">("branch");
@@ -339,10 +365,14 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   const [softwareScope, setSoftwareScope] = useState<"mvp" | "full_custom" | "cloud_migration">("mvp");
   const [softwareScale, setSoftwareScale] = useState<"smb" | "enterprise">("smb");
 
-  // Synchronize when defaultCategory changes
+  // Synchronize when defaultCategory or site language changes
   React.useEffect(() => {
     if (defaultCategory) setCategory(defaultCategory);
   }, [defaultCategory]);
+
+  React.useEffect(() => {
+    setLang(siteLang);
+  }, [siteLang]);
 
   const t = I18N[lang];
 
@@ -390,7 +420,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("IND recognized sponsor qualification & executive intra-company relocation permits");
         }
         if (needEpr) {
-          checklist.push("EPR Afvalfonds packaging compliance registry & European WEEE certification");
+          checklist.push("EU New Energy Battery Regulation (2023/1542 / Stibat), Verpact packaging & WEEE compliance");
         }
         if (consultingUrgency === "urgent") {
           checklist.push("Priority fast-track processing with dedicated case manager");
@@ -429,7 +459,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("IND erkend referentschap & kennismigranten visumaanvraag");
         }
         if (needEpr) {
-          checklist.push("EPR Afvalfonds verpakkingsregistratie & WEEE milieunummers");
+          checklist.push("EU Batterijverordening (2023/1542 / Stibat), Verpact-verpakkingen & WEEE-registratie");
         }
         if (consultingUrgency === "urgent") {
           checklist.push("Geprioriteerde spoedbehandeling met vaste dossierbegeleider");
@@ -468,7 +498,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("荷兰移民局 IND 担保资质认证申请 / 跨国派遣高管签证全套协同");
         }
         if (needEpr) {
-          checklist.push("荷兰环保包装法 (Afvalfonds) 及 WEEE 申报代码开通合规备案");
+          checklist.push("欧盟新能源电池法规 (EU 2023/1542 / Stibat)、Verpact 包装法与 WEEE 合规备案");
         }
         if (consultingUrgency === "urgent") {
           checklist.push("加急通道优先排期处理，专人专属对接全流程");
@@ -480,58 +510,88 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
       
       if (lang === "en") {
         tierTitle = videoType === "commercial" 
-          ? "High-Impact Commercial Campaign & TVC" 
+          ? "Social & Commercial Shorts (Reels / TikTok)" 
           : videoType === "documentary" 
-          ? "Corporate Documentary & Storytelling Film" 
+          ? "Corporate Film & Client Testimonial" 
           : videoType === "event" 
-          ? "European Summit & Multi-Camera Production" 
-          : "Executive Thought-Leadership Interview";
+          ? "Event & Conference Aftermovie" 
+          : "Video Podcast & Retainer Series";
 
-        complexityBadge = isCinematic ? "Cinema Tier (ARRI/RED)" : "Commercial Production Tier";
-        tierDescription = `Tailored visual production across Amsterdam & Europe with ${shootingDays} production day(s), dedicated lighting setup and post-production mastery.`;
-        timelineText = `${shootingDays + 1} - ${shootingDays + 3} Weeks`;
-        crewText = `Director · Director of Photography (DP) · Gaffer · Sound Recordist · Drone Pilot`;
+        const startingPrice = videoType === "commercial"
+          ? "Starting from €850 – €1,500+ (excl. 21% BTW)"
+          : videoType === "event"
+          ? "Starting from €950 – €1,800+ (excl. 21% BTW)"
+          : videoType === "documentary"
+          ? "Starting from €1,800 – €3,500+ (excl. 21% BTW)"
+          : "Starting from €1,500 – €2,500+ / session (excl. 21% BTW)";
 
-        checklist.push(`${shootingDays} Day(s) On-Set Principal Photography with bilingual European crew`);
-        checklist.push(needCinemaGear ? "ARRI / RED cinema camera system with cinema prime lenses" : "Sony FX series full-frame multi-camera system");
+        complexityBadge = startingPrice;
+        tierDescription = `Turnkey production across Amsterdam & Benelux (${shootingDays} shoot day(s)). Shoot-only agency crew day rate: €500–€750 half-day / €850–€1,300 full-day (excl. 21% BTW).`;
+        timelineText = "Standard 7 Business Days (complex shoots 2–3 weeks)";
+        crewText = `Director · Cinematographer (DoP) · Lighting & Audio · Post (€75–110/hr or €550–800/day)`;
+
+        checklist.push(`${shootingDays} Day(s) on-set capture (${videoType === "commercial" ? "1–3 vertical cutdowns 15–60s" : videoType === "event" ? "60–90s Aftermovie + social highlights" : videoType === "documentary" ? "Script/storyboard + dual-cam 2–3 min brand story" : "Full multi-cam master + 3–5 highlight clips"})`);
+        checklist.push("Includes 2 revision rounds, commercial music license & 7-business-day delivery");
+        checklist.push("Free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)");
+        checklist.push(needCinemaGear ? "ARRI / RED cinema camera system with cinema prime lenses" : "Cinema/mirrorless full-frame kit with essential lighting & audio");
         if (needDrone) checklist.push("EASA certified commercial aerial drone filming with air permits");
-        if (needColorGrading) checklist.push("DaVinci Resolve theatrical color grading & mastered audio mix");
+        if (needColorGrading) checklist.push("DaVinci Resolve color grading & mastered commercial audio mix");
       } else if (lang === "nl") {
         tierTitle = videoType === "commercial" 
-          ? "Hoogwaardige Commerciële Merkcampagne & TVC" 
+          ? "Social & Commerciële Shorts (Reels / TikTok)" 
           : videoType === "documentary" 
-          ? "Bedrijfsdocumentaire & Merkverhaal" 
+          ? "Bedrijfsfilm & Klanttestimonial" 
           : videoType === "event" 
-          ? "Europese Topconferentie & Meercamera Productie" 
-          : "Executive & Leiderschapsinterview";
+          ? "Event & Conferentie Aftermovie" 
+          : "Video Podcast & Serie (Retainer)";
 
-        complexityBadge = isCinematic ? "Cinema Niveau (ARRI/RED)" : "Commercieel Productieniveau";
-        tierDescription = `Op maat gemaakte filmproductie in Amsterdam en Europa met ${shootingDays} draaidag(en), professionele belichting en postproductie.`;
-        timelineText = `${shootingDays + 1} - ${shootingDays + 3} Weken`;
-        crewText = `Regisseur · Director of Photography (DP) · Gaffer · Geluidstechnicus · Dronepiloot`;
+        const startingPrice = videoType === "commercial"
+          ? "Vanaf €850 – €1.500+ (excl. 21% BTW)"
+          : videoType === "event"
+          ? "Vanaf €950 – €1.800+ (excl. 21% BTW)"
+          : videoType === "documentary"
+          ? "Vanaf €1.800 – €3.500+ (excl. 21% BTW)"
+          : "Vanaf €1.500 – €2.500+ / sessie (excl. 21% BTW)";
 
-        checklist.push(`${shootingDays} Draaidag(en) op locatie met tweetalige Europese filmploeg`);
-        checklist.push(needCinemaGear ? "ARRI / RED bioscoopcamerasysteem met prime lenzen" : "Sony FX-serie full-frame multi-camerasysteem");
+        complexityBadge = startingPrice;
+        tierDescription = `Turnkey videoproductie in Amsterdam & Nederland (${shootingDays} draaidag(en)). Dagtarief alleen filmen: €500–€750 halve dag / €850–€1.300 hele dag (excl. 21% BTW).`;
+        timelineText = "Standaard binnen 7 Werkdagen (uitgebreide campagnes 2–3 weken)";
+        crewText = `Regisseur · DoP / Cameraman · Geluid · Postproductie (€75–110/uur of €550–800/dag)`;
+
+        checklist.push(`${shootingDays} Draaidag(en) op locatie (${videoType === "commercial" ? "1–3 verticale edits 15–60s" : videoType === "event" ? "60–90s Aftermovie + social clips" : videoType === "documentary" ? "Script + dual-cam 2–3 min bedrijfsfilm" : "Volledige uitzending + 3–5 short clips"})`);
+        checklist.push("Inclusief 2 revisierondes, commerciële muzieklicentie & levering binnen 7 werkdagen");
+        checklist.push("Geen reiskosten binnen Amsterdam Ring A10 (€0,23–€0,35/km daarbuiten)");
+        checklist.push(needCinemaGear ? "ARRI / RED bioscoopcamerasysteem met prime lenzen" : "Full-frame camera met basis belichting & professionele audio");
         if (needDrone) checklist.push("EASA gecertificeerde commerciële drone-opnamen met vergunningen");
-        if (needColorGrading) checklist.push("DaVinci Resolve bioscoopkleurcorrectie & gemasterde audio mix");
+        if (needColorGrading) checklist.push("DaVinci Resolve kleurcorrectie & gemasterde audio mix");
       } else {
         tierTitle = videoType === "commercial" 
-          ? "阿姆斯特丹商业影视广告与 TVC 大片" 
+          ? "社媒与商业短视频 (Reels / TikTok / 广告短片)" 
           : videoType === "documentary" 
-          ? "品牌深度纪实与企业纪录片" 
+          ? "企业宣传片与人物访谈 (Corporate / Testimonial)" 
           : videoType === "event" 
-          ? "欧洲峰会活动与全景纪实" 
-          : "高管思想领袖深度专访";
+          ? "活动与会议跟拍 (Event Aftermovie)" 
+          : "视频播客与系列内容 (Video Podcast / Retainer)";
 
-        complexityBadge = isCinematic ? "院线电影级配置 (ARRI/RED)" : "商业广告专业级";
-        tierDescription = `阿姆斯特丹及欧陆现场影视级拍摄，规划 ${shootingDays} 天实拍，配置专业灯光组、电影级收音及全流程后期母带制作。`;
-        timelineText = `${shootingDays + 1} - ${shootingDays + 3} 周`;
-        crewText = `导演 · 摄影指导 (DP) · 灯光师 · 录音师 · 航拍摄影师`;
+        const startingPrice = videoType === "commercial"
+          ? "参考起步 €850 – €1,500+ (不含 21% BTW)"
+          : videoType === "event"
+          ? "参考起步 €950 – €1,800+ (不含 21% BTW)"
+          : videoType === "documentary"
+          ? "参考起步 €1,800 – €3,500+ (不含 21% BTW)"
+          : "参考起步 €1,500 – €2,500+ / 场 (不含 21% BTW)";
 
-        checklist.push(`${shootingDays} 天 现场双语影视摄制组 (DP + 灯光 + 录音小组)`);
-        checklist.push(needCinemaGear ? "RED / ARRI 电影机系统 + 电影定焦镜头组" : "索尼 FX 系列全画幅多机位系统");
+        complexityBadge = startingPrice;
+        tierDescription = `含前期沟通、现场实拍（${shootingDays} 天）与基础成片剪辑。纯拍摄基准：半天(4h内) €500–€750 / 全天(8h内) €850–€1,300（不含 21% BTW）。`;
+        timelineText = "标准项目 7 个工作日内交付（复杂商业大片 2–3 周）";
+        crewText = `导演 · 资深摄影指导 (DoP) · 灯光收音 · 后期 (€75–110/小时 或 €550–800/天)`;
+
+        checklist.push(`${shootingDays} 天 现场双语摄制（${videoType === "commercial" ? "交付 1–3 条 15–60 秒竖屏成片" : videoType === "event" ? "交付 1 条 60–90 秒 Aftermovie 及社媒切片" : videoType === "documentary" ? "含脚本分镜、双机位采访，交付 2–3 分钟品牌片" : "含完整长视频剪辑 + 3–5 条短视频高光切片"}）`);
+        checklist.push("默认包含：2 轮免费修改、商用音乐版权及 7 个工作日内交付");
+        checklist.push("交通边界：阿姆斯特丹市区及 Ring A10 环线内免交通费，超出按 €0.23–€0.35/公里收取");
+        checklist.push(needCinemaGear ? "RED / ARRI 电影机系统 + 电影定焦镜头组" : "全画幅摄影机、基础灯光与专业收音设备");
         if (needDrone) checklist.push("欧洲民航合规无人机航拍执飞许可与专业航拍摄影师");
-        if (needColorGrading) checklist.push("DaVinci Resolve 达芬奇专业电影级色彩科学与声学母带");
+        if (needColorGrading) checklist.push("DaVinci Resolve 达芬奇调色与正版配乐母带混音");
       }
 
     } else if (category === "wedding") {
@@ -715,54 +775,57 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
     softwareScale
   ]);
 
-  // Multilingual Brief text generation WITHOUT explicit prices
+  // Multilingual Brief text generation with transparent starting price anchors
   const summaryBrief = useMemo(() => {
     if (lang === "en") {
-      return `【YEAH Agency Amsterdam · Project Scope & Feasibility Brief】
+      return `【YEAH Agency Amsterdam · Project Scope & Rate Reference】
 Practice Domain: ${category.toUpperCase()} - ${calculation.tierTitle}
-Engagement Tier: ${calculation.complexityBadge}
+Starting Price Reference: ${calculation.complexityBadge}
 Estimated Turnaround: ${calculation.timelineText}
 Team & Resource Allocation: ${calculation.crewText}
 
 Key Deliverables & Specifications:
 ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
 
-Pricing Model: Line-Item Dedicated Proposal upon Brief Review
-Client Action: Request custom quote / Schedule introductory discussion
+Client Action: Request itemized quote / Schedule introductory discussion
 Source: YEAH Agency Amsterdam (yeah-amsterdam.nl)`;
     } else if (lang === "nl") {
-      return `【YEAH Agency Amsterdam · Project Scope & Haalbaarheidsbriefing】
+      return `【YEAH Agency Amsterdam · Project Scope & Tariefindicatie】
 Domein: ${category.toUpperCase()} - ${calculation.tierTitle}
-Projectniveau: ${calculation.complexityBadge}
+Vanaf-prijsindicatie: ${calculation.complexityBadge}
 Geschatte Doorlooptijd: ${calculation.timelineText}
 Team- & Middelenallocatie: ${calculation.crewText}
 
 Kernopleveringen & Specificaties:
 ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
 
-Tarievenstructuur: Gespecificeerde offerte op maat na briefingbeoordeling
 Klantvraag: Offerte op maat aanvragen / Kennismakingsgesprek inplannen
 Bron: YEAH Agency Amsterdam (yeah-amsterdam.nl)`;
     } else {
-      return `【YEAH Agency Amsterdam 业务需求与可行性简报】
+      return `【YEAH Agency Amsterdam 业务需求与参考起步价简报】
 业务领域: ${category.toUpperCase()} - ${calculation.tierTitle}
-项目定位与规模: ${calculation.complexityBadge}
+参考起步价区间: ${calculation.complexityBadge}
 预估交付/办理周期: ${calculation.timelineText}
 团队与资源配置: ${calculation.crewText}
 
-包含核心范围与要点清单:
+包含核心交付与保障条款:
 ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
 
-报价核算方式: 需求评估后出具明细核算单 (按实际工时与专业资源透明核算)
-客户意向: 咨询详细定制方案 / 预约前期沟通
+客户意向: 获取明细报价单 / 预约前期沟通
 来源: YEAH Agency Amsterdam (yeah-amsterdam.nl)`;
     }
   }, [calculation, category, lang]);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(summaryBrief);
+    navigator.clipboard?.writeText(summaryBrief);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleCopyWechat = () => {
+    navigator.clipboard?.writeText("yyx9534");
+    setWechatCopied(true);
+    setTimeout(() => setWechatCopied(false), 2500);
   };
 
   const subjectText = lang === "en" 
@@ -771,7 +834,38 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
     ? `[Projectaanvraag] ${calculation.tierTitle}` 
     : `[业务咨询意向] ${calculation.tierTitle}`;
 
-  const mailtoHref = `mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(summaryBrief)}`;
+  const whatsappBriefUrl = `https://wa.me/31613939949?text=${encodeURIComponent(summaryBrief)}`;
+
+  const handleSendOnline = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickContact.trim()) return;
+    setSendingStatus("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/info@yeah-amsterdam.nl", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: subjectText,
+          _template: "table",
+          _captcha: "false",
+          client_contact: quickContact,
+          category,
+          tier: calculation.tierTitle,
+          brief: summaryBrief,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data?.success === "false") {
+        throw new Error("Failed");
+      }
+      setSendingStatus("sent");
+    } catch {
+      setSendingStatus("error");
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -845,9 +939,9 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
           {/* Category Tabs */}
           <div className="flex border-b border-[#141413]/10 bg-[#ECE8DF]/50 overflow-x-auto text-xs font-mono">
             {[
-              { id: "consulting", label: t.tabs.consulting, icon: Building2 },
               { id: "video", label: t.tabs.video, icon: Video },
               { id: "wedding", label: t.tabs.wedding, icon: Camera },
+              { id: "consulting", label: t.tabs.consulting, icon: Building2 },
               { id: "software", label: t.tabs.software, icon: Code2 }
             ].map(tab => {
               const Icon = tab.icon;
@@ -1231,7 +1325,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
 
             </div>
 
-            {/* Right Result Column: Qualitative & Scope Driven (NO explicit prices) */}
+            {/* Right Result Column: Scope & Transparent Benchmark Display */}
             <div className="lg:col-span-5 p-6 bg-white flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div>
@@ -1243,23 +1337,32 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                   </h4>
                 </div>
 
-                {/* Scope & Engagement Tier Card (NO explicit price figures) */}
-                <div className="p-4 rounded-lg bg-[#F6F4EF] border border-[#D94E28]/30 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+                {/* Scope & Starting Rate Card */}
+                <div className="p-4 rounded-lg bg-[#F6F4EF] border border-[#D94E28]/30 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#D94E28] font-semibold flex items-center gap-1.5">
                       <Sparkles size={13} />
-                      {t.scopeTierLabel}
+                      {category === "video" ? t.startingRateLabel : t.scopeTierLabel}
                     </span>
-                    <span className="text-[10px] font-mono text-[#141413] font-medium">
-                      {calculation.complexityBadge}
-                    </span>
+                    {category !== "video" && (
+                      <span className="text-[10px] font-mono text-[#141413] font-medium">
+                        {calculation.complexityBadge}
+                      </span>
+                    )}
                   </div>
+                  {category === "video" && (
+                    <div className="font-serif text-base sm:text-lg text-[#141413] font-medium leading-snug">
+                      {calculation.complexityBadge}
+                    </div>
+                  )}
                   <p className="text-xs text-[#141413]/75 leading-relaxed">
                     {calculation.tierDescription}
                   </p>
-                  <div className="pt-2 border-t border-[#141413]/10 flex items-center justify-between text-xs font-mono">
+                  <div className="pt-2 border-t border-[#141413]/10 flex items-center justify-between gap-2 text-xs font-mono">
                     <span className="text-[#141413]/55">{t.pricingModelLabel}:</span>
-                    <span className="text-[#141413] font-medium">{t.itemizedQuoteNote}</span>
+                    <span className="text-[#141413] font-medium text-right">
+                      {t.itemizedQuoteNote}
+                    </span>
                   </div>
                 </div>
 
@@ -1299,45 +1402,82 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="space-y-2 pt-4 border-t border-[#141413]/10">
+              {/* Action Buttons (No forced mailto redirects) */}
+              <div className="space-y-2.5 pt-4 border-t border-[#141413]/10">
+                {/* Inline Online Brief Submit */}
+                {sendingStatus === "sent" ? (
+                  <div className="p-3 rounded bg-[#D94E28]/10 border border-[#D94E28]/35 text-xs text-[#141413] flex items-center gap-2">
+                    <CheckCircle2 size={15} className="text-[#D94E28] shrink-0" />
+                    <span>{t.sentConfirmation}</span>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSendOnline} className="space-y-2">
+                    <input
+                      type="text"
+                      required
+                      value={quickContact}
+                      onChange={(e) => setQuickContact(e.target.value)}
+                      placeholder={t.contactPlaceholder}
+                      className="w-full px-3 py-2 rounded text-xs font-mono bg-[#F6F4EF] border border-[#141413]/15 focus:border-[#D94E28] outline-none text-[#141413] placeholder:text-[#141413]/40"
+                    />
+                    <button
+                      type="submit"
+                      disabled={sendingStatus === "sending"}
+                      className="w-full py-2.5 px-4 rounded text-xs font-mono uppercase tracking-wider bg-[#D94E28] hover:bg-[#141413] disabled:opacity-60 text-white transition-all font-medium flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      {sendingStatus === "sending" ? (
+                        <Loader2 size={13} className="animate-spin" />
+                      ) : (
+                        <Send size={13} />
+                      )}
+                      <span>{t.sendOnlineButton}</span>
+                    </button>
+                    {sendingStatus === "error" && (
+                      <p className="text-[11px] text-[#D94E28] font-mono">{t.sendError}</p>
+                    )}
+                  </form>
+                )}
+
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={whatsappBriefUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                  >
+                    <MessageCircle size={13} />
+                    <span>{t.whatsappButton}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyWechat}
+                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#ECE8DF] hover:bg-[#141413] hover:text-white text-[#141413] border border-[#141413]/15 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                  >
+                    {wechatCopied ? <Check size={13} className="text-[#D94E28]" /> : <MessageSquare size={13} />}
+                    <span>{wechatCopied ? t.wechatCopiedButton : t.wechatButton}</span>
+                  </button>
+                </div>
+
                 <button
+                  type="button"
                   onClick={handleCopy}
-                  className="w-full py-2.5 px-4 rounded text-xs font-mono uppercase tracking-wider bg-[#ECE8DF] hover:bg-[#141413] hover:text-white text-[#141413] border border-[#141413]/15 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-2 px-4 rounded text-[11px] font-mono uppercase tracking-wider bg-white hover:bg-[#ECE8DF] text-[#141413]/75 border border-[#141413]/12 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check size={14} className="text-[#D94E28]" />
+                      <Check size={13} className="text-[#D94E28]" />
                       <span>{t.copiedButton}</span>
                     </>
                   ) : (
                     <>
-                      <Copy size={14} />
+                      <Copy size={13} />
                       <span>{t.copyButton}</span>
                     </>
                   )}
                 </button>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={mailtoHref}
-                    className="py-2.5 px-4 rounded text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F6F4EF] hover:bg-[#141413]/85 transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
-                  >
-                    <Mail size={13} />
-                    <span>{t.defaultMailButton}</span>
-                  </a>
-
-                  <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=info@yeah-amsterdam.nl&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(summaryBrief)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="py-2.5 px-4 rounded text-xs font-mono uppercase tracking-wider bg-[#D94E28] hover:bg-[#b93e1d] text-white transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
-                  >
-                    <span>{t.webGmailButton}</span>
-                  </a>
-                </div>
                 
-                <div className="text-[10px] text-center font-mono text-[#141413]/50 leading-normal">
+                <div className="text-[10px] text-center font-mono text-[#141413]/55 leading-normal pt-1">
                   {t.disclaimer}
                 </div>
               </div>
