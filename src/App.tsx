@@ -1215,6 +1215,61 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                     <span>KVK 76958663</span>
                   </span>
                 </motion.div>
+
+                {/* Fast-Track Shoot Booking Strip (Direct Urgent Availability Hook) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.4, ease: EDITORIAL_EASE }}
+                  className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center gap-2 text-[11px] font-mono"
+                >
+                  <span className="inline-flex items-center gap-1.5 text-[#D94E28] uppercase tracking-wider font-medium mr-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D94E28]" />
+                    {t("Available This Month · Quick Book:", "本月可约档期 · 极速预约:", "Direct Beschikbaar · Snel Boeken:")}
+                  </span>
+                  <a
+                    href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                      t(
+                        "Hi YEAH Agency, I want to check availability for an Event / RAI Aftermovie shoot (from €950).",
+                        "你好 YEAH Agency，我想咨询预约荷兰展会/活动跟拍（€950 起）。",
+                        "Hallo YEAH Agency, ik wil beschikbaarheid checken voor een Event / RAI Aftermovie (vanaf €950)."
+                      )
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-[#ECE8DF]/80 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
+                  >
+                    {t("Event / RAI (€950+)", "展会活动跟拍 (€950+)", "Event / RAI (€950+)")}
+                  </a>
+                  <a
+                    href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                      t(
+                        "Hi YEAH Agency, I want to book Social Reels / Commercial Shorts (from €850).",
+                        "你好 YEAH Agency，我想预约商业短视频 / Reels 拍摄（€850 起）。",
+                        "Hallo YEAH Agency, ik wil Social Reels / Commercial Shorts boeken (vanaf €850)."
+                      )
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-[#ECE8DF]/80 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
+                  >
+                    {t("Reels / Shorts (€850+)", "商业短视频 (€850+)", "Reels / Shorts (€850+)")}
+                  </a>
+                  <a
+                    href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                      t(
+                        "Hi YEAH Agency, I need Shoot-Only Camera Crew in Amsterdam (€500 half-day / €850 full-day).",
+                        "你好 YEAH Agency，我想预约阿姆斯特丹纯拍摄团队档期（半天 €500+ / 全天 €850+）。",
+                        "Hallo YEAH Agency, ik wil een cameraman / crew inhuren in Amsterdam (vanaf €500 halve dag)."
+                      )
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-[#ECE8DF]/80 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
+                  >
+                    {t("Crew Hire (€500+/4h)", "纯拍团队 (€500+/半天)", "Cameraman (€500+/4u)")}
+                  </a>
+                </motion.div>
               </div>
             </div>
 
@@ -3456,13 +3511,176 @@ const ServicePage = ({
   );
 };
 
+// --- Verifiable Agency Proof & Fast Production Guarantees (Real Facts, Zero Fluff) ---
+
+const VerifiedTrustSection = () => {
+  const { lang, t } = useLanguage();
+  const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
+  const playableCases = CASE_STUDIES.filter((c) => Boolean(c.embedUrl)).map((c) =>
+    getLocalizedCase(c, lang)
+  );
+
+  const realProductionChips = [
+    { id: "case-arch-mist-youtube", label: "Arch Mist · Architecture 4K" },
+    { id: "case-event-rai-amsterdam", label: "Amsterdam RAI · Expo Film" },
+    { id: "case-aspadz-fatbike", label: "Aspadz Fatbike · Amsterdam Ad" },
+    { id: "case-hanshow-budapest", label: "Hanshow · Budapest B2B" },
+    { id: "case-ymoas-pet-commercial", label: "Ymoas · D2C Product Spot" },
+    { id: "case-eindhoven-ramen", label: "Eindhoven Ramen · Culinary" },
+    { id: "case-wedding-woerden", label: "Woerden · Wedding Film" },
+  ];
+
+  return (
+    <section className="py-16 md:py-20 px-6 md:px-12 bg-white border-b border-[#141413]/10">
+      <div className="max-w-7xl mx-auto">
+        <EditorialBlock className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-2">
+              {t("Verifiable Credentials & Delivery Proof", "机构资质核验与公开交付保证", "Controleerbare Zekerheden")}
+            </span>
+            <h2 className="text-2xl md:text-4xl font-serif text-[#141413]">
+              {t(
+                "Registered in Amsterdam Since 2020 — Every Film Verifiable Online",
+                "2020 年起荷兰正规注册直营 — 全站作品公开可查、交付标准书面透明",
+                "Sinds 2020 Geregistreerd in Amsterdam — Elk Project Online Controleerbaar"
+              )}
+            </h2>
+          </div>
+          <a
+            href={`https://wa.me/31613939949?text=${encodeURIComponent(
+              t(
+                "Hi YEAH Agency, I saw your portfolio online and want to discuss a shoot in the Netherlands.",
+                "你好 YEAH Agency，我在官网看到了你们的公开案例，想咨询荷兰拍摄合作。",
+                "Hallo YEAH Agency, ik zag jullie werk online en wil graag een videoproductie bespreken."
+              )
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-widest transition-colors shrink-0 self-start lg:self-auto"
+          >
+            <MessageCircle size={13} />
+            <span>{t("Check Shoot Availability", "咨询近期拍摄档期", "Check Beschikbaarheid")}</span>
+          </a>
+        </EditorialBlock>
+
+        {/* 4 Verifiable Fact Pillars */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+              01 · {t("KvK Registered", "荷兰商会官方备案", "KvK Geregistreerd")}
+            </span>
+            <h3 className="text-base font-serif text-[#141413] mb-1.5">
+              KVK-nummer: 76958663
+            </h3>
+            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
+              {t(
+                "Active Dutch entity since 2020 issuing official 21% BTW invoices for European B2B clients.",
+                "自 2020 年在阿姆斯特丹正规注册运营，可开具荷兰正规 21% BTW 企业发票。",
+                "Sinds 2020 actief als Nederlandse onderneming met officiële B2B-facturatie (21% BTW)."
+              )}
+            </p>
+          </div>
+
+          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+              02 · {t("In-House Crew", "本地直营摄制组", "Eigen Filmteam")}
+            </span>
+            <h3 className="text-base font-serif text-[#141413] mb-1.5">
+              {t("Zero Middleman Markup", "无外包差价 · Ring A10 免车费", "Geen Tussenpersonen")}
+            </h3>
+            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
+              {t(
+                "Direct access to our Amsterdam crew & cinema kit. €0 travel within Ring A10 (€0.23–0.35/km outside).",
+                "直接与阿姆斯特丹主创摄影师对接拍摄，环线 Ring A10 内免交通费。",
+                "Direct contact met onze eigen cameraman & editor. €0 reiskosten binnen Amsterdam Ring A10."
+              )}
+            </p>
+          </div>
+
+          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+              03 · {t("Written Terms", "明确交付保障", "Vaste Garanties")}
+            </span>
+            <h3 className="text-base font-serif text-[#141413] mb-1.5">
+              {t("7-Day Delivery & 2 Revisions", "7 天交片 · 含 2 轮修改", "7 Werkdagen & 2 Revisies")}
+            </h3>
+            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
+              {t(
+                "Every video package includes 2 revision rounds, commercial music licensing, and 48h rush cut option for expos.",
+                "每个视频套餐均含 2 轮免费修改与商用音乐版权；展会客户可选 48 小时加急回放。",
+                "Elk pakket bevat 2 revisierondes, muzieklicentie en optionele 48-uurs spoedlevering voor events."
+              )}
+            </p>
+          </div>
+
+          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+              04 · {t("Public Footprint", "公开作品与产品背书", "Publiek Bewijs")}
+            </span>
+            <h3 className="text-base font-serif text-[#141413] mb-1.5">
+              {t("YouTube / Vimeo & App Store", "全片可播放 & App Store 可查", "YouTube / Vimeo & App Store")}
+            </h3>
+            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
+              {t(
+                "9+ full productions playable directly on this site plus DriveViewer iOS live on Apple App Store (ID 6765847978).",
+                "9+ 商业/展会/建筑作品页内即可点播核验，自研应用 DriveViewer 已上架欧洲区 App Store。",
+                "9+ volledige films direct afspeelbaar op deze site, plus onze live DriveViewer-app in de App Store."
+              )}
+            </p>
+          </div>
+        </div>
+
+        {/* Click-to-Verify Real Published Productions Bar */}
+        <div className="p-5 bg-[#161514] text-[#F6F4EF] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#F6F4EF]/75 shrink-0">
+            {t("Click Any Published Work to Watch:", "点击下方真实公开项目直接播放核验:", "Klik op een Project om Direct te Bekijken:")}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {realProductionChips.map((chip) => {
+              const found = playableCases.find((c) => c.id === chip.id);
+              if (!found) return null;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => setActiveVideoCase(found)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-[#D94E28] text-white text-[11px] font-mono transition-colors cursor-pointer"
+                >
+                  <Play size={10} className="fill-current text-[#D94E28] group-hover:text-white" />
+                  <span>{chip.label}</span>
+                </button>
+              );
+            })}
+            <a
+              href="https://apps.apple.com/nl/app/driveviewer/id6765847978?l=en-GB"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/20 text-[#F6F4EF]/85 text-[11px] font-mono border border-white/15 transition-colors"
+            >
+              <span>DriveViewer (App Store)</span>
+              <ExternalLink size={10} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <CaseVideoPlayerModal
+        activeCase={activeVideoCase}
+        playableCases={playableCases}
+        onSelectCase={setActiveVideoCase}
+        onClose={() => setActiveVideoCase(null)}
+      />
+    </section>
+  );
+};
+
 // --- Home Page Composition ---
 
 const HomePage = ({ onOpenContact }: { onOpenContact?: (practiceId?: string) => void }) => {
   usePageSEO({
-    title: "YEAH Agency Amsterdam | Full-Service Storytelling, Corporate & Technology",
-    description: "Full-service Amsterdam agency (KVK: 76958663) for brand storytelling & content, Dutch branch office & BV setup, corporate immigration, new energy battery compliance, and DriveViewer technology.",
-    keywords: "Full-Service Agency Amsterdam, Storytelling and Content Amsterdam, Video Production Amsterdam, Architectural Film Netherlands, Wedding Videography Woerden Amsterdam, Amsterdam RAI Event Videographer, Tram Dating, Corporate Consulting Amsterdam, Dutch Branch Office Bijkantoor, Dutch BV Formation, Netherlands Corporate Immigration Kennismigrant, EU New Energy Battery Compliance Stibat, EPR Registration Netherlands, Technology Agency Amsterdam, Software Development Amsterdam, DriveViewer iOS",
+    title: "YEAH Agency Amsterdam | Video Production, Videoproductie, Corporate & Technology",
+    description: "Amsterdam video production & full-service agency (KVK: 76958663, est. 2020). Commercials, RAI Amsterdam event aftermovies & Reels from €850 (excl. 21% BTW), Dutch branch setup, EU battery compliance, and DriveViewer iOS.",
+    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, Bedrijfsfilm laten maken Amsterdam, Event Aftermovie Amsterdam RAI, Cameraman inhuren Amsterdam, Storytelling and Content Amsterdam, Architectural Film Netherlands, Wedding Videography Woerden Amsterdam, Tram Dating, Corporate Consulting Amsterdam, Dutch Branch Office Bijkantoor, Dutch BV Formation, Netherlands Corporate Immigration Kennismigrant, EU New Energy Battery Compliance Stibat, EPR Registration Netherlands, Technology Agency Amsterdam, DriveViewer iOS",
     canonicalUrl: "https://yeah-amsterdam.nl/"
   });
 
@@ -3470,6 +3688,7 @@ const HomePage = ({ onOpenContact }: { onOpenContact?: (practiceId?: string) => 
     <div>
       <Hero onOpenContact={() => onOpenContact?.()} />
       <InteractiveShowcaseReel />
+      <VerifiedTrustSection />
       <DivisionPortals />
       <AboutSection />
       <Contact onOpenContact={onOpenContact} />
@@ -3499,9 +3718,12 @@ const AnimatedRoutes = ({
       >
         <Routes location={location}>
           <Route path="/" element={<HomePage onOpenContact={onOpenContact} />} />
+          <Route path="/services/video-production" element={<ServicePage defaultId="creative-agency" onOpenContact={onOpenContact} />} />
+          <Route path="/services/enterprise-it" element={<ServicePage defaultId="custom-it-services" onOpenContact={onOpenContact} />} />
           <Route path="/services/:id" element={<ServicePage onOpenContact={onOpenContact} />} />
           <Route path="/business-consulting" element={<ServicePage defaultId="business-consulting" onOpenContact={onOpenContact} />} />
           <Route path="/video-production" element={<ServicePage defaultId="creative-agency" onOpenContact={onOpenContact} />} />
+          <Route path="/videoproductie-amsterdam" element={<ServicePage defaultId="creative-agency" onOpenContact={onOpenContact} />} />
           <Route path="/creative-agency" element={<ServicePage defaultId="creative-agency" onOpenContact={onOpenContact} />} />
           <Route path="/custom-it-services" element={<ServicePage defaultId="custom-it-services" onOpenContact={onOpenContact} />} />
           <Route path="/enterprise-it" element={<ServicePage defaultId="custom-it-services" onOpenContact={onOpenContact} />} />

@@ -586,15 +586,10 @@ function runPrerender() {
     const cleanRel = route.routePath.replace(/^\/+|\/+$/g, "");
     const html = renderHtmlForRoute(baseHtml, route);
 
-    // 1. Write clean extension file (dist/<route>.html) for Vercel cleanUrls & trailingSlash:false (HTTP 200, no redirect)
+    // Write clean extension file (dist/<route>.html) for Vercel cleanUrls & trailingSlash:false (HTTP 200, no redirect or directory conflict)
     const flatFile = path.join(DIST_DIR, `${cleanRel}.html`);
     fs.mkdirSync(path.dirname(flatFile), { recursive: true });
     fs.writeFileSync(flatFile, html, "utf-8");
-
-    // 2. Write directory index file (dist/<route>/index.html) for standard static servers
-    const targetDir = path.join(DIST_DIR, cleanRel);
-    fs.mkdirSync(targetDir, { recursive: true });
-    fs.writeFileSync(path.join(targetDir, "index.html"), html, "utf-8");
   }
 
   console.log(
