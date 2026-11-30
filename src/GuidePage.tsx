@@ -407,9 +407,9 @@ export const GuidePage: React.FC<{
             </h4>
             <p className="text-xs text-[#F6F4EF]/75 font-light leading-relaxed mb-3">
               {t(
-                "Contact our senior practice partners in Amsterdam via online inquiry, WhatsApp (+31 06 13939949), or WeChat (yyx9534) for bespoke assessment or production scheduling.",
-                "直接通过在线提交、WhatsApp (+31 06 13939949) 或微信 (yyx9534) 联系我们的阿姆斯特丹团队，获取定制评估与排期确认。",
-                "Neem direct contact op met onze partners in Amsterdam via het formulier, WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+                "Contact our senior practice partners in Amsterdam via online inquiry, WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl) for bespoke assessment or production scheduling.",
+                "直接通过在线提交、WhatsApp (+31 06 13939949)、微信 (yyx9534) 或邮箱 (info@yeah-amsterdam.nl) 联系我们的阿姆斯特丹团队，获取定制评估与排期确认。",
+                "Neem direct contact op met onze partners in Amsterdam via het formulier, WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl)."
               )}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/70">
@@ -422,6 +422,7 @@ export const GuidePage: React.FC<{
                 <span>{wechatCopied ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "WeChat gekopieerd: yyx9534") : t("WeChat: yyx9534", "微信号: yyx9534", "WeChat: yyx9534")}</span>
               </button>
               <span>WhatsApp: +31 06 13939949</span>
+              <span className="select-all text-white">{t("Email:", "邮箱:", "E-mail:")} info@yeah-amsterdam.nl</span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0 no-print">

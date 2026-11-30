@@ -1210,6 +1210,10 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                         : t("WeChat: yyx9534", "微信: yyx9534", "WeChat: yyx9534")}
                     </span>
                   </button>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/85 text-[#141413] border border-[#141413]/12 select-all">
+                    <Mail size={12} className="text-[#D94E28]" />
+                    <span>info@yeah-amsterdam.nl</span>
+                  </span>
                   <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[#141413]/55">
                     <ShieldCheck size={12} className="text-[#D94E28]" />
                     <span>KVK 76958663</span>
@@ -2487,14 +2491,8 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
               </p>
               <p>{t("WeChat:", "微信:", "WeChat:")} <span className="text-[#141413] select-all">yyx9534</span></p>
               <p>
-                {t("Online Inquiry:", "在线邮箱:", "Online Aanvraag:")}{" "}
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 text-left cursor-pointer"
-                >
-                  info@yeah-amsterdam.nl
-                </button>
+                {t("Email:", "邮箱:", "E-mail:")}{" "}
+                <span className="text-[#141413] select-all">info@yeah-amsterdam.nl</span>
               </p>
               
               <div className="pt-2 space-y-1.5">
@@ -2596,7 +2594,7 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
         {/* Concise Screen-Reader Multilingual Summary */}
         <div className="sr-only" aria-label="Multilingual Agency Overview">
           <p>
-            YEAH Agency Amsterdam (KVK-nummer: 76958663) is a full-service agency operating in English, Dutch (Nederlands), Spanish (Español), and Chinese (中文), offering Storytelling &amp; Content production, luxury destination wedding cinema, Dutch branch office &amp; BV setup for overseas enterprises, corporate immigration &amp; Kennismigrant visas, EU new energy battery &amp; EPR compliance, and DriveViewer iOS technology. WhatsApp: +31 06 13939949, WeChat: yyx9534.
+            YEAH Agency Amsterdam (KVK-nummer: 76958663) is a full-service agency operating in English, Dutch (Nederlands), Spanish (Español), and Chinese (中文), offering Storytelling &amp; Content production, luxury destination wedding cinema, Dutch branch office &amp; BV setup for overseas enterprises, corporate immigration &amp; Kennismigrant visas, EU new energy battery &amp; EPR compliance, and DriveViewer iOS technology. WhatsApp: +31 06 13939949, WeChat: yyx9534, Email: info@yeah-amsterdam.nl.
           </p>
         </div>
 
@@ -3444,13 +3442,20 @@ const ServicePage = ({
                 ? `Start een Samenwerking met Discipline ${service.number}`
                 : `Initiate an Engagement with Practice ${service.number}`}
             </h3>
-            <p className="text-xs text-[#F6F4EF]/70 font-light max-w-xl">
+            <p className="text-xs text-[#F6F4EF]/70 font-light max-w-xl mb-3">
               {t(
-                "Direct consultation with our senior practice partners in Amsterdam via online brief, WhatsApp (+31 06 13939949), or WeChat (yyx9534).",
-                "可通过在线需求表、WhatsApp (+31 06 13939949) 或微信 (yyx9534) 直接联系阿姆斯特丹资深业务合伙人。",
-                "Direct contact met onze Amsterdamse partners via het online aanvraagformulier, WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+                "Direct consultation with our senior practice partners in Amsterdam via online brief, WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl).",
+                "可通过在线需求表、WhatsApp (+31 06 13939949)、微信 (yyx9534) 或邮箱 (info@yeah-amsterdam.nl) 直接联系阿姆斯特丹资深业务合伙人。",
+                "Direct contact met onze Amsterdamse partners via het online aanvraagformulier, WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl)."
               )}
             </p>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/75">
+              <span>WhatsApp: +31 06 13939949</span>
+              <span>·</span>
+              <span>WeChat: <span className="select-all">yyx9534</span></span>
+              <span>·</span>
+              <span>{t("Email:", "邮箱:", "E-mail:")} <span className="select-all text-white">info@yeah-amsterdam.nl</span></span>
+            </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button
