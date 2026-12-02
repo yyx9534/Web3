@@ -210,9 +210,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 setSelectedIndex(0);
               }}
               placeholder={t(
-                "Search storytelling & content, Arch Mist, Dutch BV, EPR, technology, DriveViewer...",
-                "快速搜索品牌叙事内容、Arch Mist、荷兰开分公司、EPR、科技开发、DriveViewer...",
-                "Zoek op Storytelling, Content, Arch Mist, BV oprichten, EPR, Technology, DriveViewer..."
+                "Search storytelling & content, Amsterdam RAI, Dutch BV, EPR, technology, DriveViewer...",
+                "快速搜索品牌叙事内容、Amsterdam RAI、荷兰开分公司、EPR、科技开发、DriveViewer...",
+                "Zoek op Storytelling, Content, Amsterdam RAI, BV oprichten, EPR, Technology, DriveViewer..."
               )}
               className="w-full bg-transparent text-[#141413] placeholder-[#141413]/40 focus:outline-none text-sm font-sans"
             />
@@ -233,10 +233,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           <div className="px-5 py-2.5 border-b border-[#141413]/10 bg-[#ECE8DF]/55 flex items-center gap-2 overflow-x-auto text-[11px] font-mono text-[#141413]/65">
             <span className="text-[#141413]/45 shrink-0">{t("Popular:", "热门搜索:", "Populair:")}</span>
             {(lang === "zh"
-              ? ["品牌叙事内容", "Arch Mist", "Woerden", "荷兰开分公司", "EPR", "人员派遣", "DriveViewer"]
+              ? ["品牌叙事内容", "Amsterdam RAI", "Woerden", "荷兰开分公司", "EPR", "人员派遣", "DriveViewer"]
               : lang === "nl"
-              ? ["Storytelling", "Content", "Arch Mist", "Amsterdam RAI", "BV Oprichting", "EPR", "Technology", "DriveViewer"]
-              : ["Storytelling", "Content", "Arch Mist", "Amsterdam RAI", "Dutch BV", "EPR", "Technology", "DriveViewer"]
+              ? ["Storytelling", "Content", "Amsterdam RAI", "BV Oprichting", "EPR", "Technology", "DriveViewer"]
+              : ["Storytelling", "Content", "Amsterdam RAI", "Dutch BV", "EPR", "Technology", "DriveViewer"]
             ).map(tag => (
               <button
                 key={tag}

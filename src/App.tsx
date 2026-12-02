@@ -147,8 +147,8 @@ export const SERVICES: ServiceDefinition[] = [
     title: "Storytelling & Content", 
     subBrand: "YEAH Agency Cinema & Content Studio",
     badge: "BRAND STORYTELLING · COMMERCIAL CONTENT · BROADCAST",
-    tagline: "Cinematic brand storytelling, commercial content campaigns, architectural films, broadcast reality series, and destination wedding films.",
-    desc: "The dedicated storytelling and content unit at YEAH Agency Amsterdam crafting architectural films (Arch Mist), wedding short films (Woerden), Amsterdam RAI exhibition aftermovies, high-impact brand commercials, and original reality television including 'Tram Dating'.",
+    tagline: "Cinematic brand storytelling, commercial content campaigns, event aftermovies, broadcast reality series, and destination wedding films.",
+    desc: "The dedicated storytelling and content unit at YEAH Agency Amsterdam crafting wedding short films (Woerden), Amsterdam RAI exhibition aftermovies, high-impact brand commercials, and original reality television including 'Tram Dating'.",
     longOverview: "Operating as the in-house storytelling and content practice of YEAH Agency Amsterdam since 2020, our studio bridges cinematic visual narrative with commercial brand strategy and broadcast precision. Equipped with cinema-grade camera packages (ARRI, RED, Sony Cinema Line), licensed aerial drone systems, and full-spectrum post-production, we craft video content commanding international acclaim.",
     icon: Film,
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
@@ -156,7 +156,7 @@ export const SERVICES: ServiceDefinition[] = [
     featuredSpotlight: {
       title: "YEAH Agency Storytelling & Content — Amsterdam Studio",
       subtitle: "Amsterdam Brand Storytelling & Content Production Studio",
-      description: "In-house storytelling and content division based in Amsterdam. Featured productions include Arch Mist architectural cinema, Woerden destination wedding film, Amsterdam RAI exhibition aftermovies, Aspadz Fatbike Amsterdam, Hanshow Budapest B2B interviews, Ymoas, Eindhoven Ramen, and the original reality dating series 'Tram Dating'.",
+      description: "In-house storytelling and content division based in Amsterdam. Featured productions include Woerden destination wedding film, Amsterdam RAI exhibition aftermovies, Aspadz Fatbike Amsterdam, Hanshow Budapest B2B interviews, Ymoas, Eindhoven Ramen, and the original reality dating series 'Tram Dating'.",
       badge: "IN-HOUSE CONTENT & STORYTELLING STUDIO · AMSTERDAM",
       image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
       stats: [
@@ -290,7 +290,7 @@ export const SERVICES: ServiceDefinition[] = [
       },
       {
         q: "What commercial work has YEAH Agency Amsterdam produced in the Netherlands and Europe?",
-        a: "YEAH Agency Amsterdam has produced prominent commercial, architectural, event, and wedding projects, including the Arch Mist spatial design film, Woerden documentary wedding short film, Amsterdam RAI international exhibition aftermovie, commercial spots for Aspadz Fatbike, Ymoas, and Eindhoven Ramen, European B2B interviews for Hanshow in Budapest, and the reality dating series Tram Dating."
+        a: "YEAH Agency Amsterdam has produced prominent commercial, event, and wedding projects, including the Woerden documentary wedding short film, Amsterdam RAI international exhibition aftermovie, commercial spots for Aspadz Fatbike, Ymoas, and Eindhoven Ramen, European B2B interviews for Hanshow in Budapest, and the reality dating series Tram Dating."
       },
       {
         q: "What is 'Tram Dating' and what is its current production status?",
@@ -1781,9 +1781,9 @@ const DivisionPortals = () => {
 // --- Interactive Selected Works Deck (Scrubbable & Clickable Highlight Reel) ---
 
 const FEATURED_CASE_IDS = [
-  "case-arch-mist-youtube",
   "case-wedding-woerden",
   "case-event-rai-amsterdam",
+  "case-aspadz-fatbike",
   "case-corporate-epr-dispatch",
   "case-driveviewer-ios",
 ];
@@ -2081,7 +2081,7 @@ const AboutSection = () => {
         {
           num: "01 / 品牌叙事与内容",
           title: "商业内容、真人秀与目的地婚礼",
-          desc: "电影级品牌叙事与内容制片：覆盖《Arch Mist》建筑短片、阿姆斯特丹 RAI 国际展会回放、品牌广告（Aspadz、Hanshow、Ymoas）、原创真人秀《Tram Dating》及 Woerden / 欧洲目的地婚礼电影。",
+          desc: "电影级品牌叙事与内容制片：覆盖阿姆斯特丹 RAI 国际展会回放、品牌广告（Aspadz、Hanshow、Ymoas、Eindhoven Ramen）、原创真人秀《Tram Dating》及 Woerden / 欧洲目的地婚礼电影。",
           link: "/services/creative-agency",
         },
         {
@@ -2102,7 +2102,7 @@ const AboutSection = () => {
         {
           num: "01 / Storytelling & Content",
           title: "Merkcontent, Televisie & Bruiloftsfilms",
-          desc: "Bioscoopwaardige storytelling voor architectuurfilms (Arch Mist), RAI Amsterdam beursverslagen, merkcampagnes (Aspadz, Hanshow, Ymoas), het tv-format ‘Tram Dating’ en bruiloftsfilms in Woerden & Europa.",
+          desc: "Bioscoopwaardige storytelling voor RAI Amsterdam beursverslagen, merkcampagnes (Aspadz, Hanshow, Ymoas, Eindhoven Ramen), het tv-format ‘Tram Dating’ en bruiloftsfilms in Woerden & Europa.",
           link: "/services/creative-agency",
         },
         {
@@ -2122,7 +2122,7 @@ const AboutSection = () => {
         {
           num: "01 / Storytelling & Content",
           title: "Brand Content, Broadcast & Weddings",
-          desc: "Cinema-grade storytelling for architectural films (Arch Mist), Amsterdam RAI exhibitions, brand campaigns (Aspadz, Hanshow, Ymoas), the reality series ‘Tram Dating’, and Woerden & European weddings.",
+          desc: "Cinema-grade storytelling for Amsterdam RAI exhibitions, brand campaigns (Aspadz, Hanshow, Ymoas, Eindhoven Ramen), the reality series ‘Tram Dating’, and Woerden & European weddings.",
           link: "/services/creative-agency",
         },
         {
@@ -3526,7 +3526,6 @@ const VerifiedTrustSection = () => {
   );
 
   const realProductionChips = [
-    { id: "case-arch-mist-youtube", label: "Arch Mist · Architecture 4K" },
     { id: "case-event-rai-amsterdam", label: "Amsterdam RAI · Expo Film" },
     { id: "case-aspadz-fatbike", label: "Aspadz Fatbike · Amsterdam Ad" },
     { id: "case-hanshow-budapest", label: "Hanshow · Budapest B2B" },
@@ -3627,9 +3626,9 @@ const VerifiedTrustSection = () => {
             </h3>
             <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
               {t(
-                "9+ full productions playable directly on this site plus DriveViewer iOS live on Apple App Store (ID 6765847978).",
-                "9+ 商业/展会/建筑作品页内即可点播核验，自研应用 DriveViewer 已上架欧洲区 App Store。",
-                "9+ volledige films direct afspeelbaar op deze site, plus onze live DriveViewer-app in de App Store."
+                "8+ full productions playable directly on this site plus DriveViewer iOS live on Apple App Store (ID 6765847978).",
+                "8+ 商业/展会/品牌作品页内即可点播核验，自研应用 DriveViewer 已上架欧洲区 App Store。",
+                "8+ volledige films direct afspeelbaar op deze site, plus onze live DriveViewer-app in de App Store."
               )}
             </p>
           </div>

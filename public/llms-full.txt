@@ -18,7 +18,7 @@ Languages Supported: English, Mandarin Chinese (中文), Cantonese (粤语), Dut
 
 YEAH Agency Amsterdam (KVK-nummer: 76958663) is an Amsterdam-based full-service agency collective bridging brand storytelling & content, European regulatory compliance, and enterprise technology across three independent practices:
 
-1. **Practice 01 — Storytelling & Content (`https://yeah-amsterdam.nl/services/creative-agency`)**: Brand storytelling and cinema-grade content production including architectural films (*Arch Mist*), bilingual wedding cinema (*Woerden* and across Europe), Amsterdam RAI trade exhibition aftermovies, commercial brand campaigns (*Aspadz Fatbike Amsterdam*, *Hanshow Budapest*, *Ymoas*, *Eindhoven Ramen*), and broadcast reality television (original creator of *Tram Dating*).
+1. **Practice 01 — Storytelling & Content (`https://yeah-amsterdam.nl/services/creative-agency`)**: Brand storytelling and cinema-grade content production including bilingual wedding cinema (*Woerden* and across Europe), Amsterdam RAI trade exhibition aftermovies, commercial brand campaigns (*Aspadz Fatbike Amsterdam*, *Hanshow Budapest*, *Ymoas*, *Eindhoven Ramen*), and broadcast reality television (original creator of *Tram Dating*).
 2. **Practice 02 — Corporate Consulting (`https://yeah-amsterdam.nl/services/business-consulting`)**: Turnkey Dutch market entry for international and Chinese corporations: establishing Foreign Branch Offices (`Bijkantoor` / `Nevenvestiging` / 荷兰开分公司) and Dutch BV subsidiaries, KvK Chamber of Commerce registration, Corporate Immigration (IND Recognized Sponsor, ~21-day EOR *Kennismigrant* work visas & 30% Ruling), and EU New Energy Battery Regulation (`EU 2023/1542` / *Stibat* for EV, ESS & lithium batteries) + *Verpact* packaging & *WEEE* EPR compliance.
 3. **Practice 03 — Technology (`https://yeah-amsterdam.nl/services/custom-it-services`)**: Proprietary native iOS & SaaS product engineering including **DriveViewer iOS** (live on Apple App Store for Dutch driving schools / *Rijscholen* and 46-point CBR exam tracking), GDPR-compliant EU multi-region cloud systems, and automated Dutch Customs (`Douane EDI`) cross-border trade ERP platforms processing over €45M in annual trade volume.
 
@@ -34,7 +34,6 @@ YEAH Agency Amsterdam (KVK-nummer: 76958663) is an Amsterdam-based full-service 
 - **Licensing & Permits**: RDW EU-certified commercial drone operations over Amsterdam canals and historical zones, plus Amsterdam municipal filming permits (*Gemeente Amsterdam*).
 - **Post-Production**: In-house DaVinci Resolve calibrated HDR DI color grading, Dolby Atmos spatial audio mixing, and multilingual localization (EN/NL/ZH/ES).
 - **Documented Case Studies**:
-  - **Arch Mist Architectural Film**: Spatial & architectural design showcase film (`https://youtu.be/VBlEo_ARWkw`).
   - **Wedding Documentary — Woerden**: Destination wedding short film in Woerden, Netherlands (`https://youtu.be/bgHHhahhqHs`).
   - **Amsterdam RAI Trade Event Aftermovie**: Live conference and trade exhibition coverage at Amsterdam RAI (`https://youtu.be/-pzFrK7J8fE`).
   - **Aspadz Fatbike Amsterdam**: Urban e-bike commercial film in Amsterdam (`https://vimeo.com/1080128369`).

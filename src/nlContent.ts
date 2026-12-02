@@ -6,15 +6,15 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
     subBrand: "YEAH Agency Cinema & Content Studio",
     badge: "BRAND STORYTELLING · COMMERCIËLE CONTENT · BROADCAST",
     tagline:
-      "Cinematische merkverhalen, commerciële videocampagnes, architectuurfilms, realityseries en Europese bruiloftscinematografie.",
-    desc: "De in-house storytelling- en contentstudio van YEAH Agency Amsterdam voor architectuurfilms (Arch Mist), bruiloftsfilms (Woerden), Amsterdam RAI beurs-aftermovies, merkcommercials en de realityserie ‘Tram Dating’.",
+      "Cinematische merkverhalen, commerciële videocampagnes, event-aftermovies, realityseries en Europese bruiloftscinematografie.",
+    desc: "De in-house storytelling- en contentstudio van YEAH Agency Amsterdam voor bruiloftsfilms (Woerden), Amsterdam RAI beurs-aftermovies, merkcommercials en de realityserie ‘Tram Dating’.",
     longOverview:
       "Sinds 2020 actief in Amsterdam slaat onze studio de brug tussen cinematische visuele verhalen, merkstrategie en broadcastkwaliteit. Uitgerust met cinema-camerasystemen (ARRI, RED, Sony Cinema Line), gecertificeerde drones en eigen DaVinci Resolve kleurcorrectie leveren wij videocontent met internationale impact.",
     featuredSpotlight: {
       title: "YEAH Agency Storytelling & Content — Amsterdam Studio",
       subtitle: "Amsterdams Studio voor Merkverhalen & Commerciële Videoproductie",
       description:
-        "In-house content- en videoproductieteam gevestigd in Amsterdam. Uitgelicht werk omvat o.a. de architectuurfilm Arch Mist, bruiloftsfilm in Woerden, Amsterdam RAI beurs-aftermovies, Aspadz Fatbike Amsterdam, Hanshow Boedapest B2B-interviews, Ymoas, Eindhoven Ramen en de realityserie ‘Tram Dating’.",
+        "In-house content- en videoproductieteam gevestigd in Amsterdam. Uitgelicht werk omvat o.a. de bruiloftsfilm in Woerden, Amsterdam RAI beurs-aftermovies, Aspadz Fatbike Amsterdam, Hanshow Boedapest B2B-interviews, Ymoas, Eindhoven Ramen en de realityserie ‘Tram Dating’.",
       badge: "IN-HOUSE CONTENT & STORYTELLING STUDIO · AMSTERDAM",
       stats: [
         { label: "Opgericht", value: "2020 (AMS)" },
@@ -154,7 +154,7 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       },
       {
         q: "Welke voorbeelden heeft YEAH Agency in Nederland geproduceerd?",
-        a: "Onder meer de architectuurfilm Arch Mist, bruiloftsfilm in Woerden, beurs-aftermovies in Amsterdam RAI, commercials voor Aspadz Fatbike, Ymoas en Eindhoven Ramen, Europese B2B-interviews voor Hanshow in Boedapest en de realityserie Tram Dating.",
+        a: "Onder meer onze bruiloftsfilm in Woerden, beurs-aftermovies in Amsterdam RAI, commercials voor Aspadz Fatbike, Ymoas en Eindhoven Ramen, Europese B2B-interviews voor Hanshow in Boedapest en de realityserie Tram Dating.",
       },
       {
         q: "Wat houdt het project ‘Tram Dating’ in?",
@@ -337,32 +337,11 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
 };
 
 export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
-  "case-arch-mist-youtube": {
-    title: "Arch Mist — Architectuur- & Ruimtelijke Designfilm",
-    clientCategory: "Architectuur & Ruimtelijk Ontwerp · Documentaire Showcase",
-    serviceName: "Storytelling & Content",
-    tag: "01 · ARCHITECTUURFILM · ARCH MIST",
-    summary:
-      "Sfeervolle architectuurfilm waarin eigentijdse ruimtelijke lijnen, natuurlijk ochtendlicht en verfijnde materialen cinematisch tot leven komen.",
-    challenge:
-      "De verhoudingen, materialiteit en serene rust van het ontwerp overbrengen zonder overheersende camerabewegingen of kunstmatige belichting.",
-    solution:
-      "Gefilmd tijdens gecontroleerde ochtendlichtvensters met gestabiliseerde glijdende tracking shots, brede cinemalenzen en minimalistisch sound design.",
-    deliverables: [
-      "4K Cinema Master promotiefilm voor architectuur & design",
-      "Gestabiliseerde tracking- en lichtovergangssequenties",
-      "Subtiel ambient sound design & DaVinci Resolve kleurbewerking",
-      "Digitale oplevering voor internationale portfolio’s en exposities",
-    ],
-    outcome:
-      "Versterkte de internationale visuele presentatie van het architectuurproject met een tijdloze film op galerieniveau.",
-    externalLinkLabel: "Bekijk op YouTube",
-  },
   "case-wedding-woerden": {
     title: "Bruiloft in Woerden — Documentaire Trouwfilm",
     clientCategory: "Bruidsparen & Trouwcinematografie · Woerden, Nederland",
     serviceName: "Storytelling & Content",
-    tag: "02 · TROUWFILM · WOERDEN",
+    tag: "01 · TROUWFILM · WOERDEN",
     summary:
       "Intieme documentaire trouwfilm opgenomen in Woerden, waarin spontane geloften, warm daglicht en oprechte emoties tijdloos zijn vastgelegd.",
     challenge:
@@ -383,7 +362,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Amsterdam RAI — Internationale Vakbeurs & Event Aftermovie",
     clientCategory: "B2B Beurs- & Evenementenproductie · Amsterdam RAI",
     serviceName: "Storytelling & Content",
-    tag: "03 · EVENTPRODUCTIE · AMSTERDAM RAI",
+    tag: "02 · EVENTPRODUCTIE · AMSTERDAM RAI",
     summary:
       "Dynamische beursregistratie en zakelijke aftermovie opgenomen in de Amsterdam RAI, met keynotes, standinteractie en live productdemo’s.",
     challenge:
@@ -404,7 +383,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Aspadz Fatbike Amsterdam — Stedelijke E-Mobility Commercial",
     clientCategory: "Elektrische Mobiliteit & Lifestyle · Amsterdam",
     serviceName: "Storytelling & Content",
-    tag: "04 · COMMERCIAL · ASPADZ AMSTERDAM",
+    tag: "03 · COMMERCIAL · ASPADZ AMSTERDAM",
     summary:
       "Energieke e-bike commercial gefilmd door de straten en langs de grachten van Amsterdam voor Aspadz Fatbike.",
     challenge:
@@ -425,7 +404,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Hanshow Boedapest — Europees B2B Klantinterview & Retail Tech Film",
     clientCategory: "Smart Retail IoT · Boedapest, Hongarije",
     serviceName: "Storytelling & Content",
-    tag: "05 · KLANTINTERVIEW · HANSHOW EUROPA",
+    tag: "04 · KLANTINTERVIEW · HANSHOW EUROPA",
     summary:
       "Pan-Europese B2B klanttestimonial op locatie in Boedapest voor wereldmarktleider Hanshow over digitale schaplabels in actieve supermarkten.",
     challenge:
@@ -446,7 +425,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Ymoas Pet Supplies — E-Commerce Merk- & Productcommercial",
     clientCategory: "Consumentenproducten Huisdieren · D2C Commercial",
     serviceName: "Storytelling & Content",
-    tag: "06 · PRODUCTCOMMERCIAL · YMOAS PET",
+    tag: "05 · PRODUCTCOMMERCIAL · YMOAS PET",
     summary:
       "Speelse, tastbare productcommercial voor Ymoas waarin duurzaam hondenspeelgoed en vrolijke interactie centraal staan.",
     challenge:
@@ -467,7 +446,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Eindhoven Ramen — Culinaire & Open-Keuken Commercial",
     clientCategory: "Japans Culinair Merk · Eindhoven, Nederland",
     serviceName: "Storytelling & Content",
-    tag: "07 · HORECA COMMERCIAL · EINDHOVEN",
+    tag: "06 · HORECA COMMERCIAL · EINDHOVEN",
     summary:
       "Zintuigprikkelende horecapromotie gefilmd in Eindhoven, met focus op langzaam getrokken bouillon, open-keuken vakmanschap en gastvrijheid.",
     challenge:
@@ -488,7 +467,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Chinese Restaurant Documentaire — Concept Trailer",
     clientCategory: "Culinaire & Culturele Documentaire · Eigen Productie",
     serviceName: "Storytelling & Content",
-    tag: "08 · DOCUMENTAIRE TRAILER · CULINAIR",
+    tag: "07 · DOCUMENTAIRE TRAILER · CULINAIR",
     summary:
       "Sfeervolle concepttrailer over de culinaire traditie, keukenambacht en familieverhalen achter Chinese restaurants in Europa.",
     challenge:
@@ -509,7 +488,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Amazing Chinese Restaurants — Titelsequentie & Openingsmontage",
     clientCategory: "Culinaire Documentaireserie · Opening Montage",
     serviceName: "Storytelling & Content",
-    tag: "09 · DOCUMENTAIRE INTRO · TITELMONTAGE",
+    tag: "08 · DOCUMENTAIRE INTRO · TITELMONTAGE",
     summary:
       "Karakteristieke opening van 49 seconden voor ‘Amazing Chinese Restaurants’, met een krachtige match-cut montage van vuur, snijwerk en chefs.",
     challenge:

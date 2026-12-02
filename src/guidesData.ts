@@ -204,7 +204,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "Proven track record with multinational brands, Olympic athletes, and broadcast formats.",
         content: "Our work demonstrates creative agility and relentless execution across demanding briefs:",
         bulletPoints: [
-          "Architectural Cinema, Weddings & Amsterdam RAI Exhibitions: Produced the Arch Mist spatial architecture film, the Woerden documentary wedding short film, and fast-turnaround exhibition coverage at Amsterdam RAI.",
+          "Weddings & Amsterdam RAI Exhibitions: Produced the Woerden documentary wedding short film and fast-turnaround exhibition coverage at Amsterdam RAI.",
           "Urban Mobility, Hospitality & E-Commerce Commercials: Produced the Aspadz Fatbike Amsterdam e-bike commercial, Eindhoven Ramen culinary commercial, and Ymoas Pet Supplies D2C product ad.",
           "Enterprise Customer Testimonials & Documentary Storytelling: Dispatched European production units to Budapest for global retail leader Hanshow's store case study film, and edited the Chinese Restaurant Documentary concept trailer & Amazing Chinese Restaurants opening title sequence.",
           "Reality Television Production: Produced original unscripted series 'Tram Dating' aboard moving Amsterdam heritage trams across historic Dutch transit corridors."
@@ -569,7 +569,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "从跨国品牌 TVC 广告、荷兰 RAI 国际展会跟拍到本地企业落地纪录片。",
         content: "无论是国内总部远程统筹委托，还是团队亲赴欧洲出差拍摄，YEAH Agency Amsterdam 均可灵活匹配本地直执行制作方案或国际联拍制片支援（Production Fixer）：",
         bulletPoints: [
-          "建筑设计美学、荷兰婚礼短片与阿姆斯特丹 RAI 国际展会跟拍：拍摄《Arch Mist》建筑空间设计短片、Woerden 纪实婚礼短片，并为荷兰及国际参展企业提供 Amsterdam RAI 国际展会双机位快速采编与活动花絮宣传片。",
+          "荷兰婚礼短片与阿姆斯特丹 RAI 国际展会跟拍：拍摄 Woerden 纪实婚礼短片，并为荷兰及国际参展企业提供 Amsterdam RAI 国际展会双机位快速采编与活动花絮宣传片。",
           "欧洲本地品牌与餐饮商业广告（Commercial Ads）：在阿姆斯特丹街头实地摄制 Aspadz Fatbike 电动助力车广告片，在埃因霍温（Eindhoven Ramen）打造高食欲感餐饮品牌宣传片，并服务宠物用品品牌 Ymoas。",
           "跨国企业客户深度访谈与文化饮食纪录片：赴匈牙利布达佩斯为全球智慧零售龙头汉朔（Hanshow）制作超市落地客户访谈纪录片，并制作《中国餐馆》纪录片概念预告片及《Amazing Chinese Restaurants》系列片头剪辑。",
           "真人秀综艺摄制：原创摄制海外亚裔恋爱真人秀《Tram Dating》，配备移动轨道防抖系统穿梭阿姆斯特丹电车与历史街区。"

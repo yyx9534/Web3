@@ -44,51 +44,12 @@ export const toCanonicalVideoEmbedUrl = (rawUrl: string): string => {
 
 export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
   {
-    id: "case-arch-mist-youtube",
-    title: "Arch Mist — Architectural & Spatial Design Film",
-    clientCategory: "Architecture & Spatial Design · Documentary Showcase",
-    serviceId: "creative-agency",
-    serviceName: "Storytelling & Content",
-    tag: "01 · ARCHITECTURE FILM · ARCH MIST",
-    summary:
-      "Atmospheric architectural design showcase film translating contemporary spatial geometry, natural light, and serene materiality into cinema.",
-    challenge:
-      "Revealing architectural proportion, surface texture, and quiet spatial rhythm without distracting camera movement or artificial staging.",
-    solution:
-      "Filmed controlled dawn lighting windows with precision stabilized glides, wide-format cinema framing, and minimalist ambient soundscapes.",
-    deliverables: [
-      "Architectural & spatial project promo film (4K Cinema Master)",
-      "Stabilized architectural tracking and environmental atmosphere sequences",
-      "Custom minimal sound design & DaVinci Resolve color grading",
-      "Portfolio and design exhibition digital delivery",
-    ],
-    outcome:
-      "Elevated the architectural project's international visual presentation with an evocative, gallery-grade cinema piece.",
-    image: "https://i.ytimg.com/vi/VBlEo_ARWkw/maxresdefault.jpg",
-    embedUrl: "https://youtu.be/VBlEo_ARWkw",
-    videoMeta: {
-      uploadDate: "2026-11-26T00:00:00+01:00",
-    },
-    seoKeywords: [
-      "Architectural video production Amsterdam",
-      "Architecture design showcase film Europe",
-      "Spatial & real estate videographer",
-      "Architectuur video laten maken",
-      "建筑设计宣传片拍摄",
-      "空间美学影像制作",
-    ],
-    externalLink: {
-      label: "Watch on YouTube",
-      url: "https://youtu.be/VBlEo_ARWkw",
-    },
-  },
-  {
     id: "case-wedding-woerden",
     title: "Woerden Destination Wedding — Documentary Short Film",
     clientCategory: "Couples & Wedding Cinematography · Woerden, Netherlands",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "02 · WEDDING SHORT FILM · WOERDEN",
+    tag: "01 · WEDDING SHORT FILM · WOERDEN",
     summary:
       "Intimate documentary wedding short film captured in Woerden, the Netherlands, preserving unscripted vows, warm natural daylight, and joyful celebration.",
     challenge:
@@ -127,7 +88,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "B2B Exhibition & Live Event Coverage · Amsterdam RAI",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "03 · EVENT COVERAGE · AMSTERDAM RAI",
+    tag: "02 · EVENT COVERAGE · AMSTERDAM RAI",
     summary:
       "High-tempo exhibition coverage and corporate aftermovie filmed at Amsterdam RAI, capturing keynote energy, booth engagement, and live product showcases.",
     challenge:
@@ -166,7 +127,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Electric Mobility & Lifestyle · Amsterdam, Netherlands",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "04 · COMMERCIAL AD · ASPADZ AMSTERDAM",
+    tag: "03 · COMMERCIAL AD · ASPADZ AMSTERDAM",
     summary:
       "High-energy urban e-bike commercial filmed across Amsterdam streets and canals for Aspadz Fatbike, showcasing power, ride agility, and contemporary Dutch commuter style.",
     challenge:
@@ -207,7 +168,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Smart Retail IoT & Global Enterprise · Budapest, Hungary",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "05 · CUSTOMER INTERVIEW · HANSHOW EUROPE",
+    tag: "04 · CUSTOMER INTERVIEW · HANSHOW EUROPE",
     summary:
       "Pan-European B2B customer testimonial film shot on-site in Budapest for global digital retail leader Hanshow, documenting live electronic shelf label deployment in active supermarket aisles.",
     challenge:
@@ -248,7 +209,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Consumer Pet Products · D2C Brand Commercial",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "06 · PRODUCT COMMERCIAL · YMOAS PET",
+    tag: "05 · PRODUCT COMMERCIAL · YMOAS PET",
     summary:
       "Playful, tactile commercial spot for pet lifestyle brand Ymoas highlighting durable dog toy design, joyful pet interaction, and clean studio-to-lifestyle storytelling.",
     challenge:
@@ -289,7 +250,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Japanese Culinary Brand · Eindhoven, Netherlands",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "07 · RESTAURANT COMMERCIAL · EINDHOVEN",
+    tag: "06 · RESTAURANT COMMERCIAL · EINDHOVEN",
     summary:
       "Sensory-rich restaurant promo film shot in Eindhoven, celebrating slow-simmered broth, open-kitchen precision, and authentic Japanese hospitality.",
     challenge:
@@ -328,7 +289,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Culinary & Cultural Documentary · Original Production",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "08 · DOCUMENTARY TRAILER · CULINARY",
+    tag: "07 · DOCUMENTARY TRAILER · CULINARY",
     summary:
       "Atmospheric concept trailer exploring the culinary heritage, kitchen craft, and diaspora stories behind overseas Chinese restaurants.",
     challenge:
@@ -369,7 +330,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     clientCategory: "Culinary Documentary Series · Opening Montage",
     serviceId: "creative-agency",
     serviceName: "Storytelling & Content",
-    tag: "09 · DOCUMENTARY INTRO · TITLE EDIT",
+    tag: "08 · DOCUMENTARY INTRO · TITLE EDIT",
     summary:
       "Signature 49-second documentary opening sequence and rhythmic montage for 'Amazing Chinese Restaurants', blending steam, flame, knife precision, and narrative pacing.",
     challenge:

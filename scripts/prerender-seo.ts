@@ -60,13 +60,13 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     tagline:
       "Commercial brand storytelling, content campaigns, broadcast reality series ('Tram Dating'), and luxury destination wedding cinematography across Europe.",
     description:
-      "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Arch Mist architectural film, Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
+      "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, YEAH Agency Amsterdam, Architectural Film Production, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Restaurant Promo Video Eindhoven, E-bike Commercial Amsterdam, B2B Customer Interview Video Europe, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 品牌叙事与内容制作, 荷兰视频拍摄, 建筑设计宣传片拍摄, 荷兰婚礼短片跟拍, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, YEAH Agency Amsterdam, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Restaurant Promo Video Eindhoven, E-bike Commercial Amsterdam, B2B Customer Interview Video Europe, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 品牌叙事与内容制作, 荷兰视频拍摄, 荷兰婚礼短片跟拍, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
-      "Arch Mist Architectural Film, Woerden Destination Wedding Short Film & Amsterdam RAI Exhibition Coverage",
+      "Woerden Destination Wedding Short Film & Amsterdam RAI Exhibition Coverage",
       "Commercial Brand Campaigns (Aspadz Fatbike Amsterdam, Ymoas, Eindhoven Ramen & Hanshow Budapest)",
       "Original Broadcast Reality Series Production ('Tram Dating' filmed aboard heritage Amsterdam trams)",
       "ARRI Alexa Mini LF, RED V-Raptor 8K & EASA/RDW-Certified Amsterdam Canal Aerial Drone Packages",
@@ -79,7 +79,7 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       },
       {
         q: "What commercial work has YEAH Agency Amsterdam produced in the Netherlands?",
-        a: "YEAH Agency Amsterdam produced the Arch Mist architectural film, Woerden documentary wedding short film, Amsterdam RAI trade expo aftermovie, Aspadz Fatbike and Ymoas commercials, Hanshow Budapest B2B interviews, Eindhoven Ramen promo, and the reality dating series Tram Dating.",
+        a: "YEAH Agency Amsterdam produced the Woerden documentary wedding short film, Amsterdam RAI trade expo aftermovie, Aspadz Fatbike and Ymoas commercials, Hanshow Budapest B2B interviews, Eindhoven Ramen promo, and the reality dating series Tram Dating.",
       },
       {
         q: "Do you handle Amsterdam municipal filming permits and aerial drone approvals?",
