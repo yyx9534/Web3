@@ -17,7 +17,8 @@ import {
   MessageCircle,
   MessageSquare,
   Send,
-  Loader2
+  Loader2,
+  Mail
 } from "lucide-react";
 
 import { useLanguage } from "./i18n";
@@ -894,6 +895,9 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
     : `[业务咨询意向] ${calculation.tierTitle}`;
 
   const whatsappBriefUrl = `https://wa.me/31613939949?text=${encodeURIComponent(summaryBrief)}`;
+  const mailtoBriefUrl = `mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
+    subjectText
+  )}&body=${encodeURIComponent(`Reply Contact: ${quickContact || "Not provided"}\n\n${summaryBrief}`)}`;
 
   const handleSendOnline = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -917,8 +921,8 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data?.success === "false") {
-        throw new Error("Failed");
+      if (!res.ok || data?.success === "false" || data?.success === false) {
+        throw new Error(data?.message || "Failed");
       }
       setSendingStatus("sent");
     } catch {
@@ -1491,7 +1495,22 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                       <span>{t.sendOnlineButton}</span>
                     </button>
                     {sendingStatus === "error" && (
-                      <p className="text-[11px] text-[#D94E28] font-mono">{t.sendError}</p>
+                      <div className="p-2.5 rounded bg-[#D94E28]/10 border border-[#D94E28]/30 space-y-2">
+                        <p className="text-[11px] text-[#D94E28] font-mono leading-relaxed">{t.sendError}</p>
+                        <a
+                          href={mailtoBriefUrl}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#141413] text-white text-[10px] font-mono uppercase tracking-wider hover:bg-[#D94E28] transition-colors"
+                        >
+                          <Mail size={11} />
+                          <span>
+                            {lang === "zh"
+                              ? "用邮箱客户端发送"
+                              : lang === "nl"
+                              ? "Open in E-mailapp"
+                              : "Open in Email App"}
+                          </span>
+                        </a>
+                      </div>
                     )}
                   </form>
                 )}

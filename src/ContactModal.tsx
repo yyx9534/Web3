@@ -15,6 +15,7 @@ import {
   AlertCircle,
   Loader2,
   ExternalLink,
+  Mail,
 } from "lucide-react";
 
 import { useLanguage } from "./i18n";
@@ -96,6 +97,9 @@ Message:
 ${message}`;
 
   const whatsappPrefilledUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(formattedBrief)}`;
+  const mailtoPrefilledUrl = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
+    `[YEAH Agency] ${subject || practice}`
+  )}&body=${encodeURIComponent(formattedBrief)}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -135,7 +139,7 @@ ${message}`;
       });
 
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data?.success === "false") {
+      if (!response.ok || data?.success === "false" || data?.success === false) {
         throw new Error(data?.message || "Submission service returned an error.");
       }
 
@@ -144,9 +148,9 @@ ${message}`;
       setSubmitState("error");
       setErrorDetail(
         t(
-          "Online relay could not complete right now. Please chat directly on WhatsApp (+31 06 13939949) or copy WeChat ID (yyx9534).",
-          "在线提交暂时未连接成功，请直接通过 WhatsApp (+31 06 13939949) 或复制微信号 (yyx9534) 联系我们。",
-          "Het online formulier kon niet worden verstuurd. Stuur gerust direct een bericht via WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+          "Online relay could not complete right now. Please send directly via Email App, WhatsApp (+31 06 13939949), or WeChat (yyx9534).",
+          "在线提交暂未完成，您可直接点击下方按钮一键转至邮箱客户端、WhatsApp (+31 06 13939949) 或复制微信号 (yyx9534) 发送。",
+          "Het online formulier kon niet worden verstuurd. Verstuur gerust direct via uw E-mailprogramma, WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
         )
       );
     }
@@ -442,6 +446,12 @@ ${message}`;
                     <span>{errorDetail}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    <a
+                      href={mailtoPrefilledUrl}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D94E28] text-white text-[11px] font-mono uppercase tracking-wider rounded-sm"
+                    >
+                      <Mail size={12} /> {t("Open Email App", "一键打开邮箱发送", "Open E-mailapp")}
+                    </a>
                     <a
                       href={whatsappPrefilledUrl}
                       target="_blank"
