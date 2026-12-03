@@ -37,6 +37,7 @@ const KVK_NUMBER = "KVK-nummer: 76958663";
 const normalizePractice = (raw?: string): string => {
   if (!raw) return "video-production";
   if (raw === "creative-agency" || raw === "video-production") return "video-production";
+  if (raw === "video-rescue") return "video-rescue";
   if (raw === "business-consulting" || raw === "corporate-consulting") return "corporate-consulting";
   if (raw === "custom-it-services" || raw === "software") return "software";
   if (raw === "wedding") return "wedding";
@@ -363,6 +364,7 @@ ${message}`;
                         <option value="event-rai">{t("Amsterdam RAI & Expo Aftermovie (€950+)", "阿姆斯特丹 RAI 展会与活动跟拍 (€950+)", "RAI & Event Aftermovie (€950+)")}</option>
                         <option value="social-reels">{t("Social Reels & Short-Form Batch (€850+)", "商业 Reels / 短视频套餐 (€850+)", "Social Reels & Shorts (€850+)")}</option>
                         <option value="crew-hire">{t("Bilingual Camera Crew Hire (€500+/4h)", "阿姆斯特丹双语摄制组纯拍 (€500+/半天)", "Camera Crew Huren (€500+/4u)")}</option>
+                        <option value="video-rescue">{t("24h Emergency Shoot / Edit Rescue (2× Rate: €1,000+ / €1,100+)", "24h 影视急救：临时补拍 €1,000+ / 素材抢救 €1,100+（2 倍加急）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2× Tarief)")}</option>
                       </>
                     )}
                   </select>

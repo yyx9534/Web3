@@ -92,6 +92,8 @@ const I18N = {
       eventSub: "From €950–€1,800 (60–90s highlight)",
       interviewLabel: "Video Podcast / Series",
       interviewSub: "From €1,500–€2,500+ / session",
+      rescueLabel: "24h SOS Rescue",
+      rescueSub: "2× Rate: €1,000+ crew / €1,100+ edit",
       daysTitle: "Principal Photography Duration",
       dayUnit: "Day(s) On-Set (Half-day €500–750 / Full-day €850–1,300)",
       addonsTitle: "Production Rig, Delivery & Travel Standards",
@@ -189,6 +191,8 @@ const I18N = {
       eventSub: "Vanaf €950–€1.800 (60–90s recap)",
       interviewLabel: "Video Podcast / Serie",
       interviewSub: "Vanaf €1.500–€2.500+ / sessie",
+      rescueLabel: "24u Spoed Rescue",
+      rescueSub: "2× Tarief: €1.000+ crew / €1.100+ fix",
       daysTitle: "Aantal Draaidagen",
       dayUnit: "Draaidag(en) (Halve dag €500–750 / Hele dag €850–1.300)",
       addonsTitle: "Uitrusting, Levering & Reiskosten",
@@ -286,6 +290,8 @@ const I18N = {
       eventSub: "€950–€1,800 起 (60–90 秒 Aftermovie)",
       interviewLabel: "视频播客与系列",
       interviewSub: "€1,500–€2,500+ / 场 (长片+3–5 条切片)",
+      rescueLabel: "24h 影视急救",
+      rescueSub: "2 倍加急：补拍 €1,000+ / 抢救剪辑 €1,100+",
       daysTitle: "现场拍摄天数（支持纯拍档期）",
       dayUnit: "天（纯拍参考：半天 €500–750 / 全天 €850–1,300）",
       addonsTitle: "摄影配置、交付保障与交通条款",
@@ -353,7 +359,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   const [consultingUrgency, setConsultingUrgency] = useState<"standard" | "urgent">("standard");
 
   // Video options
-  const [videoType, setVideoType] = useState<"commercial" | "documentary" | "event" | "interview">("commercial");
+  const [videoType, setVideoType] = useState<"commercial" | "documentary" | "event" | "interview" | "rescue">("commercial");
   const [shootingDays, setShootingDays] = useState<number>(2);
   const [needCinemaGear, setNeedCinemaGear] = useState<boolean>(true);
   const [needDrone, setNeedDrone] = useState<boolean>(true);
@@ -510,8 +516,6 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
       }
 
     } else if (category === "video") {
-      const isCinematic = needCinemaGear;
-      
       if (lang === "en") {
         tierTitle = videoType === "commercial" 
           ? "Social & Commercial Shorts (Reels / TikTok)" 
@@ -519,6 +523,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Corporate Film & Client Testimonial" 
           : videoType === "event" 
           ? "Event & Conference Aftermovie" 
+          : videoType === "rescue"
+          ? "24h Emergency Video Rescue (Crew Dispatch / Edit Fix)"
           : "Video Podcast & Retainer Series";
 
         const startingPrice = videoType === "commercial"
@@ -527,19 +533,34 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Starting from €950 – €1,800+ (excl. 21% BTW)"
           : videoType === "documentary"
           ? "Starting from €1,800 – €3,500+ (excl. 21% BTW)"
+          : videoType === "rescue"
+          ? "2× Priority Rate · €1,000+/4h (Crew) · From €1,100+ (Edit Rescue)"
           : "Starting from €1,500 – €2,500+ / session (excl. 21% BTW)";
 
         complexityBadge = startingPrice;
-        tierDescription = `Turnkey production across Amsterdam & Benelux (${shootingDays} shoot day(s)). Shoot-only agency crew day rate: €500–€750 half-day / €850–€1,300 full-day (excl. 21% BTW).`;
-        timelineText = "Standard 7 Business Days (complex shoots 2–3 weeks)";
-        crewText = `Director · Cinematographer (DoP) · Lighting & Audio · Post (€75–110/hr or €550–800/day)`;
+        tierDescription = videoType === "rescue"
+          ? "Rapid firefighting unit for same-day/next-day Amsterdam event crew shortages OR 24h emergency rescue of uneditable, shaky, or poorly recorded raw footage."
+          : `Turnkey production across Amsterdam & Benelux (${shootingDays} shoot day(s)). Shoot-only agency crew day rate: €500–€750 half-day / €850–€1,300 full-day (excl. 21% BTW).`;
+        timelineText = videoType === "rescue"
+          ? "12–24 Hours Express Priority Rescue"
+          : "Standard 7 Business Days (complex shoots 2–3 weeks)";
+        crewText = videoType === "rescue"
+          ? "On-Call Amsterdam DoP · Senior Rescue Editor · Audio & Color Engineer"
+          : `Director · Cinematographer (DoP) · Lighting & Audio · Post (€75–110/hr or €550–800/day)`;
 
-        checklist.push(`${shootingDays} Day(s) on-set capture (${videoType === "commercial" ? "1–3 vertical cutdowns 15–60s" : videoType === "event" ? "60–90s Aftermovie + social highlights" : videoType === "documentary" ? "Script/storyboard + dual-cam 2–3 min brand story" : "Full multi-cam master + 3–5 highlight clips"})`);
-        checklist.push("Includes 2 revision rounds, commercial music license & 7-business-day delivery");
-        checklist.push("Free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)");
-        checklist.push(needCinemaGear ? "ARRI / RED cinema camera system with cinema prime lenses" : "Cinema/mirrorless full-frame kit with essential lighting & audio");
-        if (needDrone) checklist.push("EASA certified commercial aerial drone filming with air permits");
-        if (needColorGrading) checklist.push("DaVinci Resolve color grading & mastered commercial audio mix");
+        if (videoType === "rescue") {
+          checklist.push("Same-day / next-morning emergency camera crew dispatch across Amsterdam, RAI & Randstad");
+          checklist.push("24h raw footage recovery: story rebuild, shaky-cam stabilization & matched color profiles");
+          checklist.push("Broadcast dialogue noise removal & clean commercial audio sweetening");
+          checklist.push("Priority cloud delivery (Frame.io / WeTransfer) in 16:9 and 9:16 social formats");
+        } else {
+          checklist.push(`${shootingDays} Day(s) on-set capture (${videoType === "commercial" ? "1–3 vertical cutdowns 15–60s" : videoType === "event" ? "60–90s Aftermovie + social highlights" : videoType === "documentary" ? "Script/storyboard + dual-cam 2–3 min brand story" : "Full multi-cam master + 3–5 highlight clips"})`);
+          checklist.push("Includes 2 revision rounds, commercial music license & 7-business-day delivery");
+          checklist.push("Free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)");
+          checklist.push(needCinemaGear ? "ARRI / RED cinema camera system with cinema prime lenses" : "Cinema/mirrorless full-frame kit with essential lighting & audio");
+          if (needDrone) checklist.push("EASA certified commercial aerial drone filming with air permits");
+          if (needColorGrading) checklist.push("DaVinci Resolve color grading & mastered commercial audio mix");
+        }
       } else if (lang === "nl") {
         tierTitle = videoType === "commercial" 
           ? "Social & Commerciële Shorts (Reels / TikTok)" 
@@ -547,6 +568,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Bedrijfsfilm & Klanttestimonial" 
           : videoType === "event" 
           ? "Event & Conferentie Aftermovie" 
+          : videoType === "rescue"
+          ? "24-Uurs Video Spoedservice (Crew / Montage Redding)"
           : "Video Podcast & Serie (Retainer)";
 
         const startingPrice = videoType === "commercial"
@@ -555,19 +578,34 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Vanaf €950 – €1.800+ (excl. 21% BTW)"
           : videoType === "documentary"
           ? "Vanaf €1.800 – €3.500+ (excl. 21% BTW)"
+          : videoType === "rescue"
+          ? "2× Spoedtarief · €1.000+/4u (Crew) · Vanaf €1.100+ (Montage)"
           : "Vanaf €1.500 – €2.500+ / sessie (excl. 21% BTW)";
 
         complexityBadge = startingPrice;
-        tierDescription = `Turnkey videoproductie in Amsterdam & Nederland (${shootingDays} draaidag(en)). Dagtarief alleen filmen: €500–€750 halve dag / €850–€1.300 hele dag (excl. 21% BTW).`;
-        timelineText = "Standaard binnen 7 Werkdagen (uitgebreide campagnes 2–3 weken)";
-        crewText = `Regisseur · DoP / Cameraman · Geluid · Postproductie (€75–110/uur of €550–800/dag)`;
+        tierDescription = videoType === "rescue"
+          ? "Directe brandweer-inzet bij uitval op uw event OF snelle redding van vastgelopen, schokkerig of slecht opgenomen ruw videomateriaal binnen 24 uur."
+          : `Turnkey videoproductie in Amsterdam & Nederland (${shootingDays} draaidag(en)). Dagtarief alleen filmen: €500–€750 halve dag / €850–€1.300 hele dag (excl. 21% BTW).`;
+        timelineText = videoType === "rescue"
+          ? "12–24 Uur Spoedlevering"
+          : "Standaard binnen 7 Werkdagen (uitgebreide campagnes 2–3 weken)";
+        crewText = videoType === "rescue"
+          ? "Stand-by Cameraman Amsterdam · Senior Montage & Audio/Kleur Specialist"
+          : `Regisseur · DoP / Cameraman · Geluid · Postproductie (€75–110/uur of €550–800/dag)`;
 
-        checklist.push(`${shootingDays} Draaidag(en) op locatie (${videoType === "commercial" ? "1–3 verticale edits 15–60s" : videoType === "event" ? "60–90s Aftermovie + social clips" : videoType === "documentary" ? "Script + dual-cam 2–3 min bedrijfsfilm" : "Volledige uitzending + 3–5 short clips"})`);
-        checklist.push("Inclusief 2 revisierondes, commerciële muzieklicentie & levering binnen 7 werkdagen");
-        checklist.push("Geen reiskosten binnen Amsterdam Ring A10 (€0,23–€0,35/km daarbuiten)");
-        checklist.push(needCinemaGear ? "ARRI / RED bioscoopcamerasysteem met prime lenzen" : "Full-frame camera met basis belichting & professionele audio");
-        if (needDrone) checklist.push("EASA gecertificeerde commerciële drone-opnamen met vergunningen");
-        if (needColorGrading) checklist.push("DaVinci Resolve kleurcorrectie & gemasterde audio mix");
+        if (videoType === "rescue") {
+          checklist.push("Directe inzet van stand-by cameraman in Amsterdam, RAI en de Randstad");
+          checklist.push("24-uurs redding van vastgelopen of onscherp ruw beeldmateriaal tot strak verhaal");
+          checklist.push("Audio-ruisonderdrukking, kleurmatching en stabilisatie");
+          checklist.push("Snelle digitale oplevering via Frame.io / WeTransfer in 16:9 en 9:16");
+        } else {
+          checklist.push(`${shootingDays} Draaidag(en) op locatie (${videoType === "commercial" ? "1–3 verticale edits 15–60s" : videoType === "event" ? "60–90s Aftermovie + social clips" : videoType === "documentary" ? "Script + dual-cam 2–3 min bedrijfsfilm" : "Volledige uitzending + 3–5 short clips"})`);
+          checklist.push("Inclusief 2 revisierondes, commerciële muzieklicentie & levering binnen 7 werkdagen");
+          checklist.push("Geen reiskosten binnen Amsterdam Ring A10 (€0,23–€0,35/km daarbuiten)");
+          checklist.push(needCinemaGear ? "ARRI / RED bioscoopcamerasysteem met prime lenzen" : "Full-frame camera met basis belichting & professionele audio");
+          if (needDrone) checklist.push("EASA gecertificeerde commerciële drone-opnamen met vergunningen");
+          if (needColorGrading) checklist.push("DaVinci Resolve kleurcorrectie & gemasterde audio mix");
+        }
       } else {
         tierTitle = videoType === "commercial" 
           ? "社媒与商业短视频 (Reels / TikTok / 广告短片)" 
@@ -575,6 +613,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "企业宣传片与人物访谈 (Corporate / Testimonial)" 
           : videoType === "event" 
           ? "活动与会议跟拍 (Event Aftermovie)" 
+          : videoType === "rescue"
+          ? "24 小时影视急救方案（临时活动救火派人 / 问题素材抢救成片）"
           : "视频播客与系列内容 (Video Podcast / Retainer)";
 
         const startingPrice = videoType === "commercial"
@@ -583,19 +623,34 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "参考起步 €950 – €1,800+ (不含 21% BTW)"
           : videoType === "documentary"
           ? "参考起步 €1,800 – €3,500+ (不含 21% BTW)"
+          : videoType === "rescue"
+          ? "常规 2 倍加急：临时派人 €1,000+/半天 · 素材抢救 €1,100+ (不含 BTW)"
           : "参考起步 €1,500 – €2,500+ / 场 (不含 21% BTW)";
 
         complexityBadge = startingPrice;
-        tierDescription = `含前期沟通、现场实拍（${shootingDays} 天）与基础成片剪辑。纯拍摄基准：半天(4h内) €500–€750 / 全天(8h内) €850–€1,300（不含 21% BTW）。`;
-        timelineText = "标准项目 7 个工作日内交付（复杂商业大片 2–3 周）";
-        crewText = `导演 · 资深摄影指导 (DoP) · 灯光收音 · 后期 (€75–110/小时 或 €550–800/天)`;
+        tierDescription = videoType === "rescue"
+          ? "专为临时救火打造：应对活动缺摄影师/爽约当天补位，或接管偏色、噪点重、节奏乱剪不出来的素材，24 小时内抢救成可发布成品。"
+          : `含前期沟通、现场实拍（${shootingDays} 天）与基础成片剪辑。纯拍摄基准：半天(4h内) €500–€750 / 全天(8h内) €850–€1,300（不含 21% BTW）。`;
+        timelineText = videoType === "rescue"
+          ? "12–24 小时极速急救交付"
+          : "标准项目 7 个工作日内交付（复杂商业大片 2–3 周）";
+        crewText = videoType === "rescue"
+          ? "阿姆斯特丹机动摄影师 · 资深救火剪辑师 · 音频降噪与达芬奇调色师"
+          : `导演 · 资深摄影指导 (DoP) · 灯光收音 · 后期 (€75–110/小时 或 €550–800/天)`;
 
-        checklist.push(`${shootingDays} 天 现场双语摄制（${videoType === "commercial" ? "交付 1–3 条 15–60 秒竖屏成片" : videoType === "event" ? "交付 1 条 60–90 秒 Aftermovie 及社媒切片" : videoType === "documentary" ? "含脚本分镜、双机位采访，交付 2–3 分钟品牌片" : "含完整长视频剪辑 + 3–5 条短视频高光切片"}）`);
-        checklist.push("默认包含：2 轮免费修改、商用音乐版权及 7 个工作日内交付");
-        checklist.push("交通边界：阿姆斯特丹市区及 Ring A10 环线内免交通费，超出按 €0.23–€0.35/公里收取");
-        checklist.push(needCinemaGear ? "RED / ARRI 电影机系统 + 电影定焦镜头组" : "全画幅摄影机、基础灯光与专业收音设备");
-        if (needDrone) checklist.push("欧洲民航合规无人机航拍执飞许可与专业航拍摄影师");
-        if (needColorGrading) checklist.push("DaVinci Resolve 达芬奇调色与正版配乐母带混音");
+        if (videoType === "rescue") {
+          checklist.push("阿姆斯特丹、RAI 展馆及全荷当天 / 次日紧急摄影师携带全套器材到场顶岗");
+          checklist.push("问题素材 24 小时抢救剪辑：重构逻辑结构、画面防抖与多机位色彩统一");
+          checklist.push("现场人声降噪修复、商用音乐重新踩点与字幕包装");
+          checklist.push("Frame.io / WeTransfer 极速云端交付 16:9 横屏与 9:16 竖屏成片");
+        } else {
+          checklist.push(`${shootingDays} 天 现场双语摄制（${videoType === "commercial" ? "交付 1–3 条 15–60 秒竖屏成片" : videoType === "event" ? "交付 1 条 60–90 秒 Aftermovie 及社媒切片" : videoType === "documentary" ? "含脚本分镜、双机位采访，交付 2–3 分钟品牌片" : "含完整长视频剪辑 + 3–5 条短视频高光切片"}）`);
+          checklist.push("默认包含：2 轮免费修改、商用音乐版权及 7 个工作日内交付");
+          checklist.push("交通边界：阿姆斯特丹市区及 Ring A10 环线内免交通费，超出按 €0.23–€0.35/公里收取");
+          checklist.push(needCinemaGear ? "RED / ARRI 电影机系统 + 电影定焦镜头组" : "全画幅摄影机、基础灯光与专业收音设备");
+          if (needDrone) checklist.push("欧洲民航合规无人机航拍执飞许可与专业航拍摄影师");
+          if (needColorGrading) checklist.push("DaVinci Resolve 达芬奇调色与正版配乐母带混音");
+        }
       }
 
     } else if (category === "wedding") {
@@ -1080,12 +1135,13 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                     <label className="text-xs font-mono uppercase tracking-wider text-[#141413]/75 block mb-2">
                       {t.video.typeTitle}
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {[
                         { id: "commercial", label: t.video.commercialLabel, sub: t.video.commercialSub },
                         { id: "documentary", label: t.video.documentaryLabel, sub: t.video.documentarySub },
                         { id: "event", label: t.video.eventLabel, sub: t.video.eventSub },
                         { id: "interview", label: t.video.interviewLabel, sub: t.video.interviewSub },
+                        { id: "rescue", label: t.video.rescueLabel, sub: t.video.rescueSub },
                       ].map(item => (
                         <button
                           key={item.id}
@@ -1093,6 +1149,8 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                           className={`p-3 rounded text-left border transition-all cursor-pointer ${
                             videoType === item.id 
                               ? "border-[#D94E28] bg-white text-[#141413] shadow-sm" 
+                              : item.id === "rescue"
+                              ? "border-[#D94E28]/35 bg-[#D94E28]/5 text-[#141413] hover:border-[#D94E28]"
                               : "border-[#141413]/12 bg-white/50 text-[#141413]/70 hover:border-[#141413]/30"
                           }`}
                         >

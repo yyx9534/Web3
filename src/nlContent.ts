@@ -106,6 +106,13 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
           deliverables:
             "Multi-cam opname in studio of op kantoor; volledige hoofdaflevering plus 3–5 korte social highlights (ideaal als maandelijks pakket).",
         },
+        {
+          category: "24-Uurs Video Spoedservice (Last-Minute Cameraman / Montage Redding)",
+          price: "2× Spoedtarief · €1.000+/4u (Crew) · Vanaf €1.100+ (Montage)",
+          vatNote: "excl. 21% BTW · 2× Regulier Tarief",
+          deliverables:
+            "Stand-by cameraman bij plotselinge uitval of spoedevent in Nederland (€1.000+/4u · €1.700+/8u), of complete redding binnen 24 uur van vastgelopen, onscherp of slecht opgenomen beeldmateriaal (vanaf €1.100+).",
+        },
       ],
       dayRatesTitle: "Alleen Camera / Crew Dagtarieven & Post-Productie (Voor Agencies)",
       dayRatesSubtitle:
@@ -163,6 +170,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "Wat zit er in een bruiloftsvideo-pakket in Nederland of Europa?",
         a: "Voorbespreking, opnamen in Woerden, Amsterdam of op Europese kastelen met meerdere 4K cinema-camera’s, gecertificeerde dronebeelden, een snelle social teaser binnen 48 uur en een complete film op maat.",
+      },
+      {
+        q: "Bieden jullie een 24-uurs spoedservice voor last-minute events of vastgelopen ruw materiaal?",
+        a: "Ja. Onze 24-uurs spoedservice dekt twee urgente situaties: (1) directe inzet van een stand-by cameraman in Amsterdam en heel Nederland als een event morgen plaatsvindt of een freelancer uitvalt; en (2) 24-uurs herstel van lastig of chaotisch ruw materiaal — wij herstellen ruisende audio, stabiliseren schokkerige beelden, matchen kleurprofielen en leveren binnen 24 uur een strakke eindmontage op.",
       },
     ],
   },
