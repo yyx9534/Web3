@@ -5,13 +5,14 @@ import { useLanguage, type SiteLanguage } from "./i18n";
 import { EditorialBlock, EDITORIAL_EASE } from "./CreativeEffects";
 
 import founderPortrait from "./assets/images/team_founder_director_1796316781450.jpg";
+import yixinBusinessPortrait from "./assets/images/team_yixin_ye_1796319639775.jpg";
 import productionHeadPortrait from "./assets/images/team_head_production_1796316781462.jpg";
 import creativeDirectorPortrait from "./assets/images/team_creative_director_1796316782780.jpg";
 import clientManagerPortrait from "./assets/images/team_client_manager_1796316783847.jpg";
 import lightingUnitPortrait from "./assets/images/team_compliance_manager_1796316782815.jpg";
 import postColoristPortrait from "./assets/images/team_tech_architect_1796316783237.jpg";
 
-type DepartmentKey = "all" | "direction" | "production" | "post";
+type DepartmentKey = "all" | "business" | "direction" | "production" | "post";
 
 interface TeamMemberCopy {
   name: string;
@@ -70,8 +71,44 @@ const TEAM_MEMBERS: TeamMember[] = [
     },
   },
   {
-    id: "linnea-bakker",
+    id: "yixin-ye",
     index: "02",
+    initials: "YY",
+    department: "business",
+    image: yixinBusinessPortrait,
+    copy: {
+      en: {
+        name: "Yixin Ye",
+        role: "Head of Business Development & Client Partnerships",
+        division: "Commercial & Partnerships",
+        bio: "Leads commercial client partnerships, studio shoot scoping, bilingual project briefs, and European brand & exhibition collaborations in Amsterdam.",
+        tenure: "Amsterdam · Business Lead",
+        languages: "ZH · EN · NL",
+        alt: "Portrait of Yixin Ye, Head of Business Development at YEAH Agency Amsterdam",
+      },
+      zh: {
+        name: "Yixin Ye",
+        role: "商务总监 / 商业合作负责人",
+        division: "商务拓展与客户合作",
+        bio: "负责阿姆斯特丹工作室商业客户拓展、品牌与展会拍摄方案策划、中荷英三语商务沟通及欧洲商业项目落地对接。",
+        tenure: "阿姆斯特丹 · 商务负责人",
+        languages: "中文 · 英语 · 荷兰语",
+        alt: "YEAH Agency Amsterdam 商务总监 Yixin Ye 肖像",
+      },
+      nl: {
+        name: "Yixin Ye",
+        role: "Head of Business Development & Partnerships",
+        division: "Commercieel & Partnerships",
+        bio: "Verantwoordelijk voor zakelijke klantrelaties, projectoffertes, meertalige briefings en merk- en beurssamenwerkingen vanuit Amsterdam.",
+        tenure: "Amsterdam · Business Lead",
+        languages: "ZH · EN · NL",
+        alt: "Portret van Yixin Ye, Head of Business Development bij YEAH Agency Amsterdam",
+      },
+    },
+  },
+  {
+    id: "linnea-bakker",
+    index: "03",
     initials: "LB",
     department: "production",
     image: productionHeadPortrait,
@@ -107,7 +144,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "joris-van-der-linden",
-    index: "03",
+    index: "04",
     initials: "JL",
     department: "direction",
     image: creativeDirectorPortrait,
@@ -143,7 +180,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "yueying-zhou",
-    index: "04",
+    index: "05",
     initials: "YZ",
     department: "production",
     image: clientManagerPortrait,
@@ -179,7 +216,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "sander-vermeulen",
-    index: "05",
+    index: "06",
     initials: "SV",
     department: "production",
     image: lightingUnitPortrait,
@@ -215,7 +252,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: "koenraad-visser",
-    index: "06",
+    index: "07",
     initials: "KV",
     department: "post",
     image: postColoristPortrait,
@@ -295,7 +332,8 @@ export const TeamSection = ({
   const [activeDept, setActiveDept] = useState<DepartmentKey>("all");
 
   const filterTabs: { id: DepartmentKey; label: string }[] = [
-    { id: "all", label: t("All Crew (6)", "全部主创团队 (6)", "Alle Leden (6)") },
+    { id: "all", label: t("All Crew (7)", "全部主创团队 (7)", "Alle Leden (7)") },
+    { id: "business", label: t("Business & Clients", "商务与客户", "Commercieel & Klanten") },
     { id: "direction", label: t("Direction & Camera", "导演与摄影", "Regie & Camera") },
     { id: "production", label: t("Production & Events", "制片与现场", "Productie & Events") },
     { id: "post", label: t("Post & Color", "剪辑与调色", "Montage & Grading") },
