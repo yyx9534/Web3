@@ -14,6 +14,7 @@ import { DETAILED_GUIDES } from "./guidesData";
 import { SERVICES } from "./App";
 import { useLanguage } from "./i18n";
 import { getLocalizedService } from "./zhContent";
+import { useDomainRealm, getGuideSlugsForRealm } from "./domainRealm";
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
@@ -39,6 +40,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onOpenCalculator,
 }) => {
   const { lang, t } = useLanguage();
+  const { realm } = useDomainRealm();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -104,13 +106,23 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       }
     ];
 
-    // Services
-    SERVICES.forEach(rawService => {
+    const allowedServiceId =
+      realm === "advisory"
+        ? "business-consulting"
+        : realm === "tech"
+        ? "custom-it-services"
+        : realm === "studio"
+        ? "creative-agency"
+        : null;
+    const allowedGuideSlugs = getGuideSlugsForRealm(realm);
+
+    // Services scoped to active realm
+    SERVICES.filter((rawService) => rawService.id === allowedServiceId).forEach((rawService) => {
       const s = getLocalizedService(rawService, lang);
       items.push({
         id: `service-${s.id}`,
         type: "service",
-        title: `${s.number}. ${s.title}${s.subBrand ? ` (${s.subBrand})` : ""}`,
+        title: `${s.title}${s.subBrand ? ` (${s.subBrand})` : ""}`,
         subtitle: s.desc,
         keywords: [
           rawService.title,
@@ -119,7 +131,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           ...(s.faqs.map(f => f.q))
         ],
         url: `/services/${s.id}`,
-        badge: t("Core Practice", "核心板块", "Kernpraktijk"),
+        badge: t("Overview", "业务详情", "Overzicht"),
         icon: s.icon
       });
 
@@ -138,22 +150,24 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       });
     });
 
-    // Guides
-    Object.values(DETAILED_GUIDES).forEach(g => {
-      items.push({
-        id: `guide-${g.slug}`,
-        type: "guide",
-        title: g.title,
-        subtitle: `${g.readTime} · ${g.sections.length} ${t("chapters", "个实操章节深度剖析", "hoofdstukken")}`,
-        keywords: [...g.keywords.split(","), ...(g.sections.map(s => s.title)), "指南", "实操", "白皮书", "深度", "gids"],
-        url: `/guides/${g.slug}`,
-        badge: t("Industry Dossier", "行业指南", "Praktijkdossier"),
-        icon: FileText
+    // Guides scoped to active realm
+    Object.values(DETAILED_GUIDES)
+      .filter((g) => allowedGuideSlugs.includes(g.slug))
+      .forEach((g) => {
+        items.push({
+          id: `guide-${g.slug}`,
+          type: "guide",
+          title: g.title,
+          subtitle: `${g.readTime} · ${g.sections.length} ${t("chapters", "个实操章节深度剖析", "hoofdstukken")}`,
+          keywords: [...g.keywords.split(","), ...(g.sections.map(s => s.title)), "指南", "实操", "白皮书", "深度", "gids"],
+          url: `/guides/${g.slug}`,
+          badge: t("Dossier", "实操指南", "Dossier"),
+          icon: FileText
+        });
       });
-    });
 
     return items;
-  }, [lang, onClose, onOpenCalculator]);
+  }, [lang, realm, onClose, onOpenCalculator]);
 
   // Filter items based on query
   const filteredItems = useMemo(() => {
@@ -209,11 +223,31 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 setQuery(e.target.value);
                 setSelectedIndex(0);
               }}
-              placeholder={t(
-                "Search storytelling & content, Amsterdam RAI, Dutch BV, EPR, technology, DriveViewer...",
-                "快速搜索品牌叙事内容、Amsterdam RAI、荷兰开分公司、EPR、科技开发、DriveViewer...",
-                "Zoek op Storytelling, Content, Amsterdam RAI, BV oprichten, EPR, Technology, DriveViewer..."
-              )}
+              placeholder={
+                realm === "advisory"
+                  ? t(
+                      "Search Dutch BV, Branch Office, IND Kennismigrant, EPR battery compliance...",
+                      "搜索荷兰开分公司、BV注册、高技术移民工签、欧盟电池与EPR合规...",
+                      "Zoek op BV oprichting, Bijkantoor, Kennismigrant, Batterij & EPR..."
+                    )
+                  : realm === "tech"
+                  ? t(
+                      "Search DriveViewer iOS, GDPR cloud architecture, Dutch Customs EDI ERP...",
+                      "搜索 DriveViewer iOS、GDPR 欧洲云架构、荷兰海关报关 ERP 系统...",
+                      "Zoek op DriveViewer iOS, GDPR cloudarchitectuur, Douane EDI ERP..."
+                    )
+                  : realm === "wedding"
+                  ? t(
+                      "Search wedding cinema, Amsterdam canals, Kasteel De Haar, Paris elopement...",
+                      "搜索阿姆斯特丹运河婚拍、荷兰城堡婚礼电影、巴黎旅拍...",
+                      "Zoek op trouwfilm, Amsterdamse grachten, Kasteel De Haar, elopement..."
+                    )
+                  : t(
+                      "Search commercials, Amsterdam RAI aftermovie, Social Reels, camera crew rates...",
+                      "快速搜索商业广告片、阿姆斯特丹 RAI 展会跟拍、短视频 Reels 与摄像团队报价...",
+                      "Zoek op bedrijfsfilm, Amsterdam RAI aftermovie, Reels, cameraman tarieven..."
+                    )
+              }
               className="w-full bg-transparent text-[#141413] placeholder-[#141413]/40 focus:outline-none text-sm font-sans"
             />
             {query && (
@@ -232,11 +266,17 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           {/* Quick Filter Tags */}
           <div className="px-5 py-2.5 border-b border-[#141413]/10 bg-[#ECE8DF]/55 flex items-center gap-2 overflow-x-auto text-[11px] font-mono text-[#141413]/65">
             <span className="text-[#141413]/45 shrink-0">{t("Popular:", "热门搜索:", "Populair:")}</span>
-            {(lang === "zh"
-              ? ["品牌叙事内容", "Amsterdam RAI", "Woerden", "荷兰开分公司", "EPR", "人员派遣", "DriveViewer"]
-              : lang === "nl"
-              ? ["Storytelling", "Content", "Amsterdam RAI", "BV Oprichting", "EPR", "Technology", "DriveViewer"]
-              : ["Storytelling", "Content", "Amsterdam RAI", "Dutch BV", "EPR", "Technology", "DriveViewer"]
+            {(realm === "advisory"
+              ? lang === "zh"
+                ? ["荷兰开分公司", "BV", "EPR", "高技术移民", "电池"]
+                : ["Dutch BV", "Branch Office", "EPR", "Kennismigrant", "Battery"]
+              : realm === "tech"
+              ? ["DriveViewer", "CBR", "GDPR", "Douane EDI", "iOS"]
+              : realm === "wedding"
+              ? ["Amsterdam", "Kasteel", "Elopement", "Portra", "4K"]
+              : lang === "zh"
+              ? ["商业广告", "Amsterdam RAI", "Reels", "摄像团队", "报价"]
+              : ["Commercial", "Amsterdam RAI", "Reels", "Camera Crew", "Rates"]
             ).map(tag => (
               <button
                 key={tag}

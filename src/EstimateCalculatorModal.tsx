@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "./i18n";
+import { useDomainRealm, getDefaultCalculatorCategoryForRealm } from "./domainRealm";
 
 export type EstimatorLanguage = "en" | "nl" | "zh";
 
@@ -334,8 +335,11 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   defaultCategory = "video",
 }) => {
   const { lang: siteLang } = useLanguage();
+  const { realm } = useDomainRealm();
+  const realmCategory = getDefaultCalculatorCategoryForRealm(realm);
   const [lang, setLang] = useState<EstimatorLanguage>(siteLang);
-  const [category, setCategory] = useState<ServiceCategory>(defaultCategory);
+  const [category, setCategory] = useState<ServiceCategory>(defaultCategory || realmCategory);
+
   const [copied, setCopied] = useState(false);
   const [wechatCopied, setWechatCopied] = useState(false);
   const [quickContact, setQuickContact] = useState("");
@@ -365,10 +369,10 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   const [softwareScope, setSoftwareScope] = useState<"mvp" | "full_custom" | "cloud_migration">("mvp");
   const [softwareScale, setSoftwareScale] = useState<"smb" | "enterprise">("smb");
 
-  // Synchronize when defaultCategory or site language changes
+  // Synchronize when defaultCategory, realm, or site language changes
   React.useEffect(() => {
-    if (defaultCategory) setCategory(defaultCategory);
-  }, [defaultCategory]);
+    setCategory(realmCategory);
+  }, [realmCategory, defaultCategory, isOpen]);
 
   React.useEffect(() => {
     setLang(siteLang);
@@ -936,31 +940,27 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
             </div>
           </div>
 
-          {/* Category Tabs */}
+          {/* Category Header Scoped Strictly to Active Realm */}
           <div className="flex border-b border-[#141413]/10 bg-[#ECE8DF]/50 overflow-x-auto text-xs font-mono">
             {[
               { id: "video", label: t.tabs.video, icon: Video },
               { id: "wedding", label: t.tabs.wedding, icon: Camera },
               { id: "consulting", label: t.tabs.consulting, icon: Building2 },
               { id: "software", label: t.tabs.software, icon: Code2 }
-            ].map(tab => {
-              const Icon = tab.icon;
-              const isActive = category === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setCategory(tab.id as ServiceCategory)}
-                  className={`flex-1 min-w-[170px] py-3 px-4 flex items-center justify-center gap-2 transition-all border-b-2 cursor-pointer whitespace-nowrap ${
-                    isActive 
-                      ? "border-[#D94E28] text-[#141413] bg-[#F6F4EF] font-semibold" 
-                      : "border-transparent text-[#141413]/60 hover:text-[#141413] hover:bg-white/40"
-                  }`}
-                >
-                  <Icon size={14} className={isActive ? "text-[#D94E28]" : "text-[#141413]/45"} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+            ]
+              .filter((tab) => tab.id === realmCategory)
+              .map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <div
+                    key={tab.id}
+                    className="flex-1 py-3 px-6 flex items-center justify-center gap-2 border-b-2 border-[#D94E28] text-[#141413] bg-[#F6F4EF] font-semibold whitespace-nowrap"
+                  >
+                    <Icon size={14} className="text-[#D94E28]" />
+                    <span>{tab.label}</span>
+                  </div>
+                );
+              })}
           </div>
 
           {/* Modal Body: Two Column Layout */}

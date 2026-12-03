@@ -32,6 +32,11 @@ import {
   EditorialSection,
 } from "./CreativeEffects";
 import { useLanguage } from "./i18n";
+import {
+  useDomainRealm,
+  getRealmHomePath,
+  getGuideSlugsForRealm,
+} from "./domainRealm";
 
 export const GuidePage: React.FC<{ 
   defaultSlug?: string;
@@ -44,6 +49,12 @@ export const GuidePage: React.FC<{
 
   const guide = DETAILED_GUIDES.find((g) => g.slug === slug);
   const { t } = useLanguage();
+  const { realm, hostRealm } = useDomainRealm();
+  const realmHomePath = getRealmHomePath(realm, hostRealm);
+  const allowedGuideSlugs = getGuideSlugsForRealm(realm);
+  const relatedRealmGuides = DETAILED_GUIDES.filter(
+    (g) => g.slug !== guide?.slug && allowedGuideSlugs.includes(g.slug)
+  );
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
   const [wechatCopied, setWechatCopied] = useState(false);
@@ -169,10 +180,17 @@ export const GuidePage: React.FC<{
         {/* Navigation & Breadcrumb */}
         <EditorialBlock className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#141413]/12 pb-6">
           <Link 
-            to="/" 
+            to={realmHomePath} 
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#141413]/60 hover:text-[#D94E28] transition-colors"
           >
-            <ArrowLeft size={14} /> {t("Back to Agency Home", "返回事务所首页", "Terug naar Home")}
+            <ArrowLeft size={14} />{" "}
+            {realm === "advisory"
+              ? t("Back to Advisory Overview", "返回企业咨询首页", "Terug naar Adviesoverzicht")
+              : realm === "tech"
+              ? t("Back to Technology Overview", "返回软件技术首页", "Terug naar Technologie")
+              : realm === "wedding"
+              ? t("Back to Wedding Cinema", "返回婚礼影像首页", "Terug naar Trouwfilms")
+              : t("Back to Studio Home", "返回影视工作室首页", "Terug naar Studio")}
           </Link>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono text-[#141413]/65 no-print">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[#D94E28] mr-2">
@@ -454,37 +472,39 @@ export const GuidePage: React.FC<{
           </div>
         </EditorialBlock>
 
-        {/* Explore Other Guides */}
-        <EditorialBlock className="pt-20">
-          <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#141413]/55 block mb-6">
-            {t("Explore Other Practice Dossiers", "探索其他深度实操指南", "Bekijk Overige Praktijkdossiers")}
-          </span>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {DETAILED_GUIDES.filter((g) => g.slug !== guide.slug).map((other) => (
-              <Link 
-                key={other.slug}
-                to={`/guides/${other.slug}`}
-                className="p-6 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-all group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="text-[10px] font-mono text-[#D94E28] uppercase tracking-wider mb-2">
-                    {other.category}
+        {/* Explore Other Guides (Strictly Scoped to Active Realm) */}
+        {relatedRealmGuides.length > 0 && (
+          <EditorialBlock className="pt-20">
+            <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#141413]/55 block mb-6">
+              {t("Related Guides & Resources", "同领域相关实操指南", "Gerelateerde Gidsen & Dossiers")}
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {relatedRealmGuides.map((other) => (
+                <Link 
+                  key={other.slug}
+                  to={`/guides/${other.slug}`}
+                  className="p-6 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-all group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="text-[10px] font-mono text-[#D94E28] uppercase tracking-wider mb-2">
+                      {other.category}
+                    </div>
+                    <h5 className="font-serif text-lg text-[#141413] group-hover:italic transition-all mb-2 leading-snug">
+                      {other.title}
+                    </h5>
+                    <p className="text-xs text-[#141413]/65 font-light line-clamp-2">
+                      {other.subtitle}
+                    </p>
                   </div>
-                  <h5 className="font-serif text-lg text-[#141413] group-hover:italic transition-all mb-2 leading-snug">
-                    {other.title}
-                  </h5>
-                  <p className="text-xs text-[#141413]/65 font-light line-clamp-2">
-                    {other.subtitle}
-                  </p>
-                </div>
-                <div className="mt-4 pt-4 border-t border-[#141413]/8 flex items-center justify-between text-xs font-mono text-[#141413]/60 group-hover:text-[#D94E28]">
-                  <span>{other.readTime}</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </EditorialBlock>
+                  <div className="mt-4 pt-4 border-t border-[#141413]/8 flex items-center justify-between text-xs font-mono text-[#141413]/60 group-hover:text-[#D94E28]">
+                    <span>{other.readTime}</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </EditorialBlock>
+        )}
 
       </div>
     </div>

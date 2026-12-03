@@ -341,7 +341,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Bruiloft in Woerden — Documentaire Trouwfilm",
     clientCategory: "Bruidsparen & Trouwcinematografie · Woerden, Nederland",
     serviceName: "Storytelling & Content",
-    tag: "01 · TROUWFILM · WOERDEN",
+    tag: "03 · TROUWFILM · WOERDEN",
     summary:
       "Intieme documentaire trouwfilm opgenomen in Woerden, waarin spontane geloften, warm daglicht en oprechte emoties tijdloos zijn vastgelegd.",
     challenge:
@@ -383,7 +383,7 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     title: "Aspadz Fatbike Amsterdam — Stedelijke E-Mobility Commercial",
     clientCategory: "Elektrische Mobiliteit & Lifestyle · Amsterdam",
     serviceName: "Storytelling & Content",
-    tag: "03 · COMMERCIAL · ASPADZ AMSTERDAM",
+    tag: "01 · COMMERCIAL · ASPADZ AMSTERDAM",
     summary:
       "Energieke e-bike commercial gefilmd door de straten en langs de grachten van Amsterdam voor Aspadz Fatbike.",
     challenge:

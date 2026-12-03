@@ -18,12 +18,14 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "./i18n";
+import { useDomainRealm, getDefaultPracticeForRealm, type DomainRealm } from "./domainRealm";
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultSubject?: string;
   defaultPractice?: string;
+  realmOverride?: DomainRealm;
 }
 
 const WHATSAPP_DISPLAY = "+31 06 13939949";
@@ -46,11 +48,17 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   onClose,
   defaultSubject,
   defaultPractice,
+  realmOverride,
 }) => {
   const { t } = useLanguage();
+  const { realm: detectedRealm } = useDomainRealm();
+  const realm = realmOverride ?? detectedRealm;
   const [copiedField, setCopiedField] = useState<"email" | "wechat" | "brief" | null>(null);
-  const defaultTopicLabel = t("General Practice Inquiry", "业务咨询需求", "Algemene Aanvraag");
-  const [practice, setPractice] = useState(normalizePractice(defaultPractice));
+  const defaultTopicLabel = t("General Inquiry", "项目咨询需求", "Algemene Aanvraag");
+  const initialPractice = defaultPractice
+    ? normalizePractice(defaultPractice)
+    : getDefaultPracticeForRealm(realm);
+  const [practice, setPractice] = useState(initialPractice);
   const [subject, setSubject] = useState(defaultSubject || defaultTopicLabel);
   const [senderName, setSenderName] = useState("");
   const [senderContact, setSenderContact] = useState("");
@@ -60,12 +68,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setPractice(normalizePractice(defaultPractice));
+      setPractice(
+        defaultPractice
+          ? normalizePractice(defaultPractice)
+          : getDefaultPracticeForRealm(realm)
+      );
       setSubject(defaultSubject || defaultTopicLabel);
       setSubmitState("idle");
       setErrorDetail("");
     }
-  }, [isOpen, defaultPractice, defaultSubject]);
+  }, [isOpen, defaultPractice, defaultSubject, realm]);
 
   const handleCopy = (value: string, field: "email" | "wechat" | "brief") => {
     navigator.clipboard?.writeText(value);
@@ -167,7 +179,13 @@ ${message}`;
                 <Sparkles size={13} /> {t("Direct Contact & Online Inquiry", "直接联络与在线提交需求", "Direct Contact & Online Aanvraag")}
               </div>
               <h3 className="font-serif text-2xl text-[#141413]">
-                {t("Contact YEAH Agency Amsterdam", "联系 YEAH Agency 阿姆斯特丹事务所", "Neem contact op met YEAH Agency Amsterdam")}
+                {realm === "advisory"
+                  ? t("Contact YEAH Corporate Advisory · Amsterdam", "联系 YEAH 企业落地与合规咨询", "Contact YEAH Bedrijfsadvies Amsterdam")
+                  : realm === "tech"
+                  ? t("Contact YEAH Technology · Amsterdam", "联系 YEAH 软件与技术工程", "Contact YEAH Technologie Amsterdam")
+                  : realm === "wedding"
+                  ? t("Contact YEAH Wedding Cinema · Amsterdam", "预约 YEAH 欧洲婚礼电影与摄影", "Contact YEAH Trouwfilms Amsterdam")
+                  : t("Book Your Shoot · YEAH Video Studio", "预约商业拍摄 · YEAH 影视工作室", "Boek Uw Productie · YEAH Studio")}
               </h3>
               <p className="text-xs text-[#141413]/65 mt-1 font-light">
                 {t(
@@ -321,11 +339,32 @@ ${message}`;
                     onChange={(e) => setPractice(e.target.value)}
                     className="w-full bg-white border border-[#141413]/15 px-3 py-2 text-xs text-[#141413] rounded-sm focus:border-[#D94E28] outline-none font-mono"
                   >
-                    <option value="video-production">{t("01. Storytelling & Content (YEAH Amsterdam Studio)", "01. 品牌叙事与内容制作", "01. Storytelling & Content (Studio Amsterdam)")}</option>
-                    <option value="corporate-consulting">{t("02. Corporate Consulting (Dutch BV / EPR)", "02. 企业咨询 (荷兰BV / EPR / 派遣)", "02. Corporate Consulting (NL Vestiging / BV / EPR)")}</option>
-                    <option value="software">{t("03. Technology (DriveViewer & Enterprise Platforms)", "03. 科技与软件工程 (DriveViewer / 企业系统)", "03. Technology (DriveViewer & Enterprise Platforms)")}</option>
-                    <option value="wedding">{t("Destination Wedding Cinema", "欧洲海外婚礼摄影与电影", "Bruiloftscinematografie")}</option>
-                    <option value="general">{t("General Engagement", "综合合作咨询", "Algemene Aanvraag")}</option>
+                    {realm === "advisory" ? (
+                      <>
+                        <option value="corporate-consulting">{t("Dutch Branch Office (Bijkantoor) & BV Setup", "荷兰开分公司 (Bijkantoor) / BV 设立", "Bijkantoor & BV Oprichting")}</option>
+                        <option value="corporate-immigration">{t("IND Kennismigrant Visas & EOR Dispatch", "荷兰高技术移民工签与合规派遣", "Kennismigrant & EOR Detachering")}</option>
+                        <option value="battery-epr">{t("EU Battery (2023/1542 / Stibat) & Verpact EPR", "欧盟新能源电池与荷兰 EPR 合规", "Batterij & EPR Compliance")}</option>
+                      </>
+                    ) : realm === "tech" ? (
+                      <>
+                        <option value="software">{t("DriveViewer iOS & Driving School Platform", "DriveViewer iOS 应用合作", "DriveViewer iOS Platform")}</option>
+                        <option value="enterprise-cloud">{t("GDPR EU Cloud & Dutch Customs EDI ERP", "GDPR 欧洲云架构与海关 ERP", "GDPR Cloud & Douane EDI")}</option>
+                        <option value="custom-app">{t("Custom Mobile & Web Software Engineering", "定制软件与移动端系统开发", "Maatwerk Software & Apps")}</option>
+                      </>
+                    ) : realm === "wedding" ? (
+                      <>
+                        <option value="wedding">{t("Full-Day Wedding Cinema & Photography", "全天婚礼电影与纪实摄影", "Volledige Bruiloftsfilm & Fotografie")}</option>
+                        <option value="wedding-elopement">{t("Amsterdam Canal & Castle Elopement", "阿姆斯特丹运河/城堡轻旅拍", "Amsterdam Elopement & Pre-Wedding")}</option>
+                        <option value="wedding-europe">{t("Multi-Day European Destination (Paris / Alps)", "巴黎 / 瑞士 / 科莫湖欧洲旅拍", "Destination Wedding Europa")}</option>
+                      </>
+                    ) : (
+                      <>
+                        <option value="video-production">{t("Brand Commercial & Product Film (€1,800+)", "品牌商业广告片与产品片 (€1,800+)", "Merkcommercial & Productfilm (€1.800+)")}</option>
+                        <option value="event-rai">{t("Amsterdam RAI & Expo Aftermovie (€950+)", "阿姆斯特丹 RAI 展会与活动跟拍 (€950+)", "RAI & Event Aftermovie (€950+)")}</option>
+                        <option value="social-reels">{t("Social Reels & Short-Form Batch (€850+)", "商业 Reels / 短视频套餐 (€850+)", "Social Reels & Shorts (€850+)")}</option>
+                        <option value="crew-hire">{t("Bilingual Camera Crew Hire (€500+/4h)", "阿姆斯特丹双语摄制组纯拍 (€500+/半天)", "Camera Crew Huren (€500+/4u)")}</option>
+                      </>
+                    )}
                   </select>
                 </div>
 
@@ -379,11 +418,15 @@ ${message}`;
                 <textarea
                   rows={3}
                   required
-                  placeholder={t(
-                    "Briefly describe your objectives, timeline, or questions (English / 中文 / Nederlands)...",
-                    "请简述您的拍摄需求、荷兰公司设立或软件开发计划与预期时间（支持中英文）...",
-                    "Beschrijf kort uw wensen, planning of vragen (Nederlands / English / 中文)..."
-                  )}
+                  placeholder={
+                    realm === "advisory"
+                      ? t("Briefly share your parent company entity, Dutch setup goals, or EPR/visa timeline...", "请简述母公司情况、荷兰设点目标或 EPR / 工签办理计划...", "Beschrijf kort uw plannen voor vestiging, BV of compliance in Nederland...")
+                      : realm === "tech"
+                      ? t("Briefly describe your platform requirements, cloud stack, or DriveViewer inquiry...", "请简述您的软件开发需求、系统集成目标或 DriveViewer 合作意向...", "Beschrijf kort uw softwarewensen of DriveViewer-aanvraag...")
+                      : realm === "wedding"
+                      ? t("Share your wedding/elopement date, city or castle venue, and photography/film preferences...", "请留下你们的婚期、预计拍摄城市或古堡，以及照片/视频偏好...", "Deel jullie trouwdatum, locatie en wensen voor fotografie of film...")
+                      : t("Briefly describe your shoot date, location in NL, video deliverables, and budget...", "请简述拍摄日期、荷兰城市（如阿姆斯特丹 RAI）、成片需求与预算...", "Beschrijf kort uw draaidatum, locatie en gewenste video-oplevering...")
+                  }
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full bg-white border border-[#141413]/15 p-3 text-xs text-[#141413] rounded-sm focus:border-[#D94E28] outline-none font-light placeholder:text-[#141413]/35 resize-none"
