@@ -2035,6 +2035,23 @@ const DivisionPortals = ({
               </div>
             </div>
           </div>
+
+          <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+            <span className="text-[#F6F4EF]/55">
+              {t(
+                "Covering: Last-Minute Crew Replacement · Broken Audio/Color Recovery · Unfinished Edit Takeover",
+                "涵盖：摄影师爽约当天补位 · 问题素材降噪救色 · 烂尾剪辑接盘",
+                "Inclusief: Vervanging Cameraman · Audio/Kleurherstel · Spoedmontage Overname"
+              )}
+            </span>
+            <Link
+              to="/guides/emergency-video-rescue-amsterdam"
+              className="inline-flex items-center gap-1.5 text-[#D94E28] hover:text-white transition-colors uppercase tracking-wider"
+            >
+              <span>{t("Read 24h Rescue Specs & SLA", "查看 24 小时急救详情与标准", "Bekijk 24u Spoedvoorwaarden")}</span>
+              <ArrowRight size={12} />
+            </Link>
+          </div>
         </EditorialBlock>
 
         <div className="mt-8 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
@@ -3976,9 +3993,9 @@ const HomePage = ({
   onOpenCalc?: () => void;
 }) => {
   usePageSEO({
-    title: "YEAH Agency Amsterdam | Commercial Video Production & Event Aftermovies (KVK: 76958663)",
-    description: "Amsterdam commercial video production studio (KVK: 76958663, est. 2020). Brand films from €1,800, RAI Amsterdam exhibition aftermovies from €950, social Reels from €850, and bilingual camera crew hire from €500 excl. 21% BTW.",
-    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, Commercial Video Production Netherlands, Bedrijfsfilm laten maken Amsterdam, Event Aftermovie Amsterdam RAI, Cameraman inhuren Amsterdam, Bilingual Camera Crew Amsterdam, Brand Film Studio Amsterdam",
+    title: "YEAH Agency Amsterdam | Video Production & 24h Film Rescue (KVK: 76958663)",
+    description: "Amsterdam video studio (KVK 76958663): Brand films from €1,800, RAI event aftermovies from €950, Reels €850, plus 24h emergency camera crew & footage rescue (€1,000+ / €1,100+ excl. BTW).",
+    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, 24h Video Editor Rescue, Fix Bad Video Footage, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, Vervanging Cameraman Ziekte, Bedrijfsfilm Laten Maken Amsterdam, Event Aftermovie Amsterdam RAI, 阿姆斯特丹临时找摄影师, 24小时加急救火剪辑, 素材拍烂挽救剪辑",
     canonicalUrl: "https://yeah-amsterdam.nl/"
   });
 
@@ -4061,6 +4078,14 @@ const AnimatedRoutes = ({
           <Route 
             path="/video-production-amsterdam" 
             element={<GuidePage defaultSlug="video-production-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/emergency-video-rescue" 
+            element={<GuidePage defaultSlug="emergency-video-rescue-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/spoed-videograaf-amsterdam" 
+            element={<GuidePage defaultSlug="emergency-video-rescue-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route 
             path="/guides/wedding-photography-amsterdam" 

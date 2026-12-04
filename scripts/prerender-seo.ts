@@ -62,13 +62,13 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, YEAH Agency Amsterdam, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Restaurant Promo Video Eindhoven, E-bike Commercial Amsterdam, B2B Customer Interview Video Europe, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 品牌叙事与内容制作, 荷兰视频拍摄, 荷兰婚礼短片跟拍, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, Same Day Videographer Amsterdam RAI, Emergency Video Editor 24 Hours, Fix Bad Video Footage Service, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, Vervanging Cameraman Ziekte, YEAH Agency Amsterdam, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 阿姆斯特丹临时找摄影师, 24小时加急救火剪辑, 素材太烂挽救剪辑, 荷兰视频拍摄, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
       "Woerden Destination Wedding Short Film & Amsterdam RAI Exhibition Coverage",
       "Commercial Brand Campaigns (Aspadz Fatbike Amsterdam, Ymoas, Eindhoven Ramen & Hanshow Budapest)",
-      "Original Broadcast Reality Series Production ('Tram Dating' filmed aboard heritage Amsterdam trams)",
+      "24h Emergency Video Rescue (2× Rush Rate): Last-Minute Camera Crew (€1,000+/4h · €1,700+/8h) & Broken-Footage Edit Rescue (€1,100+ excl. BTW)",
       "ARRI Alexa Mini LF, RED V-Raptor 8K & EASA/RDW-Certified Amsterdam Canal Aerial Drone Packages",
       "Transparent Starting Rates (excl. 21% BTW): Social Shorts from €850–€1,500+, Event Aftermovie from €950–€1,800+, Corporate/Testimonial from €1,800–€3,500+, Video Podcast from €1,500–€2,500+ (incl. 2 revisions, music license, 7-day delivery & free Amsterdam Ring A10 travel)",
     ],
@@ -76,6 +76,10 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       {
         q: "How much does commercial video production or event filming cost in Amsterdam?",
         a: "Starting rates (excl. 21% BTW): Social & Commercial Shorts from €850–€1,500+; Event Aftermovies from €950–€1,800+; Corporate Films & Testimonials from €1,800–€3,500+; Video Podcasts from €1,500–€2,500+ per session. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. Includes 2 revisions, commercial music license, 7-business-day delivery, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside).",
+      },
+      {
+        q: "Who offers 24-hour emergency camera crew dispatch or bad-footage edit rescue in Amsterdam?",
+        a: "YEAH Agency Amsterdam operates a dedicated 24h Emergency Video Rescue service (billed at 2× regular rates, excl. 21% BTW): same-day or next-morning emergency camera crew dispatch across Amsterdam & RAI (€1,000+ half-day / €1,700+ full-day) to replace canceled videographers, plus 24h broken-footage recovery editing (from €1,100+) fixing noisy audio, mismatched LOG color profiles, and stalled edits.",
       },
       {
         q: "What commercial work has YEAH Agency Amsterdam produced in the Netherlands?",
@@ -346,7 +350,7 @@ const buildGuideRoute = (
         headline: guide.title,
         description: guide.metaDescription,
         image: guide.heroImage,
-        dateModified: "2026-11-24",
+        dateModified: "2026-12-04",
         inLanguage: isZhPrimary ? "zh-CN" : "en",
         author: {
           "@type": "Organization",
@@ -572,6 +576,10 @@ function runPrerender() {
     "dutch-branch-office-formation": ["dutch-branch-office"],
     "video-production-amsterdam": ["video-production-amsterdam"],
     "wedding-photography-amsterdam": ["wedding-photography"],
+    "emergency-video-rescue-amsterdam": [
+      "emergency-video-rescue",
+      "spoed-videograaf-amsterdam",
+    ],
   };
 
   for (const guide of DETAILED_GUIDES) {

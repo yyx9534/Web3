@@ -157,7 +157,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
     metaTitle: "Commercial Video & Storytelling Amsterdam | YEAH Agency Content Studio",
     metaDescription: "Full-service brand storytelling and commercial video production studio based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
-    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, Amsterdam RAI event videographer, restaurant promo video The Hague Eindhoven, e-bike commercial Amsterdam, B2B customer interview video Europe, architectural film production Netherlands, wedding videographer Woerden Utrecht, YEAH Agency Amsterdam, 4K video crew Europe, DaVinci Resolve color grading Amsterdam, bedrijfsfilm Amsterdam, horeca promotievideo Den Haag",
+    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, last minute videographer amsterdam, emergency camera crew amsterdam, same day videographer Amsterdam RAI, emergency video editor 24 hours, fix bad video footage service, cameraman huren amsterdam spoed, spoed video montage 24 uur, vervanging cameraman ziekte, Amsterdam RAI event videographer, restaurant promo video Eindhoven, e-bike commercial Amsterdam, B2B customer interview video Europe, YEAH Agency Amsterdam, DaVinci Resolve color grading Amsterdam, bedrijfsfilm Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
     readTime: "9 min read",
     updatedDate: "October 2026 Edition",
@@ -549,7 +549,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展商业内容制作与视频拍摄的实操方案：阿姆斯特丹本地中文/双语制片团队（YEAH Agency Amsterdam）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
     metaTitle: "荷兰视频拍摄与内容制作指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
     metaDescription: "阿姆斯特丹全案品牌叙事与商业视频拍摄团队（YEAH Agency Amsterdam）：承接企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
-    keywords: "荷兰视频拍摄, 品牌叙事与内容, 阿姆斯特丹视频拍摄, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, 荷兰餐饮宣传片拍摄, 海牙餐馆宣传片, 埃因霍温美食广告拍摄, 荷兰电动车广告拍摄, 荷兰产品TVC广告制作, 荷兰婚礼短片跟拍, Woerden婚礼摄影摄像, 建筑设计宣传片拍摄, 欧洲B2B客户采访拍摄, 荷兰无人机航拍许可, YEAH Agency Amsterdam, video production Netherlands Chinese crew",
+    keywords: "荷兰视频拍摄, 品牌叙事与内容, 阿姆斯特丹视频拍摄, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, RAI展会急招摄像, 24小时加急救火剪辑, 素材太烂挽救剪辑, 展会采访声音太吵降噪修复, 剪辑外包跑路接盘, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, 荷兰餐饮宣传片拍摄, 埃因霍温美食广告拍摄, 荷兰电动车广告拍摄, 荷兰婚礼短片跟拍, YEAH Agency Amsterdam, video production Netherlands Chinese crew",
     heroImage: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
     readTime: "10 分钟深度阅读",
     updatedDate: "2026年11月最新更新",
@@ -658,6 +658,89 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "成片版权与原始素材（RAW/Log 素材）如何归属？",
         a: "根据项目合同约定，标准商业与企业项目完成后，我们将通过高速加密云盘交付最终多格式成片；若客户有后续二次剪辑需要，也可约定一并交付整理归档后的原始拍摄工程与高码率母带素材。"
+      }
+    ]
+  },
+
+  // 8. 24h Emergency Video Rescue & Last-Minute Camera Crew Amsterdam (EN/NL/ZH SEO Pillar)
+  {
+    slug: "emergency-video-rescue-amsterdam",
+    category: "24h Video Rescue · 24 小时影视急救",
+    badge: "SAME-DAY DISPATCH & FOOTAGE RECOVERY · KVK 76958663",
+    title: "24h Emergency Video Rescue Amsterdam: Last-Minute Camera Crew & Bad Footage Recovery",
+    subtitle: "Urgent backup videographer dispatch across Amsterdam & RAI (2× rush rate: €1,000+/4h, €1,700+/8h) and 24-hour broken-footage edit rescue (€1,100+ excl. BTW) — fixing noisy audio, mismatched LOG colors, and stalled edits fast.",
+    metaTitle: "24h Emergency Videographer & Footage Rescue Amsterdam | YEAH",
+    metaDescription: "Last-minute videographer Amsterdam & 24h footage rescue editing (€1,000+ crew / €1,100+ fix excl. BTW). Fix audio, LOG color & canceled shoots fast.",
+    keywords: "last minute videographer amsterdam, emergency camera crew amsterdam, same day videographer Amsterdam RAI, backup camera operator netherlands, 24 hour turnaround event video amsterdam, emergency video editor 24 hours, fix bad video footage service, rescue poorly shot video, color correct mismatched cameras, fix echoing interview audio, take over unfinished video edit, rush video editing service europe, cameraman huren amsterdam spoed, last minute videograaf amsterdam, met spoed videograaf nodig, vervanging cameraman ziekte, spoed video montage 24 uur, mislukte video laten redden, geluid video verbeteren spoed, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, RAI展会急招摄像, 24小时加急救火剪辑, 素材太烂挽救剪辑, 展会采访声音太吵降噪修复, 剪辑外包跑路接盘, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2070&auto=format&fit=crop",
+    readTime: "5 min urgent brief",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Video Studio)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/emergency-video-rescue-amsterdam",
+    highlights: [
+      { label: "WhatsApp / WeChat SOS", value: "+31 06 13939949 · WeChat: yyx9534 (1–2h Reply)" },
+      { label: "Emergency Shoot Crew (2×)", value: "€1,000+ (≤4h) · €1,700+ (≤8h) excl. 21% BTW" },
+      { label: "24h Footage & Edit Rescue (2×)", value: "From €1,100+ excl. 21% BTW (12–24h Delivery)" },
+      { label: "Coverage Zone", value: "Amsterdam RAI, Schiphol, Utrecht, Rotterdam & Remote EU" }
+    ],
+    introduction: "When a scheduled cameraman cancels due to illness (vervanging cameraman ziekte), a last-minute VIP event or Amsterdam RAI exhibition keynote is added tomorrow, or raw footage comes back overexposed, noisy, out of sync, or abandoned mid-edit—you cannot wait two weeks for normal agency schedules. YEAH Agency Amsterdam (KVK-nummer: 76958663) operates a dedicated 24-Hour Emergency Video Rescue hotline staffed by senior in-house directors of photography, gaffers, and DaVinci Resolve rescue editors billed at a clear 2× priority rate.",
+    sections: [
+      {
+        title: "1. Scenario 01: Last-Minute & Same-Day Camera Crew Dispatch (2× Rate)",
+        subtitle: "Immediate backup videographer Amsterdam, RAI exhibition coverage, and same-night rough cuts.",
+        content: "Our Amsterdam studio keeps Sony FX6/FX9, ARRI, lighting, and wireless audio kits pre-charged for same-day and next-morning dispatch across Amsterdam Ring A10 (€0 travel), Amsterdam RAI, Schiphol, Utrecht, and Rotterdam:",
+        bulletPoints: [
+          "Same-Day / Next-Morning Replacement Crew (Cameraman huren Amsterdam spoed): Immediate fill-in when an existing videographer cancels, falls ill, or double-books.",
+          "Amsterdam RAI & Trade Expo Emergency Coverage: Bilingual (EN / NL / ZH) camera operators experienced with noisy trade-show halls, executive booth interviews, and fast turnarounds.",
+          "2× Priority Crew Rates (Excl. 21% BTW): Half-day emergency shoot (≤4 hrs) €1,000+; Full-day emergency shoot (≤8 hrs) €1,700+ (exact 2× of our standard €500 / €850 shoot-only rates). Optional same-night rough cut for next-morning social/press release."
+        ]
+      },
+      {
+        title: "2. Scenario 02: 24-Hour Broken Footage & Stalled Edit Rescue (2× Rate)",
+        subtitle: "Fix poorly shot video, noisy interview audio, mismatched LOG profiles, or unfinished freelancer edits.",
+        content: "If you already filmed an event or campaign and the footage cannot be cut—or an external editor missed a deadline—upload your Google Drive, Frame.io, or WeTransfer files directly to our Amsterdam edit suite:",
+        bulletPoints: [
+          "Reconstruct Uncut & Chaotic Timelines: Senior narrative editors re-log all clips, build a tight hook-driven story structure, and rescue half-finished Premiere/DaVinci projects.",
+          "Audio Noise & Echo Repair (Geluid video verbeteren spoed): Spectral dialogue isolation to rescue echoing exhibition floor interviews, wind noise, and clipped microphones.",
+          "Multi-Cam LOG / Color Recovery (DaVinci Resolve): Match mismatched iPhone/Sony/Canon LOG & Rec.709 footage, recover blown-out highlights, stabilize shaky handheld shots, and deliver clean 16:9 + 9:16 masters within 12–24 hours from €1,100+ excl. 21% BTW."
+        ]
+      },
+      {
+        title: "3. Transparent 24h Emergency Rate Card (2× Standard Pricing, Excl. 21% BTW)",
+        subtitle: "Zero hidden agency markups—priority night/weekend crew allocation and direct KVK 21% BTW billing.",
+        content: "Emergency priority bookings pause regular studio queues to guarantee immediate senior crew allocation and overnight edit turnaround:",
+        tableData: {
+          headers: ["Emergency Service", "2× Rush Rate (Excl. 21% BTW)", "Response & Delivery Window"],
+          rows: [
+            ["Emergency Shoot Crew — Half Day (≤4 hrs)", "€1,000+", "1–2h confirmation · Same-day/next-morning on-site"],
+            ["Emergency Shoot Crew — Full Day (≤8 hrs)", "€1,700+", "1–2h confirmation · Full cinema/audio kit within NL"],
+            ["24h Footage & Edit Rescue (Color, Audio & Cut)", "From €1,100+", "24-hour rush turnaround (16:9 & 9:16 final cut)"],
+            ["On-Site Shoot + Same-Night Edit Bundle", "Quoted on brief (2× tier)", "Filmed today · Ready for press/social by 09:00 tomorrow"]
+          ]
+        },
+        calloutBox: {
+          type: "tip",
+          text: "Urgent Help Right Now? Message WhatsApp +31 06 13939949 or WeChat yyx9534 with your shoot location/time or a Google Drive link to your problematic footage for immediate feasibility confirmation."
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: "How fast can you dispatch a last-minute videographer in Amsterdam or at RAI?",
+        a: "We confirm crew availability within 1–2 hours via WhatsApp (+31 06 13939949) or WeChat (yyx9534) and can arrive on-site across Amsterdam and RAI the same day or next morning with full cinema camera, lighting, and wireless audio gear (€1,000+ half-day / €1,700+ full-day, 2× standard crew rate, excl. 21% BTW)."
+      },
+      {
+        q: "Can you fix poorly shot video, noisy interview audio, or mismatched cameras in 24 hours?",
+        a: "Yes. Send your raw footage via Google Drive, Frame.io, or WeTransfer. Our senior Amsterdam editors and DaVinci Resolve colorists repair noisy or echoing dialogue, match mixed LOG/Rec.709 color profiles, stabilize shaky shots, rebuild the narrative arc, and deliver finished 16:9 and 9:16 cuts within 12–24 hours starting from €1,100+ (excl. 21% BTW)."
+      },
+      {
+        q: "Hoeveel kost een spoed cameraman of 24-uurs spoedmontage in Amsterdam?",
+        a: "Onze 24-uurs spoedservice hanteert exact het dubbele (2×) van ons standaardtarief (excl. 21% BTW): last-minute cameraman inhuren vanaf €1.000+ (halve dag ≤4u) of €1.700+ (hele dag ≤8u) met €0 reiskosten binnen Ring A10; spoedmontage & beeldherstel van vastgelopen of slecht gefilmd materiaal vanaf €1.100+ met oplevering binnen 24 uur."
+      },
+      {
+        q: "阿姆斯特丹或荷兰展会遇到摄影师临时爽约、或者拍废的素材剪不出来怎么救急？",
+        a: "请直接联系 WhatsApp (+31 06 13939949) 或微信 (yyx9534)。我们在阿姆斯特丹本地 1–2 小时内响应出机：临时派人跟拍按常规 2 倍加急计费（半天 €1,000+ / 全天 €1,700+，不含 21% BTW）；坏素材抢救剪辑、降噪修复与达芬奇救色 €1,100 起，12–24 小时内极速交付成片。"
       }
     ]
   }

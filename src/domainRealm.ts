@@ -16,6 +16,7 @@ const WEDDING_SLUGS = ["wedding-photography-amsterdam"];
 const STUDIO_SLUGS = [
   "video-production-amsterdam",
   "netherlands-video-production-zh",
+  "emergency-video-rescue-amsterdam",
 ];
 
 export const getHostRealm = (
