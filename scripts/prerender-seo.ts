@@ -63,12 +63,14 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, fixer tournage Chine, Filmproduktion China Fixer, productora audiovisual China fixer, filmproductie China fixer, 中国撮影コーディネート, 중국 촬영 코디네이터, AI Commercial Video Production Amsterdam, Surprise Proposal Videographer Amsterdam, Horeca Video Laten Maken, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, IBC Amsterdam Videographer, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 24小时加急救火剪辑, AI商业视频制作",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, Kickstarter video production Europe, Indiegogo hardware launch video, China factory EU buyer B2B documentary, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, remote European B-roll stock pack, seasonal AI ad refresh Black Friday, fixer tournage Chine, Filmproduktion China Fixer, productora audiovisual China fixer, 中国撮影コーディネート, 중국 촬영 코디네이터, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 海外众筹视频, 出海微短剧欧洲承制",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
       "Pan-Europe & USA Commercial Shoots: Proven shoots in Switzerland, France, Hungary, the UK, Netherlands & the USA",
-      "China Line Production & Film/TV Association Support: Local ARRI/RED gear, crews & municipal permits for US & European teams filming in China",
+      "China Line Production & Film/TV Association Support: Local ARRI/RED gear, crews & municipal permits for foreign teams filming in China",
+      "Kickstarter / Hardware Launch & China–EU Dual-Continent B2B Trust Films (€1,800+) + Seasonal AI-Remix Ad Retainers",
+      "2-Hour Executive Business-Trip IP Pack (€950+: 1 master + 15 bilingual clips), EU Branch/EPR Launch Pack (€1,500+) & Micro-Drama Co-Prod",
       "AI Commercial Video Production (€850–€1,800+, 3–5 business days) — Reference Case 01 (Blue F1 Motorsport) & Case 02 (Winter Holiday Festival 1-1 to 1-5)",
       "Surprise Proposals & Canal Couple Reels (€550+) alongside Woerden & European Destination Weddings",
       "Horeca Store Openings, TikTok/Reels Monthly Retainers & Bol.com/Shopify E-Commerce Product Videos (€850+)",
@@ -104,6 +106,10 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       {
         q: "Do you film across Europe (Switzerland, France, Hungary, UK) and the USA—or support Western teams filming in China?",
         a: "Yes. We actively execute multi-country shoots across Switzerland, France, Hungary, the UK, the Netherlands, and the USA. We also operate an extensive Mainland China production fixer network backed by deep cooperation with local Film & TV Associations—solving permits, ARRI/RED cinema rentals, soundstages, and bilingual crew coordination for US and European clients in China.",
+      },
+      {
+        q: "Do you offer Kickstarter hardware launch shoots, 2-hour executive travel IP packs, EU branch visual launches, or micro-drama co-production?",
+        a: "Yes. Leveraging our EU/China crews and 'Tram Dating' broadcast experience, we provide Kickstarter/Indiegogo hardware videos (€1,800+), China–EU dual-continent B2B factory/buyer films, 2h Executive Travel IP packs (€950+: 1 flagship + 15 bilingual clips), EU Branch/EPR launch visuals (€1,500+), overseas micro-drama line production, and remote European B-Roll / AI seasonal ad refreshes.",
       },
     ],
   },
@@ -617,6 +623,8 @@ function runPrerender() {
     ],
     "europe-usa-video-production": ["europe-usa-video-production"],
     "china-film-production-fixer": ["china-film-production-fixer"],
+    "crowdfunding-b2b-video-europe-china": ["crowdfunding-b2b-video"],
+    "executive-ip-microdrama-europe-production": ["executive-ip-microdrama"],
   };
 
   for (const guide of DETAILED_GUIDES) {

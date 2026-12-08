@@ -205,6 +205,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         title: "Pan-Europe & USA Shoots · China Film/TV Association Network",
         desc: "Multi-country commercial shoots across Switzerland, France, Hungary, the UK, Netherlands, and the USA—plus local China camera gear, crews & Film/TV Association permit support for Western teams."
+      },
+      {
+        title: "Kickstarter Hardware, Executive Travel IP & Micro-Drama Co-Prod",
+        desc: "EU-shot Kickstarter/D2C launch films (€1,800+), China-factory + EU-buyer B2B trust documentaries, 2h Executive Travel IP packs (€950+), EU Branch/EPR launch visuals (€1,500+), overseas micro-drama line production, and remote B-Roll / AI seasonal retainers."
       }
     ],
     methodologySteps: [
@@ -342,6 +346,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         q: "Do you cover multi-country shoots across Europe and the USA—and can you also support Western agencies filming in China?",
         a: "Yes. We actively shoot across Europe (Switzerland, France, Hungary, the United Kingdom, Netherlands) and the USA. In addition, YEAH Agency maintains an extensive Mainland China production network backed by deep cooperation with local Film & Television Associations—arranging local ARRI/RED cinema gear, line producers, location permits, and full crews for European and US brands filming in China."
+      },
+      {
+        q: "Do you offer Kickstarter hardware launch shoots, 2-hour executive business-trip IP packs, EU branch visual launches, or micro-drama co-production?",
+        a: "Yes. We combine European/US location shoots, China factory access, and our 'Tram Dating' broadcast pipeline to deliver Kickstarter/Indiegogo hardware videos (€1,800+), China–EU dual-continent B2B factory/buyer case studies, 2-hour Executive Travel IP sessions (1 master + 15 bilingual clips, €950+), EU Branch/EPR Day-1 visual packs (€1,500+), overseas micro-drama line production, and monthly European B-Roll / AI seasonal ad refreshes."
       }
     ]
   },
@@ -2617,6 +2625,177 @@ const DivisionPortals = ({
           </div>
         </EditorialBlock>
 
+        {/* Cross-Border Growth & Specialized Production Formats (6 High-ROI Offerings) */}
+        <EditorialBlock id="growth-formats" className="mt-8 p-6 md:p-8 bg-[#ECE8DF]/45 border border-[#141413]/12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
+                {t("Growth Formats & Specialized Retainers", "出海增长与跨国高客单业务矩阵", "Groeiformaten & Gespecialiseerde Retainers")}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-serif text-[#141413]">
+                {t(
+                  "Hardware Launches, Executive IP, EU Entry & Micro-Dramas",
+                  "众筹出海 · 高管随行IP · 欧盟落地视觉 · 微短剧与返单包月",
+                  "Hardware-lanceringen, Executive IP, EU-entree & Micro-drama's"
+                )}
+              </h3>
+            </div>
+            <p className="text-xs font-mono text-[#141413]/65 max-w-md">
+              {t(
+                "Engineered directly from YEAH Agency's EU/US/China crews, Tram Dating broadcast pipeline, and Dutch corporate desk.",
+                "深度打通欧美实拍、中国影视协会资源、《Tram Dating》综艺制片与荷兰公司落地咨询优势。",
+                "Direct gebouwd op onze EU/VS/China-crews, Tram Dating-ervaring en Nederlandse adviespraktijk."
+              )}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Format 01: Kickstarter & Dual-Continent B2B */}
+            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
+                  {t("01 · Hardware & Dual-Site B2B · From €1,800+", "01 · 众筹出海 & 中欧双端背书 · €1,800 起", "01 · Crowdfunding & Dual-Site B2B · Vanaf €1.800+")}
+                </div>
+                <h4 className="text-lg font-serif text-[#141413] mb-2">
+                  {t(
+                    "Kickstarter Launches & China–EU B2B Trust Films",
+                    "Kickstarter 硬件出海广告 & 中欧工厂/客户双端背书片",
+                    "Kickstarter Campagnes & China–EU B2B Bedrijfsfilms"
+                  )}
+                </h4>
+                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
+                  {t(
+                    "Shoot European actors & street proof in EU/US, pair with China factory engineering via our Mainland crew, plus black-friday/holiday AI seasonal ad refreshes built from original product footage.",
+                    "支持产品寄拍：在欧美拍外籍真人口播与实景测评，联动国内智造工厂验厂拍摄，并以「实拍底片+AI换季重塑」极速迭代黑五/圣诞新款投流片。",
+                    "Authentieke Europese lifestyle-opnames gecombineerd met Chinese fabrieksproductie plus seizoensgebonden AI-advertenties zonder nieuwe draaidagen."
+                  )}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  to="/guides/crowdfunding-b2b-video-europe-china"
+                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
+                >
+                  <span>{t("Conversion Brief", "查看众筹/B2B方案", "Bekijk Dossier")}</span>
+                  <ArrowRight size={11} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenContact?.(
+                      "crowdfunding-b2b",
+                      t(
+                        "Kickstarter / Dual-Continent B2B / Seasonal AI Remix Inquiry",
+                        "海外众筹 / 中欧双端B2B背书片 / AI换季返单需求",
+                        "Aanvraag Kickstarter / B2B Dual-Continent Video"
+                      )
+                    )
+                  }
+                  className="px-3 py-1.5 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  {t("Book Package", "预约方案", "Boek Pakket")}
+                </button>
+              </div>
+            </div>
+
+            {/* Format 02: 2h Executive IP & EU Branch Visual Pack */}
+            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
+                  {t("02 · Travel IP & EU Market Entry · €950+ / €1,500+", "02 · 差旅高管IP & 荷兰落地包 · €950+ / €1,500+", "02 · Executive IP & NL Vestigingspakket · €950+")}
+                </div>
+                <h4 className="text-lg font-serif text-[#141413] mb-2">
+                  {t(
+                    "2h Executive Travel IP & Branch Launch Visuals",
+                    "高管赴欧随行 2h IP 包 & 分公司落地首月视觉包",
+                    "2u Executive Travel IP & NL Marktintroductie Pakket"
+                  )}
+                </h4>
+                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
+                  {t(
+                    "Extract 1 flagship film + 15 bilingual LinkedIn/WeChat clips in 2 hours during Amsterdam/EU trips—or bundle Day-1 office, warehouse & English founder films when opening your Dutch Branch/EPR entity.",
+                    "趁高管赴欧参展或出差抽 2 小时，一次性拍完 1 条故事主片+15条双语口播切片；或随荷兰分公司/EPR合规同步交付海外仓、团队实拍与英文宣传片。",
+                    "Maak in 2 uur 15 tweetalige LinkedIn/WeChat-clips tijdens een zakenreis, of bundel kantoor- en teamvideo's bij de start van uw Nederlandse Bijkantoor/BV."
+                  )}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  to="/guides/executive-ip-microdrama-europe-production"
+                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
+                >
+                  <span>{t("IP & Entry Guide", "查看高管IP/落地包", "Bekijk IP Dossier")}</span>
+                  <ArrowRight size={11} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenContact?.(
+                      "executive-ip",
+                      t(
+                        "2h Executive Travel IP / EU Market-Entry Launch Visual Inquiry",
+                        "高管赴欧随行2小时IP包 / 荷兰分公司首月视觉包咨询",
+                        "Aanvraag Executive IP / NL Vestiging Visueel Pakket"
+                      )
+                    )
+                  }
+                  className="px-3 py-1.5 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  {t("Book Slot", "锁定档期", "Boek Slot")}
+                </button>
+              </div>
+            </div>
+
+            {/* Format 03: Overseas Micro-Drama & Remote B-Roll Retainers */}
+            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
+                  {t("03 · Broadcast Co-Prod & Retainers · €500+ / Custom", "03 · 出海微短剧承制 & 欧美代采订阅 · €500+ / 定制", "03 · Micro-Drama Coproductie & B-Roll Abonnement")}
+                </div>
+                <h4 className="text-lg font-serif text-[#141413] mb-2">
+                  {t(
+                    "EU Micro-Drama / Variety & Remote B-Roll Packs",
+                    "海外微短剧/品牌微综艺欧洲承制 & 实景素材代采包月",
+                    "Europese Micro-Drama Productie & Remote B-Roll Packs"
+                  )}
+                </h4>
+                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
+                  {t(
+                    "Built by the creators of 'Tram Dating': multi-cam permits & European actors for overseas micro-dramas, plus recurring €500+/4h European street/retail B-Roll packs for e-commerce brands & MCNs.",
+                    "依托《Tram Dating》原班制片管线承接出海短剧、跨文化街头综艺与外籍演员/许可统筹；同步面向跨境卖家提供 €500+/半天的欧美实景 4K 原素材代采订阅。",
+                    "Opgezet door de makers van 'Tram Dating': vergunningen en cast voor Europese micro-drama's plus maandelijkse 4K B-Roll-pakketten (€500+/4u)."
+                  )}
+                </p>
+              </div>
+              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
+                <Link
+                  to="/guides/executive-ip-microdrama-europe-production"
+                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
+                >
+                  <span>{t("Co-Prod & Specs", "了解承制与代采细节", "Details & Tarieven")}</span>
+                  <ArrowRight size={11} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenContact?.(
+                      "microdrama-broll",
+                      t(
+                        "EU Micro-Drama Co-Production / Remote B-Roll Subscription Inquiry",
+                        "海外微短剧/品牌微综艺欧洲承制或实景素材代采订阅咨询",
+                        "Aanvraag Micro-Drama / Remote B-Roll Abonnement"
+                      )
+                    )
+                  }
+                  className="px-3 py-1.5 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  {t("Inquire Now", "咨询合作", "Vraag Aan")}
+                </button>
+              </div>
+            </div>
+          </div>
+        </EditorialBlock>
+
         <div className="mt-8 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
           <span>
             {t(
@@ -3123,6 +3302,18 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
       label: t("Filming in China (Gear & Association Fixer)", "欧美团队赴华拍摄 (器材/制片/影视协会)", "Filmen in China (Crew & Vergunningen)"),
     },
     {
+      id: "crowdfunding-b2b",
+      label: t("Kickstarter / China–EU B2B & AI Remix (€1,800+)", "Kickstarter 众筹 / 中欧双端背书 / AI换季 (€1,800+)", "Kickstarter / Dual-Site B2B & AI (€1.800+)"),
+    },
+    {
+      id: "executive-ip",
+      label: t("2h Executive Travel IP / EU Entry Pack (€950+)", "高管赴欧2h IP包 / 荷兰落地视觉包 (€950+)", "2u Executive IP / NL Vestigingspakket (€950+)"),
+    },
+    {
+      id: "microdrama-broll",
+      label: t("EU Micro-Drama / Variety & B-Roll Sub (€500+)", "出海微短剧欧洲承制 / B-Roll 代采订阅 (€500+)", "EU Micro-Drama / Remote B-Roll Abonnement"),
+    },
+    {
       id: "video-rescue",
       label: t("24h Emergency Crew €1,000+ / Edit €1,100+ (2× Rate)", "24h 影视急救：补拍 €1,000+ / 剪辑 €1,100+（2 倍）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2×)"),
     },
@@ -3449,6 +3640,16 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   <li>
                     <Link to="/guides/china-film-production-fixer" className="hover:text-[#D94E28] transition-colors">
                       {t("Filming in China · EU/US Fixer & Associations", "欧美团队来华拍摄协拍 · 影视协会合作", "Filmen in China · Crew & Verenigingen")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/crowdfunding-b2b-video-europe-china" className="hover:text-[#D94E28] transition-colors">
+                      {t("Kickstarter Hardware & China–EU B2B Films", "Kickstarter 众筹 & 中欧双端背书片", "Kickstarter & China–EU B2B Video")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/executive-ip-microdrama-europe-production" className="hover:text-[#D94E28] transition-colors">
+                      {t("Executive Travel IP & EU Micro-Drama Co-Prod", "高管赴欧IP包 & 海外微短剧欧洲承制", "Executive IP & Micro-Drama Europa")}
                     </Link>
                   </li>
                   <li>
@@ -4813,6 +5014,14 @@ const AnimatedRoutes = ({
           <Route 
             path="/ko-china-film-fixer" 
             element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="ko" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/crowdfunding-b2b-video" 
+            element={<GuidePage defaultSlug="crowdfunding-b2b-video-europe-china" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/executive-ip-microdrama" 
+            element={<GuidePage defaultSlug="executive-ip-microdrama-europe-production" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route 
             path="/guides/wedding-photography-amsterdam" 

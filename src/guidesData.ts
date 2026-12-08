@@ -945,6 +945,155 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         a: "はい・네, 가능합니다。中国各地の映画・テレビ協会（중국 현지 영화·드라마 협회）との連携により、撮影許可取得、ARRI/RED機材の現地レンタル、日英中・韓英中の制作進行、Teradek低遅延ライブ監視とFrame.io翌日納品までワンストップで対応します。"
       }
     ]
+  },
+
+  // 11. Crowdfunding (Kickstarter/Indiegogo), China-EU Dual-Continent B2B Case Studies & B-Roll Subscriptions
+  {
+    slug: "crowdfunding-b2b-video-europe-china",
+    category: "Hardware Launch · B2B Cross-Border · Retainer",
+    badge: "KICKSTARTER · B2B DUAL-CONTINENT PROOF · REMOTE B-ROLL",
+    title: "Kickstarter Hardware Launch Video, China–EU Dual-Continent B2B Films & Seasonal AI Ad Retainers",
+    subtitle: "Purpose-built video systems for hardware founders, exporters, and e-commerce teams: European lifestyle shoots for Kickstarter/Indiegogo, matched China-factory + EU-buyer B2B documentaries, and monthly European B-Roll & AI seasonal refreshes.",
+    metaTitle: "Kickstarter Video Europe & China–EU B2B Case Studies | YEAH",
+    metaDescription: "High-converting Kickstarter/Indiegogo hardware videos filmed in Europe (€1,800+), China-factory + EU-client B2B documentaries, remote B-Roll packs (€500+) & seasonal AI ad refreshes.",
+    keywords: "Kickstarter video production Europe, Indiegogo campaign video Amsterdam, hardware crowdfunding video production EU models, D2C product launch video Europe China, China factory audit trust video for European buyers, B2B customer case study Europe video, remote European B-roll footage pack for ecommerce, seasonal AI video ad refresh Black Friday, 海外众筹 Kickstarter Indiegogo 视频拍摄, 硬件出海欧美实景拍摄, 独立站高转化产品广告片, 中国工厂验厂与欧美客户双端背书片, 欧洲实景B-roll素材代采包月, 实拍底片AI换季重塑广告, crowdfunding video laten maken Nederland, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop",
+    readTime: "7 min conversion brief",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Global Growth Studio)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/crowdfunding-b2b-video-europe-china",
+    highlights: [
+      { label: "Hardware & Crowdfunding", value: "EU Real-Life Scenes + China R&D + AI Concepts (€1,800+)" },
+      { label: "Dual-Continent B2B", value: "China Factory Film + EU/US Client Testimonials" },
+      { label: "Remote B-Roll Pack", value: "European Street & Retail Footage from €500+/4h" },
+      { label: "Seasonal AI Remix", value: "Black Friday / Holiday Refreshes in 3–5 Days" }
+    ],
+    introduction: "Cross-border exporters and D2C hardware brands face a painful gap: domestic production houses in Asia rarely deliver authentic European/American actors, architecture, and street credibility, while typical Amsterdam or London agencies do not understand factory R&D engineering or e-commerce conversion pacing. Operating across the Netherlands, Europe, the USA, and China, YEAH Agency Amsterdam bridges both ends of the supply chain under one coherent visual pipeline.",
+    sections: [
+      {
+        title: "1. Kickstarter / Indiegogo & D2C Hardware Launch Video Production",
+        subtitle: "Authentic European street & home locations paired with technical product credibility.",
+        content: "Backed by proven mobility and consumer product shoots (including Aspadz Fatbike Amsterdam and Ymoas Pet Supplies), our hardware launch package combines local European actors, clean English voiceover, real-world stress demos, and optional AI concept shots:",
+        bulletPoints: [
+          "European Casting & Real Locations: Shoot e-bikes, robotics, smart home gear, or outdoor hardware on real Amsterdam canals, Swiss alpine passes, or Parisian streets with native English/European presenters.",
+          "Factory R&D + EU Usage Hybrid Cut: Seamlessly integrate Shenzhen/Suzhou engineering macro shots with European lifestyle usage under matched DaVinci Resolve color grading.",
+          "Deliverables Built for Paid Ads & Campaign Pages: 1 flagship 2–3 min campaign pitch film (16:9) + 6–10 vertical 9:16 paid-social ad hooks (Meta / TikTok / YouTube Shorts) starting from €1,800+ excl. 21% BTW."
+        ]
+      },
+      {
+        title: "2. China–Europe Dual-Continent B2B Trust & Factory Audit Films",
+        subtitle: "One creative team shooting both your Mainland China manufacturing floor and your European flagship buyers.",
+        content: "Major European procurement teams demand verifiable manufacturing proof before signing six-figure supply contracts—while Chinese exporters pitching at RAI Amsterdam, Munich, or Paris need real local client case studies:",
+        tableData: {
+          headers: ["Dual-Continent Module", "Execution Scope", "Starting Bracket (Excl. 21% BTW)"],
+          rows: [
+            ["Kickstarter / Indiegogo Launch Bundle", "2–3 min campaign film + 5 ad hooks · EU cast & locations + optional AI scenes", "From €1,800 – €3,500+"],
+            ["Dual-Continent B2B Factory + Client Film", "Mainland China factory shoot (via China Film/TV network) + EU/US customer interview", "Custom Dual-Site Quote (from €2,800+)"],
+            ["Remote EU B-Roll & Street Stock Pack", "Half-day/full-day raw 4K/LOG product-in-hand European street & store footage delivered via Frame.io", "€500 – €750 (4h) · €850 – €1,300 (8h)"],
+            ["Seasonal AI-Remix Ad Retainer (Q4 / Launches)", "Reuse verified real product shoot master + AI seasonal backgrounds (Black Friday / Christmas / Spring)", "From €850 – €1,500+ (3–5 days)"]
+          ]
+        }
+      },
+      {
+        title: "3. Seasonal 'Real-Shoot + AI Remix' Retainers (Zero Reshoot Cost)",
+        subtitle: "Turn a single physical product shoot into year-round seasonal campaigns.",
+        content: "Instead of flying crews out every quarter for seasonal promotions, we archive high-resolution multi-angle studio plates from your initial real shoot and re-render seasonal environments, lighting, and festive campaigns using our director-led AI pipeline:",
+        bulletPoints: [
+          "Black Friday, Cyber Monday, Holiday Festival & Lunar New Year Ad Variants delivered in 3–5 business days.",
+          "Zero extra model fees, studio rental, or travel budgets after your baseline physical shoot.",
+          "Unified brand typography, multi-language subtitles (EN / NL / DE / FR / ES / ZH), and ad-safe aspect ratios (16:9, 9:16, 4:5)."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Can we send product prototypes to Amsterdam for a Kickstarter or Amazon Europe shoot without flying our team over?",
+        a: "Yes. Over half of our hardware and D2C clients ship prototypes directly to our Amsterdam studio. We arrange local European models, real canal/city/home locations, live low-latency video monitoring during the shoot, and deliver the finished launch film plus vertical ad cuts within 7 business days (starting €1,800+ excl. BTW)."
+      },
+      {
+        q: "How does your China-factory + European-buyer dual-continent B2B documentary work?",
+        a: "Our Mainland China network shoots your factory production lines, lab testing, and engineering leadership with local ARRI/RED gear, while our European crew films real customer testimonials at client sites in the Netherlands, Switzerland, France, Hungary, the UK, or Germany—then edits both continents into one cohesive B2B sales film."
+      },
+      {
+        q: "国内跨境电商或 MCN 只缺几条“欧美街头实拍/老外试用”的 4K 原素材，可以按次或包月代采吗？",
+        a: "完全可以。我们的 Remote European B-Roll 服务专门服务海外素材代采：半天 €500–€750 或全天 €850–€1,300（不含 21% BTW），按您的脚本清单拍好 4K 竖/横屏原片与多组细节空镜，当天通过 Frame.io/云盘直传，无中间后期溢价，非常适合独立站、TikTok 投流和包月补给。"
+      }
+    ]
+  },
+
+  // 12. Executive Travel IP Pack, EU Market-Entry Visual Launch & Overseas Micro-Drama Co-Production
+  {
+    slug: "executive-ip-microdrama-europe-production",
+    category: "Executive IP · EU Entry · Micro-Drama & Variety",
+    badge: "FOUNDER IP PACK · BRANCH LAUNCH FILMS · MICRO-DRAMA CO-PRODUCTION",
+    title: "2-Hour Executive Travel IP Pack, EU Market-Entry Launch Films & Overseas Micro-Drama Co-Production",
+    subtitle: "Turn a 3-day European business trip into 6 months of executive video content, bundle Day-1 credibility films with Dutch Branch/EPR compliance, or co-produce overseas micro-dramas and unscripted reality series backed by 'Tram Dating' creators.",
+    metaTitle: "Executive Video IP Amsterdam & EU Micro-Drama Production | YEAH",
+    metaDescription: "2-hour Executive Travel IP shoot in Amsterdam/Europe (€950+), EU Branch/EPR Launch Visual Pack (€1,500+), and Overseas Micro-Drama & Brand Variety Co-Production by Tram Dating creators.",
+    keywords: "executive founder video interview Amsterdam, LinkedIn executive video pack Europe, Amsterdam RAI keynote speaker video package, Dutch branch office visual launch pack, EU EPR new energy brand film, overseas micro-drama production Europe, short drama crew Amsterdam Paris London, reality TV variety co-production Europe, Tram Dating producers, 海外微短剧欧洲拍摄承制, 品牌微综艺欧洲实拍, 欧洲出差老板高管访谈随行IP包, 阿姆斯特丹展馆采访高管切片, 荷兰分公司合规落地首月视觉包, 欧洲短剧外籍演员与市政许可, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=2070&auto=format&fit=crop",
+    readTime: "7 min strategy brief",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Broadcast & Advisory Synergy)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/executive-ip-microdrama-europe-production",
+    highlights: [
+      { label: "Executive IP (2h)", value: "1 Brand Film + 15 Bilingual Social Clips (€950+)" },
+      { label: "EU Entry Launch Pack", value: "Office, Warehouse & Founder Film for New EU Branches" },
+      { label: "Micro-Drama & Variety", value: "Tram Dating Broadcast Pipeline + Gemeente Permits" },
+      { label: "Expo Cities Covered", value: "Amsterdam RAI, Zurich, Paris, London & Munich" }
+    ],
+    introduction: "Three massive visual opportunities sit right at the intersection of YEAH Agency's Amsterdam consulting desk, broadcast reality TV credits ('Tram Dating'), and cross-border camera crews: busy founders flying into Europe for trade shows, overseas companies setting up Dutch BVs and European operations, and digital entertainment studios scaling European-shot micro-dramas and branded reality formats.",
+    sections: [
+      {
+        title: "1. The 2-Hour Executive Business-Trip & Expo IP Pack (From €950+ excl. BTW)",
+        subtitle: "Turn a packed 48-hour European conference trip into 6 months of LinkedIn, YouTube & WeChat authority content.",
+        content: "Executives attending IBC, Money20/20 Europe, GreenTech Amsterdam, Davos/Zurich, or Paris expos rarely have half a day free inside domestic studios. We meet you directly at your Amsterdam hotel lounge, RAI booth, or canal terrace for an ultra-focused 2-hour dual-camera session:",
+        bulletPoints: [
+          "Guided bilingual interviewer (EN / ZH / NL) pulling concise, high-authority insights so you never memorize rigid scripts.",
+          "Deliverables: 1 flagship 90-second executive keynote/origin story (16:9) + 12–15 vertical topic shorts (9:16) with clean English and Chinese captions.",
+          "Add-On European Street Walk & B-Roll: 30 minutes of natural lifestyle/walk-and-talk clips along Amsterdam canals or Zuidas business district for LinkedIn & investor decks."
+        ]
+      },
+      {
+        title: "2. EU Market-Entry & New Energy / Branch Office Launch Visual Pack (From €1,500+)",
+        subtitle: "Built directly for YEAH Corporate Consulting clients registering a Dutch Bijkantoor, BV, or Battery/EPR entity.",
+        content: "Once your KvK number, warehouse lease, or EU compliance registration is live, European partners and distributors want immediate proof of local presence. We bundle Day-1 visual credibility alongside corporate onboarding:",
+        tableData: {
+          headers: ["Growth Format / Package", "Target Client Profile", "Key Deliverables & Starting Price (Excl. BTW)"],
+          rows: [
+            ["Executive Travel & Expo IP Pack (2h)", "Founders, VPs & Investors visiting Amsterdam RAI / Europe", "2h guided dual-cam interview + 1 master film + 12–15 captioned LinkedIn/WeChat shorts (€950+)"],
+            ["EU Market-Entry Visual Launch Pack", "New Dutch BVs, Branch Offices & New Energy Battery/EPR entrants", "Local office/warehouse B-roll + English founder intro + 2 AI localization ads (€1,500+)"],
+            ["Overseas Micro-Drama & Brand Variety", "Micro-drama platforms (出海短剧), MCNs & lifestyle brands", "Turnkey EU co-production (Tram Dating multi-cam team, permits, local cast & China/EU post) · Custom Quote"]
+          ]
+        }
+      },
+      {
+        title: "3. Overseas Micro-Drama (出海微短剧) & Branded Reality Co-Production",
+        subtitle: "From multi-camera moving trams ('Tram Dating') to European street-cast micro-dramas.",
+        content: "Short-drama platforms and lifestyle brands urgently need authentic European locations and Western actors without burning budget on uncoordinated local line producers:",
+        bulletPoints: [
+          "Broadcast Unscripted Pedigree: Creators of the 6-episode reality series 'Tram Dating' filmed live inside moving vintage Amsterdam trams with synced multi-cam audio.",
+          "EU Municipal Permits & Multilingual Talent: Legal street/cafe/castle permits across the Netherlands, France, Hungary, and the UK plus vetted English, Dutch, French, and German actors.",
+          "Cross-Border Efficiency: Shoot physically in Europe with bilingual Chinese/English directors and option to bridge fast post-production & grading via our China–Europe pipeline."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "We are exhibiting at Amsterdam RAI or visiting Europe for only 2 days—how quickly can you film an executive interview pack?",
+        a: "We schedule tight 2-hour slots right inside Amsterdam RAI, Zuidas offices, or canal hotels with dual 4K cameras and wireless audio ready in 15 minutes. You receive 1 polished flagship interview plus 12–15 bilingual vertical clips within 5–7 business days (starting €950+ excl. 21% BTW)."
+      },
+      {
+        q: "Can your Amsterdam team handle line production for an overseas micro-drama (短剧) or reality show shot in Europe?",
+        a: "Yes. As creators of the 'Tram Dating' reality series, we combine broadcast multi-cam logistics, Gemeente filming permits, bilingual ADs/directors, local actors, and efficient post-production across Amsterdam, Paris, Budapest, London, and Switzerland."
+      },
+      {
+        q: "如果公司刚通过你们在荷兰设了分公司或办了新能源电池/EPR合规，能直接顺便拍欧洲本地官网和宣传素材吗？",
+        a: "可以。我们的“荷兰/欧洲落地首月视觉包”（€1,500 起，不含 21% BTW）专为刚落地欧洲的出海企业打造：直接上门拍摄你们的阿姆斯特丹/鹿特丹办公室、海外仓与团队风貌，搭配全英文品牌介绍短片与 AI 产品概念广告，让欧洲客户第一天就能看到真实的本土实力。"
+      }
+    ]
   }
 ];
 

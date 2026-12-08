@@ -369,6 +369,9 @@ ${message}`;
                         <option value="event-rai">{t("RAI Expo · IBC / Money20/20 / GreenTech (€950+)", "RAI 展会 · IBC / GreenTech / Money20/20 (€950+)", "RAI Beurs · IBC / Money20/20 / GreenTech (€950+)")}</option>
                         <option value="europe-usa-shoot">{t("Pan-Europe & USA Shoot (CH / FR / UK / HU / US)", "欧洲多国及美国跨国拍摄（瑞士/法/英/匈/美）", "Europa & VS Productie (CH / FR / UK / HU / VS)")}</option>
                         <option value="china-fixer">{t("Filming in China (EU/US Crew Support & Gear Fixer)", "欧美团队来华拍摄统筹（器材/制片/协拍协会支持）", "Filmen in China (Crew, Apparatuur & Vergunningen)")}</option>
+                        <option value="crowdfunding-b2b">{t("Kickstarter / China–EU B2B Dual-Site & AI Remix (€1,800+)", "Kickstarter 众筹 / 中欧双端背书 / AI换季返单 (€1,800+)", "Kickstarter / Dual-Site B2B & AI Remix (€1.800+)")}</option>
+                        <option value="executive-ip">{t("2h Executive Travel IP / EU Entry Launch Pack (€950+)", "高管赴欧2小时IP包 / 荷兰分公司落地视觉包 (€950+)", "2u Executive Travel IP / NL Vestigingspakket (€950+)")}</option>
+                        <option value="microdrama-broll">{t("EU Micro-Drama Co-Production / Remote B-Roll Sub (€500+)", "海外微短剧欧洲承制 / 实景B-Roll代采包月 (€500+)", "EU Micro-Drama Coproductie / B-Roll Abonnement (€500+)")}</option>
                         <option value="social-reels">{t("Horeca Opening, TikTok / Reels & Bol.com Video (€850+)", "餐饮新店探店 / TikTok / Bol.com 电商短片 (€850+)", "Horeca, TikTok / Reels & Bol.com Productvideo (€850+)")}</option>
                         <option value="surprise-proposal">{t("Amsterdam Surprise Proposal & Couple Reel (€550+)", "阿姆斯特丹秘密求婚偷拍 & 情侣旅拍短片 (€550+)", "Verrassingsaanzoek & Koppel Film Amsterdam (€550+)")}</option>
                         <option value="crew-hire">{t("Local Production Fixer, B-Roll & Remote Interview (€500+/4h)", "本地代采 / 高管远程采访 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer, B-Roll & Remote Interview (€500+/4u)")}</option>

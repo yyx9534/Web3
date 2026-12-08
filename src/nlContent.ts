@@ -56,6 +56,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
         title: "Pan-Europa & VS Productie · China Film- & TV-Netwerk",
         desc: "Bewezen opname-ervaring in Zwitserland, Frankrijk, Hongarije, het VK en de VS — plus directe lokale apparatuur, line-producers en Film- & TV-Vereniging ondersteuning voor Europese teams die in China filmen.",
       },
+      {
+        title: "Crowdfunding, Executive IP, Micro-Drama's & B-Roll Abonnementen",
+        desc: "Kickstarter/Indiegogo hardware-lanceringen (€1.800+), China-EU B2B klantcases, 2-uurs Executive Travel IP-opnames (€950+), NL-vestiging visuele startpakketten (€1.500+), Europese micro-drama's en B-Roll abonnementen (€500+).",
+      },
     ],
     methodologySteps: [
       {
@@ -197,6 +201,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "Filmen jullie ook in heel Europa (Zwitserland, Frankrijk, Hongarije, VK) en de VS — én kunnen jullie Europese merken in China helpen filmen?",
         a: "Ja. Ons team heeft ervaring in Zwitserland, Frankrijk, Hongarije, het Verenigd Koninkrijk, Nederland en de Verenigde Staten. Daarnaast beschikken wij in China over een uitgebreid netwerk van lokale line-producers, verhuurhuizen (ARRI/RED) en nauwe samenwerkingen met lokale Film- en Televisieverenigingen om vergunningen en complexe producties in China soepel op te lossen.",
+      },
+      {
+        q: "Leveren jullie ook Kickstarter-video's, Executive Travel IP-pakketten, NL-vestigingsvideo's of micro-drama coproducties?",
+        a: "Ja. Wij combineren Europese draailocaties met Chinese maakindustrie en ‘Tram Dating’ broadcast-ervaring voor Kickstarter hardware-lanceringen (€1.800+), 2-uurs Executive IP-sessies tijdens RAI/zakenreizen (€950+), NL-entree visuele startpakketten (€1.500+), Europese micro-drama coproducties en maandelijkse B-Roll / AI seizoenscampagnes.",
       },
     ],
   },

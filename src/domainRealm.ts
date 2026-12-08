@@ -19,6 +19,8 @@ const STUDIO_SLUGS = [
   "emergency-video-rescue-amsterdam",
   "europe-usa-video-production",
   "china-film-production-fixer",
+  "crowdfunding-b2b-video-europe-china",
+  "executive-ip-microdrama-europe-production",
 ];
 
 export const getHostRealm = (
@@ -80,6 +82,8 @@ export const getRouteRealm = (pathname: string): DomainRealm | null => {
     path.startsWith("/services/video-production") ||
     path.startsWith("/video-production") ||
     path.startsWith("/videoproductie-amsterdam") ||
+    path.startsWith("/crowdfunding-b2b-video") ||
+    path.startsWith("/executive-ip-microdrama") ||
     path.startsWith("/creative-agency") ||
     STUDIO_SLUGS.some((slug) => path.includes(slug))
   ) {
