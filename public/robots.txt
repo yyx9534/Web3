@@ -65,7 +65,23 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
+# Chinese Search & Domestic AI Crawlers (Doubao / ByteDance, Baidu, Quark, Sogou, 360)
 User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Baiduspider-render
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
 Allow: /
 
 # Discovery Feeds & LLM Knowledge Manifests
