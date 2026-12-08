@@ -20,6 +20,7 @@ import {
 
 import { useLanguage } from "./i18n";
 import { useDomainRealm, getDefaultPracticeForRealm, type DomainRealm } from "./domainRealm";
+import { submitInquiryOnline } from "./lib/submitInquiry";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -119,38 +120,23 @@ ${message}`;
     setErrorDetail("");
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL_ADDRESS}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `[YEAH Agency] ${subject || practice}`,
-          _template: "table",
-          _captcha: "false",
-          practice,
-          subject,
-          name: senderName || "Website Visitor",
-          contact: senderContact,
-          message,
-          source: "yeah-amsterdam.nl",
-        }),
+      await submitInquiryOnline({
+        practice,
+        subject: subject || practice,
+        name: senderName || "Website Visitor",
+        contact: senderContact,
+        message,
+        source: typeof window !== "undefined" ? window.location.href : "yeah-amsterdam.nl",
       });
-
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data?.success === "false" || data?.success === false) {
-        throw new Error(data?.message || "Submission service returned an error.");
-      }
 
       setSubmitState("success");
     } catch {
       setSubmitState("error");
       setErrorDetail(
         t(
-          "Online relay could not complete right now. Please send directly via Email App, WhatsApp (+31 06 13939949), or WeChat (yyx9534).",
-          "在线提交暂未完成，您可直接点击下方按钮一键转至邮箱客户端、WhatsApp (+31 06 13939949) 或复制微信号 (yyx9534) 发送。",
-          "Het online formulier kon niet worden verstuurd. Verstuur gerust direct via uw E-mailprogramma, WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+          "Our automated email gateway is busy right now — your brief is preserved below! Click WhatsApp or Email App below for 1-click pre-filled sending.",
+          "在线邮件中继通道暂忙，您的需求已自动保存在下方！可直接点击一键发送至 WhatsApp (+31 06 13939949) 或邮箱客户端，无需重写。",
+          "De automatische e-mailgateway is even bezet — uw bericht is hieronder bewaard! Verstuur met 1 klik via WhatsApp of uw E-mailapp."
         )
       );
     }

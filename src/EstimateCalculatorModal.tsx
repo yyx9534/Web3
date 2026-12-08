@@ -23,6 +23,7 @@ import {
 
 import { useLanguage } from "./i18n";
 import { useDomainRealm, getDefaultCalculatorCategoryForRealm } from "./domainRealm";
+import { submitInquiryOnline } from "./lib/submitInquiry";
 
 export type EstimatorLanguage = "en" | "nl" | "zh";
 
@@ -955,26 +956,14 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
     if (!quickContact.trim()) return;
     setSendingStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/info@yeah-amsterdam.nl", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: subjectText,
-          _template: "table",
-          _captcha: "false",
-          client_contact: quickContact,
-          category,
-          tier: calculation.tierTitle,
-          brief: summaryBrief,
-        }),
+      await submitInquiryOnline({
+        practice: `${category} · ${calculation.tierTitle}`,
+        subject: subjectText,
+        name: "Estimator Inquiry",
+        contact: quickContact,
+        message: summaryBrief,
+        source: typeof window !== "undefined" ? `${window.location.href}#estimator` : "yeah-amsterdam.nl#estimator",
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data?.success === "false" || data?.success === false) {
-        throw new Error(data?.message || "Failed");
-      }
       setSendingStatus("sent");
     } catch {
       setSendingStatus("error");
