@@ -206,6 +206,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
         q: "Leveren jullie ook Kickstarter-video's, Executive Travel IP-pakketten, NL-vestigingsvideo's of micro-drama coproducties?",
         a: "Ja. Wij combineren Europese draailocaties met Chinese maakindustrie en ‘Tram Dating’ broadcast-ervaring voor Kickstarter hardware-lanceringen (€1.800+), 2-uurs Executive IP-sessies tijdens RAI/zakenreizen (€950+), NL-entree visuele startpakketten (€1.500+), Europese micro-drama coproducties en maandelijkse B-Roll / AI seizoenscampagnes.",
       },
+      {
+        q: "Werken jullie naast Amsterdam ook voor videoproductie in Rotterdam, Den Haag, Utrecht, Eindhoven en andere steden in Nederland?",
+        a: "Ja, wij filmen door alle 12 provincies van Nederland: onder meer in Amsterdam (RAI & Zuidas), Rotterdam (Haven & Ahoy), Den Haag (World Forum & Scheveningen), Utrecht (Jaarbeurs & Woerden), Eindhoven (Brainport & High Tech Campus), Haarlem, Leiden, Delft, Amstelveen, Almere, Maastricht (MECC), Groningen, Tilburg, Breda, 's-Hertogenbosch, Arnhem, Nijmegen, Amersfoort, Enschede en Zwolle. Binnen Ring A10 Amsterdam rekenen wij €0 reiskosten (€0,23–€0,35/km daarbuiten).",
+      },
     ],
   },
   "business-consulting": {

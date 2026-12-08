@@ -157,18 +157,18 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
     metaTitle: "Commercial Video & Storytelling Amsterdam | YEAH Agency Content Studio",
     metaDescription: "Full-service brand storytelling and commercial video production studio based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
-    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, AI commercial video production Amsterdam, AI brand film Netherlands, AI video productie Amsterdam, horeca video laten maken, tiktok video maken voor bedrijf, instagram reels laten maken amsterdam, social media content abonnement amsterdam, productvideo voor webshop, bol.com product video laten maken, ecommerce product video studio netherlands, ugc video creator netherlands, local camera crew amsterdam, video production fixer netherlands, remote interview filming amsterdam, b-roll crew amsterdam, freelance videographer for foreign agency, IBC Amsterdam videographer, GreenTech Amsterdam video crew, Money20/20 Europe videographer, PLMA Amsterdam booth video, Interclean Amsterdam film crew, last minute videographer amsterdam, emergency camera crew amsterdam, emergency video editor 24 hours, cameraman huren amsterdam spoed, spoed video montage 24 uur, YEAH Agency Amsterdam, DaVinci Resolve color grading Amsterdam",
+    keywords: "storytelling and content Amsterdam, video production Amsterdam, video production Rotterdam, video production The Hague Den Haag, video production Utrecht, video production Eindhoven, video production Haarlem Leiden Delft, video production Maastricht Groningen, videoproductie Rotterdam, videoproductie Den Haag, videoproductie Utrecht, videoproductie Eindhoven, videoproductie Haarlem Leiden Delft, videoproductie Groningen Maastricht, bedrijfsfilm laten maken Rotterdam Utrecht Eindhoven Den Haag, commercial video production Netherlands, AI commercial video production Amsterdam Rotterdam Utrecht, horeca video laten maken Amsterdam Rotterdam Den Haag Eindhoven, tiktok video maken voor bedrijf, bol.com product video laten maken, local camera crew Amsterdam Rotterdam Utrecht Eindhoven, video production fixer Netherlands, IBC Amsterdam videographer, Ahoy Rotterdam Jaarbeurs Utrecht MECC Maastricht videographer, last minute videographer Amsterdam Rotterdam Utrecht, cameraman huren amsterdam spoed, YEAH Agency Amsterdam, DaVinci Resolve color grading Netherlands",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
-    readTime: "9 min read",
-    updatedDate: "October 2026 Edition",
+    readTime: "10 min read",
+    updatedDate: "December 2026 Edition",
     relatedPracticeId: "creative-agency",
     relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/video-production-amsterdam",
     highlights: [
       { label: "Studio Division", value: "YEAH Agency Storytelling & Content (Amsterdam)" },
       { label: "Camera Standard", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
-      { label: "Turnaround", value: "2 - 4 Weeks Full Cycle Delivery" },
-      { label: "Locations Covered", value: "Amsterdam, Rotterdam, Paris & Pan-Europe" }
+      { label: "Dutch Cities Covered", value: "Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven & All 12 Provinces" },
+      { label: "Travel Policy", value: "€0 inside Ring A10 · €0.23–€0.35/km Nationwide" }
     ],
     introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam's dedicated cinema and commercial video production practice delivers international broadcast brand campaigns, extreme-sports digital films, original reality television series like 'Tram Dating', and Olympic champion visual profiles that command cultural attention.",
     sections: [
@@ -244,12 +244,32 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           type: "tip",
           text: "Included Guarantees & Travel Boundary: Standard packages include 2 free revision rounds, commercial music license, and 7-business-day delivery. Travel within Amsterdam & Ring A10 is free (€0); outside Ring A10 is billed at €0.23–€0.35 per km."
         }
+      },
+      {
+        title: "6. Nationwide Dutch City Coverage: Rotterdam, The Hague, Utrecht, Eindhoven & All 12 Provinces",
+        subtitle: "Mobile cinema units deploying from Amsterdam to every Dutch business hub, expo venue, campus, and port.",
+        content: "While headquartered inside Amsterdam Ring A10 (€0 local travel), our camera trucks deploy daily across the Randstad and all 12 Dutch provinces at transparent mileage (€0.23–€0.35/km from Amsterdam):",
+        tableData: {
+          headers: ["Dutch City / Region", "Key Venues, Hubs & Local Specialties", "Transit Time from Amsterdam"],
+          rows: [
+            ["Amsterdam · Amstelveen · Schiphol · Haarlem · Almere", "Amsterdam RAI (IBC, GreenTech, Money20/20), Zuidas, Schiphol Airport logistics, UNESCO Canal Ring, Haarlem historic center", "0 – 25 mins (€0 inside Ring A10)"],
+            ["Rotterdam · Delft · Leiden · Dordrecht", "Port of Rotterdam logistics, Rotterdam Ahoy expos, Erasmus Bridge skyline, TU Delft deep-tech robotics, Leiden Bio Science Park", "40 – 65 mins"],
+            ["The Hague (Den Haag) · Scheveningen · Zoetermeer", "World Forum conventions, embassies & international courts, energy headquarters, North Sea coastal & architectural shoots", "45 – 55 mins"],
+            ["Utrecht · Woerden · Amersfoort · Hilversum", "Jaarbeurs Utrecht trade shows, Woerden weddings, Kasteel De Haar, Hilversum broadcast media corridor", "30 – 45 mins"],
+            ["Eindhoven · Tilburg · Breda · 's-Hertogenbosch (Brabant)", "Brainport Eindhoven, High Tech Campus, ASML/semiconductor B2B films, Dutch Design Week, Eindhoven hospitality promos", "75 – 90 mins"],
+            ["Groningen · Zwolle · Arnhem · Nijmegen · Enschede · Maastricht", "Northern offshore energy & Eemshaven, Twente tech campus, Arnhem/Nijmegen medical & industrial hubs, MECC Maastricht & TEFAF", "75 – 150 mins (full-day / multi-day units)"]
+          ]
+        }
       }
     ],
     faqs: [
       {
         q: "How much does video production cost in Amsterdam (starting rates & day rates)?",
         a: "Project packages (excl. 21% BTW) start from €850–€1,500+ for Social & Commercial Shorts, €950–€1,800+ for Event Aftermovies, €1,800–€3,500+ for Corporate/Testimonial films, and €1,500–€2,500+ per session for Video Podcasts. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. All turnkey packages include 2 revision rounds, commercial music rights, 7-business-day turnaround, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)."
+      },
+      {
+        q: "Do you film corporate, event, and commercial videos in Rotterdam, The Hague (Den Haag), Utrecht, Eindhoven, and other Dutch cities?",
+        a: "Yes. From our Amsterdam studio we deploy mobile cinema crews across Rotterdam (Ahoy & Port), The Hague (World Forum & corporate HQs), Utrecht (Jaarbeurs & Woerden), Eindhoven (Brainport & High Tech Campus), Haarlem, Leiden, Delft, Groningen, Maastricht, Almere, Breda, Tilburg, Arnhem, Nijmegen, Amersfoort, and Enschede with transparent mileage (€0.23–€0.35/km outside Ring A10)."
       },
       {
         q: "What is the typical production timeline from initial brief to final delivery?",
@@ -279,7 +299,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Timeless documentary editorial photography, 4K cinema drone films, and bilingual Chinese-European wedding crews capturing unforgettable celebrations across the Netherlands and Western Europe.",
     metaTitle: "Wedding Photography Amsterdam | Luxury Wedding Videographer Netherlands & Europe",
     metaDescription: "Premier wedding photographer and luxury videographer based in Amsterdam. Specializing in European destination weddings, canal elopements, pre-wedding love story photoshoots, tulip fields, windmills, and castle celebrations with bilingual English-Chinese crews.",
-    keywords: "wedding photography Amsterdam, surprise proposal videographer amsterdam, proposal photographer and videographer amsterdam, couple photoshoot and reel amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, Amsterdam canal wedding photoshoot, European wedding photographer, wedding videographer Amsterdam, 阿姆斯特丹求婚跟拍, 阿姆斯特丹运河旅拍视频, 阿姆斯特丹婚礼摄影, 欧洲海外婚礼跟拍, 荷兰婚纱摄影旅拍, 欧洲城堡婚礼摄影, 4K drone wedding video Netherlands",
+    keywords: "wedding photography Amsterdam, trouwfotograaf en trouwfilm Utrecht Rotterdam Den Haag Haarlem Eindhoven, wedding photographer Rotterdam The Hague Utrecht Haarlem Leiden Delft Maastricht, Kasteel De Haar Woerden Giethoorn Keukenhof Zaanse Schans wedding shoot, surprise proposal videographer Amsterdam Rotterdam Den Haag, couple photoshoot and reel Amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, 荷兰婚礼跟拍, 阿姆斯特丹鹿特丹海牙乌得勒支婚纱旅拍, 羊角村郁金香风车村城堡婚礼摄影, 4K drone wedding video Netherlands",
     heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     readTime: "8 min read",
     updatedDate: "2026/2027 Booking Season",
@@ -557,10 +577,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展商业内容制作与视频拍摄的实操方案：阿姆斯特丹本地中文/双语制片团队（YEAH Agency Amsterdam）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
     metaTitle: "荷兰视频拍摄与内容制作指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
     metaDescription: "阿姆斯特丹全案品牌叙事与商业视频拍摄团队（YEAH Agency Amsterdam）：承接企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
-    keywords: "荷兰视频拍摄, 品牌叙事与内容, AI商业视频制作, AI品牌广告片, AI节日活动视觉短片, 荷兰AI视频制片, 阿姆斯特丹视频拍摄, 阿姆斯特丹求婚跟拍, 阿姆斯特丹运河旅拍视频, 荷兰探店拍摄, 阿姆斯特丹新店开业宣传视频, 荷兰餐饮短视频代拍, 小红书本地代拍阿姆斯特丹, Bol.com产品视频拍摄, 荷兰本地代采采访拍摄, 阿姆斯特丹B-roll实拍外包, IBC展会跟拍, Money20/20欧洲展会拍摄, GreenTech展会跟拍, 欧洲展台现场拍摄24小时出片, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, 24小时加急救火剪辑, 素材太烂挽救剪辑, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, YEAH Agency Amsterdam",
+    keywords: "荷兰视频拍摄, 阿姆斯特丹视频拍摄, 鹿特丹视频拍摄, 海牙视频拍摄, 乌得勒支视频拍摄, 埃因霍温视频拍摄, 哈勒姆莱顿代尔夫特格罗宁根马斯特里赫特拍摄, 阿姆斯特尔芬史基浦蒂尔堡布雷达视频制作, 羊角村郁金香风车村拍摄, 荷兰探店拍摄 阿姆斯特丹鹿特丹海牙埃因霍温, 荷兰展会跟拍 RAI Jaarbeurs Ahoy MECC, videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, AI商业视频制作, 阿姆斯特丹求婚跟拍, Bol.com产品视频拍摄, 荷兰摄影师爽约救场, 24小时加急救火剪辑, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
-    readTime: "10 分钟深度阅读",
-    updatedDate: "2026年11月最新更新",
+    readTime: "11 分钟深度阅读",
+    updatedDate: "2026年12月最新更新",
     relatedPracticeId: "creative-agency",
     relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/netherlands-video-production-zh",
@@ -568,7 +588,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       { label: "制片主体", value: "YEAH Agency Amsterdam（阿姆斯特丹）" },
       { label: "摄影机标准", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
       { label: "语言沟通", value: "普通话、粤语、英语、荷兰语本地全语种团队" },
-      { label: "覆盖区域", value: "阿姆斯特丹、鹿特丹、海牙、埃因霍温及全欧" }
+      { label: "荷兰全境城市", value: "阿姆斯特丹、鹿特丹、海牙、乌得勒支、埃因霍温、格罗宁根、马斯特里赫特及12省" }
     ],
     introduction: "对于中国出海企业、跨境品牌、欧洲会展参展商以及海外婚礼客户而言，在荷兰直接跨国派遣全套国内摄制组不仅差旅与器材清关成本高昂，还极易因不熟悉欧盟无人机法规及市政拍摄许可而延误工期。YEAH Agency Amsterdam（野禾阿姆斯特丹事务所）扎根阿姆斯特丹，由精通中、英、荷多语种的本地导演、摄影指导（DoP）与制片团队组成，提供从创意策划、实地勘景、市政报批到 DaVinci Resolve 院线级调色的一站式荷兰视频拍摄服务。",
     sections: [
@@ -646,12 +666,32 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           type: "tip",
           text: "交付与差旅保障：所有打包套餐默认包含 2 轮免费修改、商用音乐版权及 7 个工作日内交付；阿姆斯特丹市区及 Ring A10 环线内免交通费，超出环线按每公里 €0.23–€0.35 透明计费。"
         }
+      },
+      {
+        title: "六、荷兰全境城市拍摄覆盖网络（Randstad 都市圈与荷兰 12 省）",
+        subtitle: "阿姆斯特丹直发车组，全面覆盖鹿特丹、海牙、乌得勒支、埃因霍温等荷兰所有主力商业与高校城市。",
+        content: "无论您的公司在阿姆斯特丹 Zuidas 总部、鹿特丹港口物流园、海牙国际机构园区、乌得勒支 Jaarbeurs 展馆，还是埃因霍温（Eindhoven）Brainport 高科技园区、代尔夫特（Delft）与莱顿（Leiden）实验室，我们的中文摄制组均可直接带器材上门执行：",
+        tableData: {
+          headers: ["荷兰城市 / 区域", "主要商业与地标拍摄场景", "交通半径与出车参考"],
+          rows: [
+            ["阿姆斯特丹 · 阿姆斯特尔芬 · 史基浦 · 哈勒姆 · 阿尔梅勒", "RAI 国际会展中心、Zuidas 商务区、史基浦航空港仓库、运河古迹、哈勒姆古城与华人商圈", "0–25 分钟（Ring A10 内免交通费）"],
+            ["鹿特丹（Rotterdam）· 代尔夫特（Delft）· 莱顿（Leiden）", "鹿特丹港航运贸易与海外仓、Ahoy 展馆、代尔夫特理工高科技实验室、莱顿生物医药园区", "40–65 分钟"],
+            ["海牙（Den Haag）· 席凡宁根", "World Forum 国际峰会、跨国能源/法律总部访谈、海牙中资企业与北海海岸风光", "45–55 分钟"],
+            ["乌得勒支（Utrecht）· 沃尔登（Woerden）· 希尔弗瑟姆", "Jaarbeurs 会展中心、Kasteel De Haar 古堡、沃尔登与荷兰中部传媒/企业园区", "30–45 分钟"],
+            ["埃因霍温（Eindhoven）· 蒂尔堡 · 布雷达 · 登博世", "Brainport 半导体与工业科技企业、设计周、餐饮食肆品牌短片（如 Eindhoven Ramen）", "75–90 分钟"],
+            ["格罗宁根 · 兹沃勒 · 阿纳姆 · 奈梅亨 · 恩斯赫德 · 马斯特里赫特 · 羊角村", "北部能源化工、东部制造与医疗中心、南部马城 MECC 展会、羊角村/风车村文旅及婚礼电影", "全天机动外景制片车组"]
+          ]
+        }
       }
     ],
     faqs: [
       {
         q: "在荷兰阿姆斯特丹拍一条商业短视频、活动跟拍或企业宣传片大概多少钱？",
         a: "项目制参考起步价（不含 21% BTW）为：社媒商业短视频 €850–€1,500 起；活动与会议 Aftermovie €950–€1,800 起；企业宣传与双机位访谈 €1,800–€3,500 起；视频播客与系列内容 €1,500–€2,500+ / 场。包含 2 轮免费修改、商用音乐版权及 7 个工作日内交付，阿姆斯特丹 Ring A10 环线内免交通费（超出按 €0.23–€0.35/公里收取）。若需纯拍摄团队配合，半天 €500–€750，全天 €850–€1,300，后期剪辑调色 €75–€110/小时 或 €550–€800/天。"
+      },
+      {
+        q: "除阿姆斯特丹外，鹿特丹、海牙、乌得勒支、埃因霍温、马斯特里赫特或格罗宁根能上门拍摄吗？",
+        a: "完全可以。我们长期服务全荷兰 12 省客户，从阿姆斯特丹 Ring A10 环线出发仅需 30–90 分钟即可覆盖鹿特丹、海牙、乌得勒支、埃因霍温、哈勒姆、莱顿、代尔夫特、蒂尔堡、布雷达、阿纳姆、奈梅亨，以及马斯特里赫特和格罗宁根；Ring A10 外按实计收 €0.23–€0.35/公里交通费，无额外高额驻外费。"
       },
       {
         q: "在国内找你们拍荷兰视频，需要我们团队亲自飞去阿姆斯特丹吗？",
@@ -685,7 +725,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Urgent backup videographer dispatch across Amsterdam & RAI (2× rush rate: €1,000+/4h, €1,700+/8h) and 24-hour broken-footage edit rescue (€1,100+ excl. BTW) — fixing noisy audio, mismatched LOG colors, and stalled edits fast.",
     metaTitle: "24h Emergency Videographer & Footage Rescue Amsterdam | YEAH",
     metaDescription: "Last-minute videographer Amsterdam & 24h footage rescue editing (€1,000+ crew / €1,100+ fix excl. BTW). Fix audio, LOG color & canceled shoots fast.",
-    keywords: "last minute videographer amsterdam, emergency camera crew amsterdam, same day videographer Amsterdam RAI, backup camera operator netherlands, 24 hour turnaround event video amsterdam, emergency video editor 24 hours, fix bad video footage service, rescue poorly shot video, color correct mismatched cameras, fix echoing interview audio, take over unfinished video edit, rush video editing service europe, cameraman huren amsterdam spoed, last minute videograaf amsterdam, met spoed videograaf nodig, vervanging cameraman ziekte, spoed video montage 24 uur, mislukte video laten redden, geluid video verbeteren spoed, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, RAI展会急招摄像, 24小时加急救火剪辑, 素材太烂挽救剪辑, 展会采访声音太吵降噪修复, 剪辑外包跑路接盘, YEAH Agency Amsterdam",
+    keywords: "last minute videographer amsterdam, emergency camera crew amsterdam rotterdam utrecht the hague eindhoven, same day videographer Amsterdam RAI Ahoy Jaarbeurs, backup camera operator netherlands, 24 hour turnaround event video amsterdam, emergency video editor 24 hours, cameraman huren amsterdam rotterdam utrecht den haag spoed, last minute videograaf amsterdam rotterdam, vervanging cameraman ziekte nederland, spoed video montage 24 uur, 阿姆斯特丹临时找摄影师, 鹿特丹海牙乌得勒支埃因霍温急招摄像, 荷兰摄影师爽约救场, RAI展会急招摄像, 24小时加急救火剪辑, 素材太烂挽救剪辑, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2070&auto=format&fit=crop",
     readTime: "5 min urgent brief",
     updatedDate: "December 2026 Edition",
@@ -1105,7 +1145,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Quiet, dignified, non-intrusive filming and fast AI restoration across Amsterdam, the Netherlands, and Europe—serving bilingual families, funeral directors (uitvaartverzorgers), and Notaris advisors.",
     metaTitle: "Funeral Livestream Amsterdam, Video Will & Legacy Film | YEAH",
     metaDescription: "Discreet Amsterdam funeral livestreaming & memorial films (24–48h edit), Notaris video will companion & family biography shoots, end-of-life pet tribute films, and AI VHS/photo restoration.",
-    keywords: "funeral livestream Amsterdam, uitvaart livestream Amsterdam, uitvaartfilm laten maken Noord-Holland, celebration of life videographer Netherlands, video will companion filming Netherlands, testament video notaris ondersteuning, ethical will biography film Europe, levensverhaal video ouders laten maken, end of life pet tribute video Amsterdam, huisdier afscheidsfilm laten maken, VHS digitization AI photo restoration Netherlands, 荷兰葬礼直播跟拍, 阿姆斯特丹追思会纪念短片, 海外华人视频遗嘱辅助录像, 荷兰长辈口述历史传记视频, 宠物临终告别微纪录片, 老照片VHS录像带AI高清修复, YEAH Agency Amsterdam",
+    keywords: "funeral livestream Amsterdam, uitvaart livestream Amsterdam Rotterdam Den Haag Utrecht Haarlem Eindhoven, uitvaartfilm laten maken Noord-Holland Zuid-Holland Brabant, celebration of life videographer Netherlands, video will companion filming Netherlands, testament video notaris ondersteuning Amsterdam Rotterdam Utrecht, ethical will biography film Europe, levensverhaal video ouders laten maken, end of life pet tribute video Amsterdam Rotterdam Utrecht Haarlem, huisdier afscheidsfilm laten maken, VHS digitization AI photo restoration Netherlands, 荷兰葬礼直播跟拍 阿姆斯特丹鹿特丹海牙乌得勒支, 荷兰追思会纪念短片, 海外华人视频遗嘱辅助录像, 荷兰长辈口述历史传记视频, 宠物临终告别微纪录片, 老照片VHS录像带AI高清修复, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=2070&auto=format&fit=crop",
     readTime: "6 min private dossier",
     updatedDate: "December 2026 Edition",
@@ -1184,7 +1224,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Objective, unedited 4K timestamped video verification across Amsterdam, the Netherlands, France, Switzerland, and Europe for overseas homebuyers, property owners, insurers, legal teams, and high-ticket trade buyers.",
     metaTitle: "Remote Property Inspection & Legal Evidence Video Amsterdam | YEAH",
     metaDescription: "Independent third-party 4K remote property viewing in Amsterdam/Europe (€450+), pre-renovation canal-house structural evidence video, insurance inventory & pre-shipment verification.",
-    keywords: "remote property inspection video Amsterdam, buy house Netherlands remote video tour, student apartment inspection Amsterdam video, bouwkundige vooropname video Amsterdam, property handover condition video Netherlands, canal house pre renovation crack evidence video, high value insurance inventory video Amsterdam, luxury watch art collection video appraisal, pre shipment machinery inspection video Europe, legal deposition site evidence videographer Netherlands, 荷兰远程代看房拍摄, 欧洲买房买酒庄第三方客观验房视频, 留学生阿姆斯特丹租房代看视频, 阿姆斯特丹老房装修前墙体存证录像, 退租交房无死角证据视频, 豪宅艺术品名表保险盘点录像, 欧洲精密设备古董发货前第三方验货试机视频, YEAH Agency Amsterdam",
+    keywords: "remote property inspection video Amsterdam Rotterdam The Hague Utrecht Eindhoven Delft Leiden Haarlem Maastricht Groningen, buy house Netherlands remote video tour, student apartment inspection Amsterdam Rotterdam Delft Groningen video, bouwkundige vooropname video Amsterdam Utrecht Rotterdam Den Haag, property handover condition video Netherlands, canal house pre renovation crack evidence video, high value insurance inventory video Amsterdam Rotterdam, pre shipment machinery inspection video Rotterdam Eindhoven Schiphol, legal deposition site evidence videographer Netherlands, 荷兰远程代看房拍摄 阿姆斯特丹鹿特丹海牙乌得勒支埃因霍温, 代尔夫特莱顿格罗宁根马斯特里赫特留学生租房代看视频, 荷兰老房装修前墙体存证录像, 退租交房无死角证据视频, 豪宅艺术品名表保险盘点录像, 鹿特丹港欧洲发货前第三方验货试机视频, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop",
     readTime: "6 min verification brief",
     updatedDate: "December 2026 Edition",
@@ -1258,7 +1298,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "High-trust specialty production across Amsterdam, the Netherlands, Switzerland, France, Hungary, and the UK for retiring SME founders, M&A advisors, fine art galleries, master artisans, and private dental/medical clinics.",
     metaTitle: "Succession M&A Film, Art Provenance & Medical Video Europe | YEAH",
     metaDescription: "European business succession & M&A heritage films (€1,800+), art gallery/luthier/classic restoration provenance documentaries (€950+), and GDPR-compliant dental & aesthetic clinic filming.",
-    keywords: "business succession video Europe, familiebedrijf opvolging film laten maken, M&A brand heritage documentary Netherlands, retiring founder farewell corporate film, art provenance documentary Europe, watchmaker luthier atelier video Amsterdam, classic car restoration video Netherlands, private dental clinic videographer Amsterdam, aesthetic surgical procedure video GDPR Europe, medische kliniek video laten maken AVG GDPR, 欧洲家族企业交接并购宣传片, 荷兰百年老店匠人告别纪录片, 欧洲画廊拍卖行藏品溯源短片, 独立制表师提琴与老爷车修复纪录片, 荷兰高端牙科植发医美诊所合规实拍, YEAH Agency Amsterdam",
+    keywords: "business succession video Europe, familiebedrijf opvolging film laten maken Rotterdam Eindhoven Utrecht Brabant Gelderland, M&A brand heritage documentary Netherlands, retiring founder farewell corporate film, art provenance documentary Europe Amsterdam Maastricht TEFAF, watchmaker luthier atelier video Amsterdam Haarlem, classic car restoration video Netherlands, private dental clinic videographer Amsterdam Rotterdam Den Haag Utrecht Eindhoven, aesthetic surgical procedure video GDPR Europe, medische kliniek video laten maken AVG GDPR, 欧洲家族企业交接并购宣传片, 荷兰百年老店匠人告别纪录片, 阿姆斯特丹马斯特里赫特画廊古董藏品溯源短片, 荷兰高端牙科植发医美诊所合规实拍, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2071&auto=format&fit=crop",
     readTime: "6 min specialty brief",
     updatedDate: "December 2026 Edition",

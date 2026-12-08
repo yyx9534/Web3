@@ -64,10 +64,11 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, Kickstarter video production Europe, Indiegogo hardware launch video, China factory EU buyer B2B documentary, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, remote European B-roll stock pack, seasonal AI ad refresh Black Friday, fixer tournage Chine, Filmproduktion China Fixer, productora audiovisual China fixer, 中国撮影コーディネート, 중국 촬영 코디네이터, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 海外众筹视频, 出海微短剧欧洲承制",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Rotterdam The Hague Den Haag Utrecht Eindhoven, Videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰视频拍摄 阿姆斯特丹 鹿特丹 海牙 乌得勒支 埃因霍温 哈勒姆 莱顿 代尔夫特 格罗宁根 马斯特里赫特, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, Kickstarter video production Europe, Indiegogo hardware launch video, China factory EU buyer B2B documentary, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, remote European B-roll stock pack, seasonal AI ad refresh Black Friday, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 海外众筹视频, 出海微短剧欧洲承制",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
+      "All 12 Dutch Provinces Covered: Amsterdam (Ring A10 €0 travel), Rotterdam, The Hague, Utrecht, Eindhoven, Haarlem, Leiden, Delft, Groningen & Maastricht",
       "Pan-Europe & USA Commercial Shoots: Proven shoots in Switzerland, France, Hungary, the UK, Netherlands & the USA",
       "China Line Production & Film/TV Association Support: Local ARRI/RED gear, crews & municipal permits for foreign teams filming in China",
       "Kickstarter / Hardware Launch & China–EU Dual-Continent B2B Trust Films (€1,800+) + Seasonal AI-Remix Ad Retainers",
@@ -83,6 +84,10 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       {
         q: "How much does commercial video production or event filming cost in Amsterdam?",
         a: "Starting rates (excl. 21% BTW): Social & Commercial Shorts from €850–€1,500+; Event Aftermovies from €950–€1,800+; Corporate Films & Testimonials from €1,800–€3,500+; Video Podcasts from €1,500–€2,500+ per session. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. Includes 2 revisions, commercial music license, 7-business-day delivery, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside).",
+      },
+      {
+        q: "Which cities in the Netherlands do you travel to outside Amsterdam for video production?",
+        a: "We serve all 12 Dutch provinces from Amsterdam: Rotterdam (Port & Ahoy), The Hague / Den Haag (World Forum & Scheveningen), Utrecht (Jaarbeurs & Woerden), Eindhoven (Brainport & High Tech Campus), Haarlem, Leiden, Delft, Amstelveen, Schiphol, Almere, Maastricht (MECC), Groningen, Tilburg, Breda, 's-Hertogenbosch, Arnhem, Nijmegen, Amersfoort, Enschede, and Zwolle (€0 travel inside Amsterdam Ring A10; €0.23–€0.35/km nationwide).",
       },
       {
         q: "Who offers 24-hour emergency camera crew dispatch or bad-footage edit rescue in Amsterdam?",
@@ -241,6 +246,26 @@ const buildServiceRoute = (
         },
         areaServed: [
           "Netherlands",
+          "Amsterdam",
+          "Rotterdam",
+          "The Hague",
+          "Utrecht",
+          "Eindhoven",
+          "Haarlem",
+          "Leiden",
+          "Delft",
+          "Amstelveen",
+          "Almere",
+          "Groningen",
+          "Maastricht",
+          "Tilburg",
+          "Breda",
+          "'s-Hertogenbosch",
+          "Arnhem",
+          "Nijmegen",
+          "Amersfoort",
+          "Enschede",
+          "Zwolle",
           "Switzerland",
           "France",
           "Hungary",

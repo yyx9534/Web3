@@ -350,6 +350,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         q: "Do you offer Kickstarter hardware launch shoots, 2-hour executive business-trip IP packs, EU branch visual launches, or micro-drama co-production?",
         a: "Yes. We combine European/US location shoots, China factory access, and our 'Tram Dating' broadcast pipeline to deliver Kickstarter/Indiegogo hardware videos (€1,800+), China–EU dual-continent B2B factory/buyer case studies, 2-hour Executive Travel IP sessions (1 master + 15 bilingual clips, €950+), EU Branch/EPR Day-1 visual packs (€1,500+), overseas micro-drama line production, and monthly European B-Roll / AI seasonal ad refreshes."
+      },
+      {
+        q: "Which Dutch cities do you cover outside Amsterdam for video shoots and camera crew hire?",
+        a: "We deploy mobile cinema crews across all 12 Dutch provinces: Rotterdam (Ahoy & Port), The Hague / Den Haag (World Forum & Scheveningen), Utrecht (Jaarbeurs & Woerden), Eindhoven (Brainport & High Tech Campus), Haarlem, Leiden, Delft, Amstelveen, Schiphol, Almere, Groningen, Maastricht (MECC & TEFAF), Tilburg, Breda, 's-Hertogenbosch, Arnhem, Nijmegen, Amersfoort, Zwolle, Enschede, and Giethoorn—with €0 travel inside Amsterdam Ring A10 and €0.23–€0.35/km nationwide."
       }
     ]
   },
@@ -2796,12 +2800,30 @@ const DivisionPortals = ({
           </div>
         </EditorialBlock>
 
-        <div className="mt-8 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
+        {/* Nationwide Netherlands City Coverage Strip */}
+        <div className="mt-8 p-6 bg-white border border-[#141413]/12">
+          <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
+            {t(
+              "All 12 Dutch Provinces · On-Location Film Crews Across The Netherlands",
+              "覆盖荷兰 12 省 · 全荷兰主力城市上门实拍网络",
+              "Alle 12 Provincies · Videoproductie door Heel Nederland"
+            )}
+          </div>
+          <p className="text-xs md:text-sm text-[#141413]/80 font-light leading-relaxed">
+            {t(
+              "Amsterdam (RAI / Zuidas / Canal Ring) · Rotterdam (Port / Ahoy) · The Hague / Den Haag (World Forum) · Utrecht (Jaarbeurs / Woerden) · Eindhoven (Brainport / High Tech Campus) · Haarlem · Leiden · Delft · Amstelveen · Schiphol · Almere · Maastricht (MECC) · Groningen · Tilburg · Breda · 's-Hertogenbosch · Arnhem · Nijmegen · Amersfoort · Enschede · Zwolle · Giethoorn.",
+              "阿姆斯特丹（RAI / Zuidas / 运河区）· 鹿特丹（港口 / Ahoy）· 海牙（Den Haag / 国际会议中心）· 乌得勒支（Jaarbeurs / 沃尔登）· 埃因霍温（Brainport 科技园）· 哈勒姆 · 莱顿 · 代尔夫特 · 阿姆斯特尔芬 · 史基浦 · 阿尔梅勒 · 马斯特里赫特 · 格罗宁根 · 蒂尔堡 · 布雷达 · 登博世 · 阿纳姆 · 奈梅亨 · 阿默斯福特 · 恩斯赫德 · 兹沃勒 · 羊角村。",
+              "Amsterdam (RAI / Zuidas) · Rotterdam (Haven / Ahoy) · Den Haag (World Forum) · Utrecht (Jaarbeurs / Woerden) · Eindhoven (Brainport) · Haarlem · Leiden · Delft · Amstelveen · Schiphol · Almere · Maastricht · Groningen · Tilburg · Breda · 's-Hertogenbosch · Arnhem · Nijmegen · Amersfoort · Enschede · Zwolle · Giethoorn."
+            )}
+          </p>
+        </div>
+
+        <div className="mt-6 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
           <span>
             {t(
-              "All packages include €0 travel within Amsterdam Ring A10, commercial music license, and official Dutch 21% BTW invoicing (KVK 76958663).",
-              "以上报价均免阿姆斯特丹 Ring A10 内交通费，包含商用音乐授权及荷兰正规 21% BTW 企业发票（KVK 76958663）。",
-              "Alle pakketten zijn inclusief €0 reiskosten binnen Ring A10 Amsterdam, muzieklicentie en officiële 21% BTW factuur."
+              "All packages include €0 travel within Amsterdam Ring A10 (€0.23–€0.35/km across NL), commercial music license, and official Dutch 21% BTW invoicing (KVK 76958663).",
+              "以上报价均免阿姆斯特丹 Ring A10 内交通费（荷兰外埠 €0.23–€0.35/km），含商用音乐授权及荷兰正规 21% BTW 企业发票（KVK 76958663）。",
+              "Alle pakketten zijn inclusief €0 reiskosten binnen Ring A10 Amsterdam (€0,23–€0,35/km buiten Ring A10), muzieklicentie en officiële 21% BTW factuur."
             )}
           </span>
           <Link
