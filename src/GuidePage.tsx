@@ -26,6 +26,11 @@ import {
 } from "lucide-react";
 import { DETAILED_GUIDES, DetailedGuide } from "./guidesData";
 import {
+  CHINA_FIXER_LOCALE_LIST,
+  CHINA_FIXER_LOCALES_MAP,
+  ChinaFixerLocaleCode,
+} from "./chinaFixerLocales";
+import {
   editorialStaggerContainer,
   editorialCardVariants,
   EditorialBlock,
@@ -40,14 +45,36 @@ import {
 
 export const GuidePage: React.FC<{ 
   defaultSlug?: string;
+  chinaLocale?: ChinaFixerLocaleCode;
   onOpenCalculator?: (cat?: "consulting" | "video" | "wedding" | "software") => void;
   onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
-}> = ({ defaultSlug, onOpenCalculator, onOpenContact }) => {
+}> = ({ defaultSlug, chinaLocale, onOpenCalculator, onOpenContact }) => {
   const params = useParams();
   const navigate = useNavigate();
   const slug = defaultSlug || params.slug;
 
-  const guide = DETAILED_GUIDES.find((g) => g.slug === slug);
+  const baseGuide = DETAILED_GUIDES.find((g) => g.slug === slug);
+  const localeCfg =
+    baseGuide?.slug === "china-film-production-fixer" && chinaLocale
+      ? CHINA_FIXER_LOCALES_MAP[chinaLocale]
+      : undefined;
+  const isLocalizedVariant = Boolean(localeCfg && localeCfg.code !== "en");
+  const guide: DetailedGuide | undefined = baseGuide
+    ? localeCfg && isLocalizedVariant
+      ? {
+          ...baseGuide,
+          badge: localeCfg.badge,
+          title: localeCfg.title,
+          subtitle: localeCfg.subtitle,
+          metaTitle: localeCfg.metaTitle,
+          metaDescription: localeCfg.metaDescription,
+          keywords: `${localeCfg.keywords}, ${baseGuide.keywords}`,
+          canonicalUrl: localeCfg.canonicalUrl,
+          introduction: localeCfg.introduction,
+          faqs: [...localeCfg.faqs, ...baseGuide.faqs.slice(0, 3)],
+        }
+      : baseGuide
+    : undefined;
   const { t } = useLanguage();
   const { realm, hostRealm } = useDomainRealm();
   const realmHomePath = getRealmHomePath(realm, hostRealm);
@@ -109,6 +136,24 @@ export const GuidePage: React.FC<{
       }
       linkCanonical.setAttribute("href", guide.canonicalUrl);
 
+      document
+        .querySelectorAll('link[data-china-hreflang="true"]')
+        .forEach((node) => node.remove());
+
+      if (guide.slug === "china-film-production-fixer") {
+        document.documentElement.lang = localeCfg ? localeCfg.htmlLang : "en";
+        const addAltLink = (hreflang: string, href: string) => {
+          const link = document.createElement("link");
+          link.setAttribute("rel", "alternate");
+          link.setAttribute("hreflang", hreflang);
+          link.setAttribute("href", href);
+          link.setAttribute("data-china-hreflang", "true");
+          document.head.appendChild(link);
+        };
+        addAltLink("x-default", CHINA_FIXER_LOCALES_MAP.en.canonicalUrl);
+        CHINA_FIXER_LOCALE_LIST.forEach((loc) => addAltLink(loc.hreflang, loc.canonicalUrl));
+      }
+
       const guideSchema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -125,7 +170,8 @@ export const GuidePage: React.FC<{
             headline: guide.title,
             description: guide.metaDescription,
             image: guide.heroImage,
-            dateModified: "2026-11-24",
+            dateModified: "2026-12-07",
+            inLanguage: localeCfg ? localeCfg.htmlLang : "en",
             author: { "@type": "Organization", name: "YEAH Agency Amsterdam", url: "https://yeah-amsterdam.nl/" },
             publisher: { "@type": "Organization", name: "YEAH Agency Amsterdam" },
             mainEntityOfPage: guide.canonicalUrl,
@@ -157,7 +203,12 @@ export const GuidePage: React.FC<{
         document.head.appendChild(script);
       }
     }
-  }, [guide]);
+    return () => {
+      document
+        .querySelectorAll('link[data-china-hreflang="true"]')
+        .forEach((node) => node.remove());
+    };
+  }, [guide, localeCfg]);
 
   if (!guide) return null;
 
@@ -225,6 +276,31 @@ export const GuidePage: React.FC<{
 
         {/* Header Kicker, Title, Summary & Meta Stats */}
         <EditorialBlock delay={0.05}>
+          {guide.slug === "china-film-production-fixer" && (
+            <div className="mb-5 p-3 bg-white border border-[#141413]/12 flex flex-wrap items-center gap-2 text-[11px] font-mono no-print">
+              <span className="text-[#141413]/55 uppercase tracking-wider mr-1">
+                {t("Producer Languages:", "国际制片语言版本：", "Productietalen:")}
+              </span>
+              {CHINA_FIXER_LOCALE_LIST.map((loc) => {
+                const active = (localeCfg?.code || "en") === loc.code;
+                return (
+                  <Link
+                    key={loc.code}
+                    to={loc.routePath}
+                    hrefLang={loc.hreflang}
+                    className={`px-2.5 py-1 border transition-colors ${
+                      active
+                        ? "bg-[#D94E28] border-[#D94E28] text-white"
+                        : "bg-[#F6F4EF] border-[#141413]/12 text-[#141413]/75 hover:border-[#D94E28] hover:text-[#D94E28]"
+                    }`}
+                  >
+                    {loc.label} · {loc.nativeName}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+
           <div className="mb-4">
             <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#D94E28]">
               {guide.badge}

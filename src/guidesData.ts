@@ -826,26 +826,26 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   // 10. Filming in China for European & US Clients (Film/TV Association Network & Line Production)
   {
     slug: "china-film-production-fixer",
-    category: "China Line Production · 欧美团队来华拍摄制片与协拍",
+    category: "China Line Production · 欧美与国际团队来华拍摄协拍",
     badge: "CHINA PRODUCTION NETWORK · FILM & TV ASSOCIATION PARTNER",
-    title: "Filming in China for European & US Brands: Local Line Producer, Cinema Gear Rental & Film/TV Association Support",
-    subtitle: "Planning a shoot in Shanghai, Beijing, Shenzhen, Chengdu, or Hong Kong? Access YEAH Agency's extensive Mainland China production network, local ARRI/RED gear, and deep Film & TV Association partnerships to clear permits and crew challenges fast.",
-    metaTitle: "Film Production Fixer in China for EU & US Teams | YEAH Agency",
-    metaDescription: "Hire trusted China video production fixers & line producers for European and US brands: local cinema gear, bilingual crews & deep Film & TV Association permit support in Shanghai, Beijing & Shenzhen.",
-    keywords: "film production in China, video production fixer China, hire camera crew China, filming permits China Film TV Association, line producer Shanghai Beijing Shenzhen, rent ARRI RED camera China, commercial shoot China for European US brands, China documentary fixer for foreign crew, 欧美团队中国拍摄协拍, 电影电视剧协会合作制片, 中国本地摄影器材与制片统筹, YEAH Agency Amsterdam",
+    title: "Filming in China for Foreign Producers & Brands: Local Line Producer, Cinema Gear & Film/TV Association Support",
+    subtitle: "Planning a commercial, documentary, or factory shoot in Shanghai, Beijing, Shenzhen, Chengdu, or Hong Kong? Access YEAH Agency's Mainland China crew network, local ARRI/RED gear, and deep Film & TV Association partnerships to clear permits fast.",
+    metaTitle: "Film Production Fixer in China for EU, US & Global Crews | YEAH",
+    metaDescription: "Trusted China film fixer & line producer for foreign crews: local ARRI/RED rentals, bilingual crews & deep China Film & TV Association permit support in Shanghai, Beijing & Shenzhen.",
+    keywords: "film fixer China, film production China, video production fixer China, production company China for foreign brands, line producer China, China filming permit foreign crew, China Film and Television Association production support, shoot commercial in China, hire camera crew Shanghai, Beijing video production crew, Shenzhen factory film production, Chengdu Chongqing Hangzhou Guangzhou Hong Kong film fixer, rent ARRI Alexa 35 RED V-Raptor China, bilingual DoP gaffer China, China documentary fixer, remote commercial shoot China live feed, ATA Carnet China camera gear alternative, fixer tournage Chine, producteur exécutif Chine, autorisation tournage Chine, Filmproduktion China Fixer, Drehgenehmigung China beantragen, Kamerateam China buchen, productora audiovisual China fixer, permiso de rodaje en China, filmproductie China fixer, cameraploeg huren China, casa di produzione Cina fixer, permessi riprese Cina, produtora na China fixer, 中国 撮影 コーディネート, 中国 ロケ コーディネーター 上海 北京 深圳, 中国 撮影許可 申請, 중국 촬영 코디네이터 픽서, 중국 로케이션 프로듀서 상하이 베이징 심천, 중국 촬영 허가 대행, شركة إنتاج إعلامي في الصين, 欧美团队中国拍摄协拍, 电影电视剧协会合作制片, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=2070&auto=format&fit=crop",
-    readTime: "7 min read",
+    readTime: "9 min international brief",
     updatedDate: "December 2026 Edition",
     relatedPracticeId: "creative-agency",
-    relatedPracticeName: "01. Storytelling & Content (EU–China Production Bridge)",
+    relatedPracticeName: "01. Storytelling & Content (Global–China Production Bridge)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/china-film-production-fixer",
     highlights: [
       { label: "Association Backing", value: "Deep Cooperation With Local Film & TV Associations" },
-      { label: "Mainland Crew Hubs", value: "Shanghai, Beijing, Shenzhen, Hangzhou & Chengdu" },
-      { label: "Bilingual Bridge", value: "Amsterdam Contract + Local China Execution" },
+      { label: "Mainland Crew Hubs", value: "Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou & Chengdu" },
+      { label: "Multilingual Bridge", value: "EN · FR · DE · ES · NL · JA · KO · ZH Execution" },
       { label: "Full Line Production", value: "Permits, ARRI/RED Gear, Casting & Studio Stages" }
     ],
-    introduction: "For European and American brands, creative agencies, and documentary directors, filming inside Mainland China often feels opaque—navigating municipal location clearances, ATA Carnet gear customs, bilingual crew standards, and provincial media rules without trusted local backing risks costly shoot shutdowns. YEAH Agency Amsterdam bridges Europe, the US, and China with a deep, veteran production network across China's film hubs—backed by active institutional cooperation with local Film & Television Associations (地方电影电视剧协会) to solve permits, equipment, studio stages, and union/association coordination seamlessly.",
+    introduction: "For European, American, British, Australian, Japanese, and Korean film producers, directors, and commercial brands, filming inside Mainland China often feels opaque—navigating municipal location clearances, ATA Carnet gear customs, bilingual crew standards, and provincial media rules without trusted local backing risks costly shoot shutdowns. YEAH Agency Amsterdam bridges global agencies and China's film capitals with a veteran production network across China—backed by active institutional cooperation with local Film & Television Associations (地方电影电视剧协会) to solve permits, ARRI/RED equipment, studio stages, and multilingual coordination under one clean Amsterdam KvK contract (KVK 76958663).",
     sections: [
       {
         title: "1. Institutional Edge: Deep Cooperation With Local China Film & TV Associations",
@@ -853,43 +853,96 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         content: "Unlike informal ad-hoc fixers, our China production desk works closely alongside municipal and provincial Film & Television Associations:",
         bulletPoints: [
           "Official Location & Civic Permit Facilitation: Streamlined coordination for landmark exteriors, industrial manufacturing campuses, port terminals, museums, and public transit filming.",
-          "Soundstages, Virtual Production & Set Construction Access: Direct priority booking into verified Beijing, Shanghai, Hengdian, and Greater Bay Area studio facilities.",
-          "Association-Vetted HODs & Technical Crews: Access to experienced Directors of Photography, gaffers, key grips, steadycam operators, and certified drone pilots accustomed to Western agency workflows.",
+          "Soundstages, Virtual Production & Set Construction Access: Direct priority booking into verified Beijing, Shanghai, Hengdian, Qingdao, and Greater Bay Area studio facilities.",
+          "Association-Vetted HODs & Technical Crews: Access to experienced Directors of Photography, gaffers, key grips, steadycam operators, and certified drone pilots accustomed to Western & Asian agency workflows.",
           "Contracting & Cross-Border Safety: Sign cleanly with our Amsterdam KvK entity (KVK 76958663) or coordinate hybrid Europe–China billing, eliminating international wire-transfer friction and compliance uncertainty."
         ]
       },
       {
-        title: "2. End-to-End Services for US & European Teams Filming in China",
-        subtitle: "Fly in just your director/client—or direct completely remotely from London, Amsterdam, or New York.",
-        content: "We arrange full physical production infrastructure inside China tailored to Western expectations:",
+        title: "2. End-to-End Services for Foreign Teams Filming in China",
+        subtitle: "Fly in just your director/client—or direct completely remotely from London, Paris, Berlin, Amsterdam, Tokyo, Seoul, or New York.",
+        content: "We arrange full physical production infrastructure inside China tailored to international agency standards:",
         tableData: {
-          headers: ["Production Pillar", "What YEAH China Desk Arranges", "Advantage for EU / US Teams"],
+          headers: ["Production Pillar", "What YEAH China Desk Arranges", "Advantage for Foreign Producers & Brands"],
           rows: [
-            ["Local Cinema Equipment Rental", "ARRI Alexa 35 / Mini LF, RED V-Raptor, Cooke/Zeiss Primes, HMI & Skypanel grip trucks", "100% locally sourced—skip expensive ATA Carnet airfreight bonds & airport inspections"],
-            ["Line Production & Location Scouting", "Moodboards, virtual/live tech scouts, call sheets, catering, private transport & security", "Strict Western schedule discipline and bilingual call sheets in English & Chinese"],
+            ["Local Cinema Equipment Rental", "ARRI Alexa 35 / Mini LF, RED V-Raptor, Sony FX9/Venice, Cooke/Zeiss Primes, HMI & Skypanel grip trucks", "100% locally sourced—skip expensive ATA Carnet airfreight bonds & airport inspections"],
+            ["Line Production & Location Scouting", "Moodboards, virtual/live tech scouts, call sheets, catering, private transport & security", "Strict international schedule discipline and bilingual call sheets in English & Chinese"],
             ["Talent Casting & Legal Releases", "Multilingual casting calls, voiceover talent, commercial model buyouts & location release contracts", "Clean worldwide commercial usage clearances delivered in English & Mandarin"],
-            ["Remote Live Stream Monitoring", "Low-latency Teradek / QTake feed bridged cleanly to European or US client agency rooms", "Approve takes in real time without putting 10 agency staff on long-haul flights"],
-            ["Local Post-Production & Transfer", "DIT checksummed LTO/NVMe backups & synchronized Frame.io / cloud proxy delivery to EU/US", "Review synchronized dailies by 09:00 CET / EST the next morning"]
+            ["Remote Live Stream Monitoring", "Low-latency Teradek / QTake feed bridged cleanly to European, US, or Asian agency rooms", "Approve takes in real time without putting 10 agency staff on long-haul flights"],
+            ["Local Post-Production & Transfer", "DIT checksummed LTO/NVMe backups & synchronized Frame.io / cloud proxy delivery worldwide", "Review synchronized dailies by 09:00 CET / EST / JST / KST the next morning"]
           ]
         },
         calloutBox: {
           type: "tip",
-          text: "Reverse Bridge Advantage: Need both a headquarters factory documentary in Shenzhen/Suzhou and customer testimonials in Amsterdam, Zurich, Paris, or New York? One YEAH Agency creative director oversees both continents for 100% matched look and pacing."
+          text: "Reverse Bridge Advantage: Need both a headquarters factory documentary in Shenzhen/Suzhou and customer testimonials in Amsterdam, Zurich, Paris, Munich, or New York? One YEAH Agency creative producer oversees both continents for 100% matched look and pacing."
+        }
+      },
+      {
+        title: "3. China Regional Filming Hub Matrix: Cities, Studios & Specializations",
+        subtitle: "Local crews & rental warehouses on standby across Mainland China & Greater Bay Area.",
+        content: "Avoid domestic Chinese crew flights by activating our vetted city hubs directly at your shoot destination:",
+        tableData: {
+          headers: ["China Production Hub", "Surrounding Industrial & Filming Corridor", "Typical Shoots & Infrastructure"],
+          rows: [
+            ["Shanghai (上海)", "Suzhou, Hangzhou, Ningbo, Kunshan, Hengdian", "Global brand TVCs, Bund/Lujiazui cityscapes, precision robotics & automotive manufacturing, fashion editorials, ARRI/RED flagships"],
+            ["Beijing (北京)", "Tianjin, Langfang, Hebei film bases", "Corporate documentaries, architectural & cultural landmarks, diplomatic/tech summits, major Huairou & Beijing soundstages"],
+            ["Shenzhen & Greater Bay Area (深圳/大湾区)", "Guangzhou, Dongguan, Foshan, Hong Kong, Zhuhai", "Consumer electronics & EV factory films, hardware launch commercials, Canton Fair & GBA supply-chain documentaries"],
+            ["Chengdu & Chongqing (成都/重庆)", "Xi'an, Southwest & Sichuan hubs", "EV battery manufacturing, futuristic 3D cyber-urban skylines, culinary/cultural documentaries & mountain automotive spots"],
+            ["Qingdao & Xiamen (青岛/厦门)", "Oriental Movie Metropolis, coastal port corridors", "Large-scale water-tank & LED volume soundstages, marine logistics, wind-energy & coastal commercial filming"]
+          ]
+        }
+      },
+      {
+        title: "4. Multilingual International Producer Desk (EN · FR · DE · ES · NL · IT · PT · JA · KO · AR)",
+        subtitle: "Direct search terminology & local service alignment for film teams worldwide.",
+        content: "Producers and directors across Europe, the Americas, Asia, and the Middle East collaborate with our Amsterdam & China desks using standardized international call sheets and multilingual production support:",
+        tableData: {
+          headers: ["Language / Region", "Local Search Focus & Service Scope", "Dedicated Resource / Support"],
+          rows: [
+            ["Français (France, Belgique, Suisse, Canada)", "Fixer tournage Chine · Producteur exécutif Shanghai/Pékin · Autorisation de tournage via Associations Cinéma/TV · Location ARRI/RED", "Page dédiée: /tournage-chine-fixer"],
+            ["Deutsch (DACH: Deutschland, Österreich, Schweiz)", "Filmproduktion China Fixer · Drehgenehmigung China beantragen · Kamerateam Shanghai/Peking/Shenzhen · Fabrikdreh & Industriefilm", "Dedizierte Seite: /filmproduktion-china-fixer"],
+            ["Español (España, México, LATAM, US Hispanic)", "Productora audiovisual China fixer · Permiso de rodaje en China · Equipo bilingüe Shanghái/Pekín/Shenzhen · Alquiler cámara cine", "Página dedicada: /rodaje-china-fixer"],
+            ["Nederlands (Nederland & Vlaanderen)", "Filmproductie China fixer · Cameraploeg huren China · Filmvergunning China regelen · KVK-facturatie via Amsterdam", "Speciale pagina: /china-productie-fixer"],
+            ["日本語 (日本企業・制作会社向け)", "中国撮影コーディネート・ロケ許可申請・上海/北京/深圳撮影チーム手配・現地映画テレビ協会連携・ARRI/RED機材レンタル", "専用ガイド: /ja-china-film-fixer"],
+            ["한국어 (한국 제작사·브랜드)", "중국 촬영 코디네이터 픽서 · 상하이/베이징/심천 로케이션 허가 대행 · 중국 영화드라마협회 협력 · ARRI/RED 장비 렌탈", "전용 가이드: /ko-china-film-fixer"],
+            ["Italiano & Português (Italia, Brasile, Portogallo)", "Casa di produzione Cina fixer · Permessi riprese Cina · Produtora na China fixer · Equipe de filmagem Xangai & Pequim", "WhatsApp +31 06 13939949 (EN/ZH/NL/ES)"],
+            ["العربية (MENA & GCC Brands)", "شركة إنتاج إعلامي وتصريح تصوير في الصين · طاقم تصوير احترافي في شنغهاي وبكين وشنتشن وتأجير معدات سينمائية", "Direct bilingual producer bridge via Amsterdam"]
+          ]
         }
       }
     ],
     faqs: [
       {
         q: "Can European or US agencies hire YEAH Agency solely as a China production fixer and gear/crew arranger?",
-        a: "Yes. Whether you are sending a director from London, Amsterdam, or Los Angeles—or running a 100% remote shoot—we arrange full cinema equipment packages (ARRI/RED), bilingual crews, locations, casting, and line production across Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou, Chengdu, and Hong Kong."
+        a: "Yes. Whether you are sending a director from London, Paris, Berlin, Amsterdam, or Los Angeles—or running a 100% remote shoot—we arrange full cinema equipment packages (ARRI/RED), bilingual crews, locations, casting, and line production across Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou, Chengdu, and Hong Kong."
       },
       {
         q: "How does your cooperation with local Film & TV Associations in China help foreign brands?",
         a: "Our deep partnerships with local Film and Television Associations allow us to navigate municipal filming clearances, access specialized studio soundstages and controlled industrial sites, and assemble association-vetted technical heads of department—preventing unexpected regulatory holds on set."
       },
       {
-        q: "Do we need to fly cameras and lenses from Europe or the USA into China?",
+        q: "Do we need to fly cameras and lenses from Europe, the USA, or Asia into China?",
         a: "No. Unless your project requires rare custom optical glass, sourcing ARRI, RED, Sony, lighting trucks, and audio kits locally through our China rental house network avoids ATA Carnet customs deposits and saves substantial excess baggage/cargo costs."
+      },
+      {
+        q: "Comment obtenir un permis de tournage et une équipe bilingue en Chine pour une production française ?",
+        a: "YEAH Agency collabore directement avec les Associations locales du Cinéma et de la Télévision en Chine pour gérer vos autorisations de tournage à Shanghai, Pékin ou Shenzhen, louer les caméras ARRI/RED sur place et fournir un contrat européen sécurisé (Amsterdam KVK 76958663)."
+      },
+      {
+        q: "Wie organisiert YEAH Agency Drehgenehmigungen und Kamerateams in China für deutsche Unternehmen?",
+        a: "Wir verbinden rechtssichere EU-Vertragsabwicklung aus Amsterdam mit unserem chinesischen Netzwerk und regionalen Film- und Fernsehverbänden – inklusive Drehgenehmigungen, zertifiziertem ARRI/RED-Equipment vor Ort und Live-Remote-Monitoring für Regie und Kunden in DACH."
+      },
+      {
+        q: "¿Cómo gestionan permisos de rodaje y alquiler de cámaras en China para productoras de España y Latinoamérica?",
+        a: "Nuestro equipo en Shanghái, Pekín y Shenzhen trabaja junto a Asociaciones locales de Cine y Televisión para tramitar permisos municipales, alquilar equipos ARRI/RED sin trámites ATA Carnet y transmitir el rodaje en directo para supervisión remota en español o inglés."
+      },
+      {
+        q: "Hoe regelen jullie opnames, filmvergunningen en Nederlandse facturatie voor een shoot in China?",
+        a: "U ontvangt één overzichtelijke Nederlandse KVK-factuur vanuit Amsterdam (KVK 76958663), terwijl ons Chinese productienetwerk via samenwerking met lokale Film- en Televisieverenigingen de vergunningen, tweetalige crew en ARRI/RED-apparatuur in China regelt."
+      },
+      {
+        q: "日本や韓国の制作会社が中国（上海・北京・深圳）で撮影する際の許可申請・機材手配・リモート立ち会いは可能ですか？ / 한국 제작사의 중국 촬영 허가와 장비 조달도 지원하나요?",
+        a: "はい・네, 가능합니다。中国各地の映画・テレビ協会（중국 현지 영화·드라마 협회）との連携により、撮影許可取得、ARRI/RED機材の現地レンタル、日英中・韓英中の制作進行、Teradek低遅延ライブ監視とFrame.io翌日納品までワンストップで対応します。"
       }
     ]
   }

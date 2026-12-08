@@ -81,9 +81,101 @@
   </url>
   <url>
     <loc>https://yeah-amsterdam.nl/guides/china-film-production-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/tournage-chine-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/filmproduktion-china-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/rodaje-china-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/china-productie-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/ja-china-film-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/ko-china-film-fixer</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/china-film-production-fixer" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yeah-amsterdam.nl/tournage-chine-fixer" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://yeah-amsterdam.nl/filmproduktion-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://yeah-amsterdam.nl/rodaje-china-fixer" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/china-productie-fixer" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yeah-amsterdam.nl/ja-china-film-fixer" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://yeah-amsterdam.nl/ko-china-film-fixer" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam</loc>

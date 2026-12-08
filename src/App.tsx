@@ -2578,14 +2578,23 @@ const DivisionPortals = ({
                   )}
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  to="/guides/china-film-production-fixer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
-                >
-                  <span>{t("China Fixer Dossier", "查看中国来华协拍详情", "China Productiedossier")}</span>
-                  <ArrowRight size={12} />
-                </Link>
+              <div>
+                <div className="pt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#141413]/60 mb-3">
+                  <Link to="/tournage-chine-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">FR · Tournage Chine</Link>
+                  <Link to="/filmproduktion-china-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">DE · Filmproduktion China</Link>
+                  <Link to="/rodaje-china-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">ES · Rodaje China</Link>
+                  <Link to="/china-productie-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">NL · Filmen in China</Link>
+                  <Link to="/ja-china-film-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">日本語 · 中国撮影</Link>
+                  <Link to="/ko-china-film-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">한국어 · 중국 촬영</Link>
+                </div>
+                <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
+                  <Link
+                    to="/guides/china-film-production-fixer"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
+                  >
+                    <span>{t("China Fixer Dossier", "查看中国来华协拍详情", "China Productiedossier")}</span>
+                    <ArrowRight size={12} />
+                  </Link>
                 <button
                   type="button"
                   onClick={() =>
@@ -2602,6 +2611,7 @@ const DivisionPortals = ({
                 >
                   {t("Book China Fixer", "预约中国协拍制片", "Boek China Fixer")}
                 </button>
+                </div>
               </div>
             </div>
           </div>
@@ -4778,7 +4788,31 @@ const AnimatedRoutes = ({
           />
           <Route 
             path="/china-film-production-fixer" 
-            element={<GuidePage defaultSlug="china-film-production-fixer" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="en" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/tournage-chine-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="fr" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/filmproduktion-china-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="de" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/rodaje-china-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="es" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/china-productie-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="nl" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/ja-china-film-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="ja" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/ko-china-film-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" chinaLocale="ko" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route 
             path="/guides/wedding-photography-amsterdam" 

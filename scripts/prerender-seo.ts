@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DETAILED_GUIDES } from "../src/guidesData";
+import { CHINA_FIXER_LOCALE_LIST } from "../src/chinaFixerLocales";
 import {
   VIDEO_PRODUCTION_CASES,
   buildVideoObjectSchemas,
@@ -62,7 +63,7 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, Filming in China Fixer EU US Brands, China Film TV Association Production Support, AI Commercial Video Production Amsterdam, AI Brand Film Netherlands, Surprise Proposal Videographer Amsterdam, Horeca Video Laten Maken, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, IBC Amsterdam Videographer, GreenTech Money20/20 PLMA Interclean Crew, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 瑞士法国英国匈牙利美国摄制组, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 24小时加急救火剪辑, AI商业视频制作",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, fixer tournage Chine, Filmproduktion China Fixer, productora audiovisual China fixer, filmproductie China fixer, 中国撮影コーディネート, 중국 촬영 코디네이터, AI Commercial Video Production Amsterdam, Surprise Proposal Videographer Amsterdam, Horeca Video Laten Maken, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, IBC Amsterdam Videographer, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 24小时加急救火剪辑, AI商业视频制作",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
@@ -520,6 +521,15 @@ const renderHtmlForRoute = (baseHtml: string, route: PrerenderRoute): string => 
     <link rel="alternate" hreflang="en" href="${BASE_ORIGIN}/guides/video-production-amsterdam" />
     <link rel="alternate" hreflang="zh-Hans" href="${BASE_ORIGIN}/guides/netherlands-video-production-zh" />
     <link rel="alternate" hreflang="zh-CN" href="${BASE_ORIGIN}/guides/netherlands-video-production-zh" />`;
+  } else if (
+    CHINA_FIXER_LOCALE_LIST.some((loc) => loc.canonicalUrl === route.canonicalUrl)
+  ) {
+    hreflangBlock = `<!-- Multilingual China Production Fixer Alternate Links -->
+    <link rel="alternate" hreflang="x-default" href="${BASE_ORIGIN}/guides/china-film-production-fixer" />
+${CHINA_FIXER_LOCALE_LIST.map(
+  (loc) =>
+    `    <link rel="alternate" hreflang="${escapeHtml(loc.hreflang)}" href="${escapeHtml(loc.canonicalUrl)}" />`
+).join("\n")}`;
   }
 
   out = out.replace(
@@ -614,6 +624,39 @@ function runPrerender() {
     const aliases = guideAliases[guide.slug] || [];
     for (const alias of aliases) {
       routes.push(buildGuideRoute(guide, alias));
+    }
+  }
+
+  const baseChinaGuide = DETAILED_GUIDES.find(
+    (g) => g.slug === "china-film-production-fixer"
+  );
+  if (baseChinaGuide) {
+    for (const loc of CHINA_FIXER_LOCALE_LIST) {
+      if (loc.code === "en") continue;
+      const localizedGuide = {
+        ...baseChinaGuide,
+        badge: loc.badge,
+        title: loc.title,
+        subtitle: loc.subtitle,
+        metaTitle: loc.metaTitle,
+        metaDescription: loc.metaDescription,
+        keywords: `${loc.keywords}, ${baseChinaGuide.keywords}`,
+        canonicalUrl: loc.canonicalUrl,
+        introduction: loc.introduction,
+        faqs: [...loc.faqs, ...baseChinaGuide.faqs.slice(0, 3)],
+      };
+      const built = buildGuideRoute(
+        localizedGuide,
+        loc.routePath.replace(/^\//, "")
+      );
+      built.lang = loc.htmlLang;
+      const articleNode = (built.jsonLd["@graph"] as Record<string, unknown>[])?.find(
+        (n) => n["@type"] === "Article"
+      );
+      if (articleNode) {
+        articleNode.inLanguage = loc.htmlLang;
+      }
+      routes.push(built);
     }
   }
 
