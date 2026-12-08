@@ -39,6 +39,8 @@ import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, u
 import { cn } from "@/src/lib/utils";
 import { GuidePage } from "./GuidePage";
 import { WeddingStandalonePage } from "./WeddingStandalonePage";
+import { LegalPage } from "./LegalPage";
+import { StudioProofSection } from "./StudioProofSection";
 import {
   useDomainRealm,
   getRealmHomePath,
@@ -3747,20 +3749,19 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
           </div>
         )}
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-widest text-[#141413]/55">
-          <div>© {new Date().getFullYear()} YEAH Agency Amsterdam. {t("All Rights Reserved.", "保留所有权利。", "Alle Rechten Voorbehouden.")}</div>
-          <div className="flex flex-wrap gap-6">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-widest text-[#141413]/55">
+          <div>
+            © {new Date().getFullYear()} YEAH Agency Amsterdam · Amsterdam, Noord-Holland (Ring A10 Studio Hub).
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span>KVK-nummer: 76958663</span>
-            <span>
-              {realm === "advisory"
-                ? t("Dutch Corporate Advisory", "荷兰企业合规顾问", "Nederlands Bedrijfsadvies")
-                : realm === "tech"
-                ? t("GDPR & iOS Engineering", "GDPR 云与移动研发", "GDPR & iOS Engineering")
-                : realm === "wedding"
-                ? t("European Wedding Cinema", "欧洲婚礼电影团队", "Europese Trouwfilms")
-                : t("Amsterdam Video Production", "阿姆斯特丹商业影视制作", "Videoproductie Amsterdam")}
-            </span>
-            <span>{t("Official 21% BTW Invoicing", "正规荷兰 21% BTW 发票", "21% BTW Facturatie")}</span>
+            <span>{t("Official 21% BTW Invoice (VAT ID on Proposal)", "21% BTW 增值税发票（报价单及发票列明税号）", "Officiële 21% BTW Factuur (BTW-ID op Factuur)")}</span>
+            <Link to="/privacy-policy" className="text-[#141413]/75 hover:text-[#D94E28] underline underline-offset-4 transition-colors">
+              {t("Privacy Policy (GDPR / AVG)", "隐私政策 (GDPR)", "Privacyverklaring (AVG)")}
+            </Link>
+            <Link to="/terms" className="text-[#141413]/75 hover:text-[#D94E28] underline underline-offset-4 transition-colors">
+              {t("Terms & Conditions", "商业拍摄条款", "Algemene Voorwaarden")}
+            </Link>
           </div>
         </div>
       </EditorialBlock>
@@ -4923,6 +4924,7 @@ const HomePage = ({
       <Hero onOpenContact={() => onOpenContact?.("video-production")} />
       <InteractiveShowcaseReel />
       <VerifiedTrustSection />
+      <StudioProofSection onOpenContact={onOpenContact} />
       <DivisionPortals onOpenContact={onOpenContact} onOpenCalc={onOpenCalc} />
       <AboutSection />
       <Contact onOpenContact={onOpenContact} />
@@ -5076,6 +5078,22 @@ const AnimatedRoutes = ({
           <Route 
             path="/wedding-photography" 
             element={<WeddingStandalonePage onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route
+            path="/privacy-policy"
+            element={<LegalPage type="privacy" onOpenContact={onOpenContact} />}
+          />
+          <Route
+            path="/privacyverklaring"
+            element={<LegalPage type="privacy" onOpenContact={onOpenContact} />}
+          />
+          <Route
+            path="/terms"
+            element={<LegalPage type="terms" onOpenContact={onOpenContact} />}
+          />
+          <Route
+            path="/algemene-voorwaarden"
+            element={<LegalPage type="terms" onOpenContact={onOpenContact} />}
           />
         </Routes>
       </motion.div>

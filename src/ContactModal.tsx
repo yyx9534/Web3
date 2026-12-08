@@ -18,6 +18,7 @@ import {
   Mail,
 } from "lucide-react";
 
+import { Link } from "react-router-dom";
 import { useLanguage } from "./i18n";
 import { useDomainRealm, getDefaultPracticeForRealm, type DomainRealm } from "./domainRealm";
 import { submitInquiryOnline } from "./lib/submitInquiry";
@@ -505,12 +506,27 @@ ${message}`;
           {/* Footer note */}
           <div className="mt-5 pt-3 border-t border-[#141413]/10 text-[10px] font-mono text-[#141413]/60 flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5">
-              <MapPin size={11} className="text-[#D94E28]" /> {t("Amsterdam, The Netherlands", "荷兰阿姆斯特丹", "Amsterdam, Nederland")}
+              <MapPin size={11} className="text-[#D94E28]" /> {t("Amsterdam, Noord-Holland, NL", "荷兰阿姆斯特丹", "Amsterdam, Nederland")}
             </span>
             <span className="flex items-center gap-1.5 text-[#141413]">
               <ShieldCheck size={11} className="text-[#D94E28]" /> {KVK_NUMBER}
             </span>
-            <span>{t("GDPR Secure", "GDPR 隐私合规", "AVG / GDPR Veilig")}</span>
+            <span className="flex items-center gap-3">
+              <Link
+                to="/privacy-policy"
+                onClick={onClose}
+                className="hover:text-[#D94E28] underline underline-offset-4"
+              >
+                {t("GDPR Privacy Policy", "隐私政策", "Privacyverklaring")}
+              </Link>
+              <Link
+                to="/terms"
+                onClick={onClose}
+                className="hover:text-[#D94E28] underline underline-offset-4"
+              >
+                {t("Terms", "服务条款", "Voorwaarden")}
+              </Link>
+            </span>
           </div>
         </motion.div>
       </div>

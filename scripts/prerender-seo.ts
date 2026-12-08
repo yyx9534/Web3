@@ -706,6 +706,95 @@ function runPrerender() {
     }
   }
 
+  const legalDocs: {
+    routePath: string;
+    canonicalPath: string;
+    lang: string;
+    title: string;
+    description: string;
+    heading: string;
+    summary: string;
+  }[] = [
+    {
+      routePath: "privacy-policy",
+      canonicalPath: "privacy-policy",
+      lang: "en",
+      title: "Privacy Policy (AVG / GDPR) | YEAH Agency Amsterdam",
+      description:
+        "EU GDPR and Dutch AVG Privacy Policy for YEAH Agency Amsterdam (KVK 76958663): data controller disclosures, NDA discreet filming confidentiality, and client rights.",
+      heading: "Privacy Policy & Confidentiality Notice (AVG / GDPR)",
+      summary:
+        "YEAH Agency Amsterdam (KVK-nummer: 76958663, Amsterdam, Noord-Holland) processes voluntary client inquiry data solely to prepare commercial quotes and perform NDA-protected audiovisual productions under EU GDPR / Dutch AVG law.",
+    },
+    {
+      routePath: "privacyverklaring",
+      canonicalPath: "privacy-policy",
+      lang: "nl",
+      title: "Privacyverklaring (AVG / GDPR) | YEAH Agency Amsterdam",
+      description:
+        "AVG / GDPR privacyverklaring van YEAH Agency Amsterdam (KVK 76958663): gegevensverwerking, geheimhouding en besloten producties.",
+      heading: "Privacyverklaring & Geheimhouding (AVG / GDPR)",
+      summary:
+        "YEAH Agency Amsterdam (KVK-nummer: 76958663) verwerkt persoonsgegevens uitsluitend voor offertes en productie-uitvoering conform de Nederlandse AVG en Europese GDPR.",
+    },
+    {
+      routePath: "terms",
+      canonicalPath: "terms",
+      lang: "en",
+      title: "Terms & Conditions (Algemene Voorwaarden) | YEAH Agency Amsterdam",
+      description:
+        "Commercial video production Terms & Conditions for YEAH Agency Amsterdam (KVK 76958663): 21% BTW invoicing, deposits, weather rescheduling, 7-day delivery, and copyright transfer.",
+      heading: "Terms & Conditions (Algemene Voorwaarden)",
+      summary:
+        "Commercial video production terms for YEAH Agency Amsterdam (KVK-nummer: 76958663): 50% booking deposit, 14-day B2B 21% BTW invoice terms, free 24h weather reschedule, 7-business-day master delivery with 2 revision rounds, and commercial usage rights governed by Dutch law.",
+    },
+    {
+      routePath: "algemene-voorwaarden",
+      canonicalPath: "terms",
+      lang: "nl",
+      title: "Algemene Voorwaarden | YEAH Agency Amsterdam",
+      description:
+        "Algemene Voorwaarden voor commerciële videoproductie bij YEAH Agency Amsterdam (KVK 76958663): 21% BTW, aanbetaling, weersverplaatsing, revisies en auteursrecht.",
+      heading: "Algemene Voorwaarden — YEAH Agency Amsterdam",
+      summary:
+        "Algemene Voorwaarden van YEAH Agency Amsterdam (KVK-nummer: 76958663): tarieven excl. 21% BTW, 50% aanbetaling, 14 dagen betalingstermijn, kosteloze weersverplaatsing en Nederlands recht.",
+    },
+  ];
+
+  for (const doc of legalDocs) {
+    const canonicalUrl = `${BASE_ORIGIN}/${doc.canonicalPath}`;
+    routes.push({
+      routePath: doc.routePath,
+      canonicalUrl,
+      lang: doc.lang,
+      title: doc.title,
+      description: doc.description,
+      keywords:
+        "YEAH Agency Amsterdam Privacy Policy, GDPR AVG Videoproductie, Algemene Voorwaarden Videoproductie Amsterdam, KVK 76958663",
+      ogType: "website",
+      ogImage:
+        "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: doc.heading,
+        url: canonicalUrl,
+        description: doc.description,
+        publisher: {
+          "@type": "Organization",
+          name: "YEAH Agency Amsterdam",
+          url: `${BASE_ORIGIN}/`,
+          identifier: {
+            "@type": "PropertyValue",
+            name: "KVK-nummer",
+            value: "76958663",
+          },
+        },
+      },
+      semanticBodyHtml: `<main><h1>${escapeHtml(doc.heading)}</h1><p>${escapeHtml(doc.summary)}</p><p>Contact: info@yeah-amsterdam.nl · WhatsApp +31 06 13939949 · Amsterdam, Noord-Holland, The Netherlands (KVK-nummer: 76958663).</p></main>`,
+    });
+  }
+
   for (const route of routes) {
     const cleanRel = route.routePath.replace(/^\/+|\/+$/g, "");
     const html = renderHtmlForRoute(baseHtml, route);
