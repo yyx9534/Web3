@@ -757,7 +757,143 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         a: "请直接联系 WhatsApp (+31 06 13939949) 或微信 (yyx9534)。我们在阿姆斯特丹本地 1–2 小时内响应出机：临时派人跟拍按常规 2 倍加急计费（半天 €1,000+ / 全天 €1,700+，不含 21% BTW）；坏素材抢救剪辑、降噪修复与达芬奇救色 €1,100 起，12–24 小时内极速交付成片。"
       }
     ]
+  },
+
+  // 9. Pan-Europe & USA Multi-Country Video Production (Switzerland, France, UK, Hungary, Netherlands & US)
+  {
+    slug: "europe-usa-video-production",
+    category: "Cross-Border Production · 欧洲多国与美国联合制片",
+    badge: "PAN-EUROPE & USA · SWITZERLAND · FRANCE · HUNGARY · UK · USA",
+    title: "Pan-Europe & USA Video Production Crew: Filming Across Switzerland, France, UK, Hungary, Netherlands & America",
+    subtitle: "Seamless multi-country commercial shoots, factory documentaries, B2B customer interviews, and brand films executed across Europe and the United States without flying full domestic crews.",
+    metaTitle: "Pan-Europe & USA Video Production Crew | CH, FR, UK, HU & US · YEAH",
+    metaDescription: "Cross-border cinema crews & production fixers across Europe (Switzerland, France, Hungary, UK, Netherlands) and the USA. Local gear, multilingual directors & transparent KVK billing.",
+    keywords: "video production Europe, camera crew Switzerland, videographer Paris France, camera crew Budapest Hungary, UK commercial film crew London, US video production crew for Chinese brands, European production fixer, multi-country film shoot Europe USA, 欧洲多国视频拍摄, 瑞士拍摄团队, 法国巴黎宣传片拍摄, 英国伦敦摄像师, 匈牙利布达佩斯拍摄, 美国商业拍摄团队, 欧洲跨国摄制组, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2073&auto=format&fit=crop",
+    readTime: "7 min read",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Global Production)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/europe-usa-video-production",
+    highlights: [
+      { label: "Verified EU Track Record", value: "Netherlands, Switzerland, France, Hungary & UK" },
+      { label: "North America Reach", value: "On-Call Bilingual Production Units in the USA" },
+      { label: "Single Contract & Invoice", value: "Centralized Amsterdam KVK 76958663 Billing" },
+      { label: "Zero Domestic Airfare", value: "Local Cinema Gear & Multilingual Crew On-Site" }
+    ],
+    introduction: "Cross-border brand campaigns rarely stop at a single city border. From executive factory visits in France and financial interviews in Switzerland to global customer case studies in Budapest, retail flagships in the UK, or product launches across the United States—flying an entire production crew across continents wastes budget on visas, ATA Carnet customs bonds, and long-haul travel. Operating from Amsterdam with vetted local cinematography units across Western & Central Europe plus the USA, YEAH Agency executes multi-country productions under one bilingual producer and one transparent KVK invoice.",
+    sections: [
+      {
+        title: "1. Proven Multi-Country Track Record Across Europe & the United States",
+        subtitle: "One centralized production studio coordinating boots-on-the-ground shoots across 6+ nations.",
+        content: "Our directors and DoPs regularly travel or deploy vetted local partners across key European and North American hubs:",
+        tableData: {
+          headers: ["Region / Country", "Key Cities & Corridors", "Typical Production Formats"],
+          rows: [
+            ["Netherlands & Benelux", "Amsterdam, Rotterdam, Eindhoven, Brussels", "Brand TVCs, RAI trade expos (IBC, GreenTech, Money20/20), Horeca reels, Port logistics films"],
+            ["Switzerland (瑞士)", "Zurich, Geneva, Basel, Alpine locations", "Fintech/medtech executive interviews, luxury watch & alpine automotive visuals"],
+            ["France (法国)", "Paris, Lyon, Côte d'Azur", "Fashion editorials, European salon & luxury trade shows, flagship lifestyle commercials"],
+            ["United Kingdom (英国)", "London, Manchester, Midlands", "Enterprise case studies, D2C launches, financial & tech keynote recaps"],
+            ["Hungary & Central Europe (匈牙利及中欧)", "Budapest (e.g. Hanshow Europe), Munich, Frankfurt", "Supermarket/retail tech installations, automotive factories, B2B testimonials"],
+            ["United States (美国)", "New York, Los Angeles, San Francisco, Las Vegas (CES)", "Tech trade-show booth films, North American client interviews, remote US-EU dual-site campaigns"]
+          ]
+        }
+      },
+      {
+        title: "2. Why Brands & Agencies Consolidate Multi-Country Shoots With YEAH",
+        subtitle: "Uniform 4K/6K visual color matching and centralized billing across borders.",
+        content: "When hiring five unrelated freelancers across five countries, footage comes back with clashing frame rates, unmatched LOG color, and erratic sound quality. We solve multi-city fragmentation:",
+        bulletPoints: [
+          "Matched Camera & DaVinci Color Pipeline: Standardized Sony FX6/FX9, ARRI, and wireless audio specs across every country so Paris, Zurich, Budapest, and US footage cuts together seamlessly.",
+          "Zero Customs ATA Carnet Bottlenecks: Equipment, gimbal rigs, lighting, and licensed drone systems are sourced locally in-region without airline cargo delays.",
+          "Native Mandarin, English, Dutch, French & Spanish Production Coordination: Chinese headquarters can monitor shoots live via Zoom/Feishu from Asia while our local producer directs on set in Europe or the US.",
+          "One Unified EU Entity Invoice: Billed cleanly via our Amsterdam KvK-registered studio (KVK 76958663) with transparent starting project brackets from €850–€3,500+ excl. BTW plus documented regional travel."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Have you already filmed outside the Netherlands in Switzerland, France, Hungary, the UK, and the USA?",
+        a: "Yes. Our producers and partner cinematographers have hands-on production experience across Switzerland, France, Hungary (including B2B customer documentary shoots in Budapest for Hanshow), the United Kingdom, the Netherlands, and US hubs such as New York, Los Angeles, and Las Vegas."
+      },
+      {
+        q: "Can a Chinese brand shoot across 3–4 European countries and the US on a single production budget?",
+        a: "Yes. We build unified multi-country call sheets, deploy regional bilingual DoPs or dispatch our core Amsterdam team via rail/short-haul flights, match camera profiles across every stop, and edit one cohesive master brand film."
+      }
+    ]
+  },
+
+  // 10. Filming in China for European & US Clients (Film/TV Association Network & Line Production)
+  {
+    slug: "china-film-production-fixer",
+    category: "China Line Production · 欧美团队来华拍摄制片与协拍",
+    badge: "CHINA PRODUCTION NETWORK · FILM & TV ASSOCIATION PARTNER",
+    title: "Filming in China for European & US Brands: Local Line Producer, Cinema Gear Rental & Film/TV Association Support",
+    subtitle: "Planning a shoot in Shanghai, Beijing, Shenzhen, Chengdu, or Hong Kong? Access YEAH Agency's extensive Mainland China production network, local ARRI/RED gear, and deep Film & TV Association partnerships to clear permits and crew challenges fast.",
+    metaTitle: "Film Production Fixer in China for EU & US Teams | YEAH Agency",
+    metaDescription: "Hire trusted China video production fixers & line producers for European and US brands: local cinema gear, bilingual crews & deep Film & TV Association permit support in Shanghai, Beijing & Shenzhen.",
+    keywords: "film production in China, video production fixer China, hire camera crew China, filming permits China Film TV Association, line producer Shanghai Beijing Shenzhen, rent ARRI RED camera China, commercial shoot China for European US brands, China documentary fixer for foreign crew, 欧美团队中国拍摄协拍, 电影电视剧协会合作制片, 中国本地摄影器材与制片统筹, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?q=80&w=2070&auto=format&fit=crop",
+    readTime: "7 min read",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (EU–China Production Bridge)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/china-film-production-fixer",
+    highlights: [
+      { label: "Association Backing", value: "Deep Cooperation With Local Film & TV Associations" },
+      { label: "Mainland Crew Hubs", value: "Shanghai, Beijing, Shenzhen, Hangzhou & Chengdu" },
+      { label: "Bilingual Bridge", value: "Amsterdam Contract + Local China Execution" },
+      { label: "Full Line Production", value: "Permits, ARRI/RED Gear, Casting & Studio Stages" }
+    ],
+    introduction: "For European and American brands, creative agencies, and documentary directors, filming inside Mainland China often feels opaque—navigating municipal location clearances, ATA Carnet gear customs, bilingual crew standards, and provincial media rules without trusted local backing risks costly shoot shutdowns. YEAH Agency Amsterdam bridges Europe, the US, and China with a deep, veteran production network across China's film hubs—backed by active institutional cooperation with local Film & Television Associations (地方电影电视剧协会) to solve permits, equipment, studio stages, and union/association coordination seamlessly.",
+    sections: [
+      {
+        title: "1. Institutional Edge: Deep Cooperation With Local China Film & TV Associations",
+        subtitle: "Solving location access, regulatory compliance, and high-level coordination that ordinary freelancers cannot unlock.",
+        content: "Unlike informal ad-hoc fixers, our China production desk works closely alongside municipal and provincial Film & Television Associations:",
+        bulletPoints: [
+          "Official Location & Civic Permit Facilitation: Streamlined coordination for landmark exteriors, industrial manufacturing campuses, port terminals, museums, and public transit filming.",
+          "Soundstages, Virtual Production & Set Construction Access: Direct priority booking into verified Beijing, Shanghai, Hengdian, and Greater Bay Area studio facilities.",
+          "Association-Vetted HODs & Technical Crews: Access to experienced Directors of Photography, gaffers, key grips, steadycam operators, and certified drone pilots accustomed to Western agency workflows.",
+          "Contracting & Cross-Border Safety: Sign cleanly with our Amsterdam KvK entity (KVK 76958663) or coordinate hybrid Europe–China billing, eliminating international wire-transfer friction and compliance uncertainty."
+        ]
+      },
+      {
+        title: "2. End-to-End Services for US & European Teams Filming in China",
+        subtitle: "Fly in just your director/client—or direct completely remotely from London, Amsterdam, or New York.",
+        content: "We arrange full physical production infrastructure inside China tailored to Western expectations:",
+        tableData: {
+          headers: ["Production Pillar", "What YEAH China Desk Arranges", "Advantage for EU / US Teams"],
+          rows: [
+            ["Local Cinema Equipment Rental", "ARRI Alexa 35 / Mini LF, RED V-Raptor, Cooke/Zeiss Primes, HMI & Skypanel grip trucks", "100% locally sourced—skip expensive ATA Carnet airfreight bonds & airport inspections"],
+            ["Line Production & Location Scouting", "Moodboards, virtual/live tech scouts, call sheets, catering, private transport & security", "Strict Western schedule discipline and bilingual call sheets in English & Chinese"],
+            ["Talent Casting & Legal Releases", "Multilingual casting calls, voiceover talent, commercial model buyouts & location release contracts", "Clean worldwide commercial usage clearances delivered in English & Mandarin"],
+            ["Remote Live Stream Monitoring", "Low-latency Teradek / QTake feed bridged cleanly to European or US client agency rooms", "Approve takes in real time without putting 10 agency staff on long-haul flights"],
+            ["Local Post-Production & Transfer", "DIT checksummed LTO/NVMe backups & synchronized Frame.io / cloud proxy delivery to EU/US", "Review synchronized dailies by 09:00 CET / EST the next morning"]
+          ]
+        },
+        calloutBox: {
+          type: "tip",
+          text: "Reverse Bridge Advantage: Need both a headquarters factory documentary in Shenzhen/Suzhou and customer testimonials in Amsterdam, Zurich, Paris, or New York? One YEAH Agency creative director oversees both continents for 100% matched look and pacing."
+        }
+      }
+    ],
+    faqs: [
+      {
+        q: "Can European or US agencies hire YEAH Agency solely as a China production fixer and gear/crew arranger?",
+        a: "Yes. Whether you are sending a director from London, Amsterdam, or Los Angeles—or running a 100% remote shoot—we arrange full cinema equipment packages (ARRI/RED), bilingual crews, locations, casting, and line production across Shanghai, Beijing, Shenzhen, Guangzhou, Hangzhou, Chengdu, and Hong Kong."
+      },
+      {
+        q: "How does your cooperation with local Film & TV Associations in China help foreign brands?",
+        a: "Our deep partnerships with local Film and Television Associations allow us to navigate municipal filming clearances, access specialized studio soundstages and controlled industrial sites, and assemble association-vetted technical heads of department—preventing unexpected regulatory holds on set."
+      },
+      {
+        q: "Do we need to fly cameras and lenses from Europe or the USA into China?",
+        a: "No. Unless your project requires rare custom optical glass, sourcing ARRI, RED, Sony, lighting trucks, and audio kits locally through our China rental house network avoids ATA Carnet customs deposits and saves substantial excess baggage/cargo costs."
+      }
+    ]
   }
 ];
+
 
 

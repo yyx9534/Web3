@@ -168,7 +168,7 @@ export const SERVICES: ServiceDefinition[] = [
       image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
       stats: [
         { label: "Established", value: "2020 (AMS)" },
-        { label: "Reach", value: "EMEA & APAC" },
+        { label: "Coverage", value: "Europe · USA · China" },
         { label: "Camera Standard", value: "ARRI / RED 6K" }
       ],
     },
@@ -201,6 +201,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         title: "DaVinci Resolve DI Color Grading & Sound Design",
         desc: "Precision film color timing, Dolby Atmos spatial sound design, original soundtrack composition, and multilingual subtitles."
+      },
+      {
+        title: "Pan-Europe & USA Shoots · China Film/TV Association Network",
+        desc: "Multi-country commercial shoots across Switzerland, France, Hungary, the UK, Netherlands, and the USA—plus local China camera gear, crews & Film/TV Association permit support for Western teams."
       }
     ],
     methodologySteps: [
@@ -334,6 +338,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         q: "Do you film Amsterdam surprise proposals, restaurant TikTok/Reels openings, Bol.com product videos, or local B-roll for overseas teams?",
         a: "Yes. Beyond major brand commercials and RAI Amsterdam shows (IBC, GreenTech, Money20/20 Europe, PLMA, Interclean), we offer fast-turnaround Surprise Proposal & Canal Couple Reels (from €550), Horeca & Store Opening TikTok/Reels packs (from €850), Bol.com/Shopify product demo reels (from €850), and Local Production Fixer / remote B-roll interview units (€500/4h or €850/8h, excl. 21% BTW) for foreign agencies."
+      },
+      {
+        q: "Do you cover multi-country shoots across Europe and the USA—and can you also support Western agencies filming in China?",
+        a: "Yes. We actively shoot across Europe (Switzerland, France, Hungary, the United Kingdom, Netherlands) and the USA. In addition, YEAH Agency maintains an extensive Mainland China production network backed by deep cooperation with local Film & Television Associations—arranging local ARRI/RED cinema gear, line producers, location permits, and full crews for European and US brands filming in China."
       }
     ]
   },
@@ -2453,6 +2461,152 @@ const DivisionPortals = ({
           </div>
         </EditorialBlock>
 
+        {/* Global Cross-Border Production Network: Pan-Europe, USA & China Film/TV Association Bridge */}
+        <EditorialBlock id="global-corridor" className="mt-8 bg-white border border-[#141413]/12 p-8 md:p-10 shadow-[0_12px_36px_rgba(20,20,19,0.04)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#141413]/12 mb-7">
+            <div className="max-w-3xl">
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-2">
+                {t(
+                  "Cross-Border Production Network · Europe, USA & China",
+                  "跨国直营制片网络 · 全欧洲 · 美国 · 中国影视协拍",
+                  "Grensoverschrijdend Productienetwerk · Europa, VS & China"
+                )}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-serif text-[#141413] leading-tight">
+                {lang === "zh" ? (
+                  <>
+                    全欧洲与美国跨国拍片 <span className="italic text-[#D94E28] font-normal">⇄ 中国本土影视协会协拍网络</span>
+                  </>
+                ) : lang === "nl" ? (
+                  <>
+                    Pan-Europa &amp; VS Opnamen <span className="italic text-[#D94E28] font-normal">⇄ China Film- &amp; TV-Netwerk</span>
+                  </>
+                ) : (
+                  <>
+                    Pan-Europe &amp; USA Shoots <span className="italic text-[#D94E28] font-normal">⇄ China Line Production Network</span>
+                  </>
+                )}
+              </h3>
+            </div>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#141413]/65 shrink-0">
+              <Globe size={14} className="text-[#D94E28]" />
+              <span>
+                {t(
+                  "CH · FR · UK · HU · NL · USA · CN",
+                  "瑞士 · 法国 · 英国 · 匈牙利 · 荷兰 · 美国 · 中国",
+                  "CH · FR · VK · HU · NL · VS · CN"
+                )}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Corridor 01: Pan-Europe & USA */}
+            <div className="p-6 bg-[#F6F4EF] border border-[#141413]/10 flex flex-col justify-between gap-5">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
+                  {t(
+                    "01 · Proven Across 6+ Western Markets",
+                    "01 · 全欧洲与美国跨国摄制执行",
+                    "01 · Pan-Europa & Verenigde Staten"
+                  )}
+                </div>
+                <h4 className="text-xl font-serif text-[#141413] mb-2.5">
+                  {t(
+                    "Switzerland, France, Hungary, UK, Netherlands & USA",
+                    "瑞士、法国、匈牙利、英国、荷兰及美国全境实拍",
+                    "Zwitserland, Frankrijk, Hongarije, VK, NL & VS"
+                  )}
+                </h4>
+                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed mb-4">
+                  {t(
+                    "Already filmed in Switzerland, France, Hungary (Budapest), the UK, and the Netherlands—and deploying bilingual crews across the USA. Matched 4K/6K cinema specs across borders under one Amsterdam KvK invoice, zero domestic flight waste.",
+                    "拥有瑞士、法国、匈牙利（布达佩斯案例）、英国、荷兰及美国多国实拍经验：统一 4K/6K 电影机色彩管线与阿姆斯特丹单一企业开票，帮助出海品牌与海外团队省去大组跨洲差旅成本。",
+                    "Bewezen producties in Zwitserland, Frankrijk, Hongarije (Boedapest), het VK, Nederland en de VS — met consistente 4K/6K cinema-specs en één overzichtelijke KVK-factuur."
+                  )}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  to="/guides/europe-usa-video-production"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
+                >
+                  <span>{t("Europe & USA Dossier", "查看欧洲与美国制片指南", "Europa & VS Dossier")}</span>
+                  <ArrowRight size={12} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenContact?.(
+                      "europe-usa-shoot",
+                      t(
+                        "Pan-Europe / USA Shoot Inquiry (CH / FR / UK / HU / US)",
+                        "跨国视频拍摄需求（全欧洲 / 瑞士 / 法国 / 英国 / 匈牙利 / 美国）",
+                        "Aanvraag Pan-Europa / VS Productie"
+                      )
+                    )
+                  }
+                  className="px-4 py-2 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  {t("Book EU / US Crew", "预约欧洲 / 美国团队", "Boek EU / VS Crew")}
+                </button>
+              </div>
+            </div>
+
+            {/* Corridor 02: China Line Production & Film/TV Association Support */}
+            <div className="p-6 bg-[#F6F4EF] border border-[#141413]/10 flex flex-col justify-between gap-5">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
+                  {t(
+                    "02 · For US & European Teams Filming in China",
+                    "02 · 欧美客户来华拍摄协拍 · 影视协会深度合作",
+                    "02 · Voor Europese & Amerikaanse Teams in China"
+                  )}
+                </div>
+                <h4 className="text-xl font-serif text-[#141413] mb-2.5">
+                  {t(
+                    "China Fixer Network, Gear & Film/TV Association Support",
+                    "中国庞大拍摄人脉：本地器材、制片统筹与电影电视剧协会协拍",
+                    "China Fixer Netwerk, Apparatuur & Film-/TV-Verenigingen"
+                  )}
+                </h4>
+                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed mb-4">
+                  {t(
+                    "Backed by deep partnerships with local Film & Television Associations across China (Shanghai, Beijing, Shenzhen, Chengdu). We solve municipal permits, local ARRI/RED rentals, studio stages, and bilingual HOD crews for Western agencies.",
+                    "在中国各地拥有深厚的影视制片人脉资源，并与地方电影电视剧协会深度合作：协助欧美品牌与海外制作团队解决在华拍摄许可审批、ARRI/RED 本地器材调配、专业制片统筹与场地难题。",
+                    "Dankzij onze diepgaande samenwerking met lokale Film- en Televisieverenigingen in China regelen wij vergunningen, lokale ARRI/RED-apparatuur en tweetalige crews voor westerse teams."
+                  )}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  to="/guides/china-film-production-fixer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
+                >
+                  <span>{t("China Fixer Dossier", "查看中国来华协拍详情", "China Productiedossier")}</span>
+                  <ArrowRight size={12} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenContact?.(
+                      "china-fixer",
+                      t(
+                        "Filming in China Inquiry (Gear, Permits & Association Support)",
+                        "欧美团队赴华拍摄协拍需求（器材/制片/影视协会审批）",
+                        "Aanvraag Filmen in China (Crew & Vergunningen)"
+                      )
+                    )
+                  }
+                  className="px-4 py-2 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  {t("Book China Fixer", "预约中国协拍制片", "Boek China Fixer")}
+                </button>
+              </div>
+            </div>
+          </div>
+        </EditorialBlock>
+
         <div className="mt-8 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
           <span>
             {t(
@@ -2951,6 +3105,14 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
       label: t("AI Commercial Video & Concept Film (€850+)", "AI 商业视频与概念短片 (€850+)", "AI Commerciële Video (€850+)"),
     },
     {
+      id: "europe-usa-shoot",
+      label: t("Pan-Europe & USA Shoot (CH/FR/UK/HU/US)", "全欧洲及美国拍摄 (瑞士/法/英/匈/美)", "Europa & VS Productie (CH/FR/VK/HU/VS)"),
+    },
+    {
+      id: "china-fixer",
+      label: t("Filming in China (Gear & Association Fixer)", "欧美团队赴华拍摄 (器材/制片/影视协会)", "Filmen in China (Crew & Vergunningen)"),
+    },
+    {
       id: "video-rescue",
       label: t("24h Emergency Crew €1,000+ / Edit €1,100+ (2× Rate)", "24h 影视急救：补拍 €1,000+ / 剪辑 €1,100+（2 倍）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2×)"),
     },
@@ -3267,6 +3429,16 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   <li>
                     <Link to="/guides/netherlands-video-production-zh" className="hover:text-[#D94E28] transition-colors">
                       {t("Netherlands Production Guide (中文)", "荷兰影视与展会拍摄实操指南 (中文)", "Nederland Productiegids (ZH)")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/europe-usa-video-production" className="hover:text-[#D94E28] transition-colors">
+                      {t("Pan-Europe & USA Filming Crew (CH/FR/UK/HU/US)", "全欧洲与美国拍摄指南 (瑞士/法/英/匈/美)", "Europa & VS Videoproductie Gids")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/china-film-production-fixer" className="hover:text-[#D94E28] transition-colors">
+                      {t("Filming in China · EU/US Fixer & Associations", "欧美团队来华拍摄协拍 · 影视协会合作", "Filmen in China · Crew & Verenigingen")}
                     </Link>
                   </li>
                   <li>
@@ -4507,9 +4679,9 @@ const HomePage = ({
   onOpenCalc?: () => void;
 }) => {
   usePageSEO({
-    title: "YEAH Agency Amsterdam | Video, AI Commercials & 24h Rescue",
-    description: "Amsterdam video studio (KVK 76958663): Brand films €1,800+, RAI expo films €950+, AI Commercial Videos & Reels €850+, Proposals €550+, Local B-Roll €500+, 24h Rescue.",
-    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, AI Commercial Video Amsterdam, AI Videoproductie Nederland, AI商业视频制作, Surprise Proposal Videographer Amsterdam, Proposal Photographer Amsterdam Canals, Couple Photoshoot Reel Amsterdam, Horeca Video Laten Maken, TikTok Video Maken Voor Bedrijf, Instagram Reels Laten Maken Amsterdam, Productvideo Voor Webshop, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, Video Production Fixer Netherlands, Remote Interview Filming Amsterdam, IBC Amsterdam Videographer, GreenTech Amsterdam Video Crew, Money20/20 Europe Videographer, PLMA Amsterdam Booth Video, Interclean Amsterdam Film Crew, Last Minute Videographer Amsterdam, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, 阿姆斯特丹求婚跟拍, 荷兰探店拍摄, 阿姆斯特丹新店开业宣传视频, 荷兰本地代采采访拍摄, 24小时加急救火剪辑",
+    title: "YEAH Agency Amsterdam | Video Europe, USA & China",
+    description: "Amsterdam & global video studio (KVK 76958663): Filming across Europe (CH, FR, UK, HU, NL), USA & China Film/TV Association fixer support. Commercials €850+ & 24h rescue.",
+    keywords: "Video Production Amsterdam, Video Production Europe, Camera Crew Switzerland France UK Hungary USA, Filming in China Fixer EU US Brands, Film TV Association Support China, AI Commercial Video Amsterdam, Videoproductie Amsterdam, RAI Amsterdam IBC Money20/20 Videographer, Emergency Camera Crew 24h, 欧洲多国视频拍摄, 瑞士法国英国匈牙利美国拍摄团队, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 荷兰中文摄制组",
     canonicalUrl: "https://yeah-amsterdam.nl/"
   });
 
@@ -4599,6 +4771,14 @@ const AnimatedRoutes = ({
           <Route 
             path="/spoed-videograaf-amsterdam" 
             element={<GuidePage defaultSlug="emergency-video-rescue-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/europe-usa-video-production" 
+            element={<GuidePage defaultSlug="europe-usa-video-production" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/china-film-production-fixer" 
+            element={<GuidePage defaultSlug="china-film-production-fixer" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route 
             path="/guides/wedding-photography-amsterdam" 

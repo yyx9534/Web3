@@ -62,10 +62,12 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, AI Commercial Video Production Amsterdam, AI Brand Film Netherlands, AI Video Productie Amsterdam, Surprise Proposal Videographer Amsterdam, Proposal Photographer Amsterdam Canals, Horeca Video Laten Maken, TikTok Video Maken Voor Bedrijf, Instagram Reels Laten Maken Amsterdam, Social Media Content Abonnement, Productvideo Voor Webshop, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, Video Production Fixer Netherlands, Remote Interview Filming Amsterdam, IBC Amsterdam Videographer, GreenTech Amsterdam Video Crew, Money20/20 Europe Videographer, PLMA Amsterdam Booth Video, Interclean Amsterdam Film Crew, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, Emergency Video Editor 24 Hours, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, YEAH Agency Amsterdam, 阿姆斯特丹求婚跟拍, 荷兰探店拍摄, 荷兰本地代采采访拍摄, 24小时加急救火剪辑, AI商业视频制作",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, Filming in China Fixer EU US Brands, China Film TV Association Production Support, AI Commercial Video Production Amsterdam, AI Brand Film Netherlands, Surprise Proposal Videographer Amsterdam, Horeca Video Laten Maken, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, IBC Amsterdam Videographer, GreenTech Money20/20 PLMA Interclean Crew, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 瑞士法国英国匈牙利美国摄制组, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 24小时加急救火剪辑, AI商业视频制作",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
+      "Pan-Europe & USA Commercial Shoots: Proven shoots in Switzerland, France, Hungary, the UK, Netherlands & the USA",
+      "China Line Production & Film/TV Association Support: Local ARRI/RED gear, crews & municipal permits for US & European teams filming in China",
       "AI Commercial Video Production (€850–€1,800+, 3–5 business days) — Reference Case 01 (Blue F1 Motorsport) & Case 02 (Winter Holiday Festival 1-1 to 1-5)",
       "Surprise Proposals & Canal Couple Reels (€550+) alongside Woerden & European Destination Weddings",
       "Horeca Store Openings, TikTok/Reels Monthly Retainers & Bol.com/Shopify E-Commerce Product Videos (€850+)",
@@ -97,6 +99,10 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       {
         q: "Do you produce AI Commercial Videos and what reference campaigns can we inspect?",
         a: "Yes. Starting from €850–€1,800+ (excl. 21% BTW) with 3–5 business day delivery and 2 revisions included, we direct and grade cinema-quality AI commercial films—showcased by Case 01 (Blue F1 Night Racing 6-shot commercial) and Case 02 (Winter Holiday Festival campaign 1-1 to 1-5).",
+      },
+      {
+        q: "Do you film across Europe (Switzerland, France, Hungary, UK) and the USA—or support Western teams filming in China?",
+        a: "Yes. We actively execute multi-country shoots across Switzerland, France, Hungary, the UK, the Netherlands, and the USA. We also operate an extensive Mainland China production fixer network backed by deep cooperation with local Film & TV Associations—solving permits, ARRI/RED cinema rentals, soundstages, and bilingual crew coordination for US and European clients in China.",
       },
     ],
   },
@@ -225,7 +231,16 @@ const buildServiceRoute = (
             addressCountry: "NL",
           },
         },
-        areaServed: ["Netherlands", "European Union", "China", "United States"],
+        areaServed: [
+          "Netherlands",
+          "Switzerland",
+          "France",
+          "Hungary",
+          "United Kingdom",
+          "European Union",
+          "China",
+          "United States",
+        ],
       },
       ...(service.id === "custom-it-services"
         ? [
@@ -590,6 +605,8 @@ function runPrerender() {
       "emergency-video-rescue",
       "spoed-videograaf-amsterdam",
     ],
+    "europe-usa-video-production": ["europe-usa-video-production"],
+    "china-film-production-fixer": ["china-film-production-fixer"],
   };
 
   for (const guide of DETAILED_GUIDES) {

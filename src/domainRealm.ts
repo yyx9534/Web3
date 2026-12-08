@@ -17,6 +17,8 @@ const STUDIO_SLUGS = [
   "video-production-amsterdam",
   "netherlands-video-production-zh",
   "emergency-video-rescue-amsterdam",
+  "europe-usa-video-production",
+  "china-film-production-fixer",
 ];
 
 export const getHostRealm = (

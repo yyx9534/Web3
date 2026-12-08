@@ -18,7 +18,7 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       badge: "IN-HOUSE CONTENT & STORYTELLING STUDIO · AMSTERDAM",
       stats: [
         { label: "Opgericht", value: "2020 (AMS)" },
-        { label: "Bereik", value: "EMEA & APAC" },
+        { label: "Bereik", value: "Europa · VS · China" },
         { label: "Camerastandaard", value: "ARRI / RED 6K" },
       ],
     },
@@ -51,6 +51,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       {
         title: "DaVinci Resolve Color Grading & Sound Design",
         desc: "Nauwkeurige HDR-kleurbewerking, ruimtelijke audiomixage, gelicenseerde muziek en meertalige ondertiteling.",
+      },
+      {
+        title: "Pan-Europa & VS Productie · China Film- & TV-Netwerk",
+        desc: "Bewezen opname-ervaring in Zwitserland, Frankrijk, Hongarije, het VK en de VS — plus directe lokale apparatuur, line-producers en Film- & TV-Vereniging ondersteuning voor Europese teams die in China filmen.",
       },
     ],
     methodologySteps: [
@@ -189,6 +193,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "Bieden jullie een 24-uurs spoedservice voor last-minute events of vastgelopen ruw materiaal?",
         a: "Ja. Onze 24-uurs spoedservice dekt twee urgente situaties: (1) directe inzet van een stand-by cameraman in Amsterdam en heel Nederland als een event morgen plaatsvindt of een freelancer uitvalt; en (2) 24-uurs herstel van lastig of chaotisch ruw materiaal — wij herstellen ruisende audio, stabiliseren schokkerige beelden, matchen kleurprofielen en leveren binnen 24 uur een strakke eindmontage op.",
+      },
+      {
+        q: "Filmen jullie ook in heel Europa (Zwitserland, Frankrijk, Hongarije, VK) en de VS — én kunnen jullie Europese merken in China helpen filmen?",
+        a: "Ja. Ons team heeft ervaring in Zwitserland, Frankrijk, Hongarije, het Verenigd Koninkrijk, Nederland en de Verenigde Staten. Daarnaast beschikken wij in China over een uitgebreid netwerk van lokale line-producers, verhuurhuizen (ARRI/RED) en nauwe samenwerkingen met lokale Film- en Televisieverenigingen om vergunningen en complexe producties in China soepel op te lossen.",
       },
     ],
   },

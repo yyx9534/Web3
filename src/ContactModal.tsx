@@ -367,6 +367,8 @@ ${message}`;
                         <option value="video-production">{t("Brand Commercial & Product Film (€1,800+)", "品牌商业广告片与产品片 (€1,800+)", "Merkcommercial & Productfilm (€1.800+)")}</option>
                         <option value="ai-video">{t("AI Commercial Video & Visual Concept Film (€850+)", "AI 商业视频与视觉概念短片 (€850+)", "AI Commerciële Video & Conceptfilm (€850+)")}</option>
                         <option value="event-rai">{t("RAI Expo · IBC / Money20/20 / GreenTech (€950+)", "RAI 展会 · IBC / GreenTech / Money20/20 (€950+)", "RAI Beurs · IBC / Money20/20 / GreenTech (€950+)")}</option>
+                        <option value="europe-usa-shoot">{t("Pan-Europe & USA Shoot (CH / FR / UK / HU / US)", "欧洲多国及美国跨国拍摄（瑞士/法/英/匈/美）", "Europa & VS Productie (CH / FR / UK / HU / VS)")}</option>
+                        <option value="china-fixer">{t("Filming in China (EU/US Crew Support & Gear Fixer)", "欧美团队来华拍摄统筹（器材/制片/协拍协会支持）", "Filmen in China (Crew, Apparatuur & Vergunningen)")}</option>
                         <option value="social-reels">{t("Horeca Opening, TikTok / Reels & Bol.com Video (€850+)", "餐饮新店探店 / TikTok / Bol.com 电商短片 (€850+)", "Horeca, TikTok / Reels & Bol.com Productvideo (€850+)")}</option>
                         <option value="surprise-proposal">{t("Amsterdam Surprise Proposal & Couple Reel (€550+)", "阿姆斯特丹秘密求婚偷拍 & 情侣旅拍短片 (€550+)", "Verrassingsaanzoek & Koppel Film Amsterdam (€550+)")}</option>
                         <option value="crew-hire">{t("Local Production Fixer, B-Roll & Remote Interview (€500+/4h)", "本地代采 / 高管远程采访 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer, B-Roll & Remote Interview (€500+/4u)")}</option>
