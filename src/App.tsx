@@ -37,7 +37,6 @@ import { useState, useEffect, Fragment, type MouseEvent as ReactMouseEvent, type
 import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import { GuidePage } from "./GuidePage";
-import { TeamSection } from "./TeamSection";
 import { WeddingStandalonePage } from "./WeddingStandalonePage";
 import {
   useDomainRealm,
@@ -887,9 +886,6 @@ const Navbar = ({
             <a href="/#packages" className="text-[#141413]/70 hover:text-[#141413] transition-colors py-1.5 whitespace-nowrap shrink-0">
               {t("Rates & Packages", "套餐与报价", "Tarieven")}
             </a>
-            <a href="/#team" className="text-[#141413]/70 hover:text-[#141413] transition-colors py-1.5 whitespace-nowrap shrink-0">
-              {t("Crew", "制作团队", "Filmcrew")}
-            </a>
             <Link
               to="/services/creative-agency"
               className={cn(
@@ -1084,7 +1080,6 @@ const Navbar = ({
                   <Link to="/" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Home", "首页", "Home")}</Link>
                   <a href="/#work" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Selected Works", "精选商业作品", "Portfolio")}</a>
                   <a href="/#packages" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Packages & Pricing", "拍摄套餐与透明报价", "Tarieven & Pakketten")}</a>
-                  <a href="/#team" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Amsterdam Crew", "阿姆斯特丹主创团队", "Filmcrew Amsterdam")}</a>
                   <Link to="/services/creative-agency" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Full Film Portfolio", "全部视频案例", "Alle Producties")}</Link>
                   <Link to="/guides/video-production-amsterdam" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10 text-[#D94E28]">{t("Production Guides", "拍摄实操指南", "Productiegidsen")}</Link>
                 </>
@@ -4006,7 +4001,6 @@ const HomePage = ({
       <VerifiedTrustSection />
       <DivisionPortals onOpenContact={onOpenContact} onOpenCalc={onOpenCalc} />
       <AboutSection />
-      <TeamSection onOpenContact={onOpenContact} />
       <Contact onOpenContact={onOpenContact} />
     </div>
   );
