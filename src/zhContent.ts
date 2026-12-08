@@ -38,6 +38,7 @@ export interface CaseLocalization {
   deliverables: string[];
   outcome: string;
   externalLinkLabel?: string;
+  galleryCaptions?: string[];
   metrics?: { label: string; value: string }[];
 }
 
@@ -83,6 +84,10 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
       {
         title: "企业纪录片、RAI 展会与高管专访",
         desc: "全球品牌故事片、阿姆斯特丹 RAI 国际展会跟拍、上市公司形象片与企业高管深度访谈。",
+      },
+      {
+        title: "AI 商业视频制片与概念大片",
+        desc: "导演级分镜控制搭配多镜头主体与光影一致性技术，3–5 天极速交付赛车广告、节日盛典与超现实商业概念短片。",
       },
       {
         title: "DaVinci Resolve 调色与空间声效设计",
@@ -140,6 +145,12 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
           price: "€1,500 – €2,500+ / 场",
           vatNote: "Excl. 21% BTW（不含税）",
           deliverables: "棚拍或上门多机位同步录制；包含完整长视频母带剪辑及 3–5 条短视频高光切片（适合企业按月打包合作）。",
+        },
+        {
+          category: "AI 商业视频与视觉概念短片 (AI Commercial Video)",
+          price: "€850 – €1,800 起",
+          vatNote: "Excl. 21% BTW（不含税）",
+          deliverables: "3–5 个工作日极速交付：含导演分镜策划、多镜头车辆/人物/质感一致性锁定、达芬奇调色与空间声效配乐、16:9 横屏及 9:16 竖屏双版成片与 2 轮修改。",
         },
         {
           category: "24 小时影视急救方案（临时活动救火跟拍 / 问题素材抢救成片）",
@@ -202,6 +213,10 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "海外目的地婚礼跟拍与婚礼电影服务包含哪些内容？",
         a: "涵盖前期创意沟通、Woerden / 阿姆斯特丹运河 / 欧洲庄园外景勘景、双机或三机位 4K 电影机摄制、欧盟持证无人机航拍、48 小时社交抢先预告及完整纪录片长片母带交付。",
+      },
+      {
+        q: "YEAH Agency 是否承接 AI 商业视频与概念短片制作？有哪些参考案例？",
+        a: "承接。我们将 AI 创意视觉制作与传统导演分镜、DaVinci Resolve 调色和商业声效混音结合，帮助品牌以高效周期完成实拍极难实现的视觉大片——可参考网站内的「AI 视频案例 01：蓝色 F1 夜间赛车商业片」（6 镜头连贯视效）与「AI 视频案例 02：冰雪新年盛典节日活动片（场景 1-1 至 1-5）」。参考起步价为 €850 – €1,800 起（不含 21% BTW），3–5 个工作日即可交付 16:9 与 9:16 全平台成片。",
       },
       {
         q: "遇到临时活动找不到摄影师，或者素材拍坏/剪不出来怎么办？你们提供 24 小时急救吗？",
@@ -513,6 +528,69 @@ export const CASE_ZH_CONTENT: Record<string, CaseLocalization> = {
     outcome: "成为该纪录片系列极具辨识度的固定播出开篇视觉符号。",
     externalLinkLabel: "在 Vimeo 观看全片",
   },
+  "case-ai-motorsport-blue": {
+    title: "AI 赛车商业广告短片 — 极夜蓝色 F1 赛道视觉片（案例 01）",
+    clientCategory: "AI 商业视频制片 · 汽车与运动品牌概念大片",
+    serviceName: "品牌叙事与内容",
+    tag: "09 · AI 视频案例 01 · 赛车广告",
+    summary:
+      "通过 YEAH Agency 全流程 AI 影视制作管线出品的钴蓝色方程式夜间赛车商业概念片，覆盖 6 组精准机位分镜——在无需高昂城市封路与赛道实拍费用的前提下，完整锁定碳纤维车身涂层、湿滑赛道水雾反射与车手头盔连续性。",
+    challenge:
+      "夜间雨战 F1 题材若采用传统实拍或纯手工 CG，往往需要包场封路、高速跟拍车与百万级后期周期；如何在多景别切换中保证车体涂装、头盔质感与蓝色都市光轨高度一致是最大难点。",
+    solution:
+      "由导演团队精准设计 6 镜连贯商业分镜，从极微距护目镜眼神切入，一路推演至 Halo 座舱穿梭、整车侧移追焦、超低机位前翼破水、Paddock 维修区背影及车手第一视角驾驶舱飙升，3–5 个工作日交付电影级成片。",
+    deliverables: [
+      "6 镜头高连贯度 AI 商业广告母带（含 16:9 横屏主片与 9:16 竖屏传播版）",
+      "车体蓝色涂装、赛道湿地反光与车手造型跨镜头深度锁定",
+      "电影级钴蓝冷调调色、引擎声浪/雨滴空间音效与品牌标题包装",
+      "3–5 个工作日快速交付：适配新品发布先导片、品牌视觉提案与社媒投流",
+    ],
+    outcome:
+      "以极具冲击力的 6 镜工业级连贯质感，验证了 AI 商业视频在高难度赛车/汽车及运动科技领域的高性价比落地能力。",
+    galleryCaptions: [
+      "镜头 01 — 蓝色头盔防雾护目镜内的极微距车手眼神与赛道冷光反射",
+      "镜头 02 — 雨夜高速穿梭中的 Halo 防护环与车手头盔中近景，蓝光拉丝动态拖影",
+      "镜头 03 — 湿滑夜间都市赛道上蓝色 F1 赛车全车侧面高速追焦（主视觉）",
+      "镜头 04 — 贴地超广角前鼻翼与碳纤维悬挂特写，溅起蓝色赛道水雾",
+      "镜头 05 — 雨夜赛道泛光灯下，车手手拎头盔走向车尾亮灯的赛车剪影",
+      "镜头 06 — 车手第一视角（POV）紧握方向盘与换挡拨片，迎着霓虹蓝光光轨全速冲刺",
+    ],
+    metrics: [
+      { label: "连贯分镜", value: "6 镜连续锁定" },
+      { label: "交付周期", value: "3–5 工作日" },
+    ],
+  },
+  "case-ai-winter-festival": {
+    title: "冰雪新年盛典 — 节日活动主题 AI 视觉短片（案例 02 · 1-1 至 1-5）",
+    clientCategory: "AI 商业视频制片 · 年末节日庆典、商场美陈与品牌贺岁活动",
+    serviceName: "品牌叙事与内容",
+    tag: "10 · AI 视频案例 02 · 节日活动",
+    summary:
+      "专为年末双旦与新年活动打造的 5 幕诗意 AI 创意品牌短片（完整呈现场景 1-1 至 1-5）：从冰雪松林中轻捧莹白蝴蝶的大理石女神雕塑起笔，伴随蝴蝶振翅穿梭晨光森林、点燃湖面极光光环与森林动物狂欢，最终水波荡漾出 3D 冰雕「HAPPY NEW YEAR」节日主题落版。",
+    challenge:
+      "兼具雕塑纹理、柔光动物毛发、极光粒子光环以及 3D 冰雪节日文字的奇幻风格宣传片，若全走传统三维动画往往耗时 6–8 周、预算昂贵，难以赶上节日营销紧凑窗口。",
+    solution:
+      "利用 1-1 到 1-5 的严密叙事分镜流统一冰雪清冷蓝银影调与柔和电影景深，让蝴蝶成为贯穿全片的动线视觉引导，3–5 天极速生成并可定制替换为客户品牌 Logo 或双语节日祝词。",
+    deliverables: [
+      "5 幕连贯节日活动故事板及动态 AI 宣传短片（场景 1-1 至 1-5 全流程）",
+      "雕塑材质肌理、白蝶飞行连续性、林间日光与极光能量环统一控制",
+      "定制 3D 节日主题片尾落版（「HAPPY NEW YEAR」或客户品牌贺岁视觉）",
+      "适配商场户外 LED 巨幕、Instagram Reels、小红书与活动现场大屏播放",
+    ],
+    outcome:
+      "帮助零售品牌、购物中心、文旅节庆与酒店餐饮在数日内即可上线殿堂级奇幻新年营销短片。",
+    galleryCaptions: [
+      "场景 1-1 — 苍茫雪松林中，经典大理石女神雕像掌心温柔托起一只发光白蝶",
+      "场景 1-2 — 浅景深极微距特写：冰霜大理石指尖轻点，半透明白蝶翩然振翅起飞",
+      "场景 1-3 — 阳光穿透结霜雪林，白蝶飞越覆盖白雪的松枝，引领视觉进入主舞台",
+      "场景 1-4 — 雕像屹立如镜冰湖之上，炫彩极光光环层层绽放，节日圣诞树与林间动物环聚",
+      "场景 1-5 — 终极盛典远景：湖面升起立体冰霜「HAPPY NEW YEAR」3D 主题字样，完成品牌贺岁落版",
+    ],
+    metrics: [
+      { label: "叙事分镜", value: "场景 1-1 至 1-5" },
+      { label: "交付周期", value: "3–5 工作日" },
+    ],
+  },
   "case-tram-dating": {
     title: "《Tram Dating》— 荷兰原创移动电车恋爱真人秀（制作中）",
     clientCategory: "原创海外亚裔恋爱真人秀 · 荷兰全域拍摄",
@@ -715,6 +793,12 @@ export function getLocalizedCase(
     deliverables: loc.deliverables,
     outcome: loc.outcome,
     metrics: loc.metrics ?? cs.metrics,
+    galleryImages: cs.galleryImages
+      ? cs.galleryImages.map((img, i) => ({
+          ...img,
+          caption: loc.galleryCaptions?.[i] ?? img.caption,
+        }))
+      : undefined,
     externalLink: cs.externalLink
       ? {
           ...cs.externalLink,

@@ -365,9 +365,11 @@ ${message}`;
                     ) : (
                       <>
                         <option value="video-production">{t("Brand Commercial & Product Film (€1,800+)", "品牌商业广告片与产品片 (€1,800+)", "Merkcommercial & Productfilm (€1.800+)")}</option>
-                        <option value="event-rai">{t("Amsterdam RAI & Expo Aftermovie (€950+)", "阿姆斯特丹 RAI 展会与活动跟拍 (€950+)", "RAI & Event Aftermovie (€950+)")}</option>
-                        <option value="social-reels">{t("Social Reels & Short-Form Batch (€850+)", "商业 Reels / 短视频套餐 (€850+)", "Social Reels & Shorts (€850+)")}</option>
-                        <option value="crew-hire">{t("Bilingual Camera Crew Hire (€500+/4h)", "阿姆斯特丹双语摄制组纯拍 (€500+/半天)", "Camera Crew Huren (€500+/4u)")}</option>
+                        <option value="ai-video">{t("AI Commercial Video & Visual Concept Film (€850+)", "AI 商业视频与视觉概念短片 (€850+)", "AI Commerciële Video & Conceptfilm (€850+)")}</option>
+                        <option value="event-rai">{t("RAI Expo · IBC / Money20/20 / GreenTech (€950+)", "RAI 展会 · IBC / GreenTech / Money20/20 (€950+)", "RAI Beurs · IBC / Money20/20 / GreenTech (€950+)")}</option>
+                        <option value="social-reels">{t("Horeca Opening, TikTok / Reels & Bol.com Video (€850+)", "餐饮新店探店 / TikTok / Bol.com 电商短片 (€850+)", "Horeca, TikTok / Reels & Bol.com Productvideo (€850+)")}</option>
+                        <option value="surprise-proposal">{t("Amsterdam Surprise Proposal & Couple Reel (€550+)", "阿姆斯特丹秘密求婚偷拍 & 情侣旅拍短片 (€550+)", "Verrassingsaanzoek & Koppel Film Amsterdam (€550+)")}</option>
+                        <option value="crew-hire">{t("Local Production Fixer, B-Roll & Remote Interview (€500+/4h)", "本地代采 / 高管远程采访 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer, B-Roll & Remote Interview (€500+/4u)")}</option>
                         <option value="video-rescue">{t("24h Emergency Shoot / Edit Rescue (2× Rate: €1,000+ / €1,100+)", "24h 影视急救：临时补拍 €1,000+ / 素材抢救 €1,100+（2 倍加急）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2× Tarief)")}</option>
                       </>
                     )}

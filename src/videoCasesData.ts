@@ -12,6 +12,11 @@ export interface CaseStudy {
   image: string;
   tag: string;
   embedUrl?: string;
+  galleryImages?: {
+    src: string;
+    label?: string;
+    caption?: string;
+  }[];
   videoMeta?: {
     uploadDate: string;
     duration?: string;
@@ -364,6 +369,135 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
       label: "Watch on Vimeo",
       url: "https://vimeo.com/373732197",
     },
+  },
+  {
+    id: "case-ai-motorsport-blue",
+    title: "AI Motorsport Commercial — Blue Night Circuit Visual Film (Case 01)",
+    clientCategory: "AI Commercial Video Production · Automotive & Sportswear Spec Campaign",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "09 · AI VIDEO CASE 01 · MOTORSPORT COMMERCIAL",
+    summary:
+      "Multi-shot cobalt-blue Formula night-racing commercial generated and directed end-to-end via YEAH Agency's AI cinema workflow—maintaining razor-sharp chassis, rain-soaked street reflections, driver helmet continuity, and kinetic camera pacing without multi-hundred-thousand-euro circuit closures.",
+    challenge:
+      "Capturing rain-drenched urban F1 night racing across sweeping tracking angles, cockpit POV, and intimate driver close-ups normally demands closed city circuits, precision camera cars, and six-figure production budgets.",
+    solution:
+      "Directed a 6-shot master commercial storyboard locking consistent carbon-blue livery, cobalt visor reflections, wet asphalt physics, and cinema anamorphic grading—ready for TVC pre-vis, digital ad launches, and luxury brand campaigns in 3–5 business days.",
+    deliverables: [
+      "6-shot coherent AI commercial master sequence (16:9 widescreen & 9:16 social cutdowns)",
+      "Consistent vehicle livery, wet track reflections, and driver likeness across every cut",
+      "Anamorphic cobalt color grading, turbine & rain spatial SFX, and title integration",
+      "Pre-visualization storyboard & broadcast-ready AI commercial assets within 3–5 days",
+    ],
+    outcome:
+      "Demonstrates cinema-grade character and vehicle continuity across 6 distinct camera focal lengths at a fraction of traditional circuit-closure costs.",
+    image: "/assets/aistudio/3_8ab1e455.png",
+    galleryImages: [
+      {
+        src: "/assets/aistudio/1_a3cac5c2.png",
+        label: "SHOT 01 · VISOR MACRO",
+        caption: "Shot 01 — Extreme macro eye reflection inside frosted cobalt racing helmet visor.",
+      },
+      {
+        src: "/assets/aistudio/2_62ed409a.png",
+        label: "SHOT 02 · HALO COCKPIT",
+        caption: "Shot 02 — High-speed cockpit halo medium close-up with rain streaks and electric blue light trails.",
+      },
+      {
+        src: "/assets/aistudio/3_8ab1e455.png",
+        label: "SHOT 03 · TRACK SIDE PAN",
+        caption: "Shot 03 — Full side tracking shot of the wet blue Formula race car carving a rain-slick night circuit.",
+      },
+      {
+        src: "/assets/aistudio/4_5bfe8e9d.png",
+        label: "SHOT 04 · FRONT WING LOW",
+        caption: "Shot 04 — Ultra-low wide front wing and carbon suspension angle skimming reflective blue tarmac.",
+      },
+      {
+        src: "/assets/aistudio/5_9fe2a2fb.png",
+        label: "SHOT 05 · PADDOCK WALK",
+        caption: "Shot 05 — Moody rear paddock silhouette of driver walking toward the steaming race car under floodlights.",
+      },
+      {
+        src: "/assets/aistudio/6_bbf5d8b6.png",
+        label: "SHOT 06 · DRIVER POV",
+        caption: "Shot 06 — First-person steering wheel telemetry POV accelerating through neon-lit night barriers.",
+      },
+    ],
+    seoKeywords: [
+      "AI commercial video production Amsterdam",
+      "AI automotive race commercial film",
+      "AI video studio Netherlands",
+      "AI bedrijfsvideo & commercial laten maken",
+      "AI商业广告视频制作",
+      "AI汽车赛车宣传片生成",
+    ],
+    metrics: [
+      { label: "Shot Continuity", value: "6 Locked Cuts" },
+      { label: "Turnaround", value: "3–5 Days" },
+    ],
+  },
+  {
+    id: "case-ai-winter-festival",
+    title: "New Year Winter Wonderland — Festive Holiday AI Campaign (Case 02)",
+    clientCategory: "AI Commercial Video Production · Seasonal Retail & Festival Activation",
+    serviceId: "creative-agency",
+    serviceName: "Storytelling & Content",
+    tag: "10 · AI VIDEO CASE 02 · FESTIVAL CAMPAIGN",
+    summary:
+      "Poetic 5-beat seasonal brand film ('1-1' to '1-5') moving seamlessly from an intimate classical marble statue and translucent butterfly in a snowy pine forest to a radiant lakeside aurora illumination and 3D 'HAPPY NEW YEAR' hero reveal.",
+    challenge:
+      "Producing enchanted winter fantasy visuals—continuous sculptural detail, magical aurora rings, animated wildlife, and photoreal 3D holiday typography—in traditional CGI pipelines often takes 6–8 weeks and five-figure VFX budgets.",
+    solution:
+      "Engineered a tightly art-directed 5-frame AI narrative arc matching daylight-to-twilight color palette, optical depth-of-field, and serene festive pacing ideal for year-end retail, luxury gifting, municipal festivals, and social countdowns.",
+    deliverables: [
+      "5-scene cohesive seasonal holiday storyboard & animated commercial sequence (Shots 1-1 to 1-5)",
+      "Consistent marble sculpture craft, butterfly motion continuity, and volumetric snowfall",
+      "Bespoke 3D seasonal brand typography reveal ('HAPPY NEW YEAR' / custom brand tagline)",
+      "Multi-ratio winter campaign cutdowns for DOOH LED walls, Instagram Reels & LinkedIn",
+    ],
+    outcome:
+      "Empowers retail, hospitality, and lifestyle brands to deploy bespoke high-craft New Year & winter festival campaigns in days rather than months.",
+    image: "/assets/aistudio/1-5_52cae3e7.png",
+    galleryImages: [
+      {
+        src: "/assets/aistudio/1-1_5146e986.png",
+        label: "SCENE 1-1 · AWAKENING",
+        caption: "Scene 1-1 — Classical marble figure cradled in falling snow as a luminous butterfly settles on her palm.",
+      },
+      {
+        src: "/assets/aistudio/1-2_3c533c1e.png",
+        label: "SCENE 1-2 · MACRO FLIGHT",
+        caption: "Scene 1-2 — Shallow depth-of-field macro shot as the translucent white butterfly takes flight.",
+      },
+      {
+        src: "/assets/aistudio/1-3_c796d270.png",
+        label: "SCENE 1-3 · FOREST GLIDE",
+        caption: "Scene 1-3 — Sunlit tracking shot following the white butterfly across frost-draped alpine evergreens.",
+      },
+      {
+        src: "/assets/aistudio/1-4_690f9c85.png",
+        label: "SCENE 1-4 · AURORA BLOOM",
+        caption: "Scene 1-4 — Prismatic aurora energy rings ripple over the winter lake as festive pines and woodland creatures gather.",
+      },
+      {
+        src: "/assets/aistudio/1-5_52cae3e7.png",
+        label: "SCENE 1-5 · FESTIVAL REVEAL",
+        caption: "Scene 1-5 — Grand frosted 3D 'HAPPY NEW YEAR' typographic finale floating above mirrored winter waters.",
+      },
+    ],
+    seoKeywords: [
+      "AI holiday commercial video production",
+      "New Year festive campaign animation Netherlands",
+      "AI CGI festival activation video",
+      "Feestdagen AI campagnevideo laten maken",
+      "AI节日活动宣传片制作",
+      "新年圣诞品牌AI创意视频",
+    ],
+    metrics: [
+      { label: "Narrative Arc", value: "Scenes 1-1 to 1-5" },
+      { label: "Turnaround", value: "3–5 Days" },
+    ],
   },
   {
     id: "case-tram-dating",

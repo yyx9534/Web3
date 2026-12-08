@@ -93,6 +93,8 @@ const I18N = {
       eventSub: "From €950–€1,800 (60–90s highlight)",
       interviewLabel: "Video Podcast / Series",
       interviewSub: "From €1,500–€2,500+ / session",
+      aiLabel: "AI Commercial Video",
+      aiSub: "From €850–€1,800+ (3–5 days)",
       rescueLabel: "24h SOS Rescue",
       rescueSub: "2× Rate: €1,000+ crew / €1,100+ edit",
       daysTitle: "Principal Photography Duration",
@@ -192,6 +194,8 @@ const I18N = {
       eventSub: "Vanaf €950–€1.800 (60–90s recap)",
       interviewLabel: "Video Podcast / Serie",
       interviewSub: "Vanaf €1.500–€2.500+ / sessie",
+      aiLabel: "AI Commerciële Video",
+      aiSub: "Vanaf €850–€1.800+ (3–5 dagen)",
       rescueLabel: "24u Spoed Rescue",
       rescueSub: "2× Tarief: €1.000+ crew / €1.100+ fix",
       daysTitle: "Aantal Draaidagen",
@@ -291,6 +295,8 @@ const I18N = {
       eventSub: "€950–€1,800 起 (60–90 秒 Aftermovie)",
       interviewLabel: "视频播客与系列",
       interviewSub: "€1,500–€2,500+ / 场 (长片+3–5 条切片)",
+      aiLabel: "AI 商业视频制片",
+      aiSub: "€850–€1,800 起 (3–5 天极速成片)",
       rescueLabel: "24h 影视急救",
       rescueSub: "2 倍加急：补拍 €1,000+ / 抢救剪辑 €1,100+",
       daysTitle: "现场拍摄天数（支持纯拍档期）",
@@ -360,7 +366,7 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
   const [consultingUrgency, setConsultingUrgency] = useState<"standard" | "urgent">("standard");
 
   // Video options
-  const [videoType, setVideoType] = useState<"commercial" | "documentary" | "event" | "interview" | "rescue">("commercial");
+  const [videoType, setVideoType] = useState<"commercial" | "documentary" | "event" | "interview" | "ai" | "rescue">("commercial");
   const [shootingDays, setShootingDays] = useState<number>(2);
   const [needCinemaGear, setNeedCinemaGear] = useState<boolean>(true);
   const [needDrone, setNeedDrone] = useState<boolean>(true);
@@ -524,6 +530,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Corporate Film & Client Testimonial" 
           : videoType === "event" 
           ? "Event & Conference Aftermovie" 
+          : videoType === "ai"
+          ? "AI Commercial Video & Visual Concept Film"
           : videoType === "rescue"
           ? "24h Emergency Video Rescue (Crew Dispatch / Edit Fix)"
           : "Video Podcast & Retainer Series";
@@ -534,6 +542,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Starting from €950 – €1,800+ (excl. 21% BTW)"
           : videoType === "documentary"
           ? "Starting from €1,800 – €3,500+ (excl. 21% BTW)"
+          : videoType === "ai"
+          ? "Starting from €850 – €1,800+ (excl. 21% BTW)"
           : videoType === "rescue"
           ? "2× Priority Rate · €1,000+/4h (Crew) · From €1,100+ (Edit Rescue)"
           : "Starting from €1,500 – €2,500+ / session (excl. 21% BTW)";
@@ -541,12 +551,18 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
         complexityBadge = startingPrice;
         tierDescription = videoType === "rescue"
           ? "Rapid firefighting unit for same-day/next-day Amsterdam event crew shortages OR 24h emergency rescue of uneditable, shaky, or poorly recorded raw footage."
+          : videoType === "ai"
+          ? "End-to-end directed AI commercial cinema—delivering coherent multi-shot brand films (motorsport specs, holiday campaigns, CGI worlds) in 3–5 days without costly set closures."
           : `Turnkey production across Amsterdam & Benelux (${shootingDays} shoot day(s)). Shoot-only agency crew day rate: €500–€750 half-day / €850–€1,300 full-day (excl. 21% BTW).`;
         timelineText = videoType === "rescue"
           ? "12–24 Hours Express Priority Rescue"
+          : videoType === "ai"
+          ? "3–5 Business Days Express AI Production"
           : "Standard 7 Business Days (complex shoots 2–3 weeks)";
         crewText = videoType === "rescue"
           ? "On-Call Amsterdam DoP · Senior Rescue Editor · Audio & Color Engineer"
+          : videoType === "ai"
+          ? "AI Film Director · Storyboard Architect · Motion & DaVinci Finishing Lead"
           : `Director · Cinematographer (DoP) · Lighting & Audio · Post (€75–110/hr or €550–800/day)`;
 
         if (videoType === "rescue") {
@@ -554,6 +570,11 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("24h raw footage recovery: story rebuild, shaky-cam stabilization & matched color profiles");
           checklist.push("Broadcast dialogue noise removal & clean commercial audio sweetening");
           checklist.push("Priority cloud delivery (Frame.io / WeTransfer) in 16:9 and 9:16 social formats");
+        } else if (videoType === "ai") {
+          checklist.push("Bespoke commercial script & consistent multi-frame AI storyboard treatment");
+          checklist.push("Character, product, and vehicle continuity across 15–60s high-concept scenes");
+          checklist.push("Cinema sound design, voiceover/licensed soundtrack & DaVinci Resolve color finish");
+          checklist.push("Includes 2 revision rounds & 16:9 widescreen + 9:16 social ad cutdowns");
         } else {
           checklist.push(`${shootingDays} Day(s) on-set capture (${videoType === "commercial" ? "1–3 vertical cutdowns 15–60s" : videoType === "event" ? "60–90s Aftermovie + social highlights" : videoType === "documentary" ? "Script/storyboard + dual-cam 2–3 min brand story" : "Full multi-cam master + 3–5 highlight clips"})`);
           checklist.push("Includes 2 revision rounds, commercial music license & 7-business-day delivery");
@@ -569,6 +590,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Bedrijfsfilm & Klanttestimonial" 
           : videoType === "event" 
           ? "Event & Conferentie Aftermovie" 
+          : videoType === "ai"
+          ? "AI Commerciële Video & Visuele Conceptfilm"
           : videoType === "rescue"
           ? "24-Uurs Video Spoedservice (Crew / Montage Redding)"
           : "Video Podcast & Serie (Retainer)";
@@ -579,6 +602,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "Vanaf €950 – €1.800+ (excl. 21% BTW)"
           : videoType === "documentary"
           ? "Vanaf €1.800 – €3.500+ (excl. 21% BTW)"
+          : videoType === "ai"
+          ? "Vanaf €850 – €1.800+ (excl. 21% BTW)"
           : videoType === "rescue"
           ? "2× Spoedtarief · €1.000+/4u (Crew) · Vanaf €1.100+ (Montage)"
           : "Vanaf €1.500 – €2.500+ / sessie (excl. 21% BTW)";
@@ -586,12 +611,18 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
         complexityBadge = startingPrice;
         tierDescription = videoType === "rescue"
           ? "Directe brandweer-inzet bij uitval op uw event OF snelle redding van vastgelopen, schokkerig of slecht opgenomen ruw videomateriaal binnen 24 uur."
+          : videoType === "ai"
+          ? "Geregisseerde AI-commercials met consistente merkwerelden, voertuigen en karakters — opgeleverd binnen 3–5 werkdagen zonder kostbare locatieafzettingen."
           : `Turnkey videoproductie in Amsterdam & Nederland (${shootingDays} draaidag(en)). Dagtarief alleen filmen: €500–€750 halve dag / €850–€1.300 hele dag (excl. 21% BTW).`;
         timelineText = videoType === "rescue"
           ? "12–24 Uur Spoedlevering"
+          : videoType === "ai"
+          ? "3–5 Werkdagen Snelle AI-Productie"
           : "Standaard binnen 7 Werkdagen (uitgebreide campagnes 2–3 weken)";
         crewText = videoType === "rescue"
           ? "Stand-by Cameraman Amsterdam · Senior Montage & Audio/Kleur Specialist"
+          : videoType === "ai"
+          ? "AI Filmregisseur · Storyboard Architect · Motion & DaVinci Kleurspecialist"
           : `Regisseur · DoP / Cameraman · Geluid · Postproductie (€75–110/uur of €550–800/dag)`;
 
         if (videoType === "rescue") {
@@ -599,6 +630,11 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("24-uurs redding van vastgelopen of onscherp ruw beeldmateriaal tot strak verhaal");
           checklist.push("Audio-ruisonderdrukking, kleurmatching en stabilisatie");
           checklist.push("Snelle digitale oplevering via Frame.io / WeTransfer in 16:9 en 9:16");
+        } else if (videoType === "ai") {
+          checklist.push("Commercieel script & consistent multi-frame AI storyboard ontwerp");
+          checklist.push("Karakter-, product- en voertuigcontinuïteit over alle 15–60s scènes");
+          checklist.push("Sound design, muzieklicentie & DaVinci Resolve kleurbewerking");
+          checklist.push("Inclusief 2 revisierondes plus 16:9 & 9:16 social media-formaten");
         } else {
           checklist.push(`${shootingDays} Draaidag(en) op locatie (${videoType === "commercial" ? "1–3 verticale edits 15–60s" : videoType === "event" ? "60–90s Aftermovie + social clips" : videoType === "documentary" ? "Script + dual-cam 2–3 min bedrijfsfilm" : "Volledige uitzending + 3–5 short clips"})`);
           checklist.push("Inclusief 2 revisierondes, commerciële muzieklicentie & levering binnen 7 werkdagen");
@@ -614,6 +650,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "企业宣传片与人物访谈 (Corporate / Testimonial)" 
           : videoType === "event" 
           ? "活动与会议跟拍 (Event Aftermovie)" 
+          : videoType === "ai"
+          ? "AI 商业视频与视觉概念大片 (赛车 / 节日创意 / 品牌短片)"
           : videoType === "rescue"
           ? "24 小时影视急救方案（临时活动救火派人 / 问题素材抢救成片）"
           : "视频播客与系列内容 (Video Podcast / Retainer)";
@@ -624,6 +662,8 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           ? "参考起步 €950 – €1,800+ (不含 21% BTW)"
           : videoType === "documentary"
           ? "参考起步 €1,800 – €3,500+ (不含 21% BTW)"
+          : videoType === "ai"
+          ? "参考起步 €850 – €1,800+ (不含 21% BTW · 3–5 天极速交付)"
           : videoType === "rescue"
           ? "常规 2 倍加急：临时派人 €1,000+/半天 · 素材抢救 €1,100+ (不含 BTW)"
           : "参考起步 €1,500 – €2,500+ / 场 (不含 21% BTW)";
@@ -631,12 +671,18 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
         complexityBadge = startingPrice;
         tierDescription = videoType === "rescue"
           ? "专为临时救火打造：应对活动缺摄影师/爽约当天补位，或接管偏色、噪点重、节奏乱剪不出来的素材，24 小时内抢救成可发布成品。"
+          : videoType === "ai"
+          ? "导演级全流程 AI 商业视频制片：无需封路、跨国转场或高昂特效成本，3–5 天内交付质感统一的赛车广告、节日主题大片或产品概念片。"
           : `含前期沟通、现场实拍（${shootingDays} 天）与基础成片剪辑。纯拍摄基准：半天(4h内) €500–€750 / 全天(8h内) €850–€1,300（不含 21% BTW）。`;
         timelineText = videoType === "rescue"
           ? "12–24 小时极速急救交付"
+          : videoType === "ai"
+          ? "3–5 个工作日 AI 商业成片交付"
           : "标准项目 7 个工作日内交付（复杂商业大片 2–3 周）";
         crewText = videoType === "rescue"
           ? "阿姆斯特丹机动摄影师 · 资深救火剪辑师 · 音频降噪与达芬奇调色师"
+          : videoType === "ai"
+          ? "AI 商业导演 · 视觉分镜架构师 · 动态合成与达芬奇调色总监"
           : `导演 · 资深摄影指导 (DoP) · 灯光收音 · 后期 (€75–110/小时 或 €550–800/天)`;
 
         if (videoType === "rescue") {
@@ -644,6 +690,11 @@ export const EstimateCalculatorModal: React.FC<EstimateCalculatorModalProps> = (
           checklist.push("问题素材 24 小时抢救剪辑：重构逻辑结构、画面防抖与多机位色彩统一");
           checklist.push("现场人声降噪修复、商用音乐重新踩点与字幕包装");
           checklist.push("Frame.io / WeTransfer 极速云端交付 16:9 横屏与 9:16 竖屏成片");
+        } else if (videoType === "ai") {
+          checklist.push("商业创意策划与多镜头高度统一的 AI 分镜设计（人物 / 车辆 / 场景锁定）");
+          checklist.push("15–60 秒电影级 AI 商业视频生成、动态镜头运动控制与特效合成");
+          checklist.push("专业声效设计、正版配乐剪辑、DaVinci Resolve 调色与品牌文字定版");
+          checklist.push("包含 2 轮免费精修修改，交付 16:9 横版母带与 9:16 竖版社媒版本");
         } else {
           checklist.push(`${shootingDays} 天 现场双语摄制（${videoType === "commercial" ? "交付 1–3 条 15–60 秒竖屏成片" : videoType === "event" ? "交付 1 条 60–90 秒 Aftermovie 及社媒切片" : videoType === "documentary" ? "含脚本分镜、双机位采访，交付 2–3 分钟品牌片" : "含完整长视频剪辑 + 3–5 条短视频高光切片"}）`);
           checklist.push("默认包含：2 轮免费修改、商用音乐版权及 7 个工作日内交付");
@@ -1145,6 +1196,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                         { id: "documentary", label: t.video.documentaryLabel, sub: t.video.documentarySub },
                         { id: "event", label: t.video.eventLabel, sub: t.video.eventSub },
                         { id: "interview", label: t.video.interviewLabel, sub: t.video.interviewSub },
+                        { id: "ai", label: t.video.aiLabel, sub: t.video.aiSub },
                         { id: "rescue", label: t.video.rescueLabel, sub: t.video.rescueSub },
                       ].map(item => (
                         <button

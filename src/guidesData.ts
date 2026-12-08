@@ -157,7 +157,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
     metaTitle: "Commercial Video & Storytelling Amsterdam | YEAH Agency Content Studio",
     metaDescription: "Full-service brand storytelling and commercial video production studio based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
-    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, last minute videographer amsterdam, emergency camera crew amsterdam, same day videographer Amsterdam RAI, emergency video editor 24 hours, fix bad video footage service, cameraman huren amsterdam spoed, spoed video montage 24 uur, vervanging cameraman ziekte, Amsterdam RAI event videographer, restaurant promo video Eindhoven, e-bike commercial Amsterdam, B2B customer interview video Europe, YEAH Agency Amsterdam, DaVinci Resolve color grading Amsterdam, bedrijfsfilm Amsterdam",
+    keywords: "storytelling and content Amsterdam, video production Amsterdam, commercial video production Netherlands, AI commercial video production Amsterdam, AI brand film Netherlands, AI video productie Amsterdam, horeca video laten maken, tiktok video maken voor bedrijf, instagram reels laten maken amsterdam, social media content abonnement amsterdam, productvideo voor webshop, bol.com product video laten maken, ecommerce product video studio netherlands, ugc video creator netherlands, local camera crew amsterdam, video production fixer netherlands, remote interview filming amsterdam, b-roll crew amsterdam, freelance videographer for foreign agency, IBC Amsterdam videographer, GreenTech Amsterdam video crew, Money20/20 Europe videographer, PLMA Amsterdam booth video, Interclean Amsterdam film crew, last minute videographer amsterdam, emergency camera crew amsterdam, emergency video editor 24 hours, cameraman huren amsterdam spoed, spoed video montage 24 uur, YEAH Agency Amsterdam, DaVinci Resolve color grading Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
     readTime: "9 min read",
     updatedDate: "October 2026 Edition",
@@ -178,9 +178,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         content: "We provide end-to-end film production services across the Netherlands, Western Europe, and global production deployments:",
         bulletPoints: [
           "Commercial TVC & Brand Campaigns: High-concept narrative brand commercials designed for multi-channel European broadcast and digital hero placements.",
-          "Original Reality Television & Broadcast Series: Complete show development, multi-camera synchronized mobile rigs, and unscripted storytelling (exemplified by our active production 'Tram Dating').",
-          "Executive Brand Documentaries & C-Level Profiles: Cinematic corporate storytelling communicating company vision, technological breakthrough, and ESG compliance to global investors.",
-          "Product Visuals & Automotive Cinematography: Precision high-speed robotics, macro optical textures, and dynamic tracking cinematography across urban and studio sets.",
+          "Horeca, Store Openings & E-Commerce Product Videos: Conversion-first TikTok/Reels & Instagram monthly content subscriptions (social media content abonnement), restaurant & hospitality promos (horeca video laten maken), and Bol.com / Shopify product demonstration reels.",
+          "Major Amsterdam RAI Trade Shows (IBC, GreenTech, Money20/20 Europe, PLMA & Interclean): Agile booth film crews, executive buyer interviews, and optional 48h express aftermovies.",
+          "AI Commercial Video & Visual Concept Films (3–5 Days): Zero-logistics generative AI commercial production guided by cinema-grade art direction, consistent character/product modeling, Dolby-style sound design, and DaVinci Resolve grading—ideal for automotive/motorsport spectacles, seasonal festival campaigns, and luxury concept launches.",
+          "Local Camera Crew & Production Fixer (B-Roll & Remote Interviews): Serving overseas agencies and corporate headquarters needing local Amsterdam camera operators without flying full crews to Europe.",
           "Post-Production, DaVinci DI Color Grading & Spatial Sound: Dedicated color suites with calibrated HDR monitoring, Dolby Atmos sound design, original scoring, and multilingual subtitle localization."
         ]
       },
@@ -207,6 +208,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Weddings & Amsterdam RAI Exhibitions: Produced the Woerden documentary wedding short film and fast-turnaround exhibition coverage at Amsterdam RAI.",
           "Urban Mobility, Hospitality & E-Commerce Commercials: Produced the Aspadz Fatbike Amsterdam e-bike commercial, Eindhoven Ramen culinary commercial, and Ymoas Pet Supplies D2C product ad.",
           "Enterprise Customer Testimonials & Documentary Storytelling: Dispatched European production units to Budapest for global retail leader Hanshow's store case study film, and edited the Chinese Restaurant Documentary concept trailer & Amazing Chinese Restaurants opening title sequence.",
+          "AI Commercial Video Case 01 (Blue F1 Night Motorsport) & Case 02 (Winter Holiday Festival Scenes 1-1 to 1-5): Director-led AI video productions combining multi-angle F1 cockpit/wet-track choreography with high-fashion festive seasonal storytelling—delivered without circuit closures or overseas physical shoots.",
           "Reality Television Production: Produced original unscripted series 'Tram Dating' aboard moving Amsterdam heritage trams across historic Dutch transit corridors."
         ]
       },
@@ -229,6 +231,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           headers: ["Service Category", "Starting Price (Excl. 21% BTW)", "Typical Deliverables & Scope"],
           rows: [
             ["Social Media & Commercial Shorts (Reels / TikTok / Ads)", "€850 – €1,500+", "Half-day (~4 hrs) single-cam shoot with core lighting & audio; 1–3 vertical cutdowns (15–60s), color grading & licensed music"],
+            ["AI Commercial Video & Visual Concept Films", "€850 – €1,800+", "Storyboard direction, AI cinema generation, DaVinci Resolve grading & sound design (16:9 + 9:16 masters in 3–5 business days)"],
             ["Event & Conference Aftermovie", "€950 – €1,800+", "Half-day to full-day live coverage; 1 high-impact 60–90s Aftermovie + social highlight clips"],
             ["Corporate Film & Client Testimonial", "€1,800 – €3,500+", "Script & storyboarding, dual-cam interview lighting & audio, B-roll; 2–3 min brand story or testimonial film"],
             ["Video Podcast & Monthly Series (Retainer)", "€1,500 – €2,500+ / session", "Studio or on-location multi-cam recording; full master episode + 3–5 short highlight clips"],
@@ -259,6 +262,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "How do you deliver final video masters for multi-platform broadcasting?",
         a: "We deliver full ProRes 4444 XQ / 422 HQ broadcast masters in 4K/6K cinema resolutions, accompanied by tailored social cutdowns in 9:16 vertical and 1:1 square ratios, with embedded or clean SRT subtitle files in multiple languages."
+      },
+      {
+        q: "Do you produce AI Commercial Videos and visual concept brand campaigns?",
+        a: "Yes. Starting from €850–€1,800+ (excl. 21% BTW) with 3–5 business day turnaround and 2 revision rounds included, YEAH Agency Amsterdam produces cinema-directed AI Commercial Videos—demonstrated by our Blue F1 Night Motorsport reference reel (Case 01) and Winter Holiday Festival campaign 1-1 to 1-5 (Case 02)—including DaVinci Resolve color grading, spatial sound design, and 16:9 + 9:16 deliverables."
       }
     ]
   },
@@ -272,7 +279,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Timeless documentary editorial photography, 4K cinema drone films, and bilingual Chinese-European wedding crews capturing unforgettable celebrations across the Netherlands and Western Europe.",
     metaTitle: "Wedding Photography Amsterdam | Luxury Wedding Videographer Netherlands & Europe",
     metaDescription: "Premier wedding photographer and luxury videographer based in Amsterdam. Specializing in European destination weddings, canal elopements, pre-wedding love story photoshoots, tulip fields, windmills, and castle celebrations with bilingual English-Chinese crews.",
-    keywords: "wedding photography Amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, Amsterdam canal wedding photoshoot, European wedding photographer, wedding videographer Amsterdam, 阿姆斯特丹婚礼摄影, 欧洲海外婚礼跟拍, 荷兰婚纱摄影旅拍, 欧洲城堡婚礼摄影, 4K drone wedding video Netherlands",
+    keywords: "wedding photography Amsterdam, surprise proposal videographer amsterdam, proposal photographer and videographer amsterdam, couple photoshoot and reel amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, Amsterdam canal wedding photoshoot, European wedding photographer, wedding videographer Amsterdam, 阿姆斯特丹求婚跟拍, 阿姆斯特丹运河旅拍视频, 阿姆斯特丹婚礼摄影, 欧洲海外婚礼跟拍, 荷兰婚纱摄影旅拍, 欧洲城堡婚礼摄影, 4K drone wedding video Netherlands",
     heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     readTime: "8 min read",
     updatedDate: "2026/2027 Booking Season",
@@ -318,6 +325,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "Transparent, comprehensive packages tailored for international celebrations.",
         content: "Every collection includes full commercial usage rights, curated high-resolution digital galleries, and private online sharing:",
         bulletPoints: [
+          "Surprise Proposal & Canal Couple Reels (2–3 Hours, from €550 excl. BTW): Discreet undercover canal-bridge coordination capturing the exact YES moment on 4K cinema camera and wireless lavalier audio, delivering a 60–90s vertical reel + 40 curated photos within 48 hours.",
           "Collection I: Amsterdam Canal Elopement & Pre-Wedding Story (4-6 Hours): Ideal for intimate couple celebrations, engagement portraits, and private canal boat cruises. Includes 250+ professionally edited high-res images and a 2-3 minute 4K cinematic highlight teaser film.",
           "Collection II: Full-Day European Destination Wedding (10-12 Hours): Complete wedding day coverage from morning bridal preparation, first look, and church/civil ceremony to sunset cocktail hour and evening dance party. Dual principal photographer and cinematographer team, licensed drone aerial coverage, 600+ curated high-res photos, 5-8 minute cinematic feature film, and full documentary ceremony speech edit.",
           "Collection III: Multi-Day European Grand Tour (Netherlands, Paris, Lake Como, Swiss Alps): Bespoke bespoke multi-day destination coverage combining welcome dinners, full wedding celebration, and post-wedding destination portrait editorial."
@@ -549,7 +557,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展商业内容制作与视频拍摄的实操方案：阿姆斯特丹本地中文/双语制片团队（YEAH Agency Amsterdam）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
     metaTitle: "荷兰视频拍摄与内容制作指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
     metaDescription: "阿姆斯特丹全案品牌叙事与商业视频拍摄团队（YEAH Agency Amsterdam）：承接企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
-    keywords: "荷兰视频拍摄, 品牌叙事与内容, 阿姆斯特丹视频拍摄, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, RAI展会急招摄像, 24小时加急救火剪辑, 素材太烂挽救剪辑, 展会采访声音太吵降噪修复, 剪辑外包跑路接盘, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, 荷兰餐饮宣传片拍摄, 埃因霍温美食广告拍摄, 荷兰电动车广告拍摄, 荷兰婚礼短片跟拍, YEAH Agency Amsterdam, video production Netherlands Chinese crew",
+    keywords: "荷兰视频拍摄, 品牌叙事与内容, AI商业视频制作, AI品牌广告片, AI节日活动视觉短片, 荷兰AI视频制片, 阿姆斯特丹视频拍摄, 阿姆斯特丹求婚跟拍, 阿姆斯特丹运河旅拍视频, 荷兰探店拍摄, 阿姆斯特丹新店开业宣传视频, 荷兰餐饮短视频代拍, 小红书本地代拍阿姆斯特丹, Bol.com产品视频拍摄, 荷兰本地代采采访拍摄, 阿姆斯特丹B-roll实拍外包, IBC展会跟拍, Money20/20欧洲展会拍摄, GreenTech展会跟拍, 欧洲展台现场拍摄24小时出片, 阿姆斯特丹临时找摄影师, 荷兰摄影师爽约救场, 24小时加急救火剪辑, 素材太烂挽救剪辑, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, 阿姆斯特丹RAI展会跟拍, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
     readTime: "10 分钟深度阅读",
     updatedDate: "2026年11月最新更新",
@@ -569,10 +577,11 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "从跨国品牌 TVC 广告、荷兰 RAI 国际展会跟拍到本地企业落地纪录片。",
         content: "无论是国内总部远程统筹委托，还是团队亲赴欧洲出差拍摄，YEAH Agency Amsterdam 均可灵活匹配本地直执行制作方案或国际联拍制片支援（Production Fixer）：",
         bulletPoints: [
-          "荷兰婚礼短片与阿姆斯特丹 RAI 国际展会跟拍：拍摄 Woerden 纪实婚礼短片，并为荷兰及国际参展企业提供 Amsterdam RAI 国际展会双机位快速采编与活动花絮宣传片。",
-          "欧洲本地品牌与餐饮商业广告（Commercial Ads）：在阿姆斯特丹街头实地摄制 Aspadz Fatbike 电动助力车广告片，在埃因霍温（Eindhoven Ramen）打造高食欲感餐饮品牌宣传片，并服务宠物用品品牌 Ymoas。",
-          "跨国企业客户深度访谈与文化饮食纪录片：赴匈牙利布达佩斯为全球智慧零售龙头汉朔（Hanshow）制作超市落地客户访谈纪录片，并制作《中国餐馆》纪录片概念预告片及《Amazing Chinese Restaurants》系列片头剪辑。",
-          "真人秀综艺摄制：原创摄制海外亚裔恋爱真人秀《Tram Dating》，配备移动轨道防抖系统穿梭阿姆斯特丹电车与历史街区。"
+          "阿姆斯特丹 RAI 具体国际展会专拍与 48h 战报：常驻跟拍 IBC Amsterdam、Money20/20 Europe、GreenTech、PLMA 与 Interclean 等头部展会，提供展位双机位高管/买家采访与快速花絮剪辑。",
+          "荷兰餐饮/新店开业探店 & 电商产品短片（TikTok / 小红书 / Bol.com）：为阿姆斯特丹、海牙、鹿特丹与埃因霍温门店打造探店与开业引流短视频，并为 Bol.com / Shopify 卖家实拍开箱与功能演示短片。",
+          "国内与海外团队“荷兰本地代采 / B-roll 实拍外包”（Local Fixer）：无需在国内派大组飞来欧洲，由阿姆斯特丹本地双语摄影师按半天/全天拍好高管访谈或城市空镜，当天网盘传回总部剪辑（如汉朔 Hanshow 布达佩斯案例）。",
+          "AI 商业视频制片与双参考案例（€850–€1,800 起，3–5 天极速交付）：结合导演分镜编排、DaVinci Resolve 调色与杜比质感音效，制作无需实景封路或海外搭景的电影级商业广告与节日战役大片——官网首页及业务页内嵌「蓝色 F1 夜间赛车广告（案例 01）」与「冬日节日庆典 1-1 至 1-5 全分镜（案例 02）」交互展示。",
+          "秘密求婚偷拍 & 婚礼旅拍短片：支持阿姆斯特丹运河秘密求婚（€550 起）、Woerden 婚礼电影与欧洲各地双语目的地跟拍，以及《Tram Dating》级商业真人秀与纪录片制作。"
         ]
       },
       {
@@ -624,6 +633,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           headers: ["服务类别", "参考起步价区间 (Excl. BTW)", "典型交付内容与适用场景"],
           rows: [
             ["社媒与商业短视频 (Reels / TikTok / 广告短片)", "€850 – €1,500 起", "半天（约 4 小时）单机位拍摄，含基础灯光收音，交付 1–3 条竖屏成片（15–60 秒）、调色与配乐"],
+            ["AI 商业视频与视觉概念短片 (AI Commercial Video)", "€850 – €1,800 起", "含分镜脚本、多镜头 AI 电影生成、达芬奇调色与音效混音，3–5 个工作日交付 16:9 + 9:16 成片"],
             ["活动与会议跟拍 (Event Aftermovie)", "€950 – €1,800 起", "半天至全天现场抓拍，交付 1 条 60–90 秒高燃回顾短片（Aftermovie）及若干社媒切片"],
             ["企业宣传与人物访谈 (Corporate / Testimonial)", "€1,800 – €3,500 起", "含脚本与分镜策划、双机位采访布光收音、空镜拍摄，交付 2–3 分钟品牌故事或客户证言片"],
             ["视频播客与系列内容 (Video Podcast / 月度打包)", "€1,500 – €2,500+ / 场", "棚拍或上门多机位录制，含完整长视频剪辑及 3–5 条短视频高光切片（适合按月打包）"],
@@ -658,6 +668,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "成片版权与原始素材（RAW/Log 素材）如何归属？",
         a: "根据项目合同约定，标准商业与企业项目完成后，我们将通过高速加密云盘交付最终多格式成片；若客户有后续二次剪辑需要，也可约定一并交付整理归档后的原始拍摄工程与高码率母带素材。"
+      },
+      {
+        q: "你们承接 AI 商业视频与节日/赛车类视觉概念短片吗？大概什么价格与周期？",
+        a: "承接。AI 商业视频制作参考起步价为 €850–€1,800 起（不含 21% BTW），默认含 2 轮免费修改，3–5 个工作日交付 16:9 横屏与 9:16 竖屏双版本。网站内已上线两个真实风格参考案例：案例 01「蓝色 F1 夜间赛车商业广告（6 镜分镜）」与案例 02「冬日节日庆典与新年红裙短片（1-1 至 1-5 分镜）」。"
       }
     ]
   },

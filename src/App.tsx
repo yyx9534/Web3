@@ -31,7 +31,8 @@ import {
   Globe,
   Maximize2,
   Zap,
-  Clock
+  Clock,
+  Layers
 } from "lucide-react";
 import { useState, useEffect, Fragment, type MouseEvent as ReactMouseEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, useNavigate } from "react-router-dom";
@@ -194,6 +195,10 @@ export const SERVICES: ServiceDefinition[] = [
         desc: "Global brand identity films, Amsterdam RAI exhibition coverage, listed company media suites, and C-level thought leadership interviews."
       },
       {
+        title: "AI Commercial Video & Visual Concept Films",
+        desc: "Directed AI cinema campaigns combining shot-locked character & vehicle continuity, spatial sound design, and DaVinci Resolve grading—delivered in 3–5 business days."
+      },
+      {
         title: "DaVinci Resolve DI Color Grading & Sound Design",
         desc: "Precision film color timing, Dolby Atmos spatial sound design, original soundtrack composition, and multilingual subtitles."
       }
@@ -249,6 +254,12 @@ export const SERVICES: ServiceDefinition[] = [
           price: "Starting from €1,500 – €2,500+ / session",
           vatNote: "excl. 21% BTW / VAT",
           deliverables: "Studio or on-location multi-cam recording; delivers the full master episode plus 3–5 short highlight clips (ideal for monthly content retainers).",
+        },
+        {
+          category: "AI Commercial Video & Visual Concept Films",
+          price: "Starting from €850 – €1,800+",
+          vatNote: "excl. 21% BTW / VAT",
+          deliverables: "3–5 business days turnaround: creative storyboarding, locked vehicle/subject continuity across multi-shot sequences, DaVinci Resolve color grading, spatial SFX/music, 16:9 & 9:16 social cutdowns, plus 2 revision rounds.",
         },
         {
           category: "24h Emergency Rescue (Last-Minute Shoot Crew / Broken Footage Edit Fix)",
@@ -315,6 +326,14 @@ export const SERVICES: ServiceDefinition[] = [
       {
         q: "Do you handle 24-hour emergency event shoots or rescue uneditable raw video footage?",
         a: "Yes. Our 24h Emergency Video Rescue unit covers two critical situations: (1) Same-day or next-morning cameraman dispatch in Amsterdam and across the Netherlands when an event suddenly needs extra hands or a booked freelancer cancels; and (2) 24-hour post-production rescue when existing footage has mismatched color profiles, unstable handheld shots, noisy venue audio, or tangled timelines—delivered as a clean, publish-ready 16:9 or 9:16 master via Frame.io or WeTransfer."
+      },
+      {
+        q: "Do you produce AI commercial videos and visual concept campaigns, and what reference cases can we see?",
+        a: "Yes. Our AI Commercial Video production combines director-led storyboarding, locked multi-shot subject/vehicle continuity, spatial sound design, and DaVinci Resolve grading—delivered in 3–5 business days from €850 – €1,800+ (excl. 21% BTW). Featured reference cases on our portfolio include Case 01: Blue Night F1 Motorsport Commercial (6 coherent shots) and Case 02: Winter Wonderland New Year Festival Campaign (scenes 1-1 to 1-5)."
+      },
+      {
+        q: "Do you film Amsterdam surprise proposals, restaurant TikTok/Reels openings, Bol.com product videos, or local B-roll for overseas teams?",
+        a: "Yes. Beyond major brand commercials and RAI Amsterdam shows (IBC, GreenTech, Money20/20 Europe, PLMA, Interclean), we offer fast-turnaround Surprise Proposal & Canal Couple Reels (from €550), Horeca & Store Opening TikTok/Reels packs (from €850), Bol.com/Shopify product demo reels (from €850), and Local Production Fixer / remote B-roll interview units (€500/4h or €850/8h, excl. 21% BTW) for foreign agencies."
       }
     ]
   },
@@ -1601,6 +1620,13 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                 {t("Crew Hire (€500+/4h)", "纯拍团队 (€500+/半天)", "Cameraman (€500+/4u)")}
               </a>
               <a
+                href="/#ai-video-service"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#ECE8DF] hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
+              >
+                <Sparkles size={11} className="text-[#D94E28]" />
+                <span>{t("AI Video (€850+)", "AI 商业视频 (€850+)", "AI Video (€850+)")}</span>
+              </a>
+              <a
                 href={`https://wa.me/31613939949?text=${encodeURIComponent(
                   t(
                     "URGENT SOS: I need YEAH Agency's 24h Emergency Video Rescue (last-minute event crew or footage edit fix).",
@@ -1680,6 +1706,28 @@ const DivisionPortals = ({
   onOpenCalc?: () => void;
 }) => {
   const { lang, t } = useLanguage();
+  const [motorsportFrame, setMotorsportFrame] = useState(2);
+  const [holidayFrame, setHolidayFrame] = useState(0);
+  const [activeStoryboardModal, setActiveStoryboardModal] = useState<{
+    cs: CaseStudy;
+    frame: number;
+  } | null>(null);
+
+  const rawMotorsportCase = VIDEO_PRODUCTION_CASES.find(
+    (c) => c.id === "case-ai-motorsport-blue"
+  );
+  const rawHolidayCase = VIDEO_PRODUCTION_CASES.find(
+    (c) => c.id === "case-ai-winter-festival"
+  );
+  const motorsportCase = rawMotorsportCase
+    ? getLocalizedCase(rawMotorsportCase, lang)
+    : null;
+  const holidayCase = rawHolidayCase
+    ? getLocalizedCase(rawHolidayCase, lang)
+    : null;
+  const allInteractiveCases = VIDEO_PRODUCTION_CASES.filter((c) =>
+    Boolean(c.embedUrl || c.galleryImages?.length)
+  ).map((c) => getLocalizedCase(c, lang));
 
   const packages = [
     {
@@ -1720,9 +1768,9 @@ const DivisionPortals = ({
       price: t("From €950", "€950 起", "Vanaf €950"),
       vat: t("excl. 21% BTW · 48h Rush Option", "不含 21% BTW · 可选 48h 加急", "excl. 21% BTW · 48u Spoedoptie"),
       desc: t(
-        "High-energy booth, keynote, and executive testimonial coverage tailored for trade shows at RAI Amsterdam & Europe.",
-        "专为阿姆斯特丹 RAI 及欧洲各大国际展会的展台人气、高管访谈及展会战报视频打造。",
-        "Dynamische beursregistratie, keynotes en interviews voor exposanten in RAI Amsterdam en Europa."
+        "High-energy booth, keynote, and buyer-interview films tailored for IBC, GreenTech, Money20/20 Europe, PLMA & Interclean at RAI Amsterdam.",
+        "专为阿姆斯特丹 RAI 展会（IBC 广电展、GreenTech、Money20/20、PLMA、Interclean 等）的展台人气、高管访谈及展会战报打造。",
+        "Dynamische beursregistratie, keynotes en interviews voor exposanten op IBC, GreenTech, Money20/20, PLMA en Interclean in RAI Amsterdam."
       ),
       deliverables: [
         t("Half-Day (4h) or Full-Day (8h) agile gimbal & interview unit", "半天 4 小时或全天 8 小时机动双语摄制组", "Halve (4u) of hele dag (8u) gimbal + interview"),
@@ -1731,63 +1779,126 @@ const DivisionPortals = ({
         t("Optional 48h express turnaround for immediate LinkedIn PR", "可选 48 小时极速剪辑交付用于领英新闻发布", "Optionele 48-uurs spoedlevering voor PR"),
       ],
       subject: t(
-        "Amsterdam RAI / Event Aftermovie (From €950)",
-        "咨询 RAI 展会与活动跟拍（€950 起）",
-        "RAI / Event Aftermovie (Vanaf €950)"
+        "Amsterdam RAI / Expo Aftermovie (IBC, GreenTech, Money20/20 · From €950)",
+        "咨询 RAI 展会与活动跟拍（IBC / GreenTech / Money20/20 · €950 起）",
+        "RAI / Beurs Aftermovie (IBC, GreenTech, Money20/20 · Vanaf €950)"
       ),
     },
     {
       num: "03",
-      tag: t("Performance Social Video", "高频爆款短视频", "Social Media Campagnes"),
+      tag: t("Horeca, Bol.com & TikTok", "门店探店 · 电商产品 · Reels", "Horeca, Webshop & TikTok"),
       title: t(
-        "Social Reels & Short-Form Batch",
-        "商业 Reels / TikTok 短视频批量摄制",
-        "Social Reels & Short-Form Pakket"
+        "Social Reels, Horeca & E-Com Product Batch",
+        "门店开业探店 / 电商产品 / Reels 短视频",
+        "Social Reels, Horeca & Productvideo"
       ),
       price: t("From €850", "€850 起", "Vanaf €850"),
-      vat: t("excl. 21% BTW · Multi-Ratio 9:16", "不含 21% BTW · 9:16 竖屏适配", "excl. 21% BTW · 9:16 Formaat"),
+      vat: t("excl. 21% BTW · Monthly Retainer Ready", "不含 21% BTW · 可按月包月", "excl. 21% BTW · Ook per Maand"),
       desc: t(
-        "Conversion-focused vertical ad hooks for restaurants, retail, hospitality, D2C brands, and local Amsterdam campaigns.",
-        "专为餐饮、门店零售、DTC 电商及本地生活品牌打造的高完播率竖屏商业短视频套餐。",
-        "Conversiegerichte verticale video's voor horeca, retail, D2C-merken en social advertenties."
+        "Conversion-driven vertical TikTok/Reels & product demo videos built for Amsterdam restaurants, store openings, Bol.com & Shopify sellers.",
+        "专为阿姆斯特丹餐饮探店、新店开业、小红书/TikTok 本地引流，以及 Bol.com / Shopify 独立站产品演示打造。",
+        "Conversiegerichte TikToks, Instagram Reels en productvideo's voor horeca, winkelopeningen en Bol.com / Shopify webshops."
       ),
       deliverables: [
-        t("4h Studio or On-Location Amsterdam shoot (Ring A10 €0 travel)", "4 小时阿姆斯特丹上门/外景拍摄（Ring A10 免车费）", "4 uur op locatie in Amsterdam (€0 reiskosten A10)"),
-        t("3x to 5x Edited 9:16 Reels / TikToks (15–35s) with dynamic hooks", "3–5 条精剪竖屏 Reels / TikTok 成片（含前三秒强钩子）", "3x tot 5x Gemonteerde Reels / TikToks (15–35s)"),
-        t("Subtitles, motion titles & sound design formatted for paid ads", "含品牌字幕动效与商用音效，可直接投流", "Ondertiteling, motion graphics & sound design"),
-        t("All clean master exports within 7 business days", "7 个工作日内交付全套无水印母带文件", "Volledige oplevering binnen 7 werkdagen"),
+        t("4h Storefront, Kitchen or Studio Shoot (Ring A10 €0 travel)", "4 小时上门实拍或棚拍（阿姆斯特丹 Ring A10 内免车费）", "4 uur in zaak, keuken of studio (€0 reiskosten A10)"),
+        t("3x to 5x Edited 9:16 TikTok/Reels or Bol.com Product Demos (15–35s)", "3–5 条精剪 TikTok/Reels 探店或 Bol.com 产品开箱展示 (15–35s)", "3x tot 5x Gemonteerde Reels / TikToks of productdemo's"),
+        t("Subtitles, motion hooks & licensed audio ready for paid ads", "含强钩子字幕动效与商用音效，直接适配投流与小红书发布", "Ondertiteling, hooks & muziek klaar voor advertenties"),
+        t("Optional monthly content subscription (€1,500+/mo) · 7-day master", "支持门店月度内容代拍订阅 · 7 个工作日内交片", "Maandelijks content abonnement mogelijk · Binnen 7 werkdagen"),
       ],
       subject: t(
-        "Social Reels & Shorts Batch (From €850)",
-        "咨询商业短视频 Reels 套餐（€850 起）",
-        "Social Reels & Shorts (Vanaf €850)"
+        "Horeca Opening / Bol.com Product / Social Reels Batch (From €850)",
+        "咨询餐饮探店 / Bol.com 产品短视频 / Reels 套餐（€850 起）",
+        "Horeca / Bol.com Productvideo / Social Reels (Vanaf €850)"
       ),
     },
     {
       num: "04",
-      tag: t("On-Site Execution Only", "纯拍摄团队档期", "Losse Camera Crew"),
+      tag: t("Local Fixer & Overseas B-Roll", "本地代采 · 地陪摄影日租", "Lokale Fixer & B-Roll Crew"),
       title: t(
-        "Bilingual Camera Crew Hire",
-        "阿姆斯特丹双语摄制组日租（纯拍）",
-        "Tweetalige Camera Crew Huren"
+        "Local Fixer & Bilingual Camera Crew Hire",
+        "阿姆斯特丹本地代采 / 双语摄制组日租",
+        "Lokale Camera Crew & Fixer Huren"
       ),
       price: t("€500 / 4h · €850 / 8h", "半天 €500 · 全天 €850", "€500 / 4u · €850 / 8u"),
-      vat: t("excl. 21% BTW · Raw 4K Footage", "不含 21% BTW · 当日交付原片", "excl. 21% BTW · Direct Ruw Beeld"),
+      vat: t("excl. 21% BTW · Raw 4K Transfer", "不含 21% BTW · 当日网盘传原片", "excl. 21% BTW · Direct Ruw Beeld"),
       desc: t(
-        "Need boots on the ground in the Netherlands for an overseas agency or internal marketing team? Hire our DoP & full cinema rig.",
-        "适合海外总公司、国内剪辑团队或外地制片方，直接雇佣我们在荷兰的摄影指导携带全套电影设备开机拍摄。",
-        "Heeft u alleen een ervaren cameraman met complete cinema-set nodig in Nederland? Boek onze crew per dagdeel."
+        "Save overseas flights & hotel costs: hire our local Amsterdam DoP for remote executive interviews, city B-roll, and agency production support.",
+        "省去国内团队飞荷兰机酒：直接雇佣阿姆斯特丹本地摄影师拍高管远程采访或城市 B-roll 空镜，当日回传剪辑。",
+        "Bespaar vliegkosten: huur onze Amsterdamse DoP in voor remote interviews, B-roll opnames en productieondersteuning."
       ),
       deliverables: [
-        t("1x Senior Bilingual Cameraman (EN / NL / ZH) in Amsterdam", "1名资深三语摄影师（中/英/荷沟通无障碍）", "1x Ervaren Tweetalige Cameraman (NL / EN / ZH)"),
+        t("1x Senior Bilingual Cameraman / Local Fixer (EN / NL / ZH)", "1名资深三语摄影师兼本地制片协助（中/英/荷全语种）", "1x Ervaren Tweetalige Cameraman / Fixer (NL / EN / ZH)"),
         t("4K 10-bit Cinema Camera, Prime Lenses, Gimbal & Wireless Mics", "含 4K 10-bit 电影机、大光圈镜头、稳定器与无线麦", "4K 10-bit Cinema Camera, lenzen, gimbal & audio"),
-        t("RDW-certified drone add-on available on request", "可按需加配荷兰 RDW 持证无人机航拍", "RDW-gecertificeerde drone optioneel beschikbaar"),
-        t("Same-day SSD offload or Frame.io cloud proxy upload", "拍摄当天硬盘拷贝或云端直传代理素材", "Zelfde dag SSD-kopie of directe cloud upload"),
+        t("Remote live director monitoring via Zoom/WeChat + RDW drone option", "支持微信/Zoom 远程监看指导，可选持证 RDW 无人机航拍", "Live meekijken op afstand + optionele RDW-drone"),
+        t("Same-day Frame.io / Google Drive / SSD proxy & LOG offload", "拍摄当天 Frame.io / 网盘极速直传原片给总部后期", "Zelfde dag Frame.io / cloud upload voor direct gebruik"),
       ],
       subject: t(
-        "Bilingual Camera Crew Hire (€500 / 4h or €850 / 8h)",
-        "预约阿姆斯特丹纯拍摄影团队（€500/半天）",
-        "Camera Crew Huren (€500 / 4u of €850 / 8u)"
+        "Local Fixer / B-Roll / Remote Interview Crew (€500 / 4h or €850 / 8h)",
+        "预约阿姆斯特丹本地代采/高管采访纯拍（€500/半天）",
+        "Lokale Camera Crew / B-Roll Fixer (€500 / 4u of €850 / 8u)"
+      ),
+    },
+  ];
+
+  const fastBookingNiches = [
+    {
+      badge: t("Secret Proposal & Canal Reel", "高频热门 · 秘密求婚/旅拍"),
+      title: t("Amsterdam Surprise Proposal & Couple Film", "阿姆斯特丹运河秘密求婚 & 情侣短片", "Verrassingsaanzoek & Koppel Film"),
+      price: t("From €550", "€550 起", "Vanaf €550"),
+      desc: t(
+        "Undercover canal-bridge timing, discrete 4K capture of the YES moment, 60–90s vertical reel + 40 curated stills within 48 hours.",
+        "运河桥点踩点潜伏抓拍、隐蔽无线麦收录说 Yes 瞬间，48 小时内交付 60–90 秒竖屏电影短片 + 40 张精修照。",
+        "Onopvallende opname op de grachten, draadloze audio van het ja-woord, 60–90s reel + 40 foto's binnen 48 uur."
+      ),
+      subject: t(
+        "Amsterdam Surprise Proposal / Couple Reel Shoot (From €550)",
+        "咨询阿姆斯特丹运河求婚跟拍 / 情侣旅拍短片（€550 起）",
+        "Verrassingsaanzoek / Koppelfilm Amsterdam (Vanaf €550)"
+      ),
+    },
+    {
+      badge: t("Horeca & Store Openings", "本地门店 · 餐饮开店引流"),
+      title: t("Restaurant Opening, TikTok & Xiaohongshu Pack", "餐饮新店开业探店 · TikTok / 小红书", "Horeca Video & TikTok Abonnement"),
+      price: t("From €850", "€850 起", "Vanaf €850"),
+      desc: t(
+        "Fast-cut food prep, ambiance, and owner hooks built to fill tables across Amsterdam, The Hague, Rotterdam & Eindhoven.",
+        "专拍明厨烟火气、菜品特写与店长钩子，适配小红书、TikTok 与 IG Reels 本地吃喝玩乐流量转化。",
+        "Smaakvolle keuken-shots, sfeerbeelden en hooks voor restaurants, cafés en nieuwe winkels in de Randstad."
+      ),
+      subject: t(
+        "Horeca Opening / TikTok & Reels Short Video Shoot (From €850)",
+        "咨询餐饮/新店开业短视频与小红书探店代拍（€850 起）",
+        "Horeca Video / TikTok & Reels Laten Maken (Vanaf €850)"
+      ),
+    },
+    {
+      badge: t("Bol.com & Shopify E-Commerce", "荷兰电商 · 卖货转化视频"),
+      title: t("Bol.com, Amazon NL & Shopify Product Videos", "Bol.com / Shopify 电商产品演示短片", "Productvideo Bol.com & Webshop"),
+      price: t("From €850", "€850 起", "Vanaf €850"),
+      desc: t(
+        "Clean studio unboxing, lifestyle usage scenes, and feature callouts formatted for Bol.com listings, Meta Ads & D2C landing pages.",
+        "针对荷兰 Bol.com、Amazon NL 及独立站卖家的痛点开箱、场景演示与广告切片，提高商品点击率与转化率。",
+        "Strakke productdemo's, unboxing en lifestyle-shots speciaal voor Bol.com-verkopers, Meta Ads en Shopify."
+      ),
+      subject: t(
+        "Bol.com / Shopify Product Video Production (From €850)",
+        "咨询 Bol.com / Shopify 电商产品视频拍摄（€850 起）",
+        "Bol.com / Webshop Productvideo Laten Maken (Vanaf €850)"
+      ),
+    },
+    {
+      badge: t("2026/2027 RAI Expo Unit", "具体展会卡位 · 48h 快剪"),
+      title: t("IBC · Money20/20 · GreenTech · PLMA Booth Video", "IBC · Money20/20 · GreenTech · PLMA 专拍", "IBC · Money20/20 · GreenTech Video"),
+      price: t("From €950", "€950 起", "Vanaf €950"),
+      desc: t(
+        "Dedicated booth film crews for major Amsterdam RAI & European expos—interview buyers on-site and publish your LinkedIn recap within 48h.",
+        "精准驻守阿姆斯特丹 RAI 各大国际展会，展位实地拍买家采访与产品演示，支持 48 小时内出片发领英/微信。",
+        "Gespecialiseerde beurs-crews op RAI Amsterdam voor snelle klantinterviews en aftermovies binnen 48 uur."
+      ),
+      subject: t(
+        "Amsterdam RAI Show Video (IBC / Money20/20 / GreenTech / PLMA · From €950)",
+        "预约 RAI 具体展会展位拍摄（IBC / Money20/20 / GreenTech · €950 起）",
+        "RAI Beursvideo (IBC / Money20/20 / GreenTech / PLMA · Vanaf €950)"
       ),
     },
   ];
@@ -1906,6 +2017,299 @@ const DivisionPortals = ({
             </motion.div>
           ))}
         </div>
+
+        {/* High-Demand Specialized Amsterdam Shoots Strip (Quick-Booking Niche Demands) */}
+        <EditorialBlock className="mt-8 bg-[#ECE8DF]/75 border border-[#141413]/12 p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#141413]/10">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
+                {t(
+                  "Fast-Turnaround Specialty Shoots · Amsterdam",
+                  "高需求细分场景快约 · 阿姆斯特丹直营",
+                  "Direct Beschikbare Specialisaties"
+                )}
+              </span>
+              <h3 className="text-xl md:text-2xl font-serif text-[#141413]">
+                {t(
+                  "Proposals, Store Openings, Bol.com Products & Major RAI Trade Shows",
+                  "求婚旅拍、餐饮新店探店、Bol.com 电商及热门展会专拍",
+                  "Aanzoeken, Horeca TikToks, Bol.com Productvideo’s & RAI Beurzen"
+                )}
+              </h3>
+            </div>
+            <span className="text-[11px] font-mono text-[#141413]/60">
+              {t("Excl. 21% BTW · €0 Travel inside Ring A10", "不含 21% BTW · 阿姆斯特丹环内免车费", "Excl. 21% BTW · €0 Reiskosten A10")}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {fastBookingNiches.map((niche, idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-[#141413]/12 hover:border-[#D94E28] p-5 flex flex-col justify-between transition-colors"
+              >
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] block mb-1.5">
+                    {niche.badge}
+                  </span>
+                  <h4 className="text-base font-serif text-[#141413] leading-snug mb-2">
+                    {niche.title}
+                  </h4>
+                  <p className="text-xs text-[#141413]/70 font-light leading-relaxed mb-4">
+                    {niche.desc}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-[#141413]/10 flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-semibold text-[#141413]">
+                    {niche.price}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenContact?.("video-production", niche.subject)}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#D94E28] hover:text-[#141413] cursor-pointer font-medium"
+                  >
+                    <span>{t("Book Now", "立即预约", "Boek Direct")}</span>
+                    <ArrowRight size={12} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </EditorialBlock>
+
+        {/* AI Commercial Video Production & Dual Reference Case Studies */}
+        {motorsportCase && holidayCase && (
+          <EditorialBlock
+            id="ai-video-service"
+            className="mt-8 bg-white border border-[#141413]/15 p-6 md:p-10 shadow-[0_16px_42px_rgba(20,20,19,0.06)]"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#141413]/12">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] mb-2">
+                  <Sparkles size={13} />
+                  <span>
+                    {t(
+                      "AI Commercial Video Production · 3–5 Business Days",
+                      "新增业务 · AI 商业视频制片与概念大片（3–5 工作日交付）",
+                      "AI Commerciële Videoproductie · Binnen 3–5 Werkdagen"
+                    )}
+                  </span>
+                </div>
+                <h3 className="text-2xl md:text-4xl font-serif text-[#141413] leading-tight mb-2.5">
+                  {lang === "zh" ? (
+                    <>
+                      AI 商业视频制片：<span className="italic font-normal text-[#D94E28]">极夜赛车</span> 与{" "}
+                      <span className="italic font-normal text-[#D94E28]">冰雪节日盛典</span> 双案例参考
+                    </>
+                  ) : lang === "nl" ? (
+                    <>
+                      AI Commercial Video’s: <span className="italic font-normal text-[#D94E28]">Motorsport</span> &amp;{" "}
+                      <span className="italic font-normal text-[#D94E28]">Feestdagen</span> Referentiecases
+                    </>
+                  ) : (
+                    <>
+                      AI Commercial Video: <span className="italic font-normal text-[#D94E28]">Motorsport</span> &amp;{" "}
+                      <span className="italic font-normal text-[#D94E28]">Festival</span> Visual Cases
+                    </>
+                  )}
+                </h3>
+                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed">
+                  {t(
+                    "Full directorial storyboarding, locked vehicle & character continuity, spatial sound design, and DaVinci Resolve finishing—achieving cinema-level car races and enchanted seasonal spectacles without six-figure circuit closures or 8-week CGI pipelines.",
+                    "由阿姆斯特丹导演团队统筹分镜与一致性锁定，结合达芬奇调色与空间声效混音，无需高昂封路实拍或数月传统三维特效周期，3–5 天极速交付 16:9 横屏与 9:16 竖屏商业大片。",
+                    "Regiegestuurde AI-campagnes met vaste voertuig- en karaktercontinuïteit, sound design en DaVinci Resolve grading—bioscoopwaardig resultaat zonder wekenlange CGI of dure circuitafsluitingen."
+                  )}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 shrink-0">
+                <div className="text-left lg:text-right">
+                  <div className="text-2xl md:text-3xl font-serif text-[#141413] tabular-nums">
+                    {t("From €850 – €1,800+", "€850 – €1,800 起", "Vanaf €850 – €1.800+")}
+                  </div>
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#141413]/55">
+                    {t("excl. 21% BTW · 2 Revisions Included", "不含 21% BTW · 含 2 轮修改与配乐", "excl. 21% BTW · Incl. 2 Revisies")}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenContact?.(
+                        "ai-video",
+                        t(
+                          "AI Commercial Video & Concept Film (€850–€1,800+)",
+                          "咨询 AI 商业视频定制拍摄与制作（€850–€1,800 起）",
+                          "AI Commerciële Video & Conceptfilm (Vanaf €850)"
+                        )
+                      )
+                    }
+                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
+                  >
+                    <span>{t("Book AI Video", "定制 AI 视频", "Boek AI Video")}</span>
+                    <ArrowRight size={13} />
+                  </button>
+                  <a
+                    href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                      t(
+                        "Hi YEAH Agency, I would like to commission an AI Commercial Video (like Case 01 Motorsport or Case 02 Festival).",
+                        "你好 YEAH Agency，我想咨询定制 AI 商业视频（参考赛车案例 01 或节日活动案例 02）。",
+                        "Hallo YEAH Agency, ik wil graag een AI Commercial Video aanvragen (referentie Motorsport of Feestdagen)."
+                      )
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-3 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle size={13} className="text-[#D94E28]" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+              {[
+                {
+                  caseItem: motorsportCase,
+                  badgeLabel: t(
+                    "AI VIDEO CASE 01 · MOTORSPORT (6 FRAMES)",
+                    "AI 视频案例 01 · 蓝色 F1 赛车商业大片（6 镜连贯）",
+                    "AI VIDEO CASE 01 · MOTORSPORT (6 SHOTS)"
+                  ),
+                  activeFrameIdx: motorsportFrame,
+                  setActiveFrameIdx: setMotorsportFrame,
+                  ctaLabel: t("Open 6-Shot Storyboard", "全屏查看 6 镜分镜细节", "Open 6-Shot Storyboard"),
+                },
+                {
+                  caseItem: holidayCase,
+                  badgeLabel: t(
+                    "AI VIDEO CASE 02 · FESTIVAL CAMPAIGN (1-1 TO 1-5)",
+                    "AI 视频案例 02 · 冬季冰雪节日活动短片（1-1 至 1-5）",
+                    "AI VIDEO CASE 02 · FEESTDAGEN (1-1 T/M 1-5)"
+                  ),
+                  activeFrameIdx: holidayFrame,
+                  setActiveFrameIdx: setHolidayFrame,
+                  ctaLabel: t("Open 1-1 to 1-5 Sequence", "全屏浏览 1-1 至 1-5 剧情序幕", "Open 1-1 t/m 1-5 Reeks"),
+                },
+              ].map(({ caseItem, badgeLabel, activeFrameIdx, setActiveFrameIdx, ctaLabel }) => {
+                const frames = caseItem.galleryImages || [];
+                const activeFrame = frames[activeFrameIdx] || frames[0];
+                return (
+                  <div
+                    key={caseItem.id}
+                    className="bg-[#F6F4EF]/65 border border-[#141413]/12 hover:border-[#D94E28]/60 transition-colors flex flex-col justify-between overflow-hidden"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/9] bg-[#141413] overflow-hidden group">
+                        {activeFrame && (
+                          <img
+                            src={activeFrame.src}
+                            alt={activeFrame.caption || caseItem.title}
+                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-transparent to-[#141413]/35 pointer-events-none" />
+                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                          <span className="bg-[#141413]/85 backdrop-blur-md text-white px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider border border-white/15">
+                            {badgeLabel}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveStoryboardModal({
+                                cs: caseItem,
+                                frame: activeFrameIdx,
+                              })
+                            }
+                            aria-label={ctaLabel}
+                            className="inline-flex items-center gap-1.5 bg-[#D94E28] hover:bg-white text-white hover:text-[#141413] px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
+                          >
+                            <Maximize2 size={11} />
+                            <span>{t("Zoom", "全屏大图", "Vergroot")}</span>
+                          </button>
+                        </div>
+
+                        {activeFrame?.caption && (
+                          <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-3 text-white pointer-events-none">
+                            <p className="text-[11px] sm:text-xs font-light leading-snug text-[#F6F4EF]/95 line-clamp-2">
+                              {activeFrame.caption}
+                            </p>
+                            <span className="text-[10px] font-mono text-[#D94E28] bg-[#141413]/85 px-2 py-0.5 shrink-0 tabular-nums border border-white/10">
+                              {String(activeFrameIdx + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Interactive Shot / Scene Switcher Strip */}
+                      <div className="p-3 bg-[#161514] border-y border-[#141413] flex items-center gap-2 overflow-x-auto">
+                        {frames.map((frame, fIdx) => (
+                          <button
+                            key={frame.src}
+                            type="button"
+                            onClick={() => setActiveFrameIdx(fIdx)}
+                            className={cn(
+                              "relative shrink-0 w-20 sm:w-24 aspect-video overflow-hidden border transition-all cursor-pointer",
+                              fIdx === activeFrameIdx
+                                ? "border-[#D94E28] ring-1 ring-[#D94E28] opacity-100"
+                                : "border-white/15 opacity-55 hover:opacity-95"
+                            )}
+                          >
+                            <img
+                              src={frame.src}
+                              alt={frame.label || `Frame ${fIdx + 1}`}
+                              className="w-full h-full object-cover"
+                            />
+                            <span className="absolute bottom-0.5 left-0.5 right-0.5 bg-[#141413]/85 px-1 py-0.5 text-[8px] font-mono text-white truncate text-center">
+                              {frame.label || String(fIdx + 1).padStart(2, "0")}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="p-6">
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+                          {caseItem.clientCategory}
+                        </span>
+                        <h4 className="text-xl font-serif text-[#141413] leading-snug mb-2">
+                          {caseItem.title}
+                        </h4>
+                        <p className="text-xs text-[#141413]/75 font-light leading-relaxed mb-4">
+                          {caseItem.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="px-6 pb-6 pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveStoryboardModal({
+                            cs: caseItem,
+                            frame: activeFrameIdx,
+                          })
+                        }
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
+                      >
+                        <Layers size={12} />
+                        <span>{ctaLabel}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onOpenContact?.("ai-video", caseItem.title)}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#D94E28] hover:text-[#141413] cursor-pointer font-medium"
+                      >
+                        <span>{t("Commission Similar", "定制同款视觉短片", "Bestel Vergelijkbaar")}</span>
+                        <ArrowRight size={12} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </EditorialBlock>
+        )}
 
         {/* 24-Hour Emergency Video Rescue Banner (Temporary Event Crew + Footage Edit Fix) */}
         <EditorialBlock className="mt-8 bg-[#161514] text-[#F6F4EF] border border-[#141413] p-8 md:p-10 shadow-[0_24px_60px_rgba(20,20,19,0.16)]">
@@ -2065,6 +2469,14 @@ const DivisionPortals = ({
           </Link>
         </div>
       </div>
+
+      <CaseVideoPlayerModal
+        activeCase={activeStoryboardModal?.cs ?? null}
+        initialFrameIndex={activeStoryboardModal?.frame ?? 0}
+        playableCases={allInteractiveCases}
+        onSelectCase={(nextCase) => setActiveStoryboardModal({ cs: nextCase, frame: 0 })}
+        onClose={() => setActiveStoryboardModal(null)}
+      />
     </section>
   );
 };
@@ -2074,10 +2486,10 @@ const DivisionPortals = ({
 const FEATURED_CASE_IDS = [
   "case-aspadz-fatbike",
   "case-event-rai-amsterdam",
+  "case-ai-motorsport-blue",
+  "case-ai-winter-festival",
   "case-hanshow-budapest",
-  "case-ymoas-pet-commercial",
-  "case-eindhoven-ramen",
-  "case-tram-dating-tv",
+  "case-tram-dating",
 ];
 
 const InteractiveShowcaseReel = () => {
@@ -2087,9 +2499,9 @@ const InteractiveShowcaseReel = () => {
     .map((id) => CASE_STUDIES.find((c) => c.id === id))
     .filter((c): c is CaseStudy => Boolean(c))
     .map((c) => getLocalizedCase(c, lang));
-  const playableCases = CASE_STUDIES.filter((c) => Boolean(c.embedUrl)).map((c) =>
-    getLocalizedCase(c, lang)
-  );
+  const playableCases = CASE_STUDIES.filter((c) =>
+    Boolean(c.embedUrl || c.galleryImages?.length)
+  ).map((c) => getLocalizedCase(c, lang));
 
   const [currentIdx, setCurrentIdx] = useState(0);
   const currentCase = featuredCases[currentIdx] || featuredCases[0];
@@ -2224,13 +2636,13 @@ const InteractiveShowcaseReel = () => {
               {/* Left Visual Plate */}
               <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[410px] overflow-hidden bg-[#ECE8DF] group">
                 <ArchitecturalCornerMarks dark />
-                {currentCase.embedUrl ? (
+                {currentCase.embedUrl || currentCase.galleryImages?.length ? (
                   <button
                     type="button"
                     onClick={() => setActiveVideoCase(currentCase)}
-                    data-cursor="PLAY FILM ▶"
+                    data-cursor={currentCase.embedUrl ? "PLAY FILM ▶" : "STORYBOARD ⊞"}
                     className="block w-full h-full relative cursor-pointer text-left focus:outline-none"
-                    aria-label={t(`Play ${currentCase.title} in page`, `页内播放 ${currentCase.title}`, `Speel ${currentCase.title} af`)}
+                    aria-label={t(`Open ${currentCase.title}`, `查看 ${currentCase.title}`, `Bekijk ${currentCase.title}`)}
                   >
                     <img
                       src={currentCase.image}
@@ -2241,12 +2653,31 @@ const InteractiveShowcaseReel = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/15 to-transparent" />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <span className="w-16 h-16 rounded-full bg-[#F6F4EF]/95 text-[#141413] group-hover:bg-[#D94E28] group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-[0_14px_34px_rgba(0,0,0,0.42)] flex items-center justify-center">
-                        <Play size={22} className="ml-0.5 fill-current" />
+                        {currentCase.embedUrl ? (
+                          <Play size={22} className="ml-0.5 fill-current" />
+                        ) : (
+                          <Layers size={22} />
+                        )}
                       </span>
                     </div>
                     <div className="absolute top-4 right-4 z-10 bg-[#D94E28] text-white px-3 py-1 text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
-                      <Play size={10} className="fill-current" />
-                      <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
+                      {currentCase.embedUrl ? (
+                        <>
+                          <Play size={10} className="fill-current" />
+                          <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Layers size={10} />
+                          <span>
+                            {lang === "zh"
+                              ? `浏览 ${currentCase.galleryImages?.length || 0} 帧分镜`
+                              : lang === "nl"
+                              ? `Bekijk ${currentCase.galleryImages?.length || 0} Frames`
+                              : `Inspect ${currentCase.galleryImages?.length || 0} Frames`}
+                          </span>
+                        </>
+                      )}
                     </div>
                   </button>
                 ) : (
@@ -2305,14 +2736,23 @@ const InteractiveShowcaseReel = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-8">
-                  {currentCase.embedUrl && (
+                  {(currentCase.embedUrl || currentCase.galleryImages?.length) && (
                     <button
                       type="button"
                       onClick={() => setActiveVideoCase(currentCase)}
                       className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] text-white hover:bg-[#141413] font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap cursor-pointer"
                     >
-                      <Play size={13} className="fill-current" />
-                      <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
+                      {currentCase.embedUrl ? (
+                        <>
+                          <Play size={13} className="fill-current" />
+                          <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Layers size={13} />
+                          <span>{t("Inspect Storyboard", "查看分镜案例图", "Bekijk Storyboard")}</span>
+                        </>
+                      )}
                     </button>
                   )}
 
@@ -2488,19 +2928,31 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
     },
     {
       id: "rai-expo",
-      label: t("RAI / Event Film (€950+)", "RAI / 展会拍摄 (€950+)", "Event Aftermovie (€950+)"),
+      label: t("RAI Expo · IBC / Money20/20 (€950+)", "RAI 展会 · IBC / GreenTech (€950+)", "RAI Beurs · IBC / Money20/20 (€950+)"),
     },
     {
       id: "social-reels",
-      label: t("Social Reels (€850+)", "短视频 Reels (€850+)", "Social Reels (€850+)"),
+      label: t("Horeca / TikTok & Reels (€850+)", "餐饮新店探店 / TikTok (€850+)", "Horeca / TikTok Reels (€850+)"),
+    },
+    {
+      id: "ecommerce-product",
+      label: t("Bol.com / Shopify Product Video (€850+)", "Bol.com / 独立站产品视频 (€850+)", "Bol.com / Productvideo (€850+)"),
+    },
+    {
+      id: "surprise-proposal",
+      label: t("Surprise Proposal / Couple Reel (€550+)", "阿姆斯特丹求婚 / 情侣短片 (€550+)", "Verrassingsaanzoek / Koppel (€550+)"),
     },
     {
       id: "crew-hire",
-      label: t("Camera Crew (€500+/4h)", "纯拍团队 (€500+/半天)", "Crew Inhuren (€500+/4u)"),
+      label: t("Local Fixer / B-Roll Crew (€500+/4h)", "本地代采 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer / B-Roll (€500+/4u)"),
+    },
+    {
+      id: "ai-video",
+      label: t("AI Commercial Video & Concept Film (€850+)", "AI 商业视频与概念短片 (€850+)", "AI Commerciële Video (€850+)"),
     },
     {
       id: "video-rescue",
-      label: t("24h Emergency Shoot / Edit Rescue (2× Rate: €1,000+ / €1,100+)", "24h 影视急救：临时补拍 €1,000+ / 素材抢救 €1,100+（2 倍加急）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2× Tarief)"),
+      label: t("24h Emergency Crew €1,000+ / Edit €1,100+ (2× Rate)", "24h 影视急救：补拍 €1,000+ / 剪辑 €1,100+（2 倍）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2×)"),
     },
   ];
 
@@ -2556,7 +3008,6 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
                 onClick={() => setSelectedShoot(opt.label)}
                 className={cn(
                   "relative p-3.5 text-left text-xs font-mono uppercase tracking-wider border transition-colors flex items-center justify-between cursor-pointer z-10",
-                  opt.id === "video-rescue" && "sm:col-span-2",
                   selectedShoot === opt.label
                     ? "text-[#F6F4EF] border-[#141413] font-medium"
                     : opt.id === "video-rescue"
@@ -2999,12 +3450,14 @@ const ServicePage = ({
   const { isIsolated } = useDomainRealm();
   const id = defaultId || params.id;
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
+  const [activeVideoFrame, setActiveVideoFrame] = useState<number>(0);
 
   const rawService = SERVICES.find((s) => s.id === id);
   const service = rawService ? getLocalizedService(rawService, lang) : undefined;
 
   useEffect(() => {
     setActiveVideoCase(null);
+    setActiveVideoFrame(0);
     if (!rawService && id) {
       navigate("/");
     }
@@ -3091,7 +3544,9 @@ const ServicePage = ({
 
   if (!service || !rawService) return null;
 
-  const playableCases = relatedCases.filter((c) => Boolean(c.embedUrl));
+  const playableCases = relatedCases.filter((c) =>
+    Boolean(c.embedUrl || c.galleryImages?.length)
+  );
   const otherLocalizedServices = SERVICES.filter((s) => s.id !== id).map((s) => getLocalizedService(s, lang));
 
   return (
@@ -3358,13 +3813,16 @@ const ServicePage = ({
                           <span>{t("PDF Monograph ↗", "PDF 手册 ↗", "PDF Monografie ↗")}</span>
                         </div>
                       </a>
-                    ) : cs.embedUrl ? (
+                    ) : cs.embedUrl || cs.galleryImages?.length ? (
                       <button
                         type="button"
-                        onClick={() => setActiveVideoCase(cs)}
-                        data-cursor="PLAY FILM ▶"
+                        onClick={() => {
+                          setActiveVideoFrame(0);
+                          setActiveVideoCase(cs);
+                        }}
+                        data-cursor={cs.embedUrl ? "PLAY FILM ▶" : "STORYBOARD ⊞"}
                         className="block w-full h-full relative group/play cursor-pointer text-left focus:outline-none"
-                        aria-label={`Play ${cs.title} in page`}
+                        aria-label={`Open ${cs.title} in page`}
                       >
                         <img 
                           src={cs.image} 
@@ -3377,12 +3835,31 @@ const ServicePage = ({
                         <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/15 to-transparent group-hover/play:from-[#141413]/60 transition-colors" />
                         <div className="absolute inset-0 flex items-center justify-center">
                           <span className="w-14 h-14 rounded-full bg-[#F6F4EF]/95 text-[#141413] group-hover/play:bg-[#D94E28] group-hover/play:text-white group-hover/play:scale-110 transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.4)] flex items-center justify-center">
-                            <Play size={20} className="ml-0.5 fill-current" />
+                            {cs.embedUrl ? (
+                              <Play size={20} className="ml-0.5 fill-current" />
+                            ) : (
+                              <Layers size={20} />
+                            )}
                           </span>
                         </div>
                         <div className="absolute bottom-3 right-3 z-10 bg-[#141413]/90 backdrop-blur-md px-3 py-1.5 text-[#F6F4EF] text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 group-hover/play:bg-[#D94E28] transition-colors">
-                          <Play size={10} className="fill-current" />
-                          <span>{t("Play In-Page", "页内直接播放", "Direct Afspelen")}</span>
+                          {cs.embedUrl ? (
+                            <>
+                              <Play size={10} className="fill-current" />
+                              <span>{t("Play In-Page", "页内直接播放", "Direct Afspelen")}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Layers size={10} />
+                              <span>
+                                {lang === "zh"
+                                  ? `查看 ${cs.galleryImages?.length || 0} 帧分镜`
+                                  : lang === "nl"
+                                  ? `Bekijk ${cs.galleryImages?.length || 0} Frames`
+                                  : `View ${cs.galleryImages?.length || 0} Frames`}
+                              </span>
+                            </>
+                          )}
                         </div>
                       </button>
                     ) : (
@@ -3401,6 +3878,31 @@ const ServicePage = ({
                       </span>
                     </div>
                   </div>
+                  {!cs.embedUrl && cs.galleryImages && cs.galleryImages.length > 0 && (
+                    <div className="px-4 py-2.5 bg-[#161514] border-b border-[#141413]/12 flex items-center gap-2 overflow-x-auto">
+                      {cs.galleryImages.map((frame, fIdx) => (
+                        <button
+                          key={frame.src}
+                          type="button"
+                          onClick={() => {
+                            setActiveVideoFrame(fIdx);
+                            setActiveVideoCase(cs);
+                          }}
+                          className="relative shrink-0 w-16 aspect-video overflow-hidden border border-white/20 hover:border-[#D94E28] transition-colors cursor-pointer"
+                          title={frame.caption || frame.label}
+                        >
+                          <img
+                            src={frame.src}
+                            alt={frame.label || `Frame ${fIdx + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                          <span className="absolute bottom-0 left-0 right-0 bg-[#141413]/85 text-[8px] font-mono text-white px-1 truncate">
+                            {String(fIdx + 1).padStart(2, "0")}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="p-8">
                     <span className="text-[11px] font-mono text-[#D94E28] uppercase tracking-wider block mb-2">
@@ -3461,16 +3963,28 @@ const ServicePage = ({
                     <p className="text-xs text-[#141413]/80 font-light">{cs.outcome}</p>
                   </div>
 
-                  {(cs.embedUrl || cs.externalLink) && (
+                  {(cs.embedUrl || cs.galleryImages?.length || cs.externalLink) && (
                     <div className="flex flex-wrap items-center gap-3 pt-1">
-                      {cs.embedUrl && (
+                      {(cs.embedUrl || cs.galleryImages?.length) && (
                         <button
                           type="button"
-                          onClick={() => setActiveVideoCase(cs)}
+                          onClick={() => {
+                            setActiveVideoFrame(0);
+                            setActiveVideoCase(cs);
+                          }}
                           className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors font-medium cursor-pointer"
                         >
-                          <Play size={12} className="fill-current" />
-                          <span>{t("Play Film / Showcase", "在线播放短片", "Bekijk Film")}</span>
+                          {cs.embedUrl ? (
+                            <>
+                              <Play size={12} className="fill-current" />
+                              <span>{t("Play Film / Showcase", "在线播放短片", "Bekijk Film")}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Layers size={12} />
+                              <span>{t("Inspect Storyboard Frames", "查看 AI 分镜长图", "Bekijk Storyboard")}</span>
+                            </>
+                          )}
                         </button>
                       )}
 
@@ -3818,8 +4332,12 @@ const ServicePage = ({
 
       <CaseVideoPlayerModal
         activeCase={activeVideoCase}
+        initialFrameIndex={activeVideoFrame}
         playableCases={playableCases}
-        onSelectCase={setActiveVideoCase}
+        onSelectCase={(nextCase) => {
+          setActiveVideoFrame(0);
+          setActiveVideoCase(nextCase);
+        }}
         onClose={() => setActiveVideoCase(null)}
       />
     </div>
@@ -3831,17 +4349,18 @@ const ServicePage = ({
 const VerifiedTrustSection = () => {
   const { lang, t } = useLanguage();
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
-  const playableCases = CASE_STUDIES.filter((c) => Boolean(c.embedUrl)).map((c) =>
-    getLocalizedCase(c, lang)
-  );
+  const playableCases = CASE_STUDIES.filter((c) =>
+    Boolean(c.embedUrl || c.galleryImages?.length)
+  ).map((c) => getLocalizedCase(c, lang));
 
   const realProductionChips = [
     { id: "case-aspadz-fatbike", label: "Aspadz Fatbike · Amsterdam Ad" },
     { id: "case-event-rai-amsterdam", label: "Amsterdam RAI · Expo Film" },
+    { id: "case-ai-motorsport-blue", label: "AI Case 01 · Motorsport (6 Shots)" },
+    { id: "case-ai-winter-festival", label: "AI Case 02 · Festival (1-1 to 1-5)" },
     { id: "case-hanshow-budapest", label: "Hanshow · Budapest B2B" },
     { id: "case-ymoas-pet-commercial", label: "Ymoas · D2C Product Spot" },
     { id: "case-eindhoven-ramen", label: "Eindhoven Ramen · Culinary" },
-    { id: "case-tram-dating-tv", label: "Tram Dating · Reality TV" },
   ];
 
   return (
@@ -3988,9 +4507,9 @@ const HomePage = ({
   onOpenCalc?: () => void;
 }) => {
   usePageSEO({
-    title: "YEAH Agency Amsterdam | Video Production & 24h Film Rescue (KVK: 76958663)",
-    description: "Amsterdam video studio (KVK 76958663): Brand films from €1,800, RAI event aftermovies from €950, Reels €850, plus 24h emergency camera crew & footage rescue (€1,000+ / €1,100+ excl. BTW).",
-    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, 24h Video Editor Rescue, Fix Bad Video Footage, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, Vervanging Cameraman Ziekte, Bedrijfsfilm Laten Maken Amsterdam, Event Aftermovie Amsterdam RAI, 阿姆斯特丹临时找摄影师, 24小时加急救火剪辑, 素材拍烂挽救剪辑",
+    title: "YEAH Agency Amsterdam | Video, AI Commercials & 24h Rescue",
+    description: "Amsterdam video studio (KVK 76958663): Brand films €1,800+, RAI expo films €950+, AI Commercial Videos & Reels €850+, Proposals €550+, Local B-Roll €500+, 24h Rescue.",
+    keywords: "Video Production Amsterdam, Videoproductie Amsterdam, AI Commercial Video Amsterdam, AI Videoproductie Nederland, AI商业视频制作, Surprise Proposal Videographer Amsterdam, Proposal Photographer Amsterdam Canals, Couple Photoshoot Reel Amsterdam, Horeca Video Laten Maken, TikTok Video Maken Voor Bedrijf, Instagram Reels Laten Maken Amsterdam, Productvideo Voor Webshop, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, Video Production Fixer Netherlands, Remote Interview Filming Amsterdam, IBC Amsterdam Videographer, GreenTech Amsterdam Video Crew, Money20/20 Europe Videographer, PLMA Amsterdam Booth Video, Interclean Amsterdam Film Crew, Last Minute Videographer Amsterdam, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, 阿姆斯特丹求婚跟拍, 荷兰探店拍摄, 阿姆斯特丹新店开业宣传视频, 荷兰本地代采采访拍摄, 24小时加急救火剪辑",
     canonicalUrl: "https://yeah-amsterdam.nl/"
   });
 

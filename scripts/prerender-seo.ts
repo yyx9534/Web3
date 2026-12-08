@@ -62,15 +62,16 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, Same Day Videographer Amsterdam RAI, Emergency Video Editor 24 Hours, Fix Bad Video Footage Service, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, Vervanging Cameraman Ziekte, YEAH Agency Amsterdam, Wedding Videographer Woerden Amsterdam, Amsterdam RAI Event Videographer, Commercial Film Production Netherlands, Bedrijfsfilm Amsterdam, Evenementen Video RAI, 阿姆斯特丹临时找摄影师, 24小时加急救火剪辑, 素材太烂挽救剪辑, 荷兰视频拍摄, 荷兰RAI展会跟拍, 阿姆斯特丹商业广告拍摄",
+      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, AI Commercial Video Production Amsterdam, AI Brand Film Netherlands, AI Video Productie Amsterdam, Surprise Proposal Videographer Amsterdam, Proposal Photographer Amsterdam Canals, Horeca Video Laten Maken, TikTok Video Maken Voor Bedrijf, Instagram Reels Laten Maken Amsterdam, Social Media Content Abonnement, Productvideo Voor Webshop, Bol.com Product Video Laten Maken, Local Camera Crew Amsterdam, Video Production Fixer Netherlands, Remote Interview Filming Amsterdam, IBC Amsterdam Videographer, GreenTech Amsterdam Video Crew, Money20/20 Europe Videographer, PLMA Amsterdam Booth Video, Interclean Amsterdam Film Crew, Last Minute Videographer Amsterdam, Emergency Camera Crew Amsterdam, Emergency Video Editor 24 Hours, Cameraman Inhuren Amsterdam Spoed, Spoed Video Montage 24 Uur, YEAH Agency Amsterdam, 阿姆斯特丹求婚跟拍, 荷兰探店拍摄, 荷兰本地代采采访拍摄, 24小时加急救火剪辑, AI商业视频制作",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
-      "Woerden Destination Wedding Short Film & Amsterdam RAI Exhibition Coverage",
-      "Commercial Brand Campaigns (Aspadz Fatbike Amsterdam, Ymoas, Eindhoven Ramen & Hanshow Budapest)",
+      "AI Commercial Video Production (€850–€1,800+, 3–5 business days) — Reference Case 01 (Blue F1 Motorsport) & Case 02 (Winter Holiday Festival 1-1 to 1-5)",
+      "Surprise Proposals & Canal Couple Reels (€550+) alongside Woerden & European Destination Weddings",
+      "Horeca Store Openings, TikTok/Reels Monthly Retainers & Bol.com/Shopify E-Commerce Product Videos (€850+)",
+      "Specific Amsterdam RAI Expo Crews: IBC, Money20/20 Europe, GreenTech, PLMA & Interclean (€950+ · 48h rush)",
+      "Local Fixer & Remote B-Roll / Interview Crew Hire for Overseas Agencies (€500/4h · €850/8h excl. BTW)",
       "24h Emergency Video Rescue (2× Rush Rate): Last-Minute Camera Crew (€1,000+/4h · €1,700+/8h) & Broken-Footage Edit Rescue (€1,100+ excl. BTW)",
-      "ARRI Alexa Mini LF, RED V-Raptor 8K & EASA/RDW-Certified Amsterdam Canal Aerial Drone Packages",
-      "Transparent Starting Rates (excl. 21% BTW): Social Shorts from €850–€1,500+, Event Aftermovie from €950–€1,800+, Corporate/Testimonial from €1,800–€3,500+, Video Podcast from €1,500–€2,500+ (incl. 2 revisions, music license, 7-day delivery & free Amsterdam Ring A10 travel)",
     ],
     faqs: [
       {
@@ -86,8 +87,16 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
         a: "YEAH Agency Amsterdam produced the Woerden documentary wedding short film, Amsterdam RAI trade expo aftermovie, Aspadz Fatbike and Ymoas commercials, Hanshow Budapest B2B interviews, Eindhoven Ramen promo, and the reality dating series Tram Dating.",
       },
       {
+        q: "Do you film Amsterdam surprise proposals, restaurant TikToks, Bol.com product videos, or remote local B-roll for foreign agencies?",
+        a: "Yes. We provide Surprise Proposal & Canal Couple Reels (from €550), Horeca Opening & TikTok/Reels batches (from €850), Bol.com/Shopify product demo videos (from €850), specific RAI show booth crews (IBC, GreenTech, Money20/20 Europe, PLMA, Interclean from €950), and Local Fixer / remote B-roll interview operators (€500/4h or €850/8h, excl. 21% BTW).",
+      },
+      {
         q: "Do you handle Amsterdam municipal filming permits and aerial drone approvals?",
         a: "Yes. Our local production team secures Gemeente Amsterdam street and canal filming permits alongside certified EASA / ILenT / RDW commercial drone flight clearances.",
+      },
+      {
+        q: "Do you produce AI Commercial Videos and what reference campaigns can we inspect?",
+        a: "Yes. Starting from €850–€1,800+ (excl. 21% BTW) with 3–5 business day delivery and 2 revisions included, we direct and grade cinema-quality AI commercial films—showcased by Case 01 (Blue F1 Night Racing 6-shot commercial) and Case 02 (Winter Holiday Festival campaign 1-1 to 1-5).",
       },
     ],
   },
@@ -257,6 +266,7 @@ const buildServiceRoute = (
             <p><strong>Challenge:</strong> ${escapeHtml(cs.challenge)} <strong>Solution:</strong> ${escapeHtml(cs.solution)}</p>
             <ul>${cs.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
             <p><strong>Outcome:</strong> ${escapeHtml(cs.outcome)}</p>
+            ${cs.galleryImages && cs.galleryImages.length > 0 ? `<p><strong>Storyboard Sequence (${cs.galleryImages.length} Frames):</strong> ${escapeHtml(cs.galleryImages.map((g) => g.caption || g.label || "").join(" | "))}</p>` : ""}
             ${cs.seoKeywords && cs.seoKeywords.length > 0 ? `<p><strong>Specialty &amp; Regional Focus:</strong> ${escapeHtml(cs.seoKeywords.join(" · "))}</p>` : ""}
             ${cs.externalLink ? `<p><a href="${escapeHtml(cs.externalLink.url)}">${escapeHtml(cs.externalLink.label)}</a></p>` : ""}
           </section>`

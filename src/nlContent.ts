@@ -45,6 +45,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
         desc: "Internationale merkdocumentaires, energieke Amsterdam RAI beurs-aftermovies en C-level executive interviews.",
       },
       {
+        title: "AI Commerciële Videoproductie & Conceptfilms",
+        desc: "Regiegestuurde AI-campagnes met consequente voertuig- en karaktercontinuïteit, sound design en DaVinci Resolve afwerking binnen 3–5 werkdagen.",
+      },
+      {
         title: "DaVinci Resolve Color Grading & Sound Design",
         desc: "Nauwkeurige HDR-kleurbewerking, ruimtelijke audiomixage, gelicenseerde muziek en meertalige ondertiteling.",
       },
@@ -105,6 +109,13 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
           vatNote: "excl. 21% BTW",
           deliverables:
             "Multi-cam opname in studio of op kantoor; volledige hoofdaflevering plus 3–5 korte social highlights (ideaal als maandelijks pakket).",
+        },
+        {
+          category: "AI Commerciële Video & Conceptfilms (AI Video Production)",
+          price: "Vanaf €850 – €1.800+",
+          vatNote: "excl. 21% BTW",
+          deliverables:
+            "Snelle oplevering binnen 3–5 werkdagen: creatief storyboard, consistente multi-shot continuïteit, DaVinci Resolve grading, sound design, 16:9 & 9:16 cutdowns en 2 revisierondes.",
         },
         {
           category: "24-Uurs Video Spoedservice (Last-Minute Cameraman / Montage Redding)",
@@ -170,6 +181,10 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "Wat zit er in een bruiloftsvideo-pakket in Nederland of Europa?",
         a: "Voorbespreking, opnamen in Woerden, Amsterdam of op Europese kastelen met meerdere 4K cinema-camera’s, gecertificeerde dronebeelden, een snelle social teaser binnen 48 uur en een complete film op maat.",
+      },
+      {
+        q: "Leveren jullie ook AI commerciële videoproducties met voorbeelden?",
+        a: "Ja. Wij combineren gerichte creatieve art-direction, multi-shot continuïteit, DaVinci Resolve color grading en sound design om high-concept visuals in 3–5 werkdagen op te leveren — bekijk onze referentiecases: Case 01 (Blauwe F1 Nachtrace Commercial in 6 shots) en Case 02 (Winter Feestdagen & Nieuwjaarscampagne, scènes 1-1 t/m 1-5). Prijzen starten vanaf €850 – €1.800+ excl. 21% BTW.",
       },
       {
         q: "Bieden jullie een 24-uurs spoedservice voor last-minute events of vastgelopen ruw materiaal?",
@@ -515,6 +530,69 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     outcome:
       "Het vaste visuele uithangbord aan het begin van elke aflevering.",
     externalLinkLabel: "Bekijk op Vimeo",
+  },
+  "case-ai-motorsport-blue": {
+    title: "AI Motorsport Commercial — Blauwe Nachtcircuit Visuele Film (Case 01)",
+    clientCategory: "AI Commerciële Videoproductie · Automotive & Sportcampagne",
+    serviceName: "Storytelling & Content",
+    tag: "09 · AI VIDEO CASE 01 · MOTORSPORT",
+    summary:
+      "Kobaltblauwe Formule-nachtracecommercial geregisseerd en geproduceerd via YEAH Agency’s AI-cinemaworkflow — met strakke continuïteit in chassis, nat asfalt, helmreflecties en dynamische camerabeweging over 6 aaneengesloten shots zonder tonnen aan circuitafsluiting.",
+    challenge:
+      "Het filmen van regenachtige F1-nachtraces vanuit laag wegdek, cockpit-POV en coureur close-ups vraagt normaal gesproken om afgesloten stratencircuits, camera-auto’s en zescijferige productiebudgetten.",
+    solution:
+      "Een strak geregisseerde AI-productiereeks van 6 opeenvolgende shots waarin kleurstelling, natte reflecties, vizierdetail en kobaltblauwe grading naadloos op elkaar aansluiten — opgeleverd in 3–5 werkdagen.",
+    deliverables: [
+      "6-shot consistente AI commerciële mastersequentie (16:9 breedbeeld & 9:16 social cutdowns)",
+      "Identieke voertuig-livery, natte straatreflecties en coureurcontinuïteit door elke cut",
+      "Anamorfische blauwe kleurgrading, motor- & regenaudio en titelintegratie",
+      "Oplevering binnen 3–5 werkdagen voor merkcampagnes, pitch visuals & digitale ads",
+    ],
+    outcome:
+      "Toont bioscoopwaardige consistentie over 6 verschillende cameralenzen en perspectieven tegen een fractie van traditionele draaikosten.",
+    galleryCaptions: [
+      "Shot 01 — Extreme macro oogreflectie achter het beslagen kobaltblauwe racevizier.",
+      "Shot 02 — Cockpit halo medium close-up met regenstrepen en elektrische lichtsporen.",
+      "Shot 03 — Volledige zijdelingse tracking shot van de blauwe Formule-auto op het natte nachtcircuit.",
+      "Shot 04 — Ultralaag groothoekshot van voorvleugel en wielophanging vlak boven het natte asfalt.",
+      "Shot 05 — Sfeervolle paddock-walk van de coureur richting de dampende racewagen onder schijnwerpers.",
+      "Shot 06 — First-person stuurwiel-POV in volle acceleratie langs blauwe neonbarrières.",
+    ],
+    metrics: [
+      { label: "Continuïteit", value: "6 Shots Locked" },
+      { label: "Levertijd", value: "3–5 Werkdagen" },
+    ],
+  },
+  "case-ai-winter-festival": {
+    title: "Winter Wonderland Nieuwjaar — Feestdagen AI Campagne (Case 02)",
+    clientCategory: "AI Commerciële Videoproductie · Feestdagen, Retail & Eventcampagne",
+    serviceName: "Storytelling & Content",
+    tag: "10 · AI VIDEO CASE 02 · FEESTDAGEN",
+    summary:
+      "Poëtische vijfdelige feestdagencampagne ('1-1' t/m '1-5') die naadloos verloopt van een klassiek marmeren beeld met een lichtgevende witte vlinder in een besneeuwd dennenbos naar een spiegelglad wintermeer met noorderlichtringen en een 3D 'HAPPY NEW YEAR'-finale.",
+    challenge:
+      "Magische wintercampagnes met sculpturaal detail, lichteffecten, bosdieren en 3D-feesttypografie kosten via traditionele CGI vaak 6–8 weken en hoge VFX-budgetten.",
+    solution:
+      "Vijf volledig op elkaar afgestemde AI-scènes (1-1 t/m 1-5) met identiek lichtpalet, optische scherptediepte en aanpasbare 3D-eindtitel voor winkelcentra, retail, horeca en eindejaarsevents.",
+    deliverables: [
+      "5-scène samenhangend feestdagen-storyboard en geanimeerde AI-commercial (1-1 t/m 1-5)",
+      "Consistente marmertextuur, witte vlinder-continuïteit en sneeuwsfeer",
+      "Maatwerk 3D eindonthulling ('HAPPY NEW YEAR' of eigen merkboodschap)",
+      "Direct bruikbare formaten voor DOOH LED-schermen, Reels & LinkedIn",
+    ],
+    outcome:
+      "Stelt retail-, hospitality- en lifestylemerken in staat om binnen enkele dagen een eigen eindejaars- of eventcampagne te lanceren.",
+    galleryCaptions: [
+      "Scène 1-1 — Klassiek marmeren beeld in vallende sneeuw terwijl een witte vlinder op haar hand rust.",
+      "Scène 1-2 — Macro-opname met geringe scherptediepte terwijl de witte vlinder opstijgt.",
+      "Scène 1-3 — Door zonlicht beschenen tracking shot van de vlinder door het winterse dennenbos.",
+      "Scène 1-4 — Kleurrijke noorderlichtringen over het wintermeer met versierde bomen en bosdieren.",
+      "Scène 1-5 — Grandiose bevroren 3D ‘HAPPY NEW YEAR’-finale boven het spiegelgladde wintermeer.",
+    ],
+    metrics: [
+      { label: "Verhaallijn", value: "Scènes 1-1 t/m 1-5" },
+      { label: "Levertijd", value: "3–5 Werkdagen" },
+    ],
   },
   "case-tram-dating": {
     title: "Tram Dating — Reality Datingserie (In Productie)",
