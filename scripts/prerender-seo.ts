@@ -6,6 +6,7 @@ import {
   VIDEO_PRODUCTION_CASES,
   buildVideoObjectSchemas,
 } from "../src/videoCasesData";
+import { isDiscreetNicheSlug } from "../src/domainRealm";
 
 interface PrerenderRoute {
   routePath: string;
@@ -192,7 +193,7 @@ const buildServiceRoute = (
 ): PrerenderRoute => {
   const canonicalUrl = `${BASE_ORIGIN}/services/${service.id}`;
   const relatedGuides = DETAILED_GUIDES.filter(
-    (g) => g.relatedPracticeId === service.id
+    (g) => g.relatedPracticeId === service.id && !isDiscreetNicheSlug(g.slug)
   );
 
   const jsonLd: Record<string, unknown> = {
@@ -382,7 +383,7 @@ const buildGuideRoute = (
         headline: guide.title,
         description: guide.metaDescription,
         image: guide.heroImage,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-07",
         inLanguage: isZhPrimary ? "zh-CN" : "en",
         author: {
           "@type": "Organization",
@@ -625,6 +626,18 @@ function runPrerender() {
     "china-film-production-fixer": ["china-film-production-fixer"],
     "crowdfunding-b2b-video-europe-china": ["crowdfunding-b2b-video"],
     "executive-ip-microdrama-europe-production": ["executive-ip-microdrama"],
+    "memorial-legacy-video-will-amsterdam": [
+      "uitvaart-livestream-amsterdam",
+      "video-will-amsterdam",
+    ],
+    "remote-property-inspection-legal-evidence-video": [
+      "remote-property-video-amsterdam",
+      "legal-evidence-video-netherlands",
+    ],
+    "craft-heritage-medical-succession-video-europe": [
+      "medical-art-heritage-video",
+      "succession-ma-brand-film",
+    ],
   };
 
   for (const guide of DETAILED_GUIDES) {

@@ -41,6 +41,7 @@ import {
   useDomainRealm,
   getRealmHomePath,
   getGuideSlugsForRealm,
+  isDiscreetNicheSlug,
 } from "./domainRealm";
 
 export const GuidePage: React.FC<{ 
@@ -79,8 +80,12 @@ export const GuidePage: React.FC<{
   const { realm, hostRealm } = useDomainRealm();
   const realmHomePath = getRealmHomePath(realm, hostRealm);
   const allowedGuideSlugs = getGuideSlugsForRealm(realm);
+  const currentIsDiscreet = isDiscreetNicheSlug(guide?.slug);
   const relatedRealmGuides = DETAILED_GUIDES.filter(
-    (g) => g.slug !== guide?.slug && allowedGuideSlugs.includes(g.slug)
+    (g) =>
+      g.slug !== guide?.slug &&
+      allowedGuideSlugs.includes(g.slug) &&
+      (currentIsDiscreet ? isDiscreetNicheSlug(g.slug) : !isDiscreetNicheSlug(g.slug))
   );
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
@@ -530,7 +535,12 @@ export const GuidePage: React.FC<{
             </button>
             <button
               type="button"
-              onClick={() => onOpenContact?.(guide.relatedPracticeId, `Engagement Inquiry regarding ${guide.title}`)}
+              onClick={() =>
+                onOpenContact?.(
+                  currentIsDiscreet ? "discreet-bespoke" : guide.relatedPracticeId,
+                  `Engagement Inquiry regarding ${guide.title}`
+                )
+              }
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F6F4EF] text-[#141413] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap cursor-pointer"
             >
               <Mail size={14} />

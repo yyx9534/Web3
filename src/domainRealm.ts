@@ -13,6 +13,15 @@ const TECH_SLUGS = ["driveviewer-ios-enterprise-software-amsterdam"];
 
 const WEDDING_SLUGS = ["wedding-photography-amsterdam"];
 
+export const DISCREET_NICHE_SLUGS = [
+  "memorial-legacy-video-will-amsterdam",
+  "remote-property-inspection-legal-evidence-video",
+  "craft-heritage-medical-succession-video-europe",
+];
+
+export const isDiscreetNicheSlug = (slug?: string): boolean =>
+  Boolean(slug && DISCREET_NICHE_SLUGS.includes(slug));
+
 const STUDIO_SLUGS = [
   "video-production-amsterdam",
   "netherlands-video-production-zh",
@@ -21,6 +30,7 @@ const STUDIO_SLUGS = [
   "china-film-production-fixer",
   "crowdfunding-b2b-video-europe-china",
   "executive-ip-microdrama-europe-production",
+  ...DISCREET_NICHE_SLUGS,
 ];
 
 export const getHostRealm = (
@@ -84,6 +94,12 @@ export const getRouteRealm = (pathname: string): DomainRealm | null => {
     path.startsWith("/videoproductie-amsterdam") ||
     path.startsWith("/crowdfunding-b2b-video") ||
     path.startsWith("/executive-ip-microdrama") ||
+    path.startsWith("/uitvaart-livestream-amsterdam") ||
+    path.startsWith("/video-will-amsterdam") ||
+    path.startsWith("/remote-property-video-amsterdam") ||
+    path.startsWith("/legal-evidence-video-netherlands") ||
+    path.startsWith("/medical-art-heritage-video") ||
+    path.startsWith("/succession-ma-brand-film") ||
     path.startsWith("/creative-agency") ||
     STUDIO_SLUGS.some((slug) => path.includes(slug))
   ) {

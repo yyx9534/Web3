@@ -5024,6 +5024,30 @@ const AnimatedRoutes = ({
             element={<GuidePage defaultSlug="executive-ip-microdrama-europe-production" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route 
+            path="/uitvaart-livestream-amsterdam" 
+            element={<GuidePage defaultSlug="memorial-legacy-video-will-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/video-will-amsterdam" 
+            element={<GuidePage defaultSlug="memorial-legacy-video-will-amsterdam" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/remote-property-video-amsterdam" 
+            element={<GuidePage defaultSlug="remote-property-inspection-legal-evidence-video" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/legal-evidence-video-netherlands" 
+            element={<GuidePage defaultSlug="remote-property-inspection-legal-evidence-video" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/medical-art-heritage-video" 
+            element={<GuidePage defaultSlug="craft-heritage-medical-succession-video-europe" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/succession-ma-brand-film" 
+            element={<GuidePage defaultSlug="craft-heritage-medical-succession-video-europe" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
             path="/guides/wedding-photography-amsterdam" 
             element={<WeddingStandalonePage onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />

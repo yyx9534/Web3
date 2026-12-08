@@ -1094,8 +1094,236 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         a: "可以。我们的“荷兰/欧洲落地首月视觉包”（€1,500 起，不含 21% BTW）专为刚落地欧洲的出海企业打造：直接上门拍摄你们的阿姆斯特丹/鹿特丹办公室、海外仓与团队风貌，搭配全英文品牌介绍短片与 AI 产品概念广告，让欧洲客户第一天就能看到真实的本土实力。"
       }
     ]
+  },
+
+  // 13. Hidden Niche Landing Page A: Funeral Livestream, Video Will Companion, Oral Legacy, Pet Tribute & AI Memory Restoration
+  {
+    slug: "memorial-legacy-video-will-amsterdam",
+    category: "Private Memorial · Legacy & AI Restoration",
+    badge: "DISCREET PRIVATE SERVICES · AMSTERDAM & EUROPE",
+    title: "Private Funeral Livestream, Video Will Companion, Family Oral Legacy, Pet Tribute & AI Memory Restoration",
+    subtitle: "Quiet, dignified, non-intrusive filming and fast AI restoration across Amsterdam, the Netherlands, and Europe—serving bilingual families, funeral directors (uitvaartverzorgers), and Notaris advisors.",
+    metaTitle: "Funeral Livestream Amsterdam, Video Will & Legacy Film | YEAH",
+    metaDescription: "Discreet Amsterdam funeral livestreaming & memorial films (24–48h edit), Notaris video will companion & family biography shoots, end-of-life pet tribute films, and AI VHS/photo restoration.",
+    keywords: "funeral livestream Amsterdam, uitvaart livestream Amsterdam, uitvaartfilm laten maken Noord-Holland, celebration of life videographer Netherlands, video will companion filming Netherlands, testament video notaris ondersteuning, ethical will biography film Europe, levensverhaal video ouders laten maken, end of life pet tribute video Amsterdam, huisdier afscheidsfilm laten maken, VHS digitization AI photo restoration Netherlands, 荷兰葬礼直播跟拍, 阿姆斯特丹追思会纪念短片, 海外华人视频遗嘱辅助录像, 荷兰长辈口述历史传记视频, 宠物临终告别微纪录片, 老照片VHS录像带AI高清修复, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=2070&auto=format&fit=crop",
+    readTime: "6 min private dossier",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Private Legacy Unit)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/memorial-legacy-video-will-amsterdam",
+    highlights: [
+      { label: "Memorial & Livestream", value: "Encrypted China/Global Link · 24–48h Film (€650+)" },
+      { label: "Video Will & Legacy", value: "Mental-Capacity Proof + Oral History (€950+)" },
+      { label: "End-of-Life Pet Film", value: "Gentle Home & Park Tribute (€490+)" },
+      { label: "AI Memory Rescue", value: "4K Photo & VHS Upscale + Motion (€250+)" }
+    ],
+    introduction: "Life-milestone documentation requires complete discretion, emotional restraint, and technical reliability—qualities rarely offered by loud commercial crews or wedding videographers. YEAH Agency Amsterdam operates a dedicated, discreet private-client unit fluent in English, Mandarin Chinese, Cantonese, and Dutch to serve families, cross-border estates, funeral directors (uitvaartverzorgers), and Dutch Notaris offices across the Netherlands and Europe.",
+    sections: [
+      {
+        title: "1. Private Funeral & Celebration-of-Life Livestream + Memorial Films (Uitvaartfilm)",
+        subtitle: "Silent multi-cam coverage with encrypted viewing for overseas relatives in China, the US, or the UK.",
+        content: "When loved ones pass away in the Netherlands or elsewhere in Europe while family members cannot travel in time due to visas or distance, we provide calm, low-profile livestreaming and tribute editing:",
+        bulletPoints: [
+          "Silent, Non-Intrusive Setup: Mirrorless cinema cameras in silent shutter mode with dual bonded-LTE/5G livestream redundancy (works inside crematoria, churches, and private halls; private link accessible globally including China).",
+          "24–48 Hour Express Memorial Film: Cleanly paced life-tribute film blending ceremony moments with restored family photos, delivered rapidly for receptions or distant relatives.",
+          "Dignified Bilingual Liaison: Respectful coordination with Dutch uitvaartverzorgers, Chinese community associations, and clergy."
+        ]
+      },
+      {
+        title: "2. Video Will Companion & Family Oral History Biography (Testament Video & Levensverhaal)",
+        subtitle: "Documenting mental clarity alongside a formal Dutch Notaris written will—plus multi-generational family stories.",
+        content: "Under Dutch and European inheritance law, a standalone video cannot legally replace a written deed executed before a Dutch Civil-Law Notary (Notaris). However, estate lawyers and family offices increasingly pair written wills with a formal, unedited Video Will Companion recording:",
+        calloutBox: {
+          type: "info",
+          text: "Legal Compliance Note: In the Netherlands, a Video Will recording serves as corroborating evidence of mental capacity (wilsbekwaamheid), calm deliberation, and lack of coercion alongside your Notaris-registered written will—plus an Ethical Will explaining personal wishes to heirs."
+        },
+        tableData: {
+          headers: ["Discreet Private Service", "Included Deliverables & Compliance Standard", "Starting Rate (Excl. 21% BTW)"],
+          rows: [
+            ["Private Funeral Livestream & Film", "Silent dual-cam coverage + encrypted private stream + edited ceremony archive (24–48h)", "From €650 – €1,400+"],
+            ["Video Will Companion + Ethical Will", "Unedited timestamped master for estate counsel + lightly edited personal family message", "From €950 – €1,800+"],
+            ["Senior Oral History / Life Biography", "2-session guided EN/ZH/NL interview + home B-roll + restored photo archival documentary", "From €1,800 – €3,800+"],
+            ["End-of-Life Pet Tribute Session", "2-hour gentle walk/home session capturing daily bond + quiet tribute reel (48h delivery)", "From €490 – €950+"],
+            ["VHS / Old Photo AI Memory Restoration", "4K upscaling, color recovery & respectful subtle AI motion for memorials or anniversaries", "From €250 – €850+"]
+          ]
+        }
+      },
+      {
+        title: "3. End-of-Life Pet Tribute Films & AI Restoration of Old VHS / Family Photos",
+        subtitle: "Preserving irreplaceable memories with gentle documentary pacing and cinema-grade AI enhancement.",
+        content: "For pet owners facing the final days of a companion animal, or families preparing milestone tributes from fading analog media:",
+        bulletPoints: [
+          "End-of-Life Pet Tribute (Huisdier Afscheidsfilm): Scheduled flexibly on short notice in Amsterdam, Utrecht, Haarlem, or private homes—capturing natural light, gentle paws, and everyday rituals without stress to the pet.",
+          "AI Old Photo & VHS/DV Restoration: Converts scratched analog tapes or low-res prints into crisp 4K masters, optionally bringing still portraits gently to life for memorial slideshows and golden anniversaries."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "Can a video recording legally replace a written will in the Netherlands?",
+        a: "No—under Dutch law, a valid testament must be executed in writing through a licensed Notaris. Our Video Will Companion service records an unedited, calm timestamped statement of your clear mind and personal intent alongside an Ethical Will for family members, helping prevent future inheritance disputes when filed with your legal advisor."
+      },
+      {
+        q: "How quickly can you arrange a private funeral livestream in Amsterdam or Noord-Holland, and can family in China watch live?",
+        a: "We accept urgent funeral bookings with 24–48 hour notice across Amsterdam, Rotterdam, The Hague, Utrecht, and surrounding regions. We use encrypted private streaming links tested for accessible playback from Mainland China, the US, and Europe, plus archive the clean 4K recording for keepsakes."
+      },
+      {
+        q: "老照片、老录像带（VHS/DV）可以用 AI 修复动态化并用在追思会或长辈寿宴上吗？",
+        a: "可以。您只需把泛黄的老照片或数字片段传给我们（阿姆斯特丹本地也可上门收取老录像带），我们结合电影级 AI 画质增强与克制自然的动态重现技术，2–5 个工作日即可交付 4K 纪念短片（€250 起，不含 21% BTW）。"
+      }
+    ]
+  },
+
+  // 14. Hidden Niche Landing Page B: Remote Property Inspection, Pre-Renovation Canal-House Evidence & Pre-Shipment Verification
+  {
+    slug: "remote-property-inspection-legal-evidence-video",
+    category: "Remote Inspection · Evidence & Asset Verification",
+    badge: "INDEPENDENT THIRD-PARTY VIDEO VERIFICATION · EUROPE",
+    title: "Remote European Property Inspection, Pre-Renovation Canal-House Evidence & High-Value Insurance Inventory Video",
+    subtitle: "Objective, unedited 4K timestamped video verification across Amsterdam, the Netherlands, France, Switzerland, and Europe for overseas homebuyers, property owners, insurers, legal teams, and high-ticket trade buyers.",
+    metaTitle: "Remote Property Inspection & Legal Evidence Video Amsterdam | YEAH",
+    metaDescription: "Independent third-party 4K remote property viewing in Amsterdam/Europe (€450+), pre-renovation canal-house structural evidence video, insurance inventory & pre-shipment verification.",
+    keywords: "remote property inspection video Amsterdam, buy house Netherlands remote video tour, student apartment inspection Amsterdam video, bouwkundige vooropname video Amsterdam, property handover condition video Netherlands, canal house pre renovation crack evidence video, high value insurance inventory video Amsterdam, luxury watch art collection video appraisal, pre shipment machinery inspection video Europe, legal deposition site evidence videographer Netherlands, 荷兰远程代看房拍摄, 欧洲买房买酒庄第三方客观验房视频, 留学生阿姆斯特丹租房代看视频, 阿姆斯特丹老房装修前墙体存证录像, 退租交房无死角证据视频, 豪宅艺术品名表保险盘点录像, 欧洲精密设备古董发货前第三方验货试机视频, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop",
+    readTime: "6 min verification brief",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Independent Verification Unit)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/remote-property-inspection-legal-evidence-video",
+    highlights: [
+      { label: "Remote Property Tour", value: "Unbiased 4K Walkthrough + Street Noise (€450+)" },
+      { label: "Renovation / Handover", value: "Timestamped Wall & Crack Proof (€550+)" },
+      { label: "Insurance Inventory", value: "Art, Watches, Classic Cars Archive (€650+)" },
+      { label: "Pre-Shipment Audit", value: "Live Machinery / Cargo Unbox Proof (€500+)" }
+    ],
+    introduction: "When cross-border buyers, landlords, collectors, and legal counsels face high-value physical assets in Europe without being on site, smartphone clips from biased sellers or agents create massive blind spots. YEAH Agency Amsterdam deploys objective cinema-grade camera crews to capture unedited, high-dynamic-range, timestamped video evidence with synced ambient sound across the Netherlands and Europe.",
+    sections: [
+      {
+        title: "1. Independent Remote Property, Vineyard & Student-Housing Inspection Video",
+        subtitle: "See real daylight, damp corners, boiler serials, and street noise before wiring a deposit.",
+        content: "Chinese, US, and expat buyers purchasing homes, commercial storefronts, or student apartments in Amsterdam, Rotterdam, France, or Switzerland frequently regret trusting compressed phone tours from selling brokers. Our independent operator accompanies your buying agent (aankoopmakelaar) or attends directly to shoot:",
+        bulletPoints: [
+          "Unedited Continuous Walkthroughs: 4K 10-bit camera captures shadow detail in attics, crawlspaces, wooden window frames, and bathrooms—plus calibrated ambient audio measuring tram/café street noise with windows open and shut.",
+          "Surrounding Neighborhood & Commute Walk: Real 5-minute street walk showing nearest Albert Heijn, metro/tram stops, cycling paths, and evening lighting.",
+          "Bilingual Summary & Raw Archive: Delivered same-day or within 24h via Frame.io/Drive with Chinese/English voice or subtitle checklists."
+        ]
+      },
+      {
+        title: "2. Pre-Renovation Canal-House Evidence, Tenant Handover & Insurance Inventory",
+        subtitle: "Protect historic properties and high-value collections against neighbor construction disputes or insurer claims.",
+        content: "In Amsterdam's historic canal belt (Grachtengordel), adjacent foundation work frequently triggers wall cracks and liability battles, while insurers require documented visual proof of luxury assets:",
+        tableData: {
+          headers: ["Verification Service", "Technical Evidence Standard", "Starting Fee (Excl. 21% BTW)"],
+          rows: [
+            ["Remote Property / Apartment Viewing", "4K continuous tour + ambient noise capture + boiler/meter closeups + street walk", "From €450 – €1,200+"],
+            ["Pre-Renovation / Handover Evidence", "Macro wall/ceiling/foundation scan + continuous room-by-room timestamped master", "From €550 – €1,100+"],
+            ["High-Value Insurance Asset Inventory", "Art, wine, watch, jewelry & classic car macro serial-number archive (encrypted delivery)", "From €650 – €1,500+"],
+            ["Pre-Shipment Cargo / Machinery Audit", "Continuous warehouse/factory test run, packing & seal verification prior to balance payment", "From €500 – €1,300+"]
+          ]
+        }
+      },
+      {
+        title: "3. Pre-Shipment Goods Verification & Bilingual Legal Site Filming",
+        subtitle: "Verified EU-to-China/US physical inspection before releasing final escrow or freight balances.",
+        content: "Used by cross-border importers, auction buyers, and litigation teams across Rotterdam Port, Schiphol logistics hubs, and European workshops:",
+        bulletPoints: [
+          "Live-Monitored or Same-Day Uncut Verification: Continuous single-take camera log verifying machine startup, serial plates, packaging seals, and loading.",
+          "Legal & Arbitration Documentation: Neutral site inspection and bilingual deposition support with pristine audio and zero deceptive editing."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How is your remote property inspection video different from a Dutch real estate agent's phone video?",
+        a: "We work strictly as your independent visual eye—never commissioned by the seller. Our wide-dynamic-range 4K cinema sensors reveal ceiling moisture stains, uneven historic floors, radiator piping, and genuine ambient street/neighbor noise that compressed smartphone videos hide, plus we film the surrounding block and commute."
+      },
+      {
+        q: "Why film a pre-renovation condition survey (vooropname) before construction starts next door in Amsterdam?",
+        a: "Historic Dutch pile-foundation buildings easily shift during nearby renovations or cellar digging. High-resolution macro video capturing every existing plaster joint, brick wall, and window frame—delivered as unedited timestamped RAW/ProRes files—provides clear baseline evidence if structural cracks appear later."
+      },
+      {
+        q: "我们在国内买荷兰/法国的房子或从欧洲买大型二手设备、古董，怎么安排你们上门代看或验货？",
+        a: "只需把中介/仓库联系人及您的检查清单发给我们的阿姆斯特丹团队（微信 yyx9534 或 WhatsApp +31 06 13939949），我们可配合您的买房买手或直接预约时间上门，按清单全程一镜到底高清实拍，最快当天通过云盘传回原片与重点中文标注（€450–€500 起，不含 21% BTW）。"
+      }
+    ]
+  },
+
+  // 15. Hidden Niche Landing Page C: Family Business Succession/M&A Films, Art Provenance & GDPR Medical/Aesthetic Filming
+  {
+    slug: "craft-heritage-medical-succession-video-europe",
+    category: "Succession · Art Provenance · Medical Compliance",
+    badge: "HERITAGE · M&A LEGACY · GDPR CLINICAL VIDEO",
+    title: "Business Succession & M&A Brand Heritage Documentaries, Art Provenance Films & GDPR-Compliant Medical Clinic Video",
+    subtitle: "High-trust specialty production across Amsterdam, the Netherlands, Switzerland, France, Hungary, and the UK for retiring SME founders, M&A advisors, fine art galleries, master artisans, and private dental/medical clinics.",
+    metaTitle: "Succession M&A Film, Art Provenance & Medical Video Europe | YEAH",
+    metaDescription: "European business succession & M&A heritage films (€1,800+), art gallery/luthier/classic restoration provenance documentaries (€950+), and GDPR-compliant dental & aesthetic clinic filming.",
+    keywords: "business succession video Europe, familiebedrijf opvolging film laten maken, M&A brand heritage documentary Netherlands, retiring founder farewell corporate film, art provenance documentary Europe, watchmaker luthier atelier video Amsterdam, classic car restoration video Netherlands, private dental clinic videographer Amsterdam, aesthetic surgical procedure video GDPR Europe, medische kliniek video laten maken AVG GDPR, 欧洲家族企业交接并购宣传片, 荷兰百年老店匠人告别纪录片, 欧洲画廊拍卖行藏品溯源短片, 独立制表师提琴与老爷车修复纪录片, 荷兰高端牙科植发医美诊所合规实拍, YEAH Agency Amsterdam",
+    heroImage: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=2071&auto=format&fit=crop",
+    readTime: "6 min specialty brief",
+    updatedDate: "December 2026 Edition",
+    relatedPracticeId: "creative-agency",
+    relatedPracticeName: "01. Storytelling & Content (Specialty Documentary Unit)",
+    canonicalUrl: "https://yeah-amsterdam.nl/guides/craft-heritage-medical-succession-video-europe",
+    highlights: [
+      { label: "M&A & Succession Films", value: "Founder Handover & Valuation Assets (€1,800+)" },
+      { label: "Art & Craft Provenance", value: "Galleries, Luthiers & Restoration (€950+)" },
+      { label: "Private Medical & Dental", value: "AVG/GDPR Clean Clinical Aesthetics (€950+)" },
+      { label: "Pan-European Crew", value: "NL, CH, FR, UK, HU & China Collector Reach" }
+    ],
+    introduction: "Three specialized European markets command strong production budgets yet reject noisy social-media agencies: retiring business owners transferring or selling heritage enterprises (overdracht / M&A), fine art and classic restoration houses requiring provenance documentation, and private medical/dental clinics needing clinical precision under strict EU GDPR patient-privacy standards.",
+    sections: [
+      {
+        title: "1. Family Business Succession & M&A Brand Heritage Films (Familiebedrijf & Overname)",
+        subtitle: "Preserve founder goodwill, institutional craftsmanship, and client continuity during acquisitions or generational handovers.",
+        content: "Across the Netherlands, Switzerland, and Europe, thousands of established family-owned manufacturers, engineering workshops, and hospitality houses transition ownership or enter M&A negotiations each year. A cinematic Heritage & Succession Documentary delivers tangible commercial value:",
+        bulletPoints: [
+          "M&A Valuation & Investor Credibility: Demonstrates real shop-floor IP, loyal senior craftspeople, and multi-decade client relationships to international buyers and private equity groups.",
+          "Client & Supplier Transition Film: Warmly introduces incoming management or next-generation leaders to long-standing partners without unsettling the market.",
+          "Bilingual Reach for Asian & US Acquirers: Seamless English, Dutch, and Chinese subtitles/voiceover for cross-border buyers."
+        ]
+      },
+      {
+        title: "2. Fine Art Provenance, Auction Lots & Master Artisan Restoration Documentaries",
+        subtitle: "Visual proof of authenticity and craftsmanship that elevates collector confidence and hammer prices.",
+        content: "Built for private galleries in Amsterdam/Zurich/London, bespoke watchmakers, violin luthiers, and classic automobile restorers:",
+        tableData: {
+          headers: ["Specialty Documentary Format", "Client & Industry Focus", "Starting Scope (Excl. 21% BTW)"],
+          rows: [
+            ["SME Succession / M&A Heritage Film", "Retiring founders, family businesses & M&A brokers (NL / EU)", "2-day workshop + founder/staff film (3–5 min) · From €1,800 – €4,500+"],
+            ["Art Provenance & Restoration Story", "Galleries, auction consignors, watchmakers, classic car shops", "Macro craft cinema + curator interview + collector cuts · From €950 – €2,800+"],
+            ["Private Medical / Dental / Aesthetic IP", "Implantology, cosmetic dentistry, dermatology & wellness clinics", "Quiet sterile-zone filming + AVG/GDPR anonymization · From €950 – €2,200+"]
+          ]
+        }
+      },
+      {
+        title: "3. GDPR / AVG-Compliant Private Medical, Dental & Aesthetic Clinic Production",
+        subtitle: "Calm, tasteful clinical storytelling without disturbing operations or exposing patient identity.",
+        content: "Private clinics cannot hire inexperienced crews who violate sterile protocols, produce graphic footage that turns off patients, or breach European health-data privacy laws (AVG/GDPR):",
+        bulletPoints: [
+          "Sterile-Ready Low-Footprint Rig: Compact Sony Cinema / FX6 setups with quiet prime lenses and clean daylight-balanced lighting—zero bulky grip interference inside consultation rooms.",
+          "Tasteful Clinical Framing: Focuses on precision ergonomics, consultation empathy, digital lab workflows, and calm post-treatment confidence rather than clinical shock.",
+          "Full EU AVG/GDPR Privacy Compliance: Built-in consent-workflow alignment, subtle optical depth-of-field isolation, and verified patient anonymization where required."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        q: "How does a Heritage Documentary help when selling or handing over a Dutch SME (M&A / Bedrijfsoverdracht)?",
+        a: "Acquirers and M&A advisors look closely at key-person risk and intangible brand loyalty. A 3–5 minute documentary capturing the workshop team, specialized machinery, and founder endorsement signals operational continuity—making the company far more compelling in confidential teasers and buyer meetings."
+      },
+      {
+        q: "How do you film inside private dental, cosmetic, or medical clinics in Amsterdam while remaining GDPR (AVG) compliant?",
+        a: "We pre-plan every shot around scheduled patient consent or use controlled clinician simulations, frame tightly on instruments/hands and specialist portraits without displaying patient screens or charts, and execute secure EU-hosted editing without public cloud leakage."
+      },
+      {
+        q: "欧洲的私人画廊、古董商、制表工坊或希望把藏品卖给亚洲/全球藏家的机构，能用中英双语制作溯源短片吗？",
+        a: "完全可以。我们常驻荷兰并覆盖瑞士、法国、英国、匈牙利等欧洲多国，擅长用微距电影镜头记录画作、提琴、腕表或老爷车的修复与传承故事，并提供英/荷/中多语版本，直接助推高净值藏家私洽与拍卖溢价（€950 起，不含 21% BTW）。"
+      }
+    ]
   }
 ];
+
 
 
 

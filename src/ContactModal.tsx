@@ -376,6 +376,9 @@ ${message}`;
                         <option value="surprise-proposal">{t("Amsterdam Surprise Proposal & Couple Reel (€550+)", "阿姆斯特丹秘密求婚偷拍 & 情侣旅拍短片 (€550+)", "Verrassingsaanzoek & Koppel Film Amsterdam (€550+)")}</option>
                         <option value="crew-hire">{t("Local Production Fixer, B-Roll & Remote Interview (€500+/4h)", "本地代采 / 高管远程采访 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer, B-Roll & Remote Interview (€500+/4u)")}</option>
                         <option value="video-rescue">{t("24h Emergency Shoot / Edit Rescue (2× Rate: €1,000+ / €1,100+)", "24h 影视急救：临时补拍 €1,000+ / 素材抢救 €1,100+（2 倍加急）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2× Tarief)")}</option>
+                        {practice === "discreet-bespoke" && (
+                          <option value="discreet-bespoke">{t("Private & Discreet Bespoke Filming (Memorial / Inspection / Heritage)", "私密专项定制拍摄（追思传承 / 远程验房存证 / 匠人医疗）", "Privé & Besloten Maatwerkfilm (Afscheid / Inspectie / Erfgoed)")}</option>
+                        )}
                       </>
                     )}
                   </select>
