@@ -97,7 +97,7 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     serviceName: "Storytelling & Content",
     tag: "02 · EVENT COVERAGE · AMSTERDAM RAI",
     summary:
-      "High-tempo exhibition coverage and corporate aftermovie filmed at Amsterdam RAI, capturing keynote energy, booth engagement, and live product showcases.",
+      "High-tempo exhibition coverage and corporate aftermovie filmed at Amsterdam RAI, capturing keynote energy, booth engagement, and live product showcases—part of our dedicated annual European trade show unit serving IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, Breakbulk Europe, MWC/ISE Barcelona, Intersolar Munich, IFA Berlin, Hannover Messe, MEDICA, EuroShop & VivaTech Paris.",
     challenge:
       "Navigating crowded international convention halls with fast turnaround requirements while isolating crisp spoken interviews from venue noise.",
     solution:
@@ -117,11 +117,15 @@ export const VIDEO_PRODUCTION_CASES: CaseStudy[] = [
     },
     seoKeywords: [
       "Amsterdam RAI event videographer",
-      "Trade show aftermovie Amsterdam",
-      "IBC & exhibition video crew RAI",
-      "Evenementen video Amsterdam RAI",
+      "Trade show videographer Europe",
+      "IBC Amsterdam Money20/20 GreenTech METSTRADE PLMA Interclean videographer",
+      "Breakbulk Europe Rotterdam Ahoy videographer",
+      "MWC Barcelona ISE Barcelona video crew",
+      "Intersolar Europe Munich IFA Berlin Hannover Messe videographer",
+      "MEDICA EuroShop Dusseldorf VivaTech Paris EICMA Milan video crew",
+      "Beursvideo laten maken Amsterdam RAI Europa",
       "阿姆斯特丹RAI展会跟拍",
-      "荷兰国际展会活动视频制作",
+      "欧洲展会跟拍 德国Intersolar 巴塞罗那MWC 汉诺威工业展 柏林IFA",
     ],
     externalLink: {
       label: "Watch on YouTube",

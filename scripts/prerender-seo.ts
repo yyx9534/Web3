@@ -64,7 +64,7 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "High-end video production company & agency in Amsterdam: Business comms, YouTube series (€1,500+), brand commercials (€1,800+), RAI expos (€950+) & 24h crew.",
     keywords:
-      "Video Agency Amsterdam, Video Production Agency Amsterdam, Video Production Company Amsterdam, Video Content Production Company Amsterdam, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, High-End Video Productie Studio, YEAH Agency, Storytelling and Content Amsterdam, Video Production Rotterdam The Hague Den Haag Utrecht Eindhoven, Videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰视频拍摄 阿姆斯特丹 鹿特丹 海牙 乌得勒支 埃因霍温, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, China Film TV Association production support, Kickstarter video production Europe, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew",
+      "Video Agency Amsterdam, Video Production Agency Amsterdam, Video Production Company Amsterdam, Video Content Production Company Amsterdam, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, High-End Video Productie Studio, YEAH Agency, Storytelling and Content Amsterdam, Video Production Rotterdam The Hague Den Haag Utrecht Eindhoven, Videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰视频拍摄 阿姆斯特丹 鹿特丹 海牙 乌得勒支 埃因霍温, Video Production Europe USA, Camera Crew Switzerland France Hungary UK Germany Spain Italy, IBC Amsterdam videographer, Money20/20 Europe, GreenTech Amsterdam, METSTRADE, PLMA, Interclean Amsterdam, HLTH Europe, Aquatech Amsterdam, Enlit Europe, Breakbulk Europe Rotterdam, MWC Barcelona videographer, ISE Barcelona, Intersolar Europe Munich, IFA Berlin, Hannover Messe, MEDICA Düsseldorf, EuroShop, Anuga Cologne, VivaTech Paris, SIAL Paris, Salone del Mobile Milan, EICMA Milan, Watches and Wonders Geneva, Art Basel, WEF Davos, London Tech Week, Slush Helsinki, CES Las Vegas, 欧洲展会拍摄 荷兰展会跟拍 德国汉诺威慕尼黑展会拍摄 巴塞罗那MWC跟拍, film fixer China, China Film TV Association production support, Kickstarter video production Europe, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
@@ -77,7 +77,7 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
       "AI Commercial Video Production (€850–€1,800+, 3–5 business days) — Reference Case 01 (Blue F1 Motorsport) & Case 02 (Winter Holiday Festival 1-1 to 1-5)",
       "Surprise Proposals & Canal Couple Reels (€550+) alongside Woerden & European Destination Weddings",
       "Horeca Store Openings, TikTok/Reels Monthly Retainers & Bol.com/Shopify E-Commerce Product Videos (€850+)",
-      "Specific Amsterdam RAI Expo Crews: IBC, Money20/20 Europe, GreenTech, PLMA & Interclean (€950+ · 48h rush)",
+      "Annual Dutch & Pan-European Trade Show Crews (€950+ · 48h rush): Amsterdam RAI (IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe, Aquatech, Enlit Europe), Rotterdam Ahoy (Breakbulk Europe, Europort), Jaarbeurs Utrecht, Germany (Intersolar Europe Munich, IFA Berlin, Hannover Messe, MEDICA, EuroShop, Anuga, Gamescom), Spain & France (MWC & ISE Barcelona, VivaTech & SIAL Paris, Cannes Lions), Switzerland/Italy/UK (Watches & Wonders, Art Basel, WEF Davos, Salone del Mobile, EICMA Milan, London Tech Week)",
       "Local Fixer & Remote B-Roll / Interview Crew Hire for Overseas Agencies (€500/4h · €850/8h excl. BTW)",
       "24h Emergency Video Rescue (2× Rush Rate): Last-Minute Camera Crew (€1,000+/4h · €1,700+/8h) & Broken-Footage Edit Rescue (€1,100+ excl. BTW)",
     ],
@@ -103,8 +103,8 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
         a: "YEAH Agency Amsterdam produced the Woerden documentary wedding short film, Amsterdam RAI trade expo aftermovie, Aspadz Fatbike and Ymoas commercials, Hanshow Budapest B2B interviews, Eindhoven Ramen promo, and the reality dating series Tram Dating.",
       },
       {
-        q: "Do you film Amsterdam surprise proposals, restaurant TikToks, Bol.com product videos, or remote local B-roll for foreign agencies?",
-        a: "Yes. We provide Surprise Proposal & Canal Couple Reels (from €550), Horeca Opening & TikTok/Reels batches (from €850), Bol.com/Shopify product demo videos (from €850), specific RAI show booth crews (IBC, GreenTech, Money20/20 Europe, PLMA, Interclean from €950), and Local Fixer / remote B-roll interview operators (€500/4h or €850/8h, excl. 21% BTW).",
+        q: "Do you film Amsterdam surprise proposals, restaurant TikToks, Bol.com product videos, or annual Dutch & European trade shows?",
+        a: "Yes. We provide Surprise Proposal & Canal Couple Reels (from €550), Horeca Opening & TikTok/Reels batches (from €850), Bol.com/Shopify product demo videos (from €850), Local Fixer / remote B-roll interview operators (€500/4h or €850/8h, excl. 21% BTW), and annual exhibition crews (from €950) across Amsterdam RAI (IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe, Aquatech, Enlit Europe), Rotterdam Ahoy (Breakbulk Europe, Europort), and major European trade shows including MWC & ISE Barcelona, Intersolar Europe Munich, IFA Berlin, Hannover Messe, MEDICA & EuroShop Düsseldorf, VivaTech & SIAL Paris, Salone del Mobile & EICMA Milan, Watches & Wonders Geneva, Art Basel, and London Tech Week.",
       },
       {
         q: "Do you handle Amsterdam municipal filming permits and aerial drone approvals?",
@@ -359,6 +359,7 @@ const buildServiceRoute = (
                 `<section><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></section>`
             )
             .join("\n          ")}
+          <p style="margin-top: 24px;">Direct Contact: Email <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · WhatsApp <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · KVK-nummer: 76958663</p>
         </article>
       </main>`;
 
@@ -494,7 +495,7 @@ const buildGuideRoute = (
           </section>`
               : ""
           }
-          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · WhatsApp: <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · Email: info@yeah-amsterdam.nl · KVK-nummer: 76958663</p>
+          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · WhatsApp: <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · Email: <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · KVK-nummer: 76958663</p>
         </article>
       </main>`;
 

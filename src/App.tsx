@@ -195,8 +195,8 @@ export const SERVICES: ServiceDefinition[] = [
         desc: "Cinematic destination wedding films across Woerden, Amsterdam canals, French châteaux, Lake Como, and historic European estates."
       },
       {
-        title: "Corporate Business Comms & Executive Video Production",
-        desc: "Executive leadership briefings, internal/external business comms video production in Amsterdam, town halls, Amsterdam RAI coverage, and C-level thought leadership interviews."
+        title: "Dutch & European Trade Show Filming (RAI, Ahoy, Germany, Spain, France)",
+        desc: "Exhibitor aftermovies, executive booth interviews & 48h recaps across Amsterdam RAI (IBC, Money20/20, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe), Breakbulk Europe, MWC/ISE Barcelona, Intersolar Munich, IFA Berlin, Hannover Messe, MEDICA, EuroShop & VivaTech Paris."
       },
       {
         title: "YouTube Agency Series & Branded Video Podcasts",
@@ -349,7 +349,7 @@ export const SERVICES: ServiceDefinition[] = [
       },
       {
         q: "Do you film Amsterdam surprise proposals, restaurant TikTok/Reels openings, Bol.com product videos, or local B-roll for overseas teams?",
-        a: "Yes. Beyond major brand commercials and RAI Amsterdam shows (IBC, GreenTech, Money20/20 Europe, PLMA, Interclean), we offer fast-turnaround Surprise Proposal & Canal Couple Reels (from €550), Horeca & Store Opening TikTok/Reels packs (from €850), Bol.com/Shopify product demo reels (from €850), and Local Production Fixer / remote B-roll interview units (€500/4h or €850/8h, excl. 21% BTW) for foreign agencies."
+        a: "Yes. Beyond major brand commercials and Dutch/European expos (Amsterdam RAI: IBC, GreenTech, Money20/20 Europe, METSTRADE, PLMA, Interclean, HLTH Europe; Rotterdam Breakbulk Europe; plus MWC/ISE Barcelona, Intersolar Munich, IFA Berlin, Hannover Messe, MEDICA, EuroShop & VivaTech Paris), we offer fast-turnaround Surprise Proposal & Canal Couple Reels (from €550), Horeca & Store Opening TikTok/Reels packs (from €850), Bol.com/Shopify product demo reels (from €850), and Local Production Fixer / remote B-roll interview units (€500/4h or €850/8h, excl. 21% BTW) for foreign agencies."
       },
       {
         q: "Do you cover multi-country shoots across Europe and the USA—and can you also support Western agencies filming in China?",
@@ -3716,7 +3716,12 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
               <p>{t("WeChat:", "微信:", "WeChat:")} <span className="text-[#141413] select-all">yyx9534</span></p>
               <p>
                 {t("Email:", "邮箱:", "E-mail:")}{" "}
-                <span className="text-[#141413] select-all">info@yeah-amsterdam.nl</span>
+                <a
+                  href="mailto:info@yeah-amsterdam.nl"
+                  className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 select-all transition-colors"
+                >
+                  info@yeah-amsterdam.nl
+                </a>
               </p>
               {onOpenContact && (
                 <div className="pt-2">
@@ -4030,6 +4035,13 @@ const ServicePage = ({
               >
                 <MessageCircle size={13} className="text-[#D94E28]" />
                 <span>WhatsApp +31 06 13939949</span>
+              </a>
+              <a
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry: ${rawService.title}`)}`}
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs tracking-wider border border-[#141413]/15 transition-colors select-all"
+              >
+                <Mail size={13} className="text-[#D94E28]" />
+                <span>info@yeah-amsterdam.nl</span>
               </a>
               {service.externalUrl && (
                 <a 
@@ -4692,7 +4704,7 @@ const ServicePage = ({
               <span>·</span>
               <span>WeChat: <span className="select-all">yyx9534</span></span>
               <span>·</span>
-              <span>{t("Email:", "邮箱:", "E-mail:")} <span className="select-all text-white">info@yeah-amsterdam.nl</span></span>
+              <span>{t("Email:", "邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="select-all text-white underline underline-offset-4 hover:text-[#D94E28]">info@yeah-amsterdam.nl</a></span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">

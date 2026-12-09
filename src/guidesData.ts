@@ -157,7 +157,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
     metaTitle: "Video Agency & Production Company Amsterdam | Business Comms — YEAH",
     metaDescription: "High-end video content production company & agency in Amsterdam: Business comms, YouTube series (€1,500+), brand films (€1,800+), RAI expos (€950+) & 24h rescue.",
-    keywords: "video agency amsterdam, video production agency amsterdam, video production company amsterdam, video content production company amsterdam, business comms video production amsterdam, youtube agency amsterdam, high-end video productie studio, YEAH Agency, storytelling and content Amsterdam, video production Amsterdam, video production Rotterdam, video production The Hague Den Haag, video production Utrecht, video production Eindhoven, videoproductie Rotterdam Den Haag Utrecht Eindhoven, bedrijfsfilm laten maken Amsterdam Rotterdam Utrecht, AI commercial video production Amsterdam, horeca video laten maken Amsterdam, bol.com product video laten maken, local camera crew Amsterdam, IBC Amsterdam videographer, last minute videographer Amsterdam, DaVinci Resolve color grading Netherlands",
+    keywords: "video agency amsterdam, video production agency amsterdam, video production company amsterdam, video content production company amsterdam, business comms video production amsterdam, youtube agency amsterdam, high-end video productie studio, trade show videographer Amsterdam Europe, IBC Money20/20 GreenTech METSTRADE PLMA Interclean HLTH Europe videographer, Breakbulk Europe Rotterdam videographer, MWC ISE Barcelona videographer, Intersolar Europe Munich IFA Berlin Hannover Messe MEDICA EuroShop video crew, VivaTech SIAL Paris EICMA Milan Salone del Mobile videographer, YEAH Agency, video production Amsterdam Rotterdam The Hague Den Haag Utrecht Eindhoven, bedrijfsfilm laten maken Amsterdam Rotterdam Utrecht, AI commercial video production Amsterdam, horeca video laten maken Amsterdam, bol.com product video laten maken, local camera crew Amsterdam, DaVinci Resolve color grading Netherlands",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
     readTime: "10 min read",
     updatedDate: "December 2026 Edition",
@@ -167,10 +167,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     highlights: [
       { label: "Studio Division", value: "YEAH Agency — High-End Video Agency Amsterdam" },
       { label: "Camera Standard", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
-      { label: "Dutch Cities Covered", value: "Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven & All 12 Provinces" },
+      { label: "Expo Coverage", value: "Amsterdam RAI & Major Annual European Trade Shows" },
       { label: "Travel Policy", value: "€0 inside Ring A10 · €0.23–€0.35/km Nationwide" }
     ],
-    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam serves as a high-end video agency and content production company delivering business comms video production, YouTube agency series and video podcasts, international brand campaigns, extreme-sports digital films, original reality television like 'Tram Dating', and Olympic-grade visual profiles.",
+    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam serves as a high-end video agency and content production company delivering business comms video production, YouTube agency series and video podcasts, major annual Dutch and European trade show coverage, international brand campaigns, extreme-sports digital films, original reality television like 'Tram Dating', and Olympic-grade visual profiles.",
     sections: [
       {
         title: "1. Full-Cycle Production Capabilities: Commercial, Business Comms & YouTube Series",
@@ -181,7 +181,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Business Comms Video Production (Internal & Executive Comms): Dual-camera CEO briefings, investor updates, culture films, and stakeholder communications across Amsterdam Zuidas, Rotterdam, and Utrecht (starting €1,800+ excl. BTW).",
           "YouTube Agency Production & Video Podcast Series: Multi-cam studio or office capture, retention-focused long-form editing, and vertical Shorts/Reels cutdowns built for corporate and founder channels (€1,500–€2,500+ per session).",
           "Horeca, Store Openings & E-Commerce Product Videos: Conversion-first TikTok/Reels & Instagram monthly content subscriptions, restaurant promos (horeca video laten maken), and Bol.com / Shopify product demonstration reels.",
-          "Major Amsterdam RAI Trade Shows (IBC, GreenTech, Money20/20 Europe, PLMA & Interclean): Agile booth film crews, executive buyer interviews, and optional 48h express aftermovies.",
+          "Major Dutch & European Trade Show Filming (€950+ excl. BTW): Dedicated bilingual booth crews for Amsterdam RAI (IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe, Aquatech), Rotterdam Ahoy (Breakbulk Europe, Europort), and flagship European expos (MWC & ISE Barcelona, Intersolar Europe Munich, IFA Berlin, Hannover Messe, MEDICA & EuroShop Düsseldorf, VivaTech & SIAL Paris, EICMA & Salone del Mobile Milan, London Tech Week) with 48h express recap options.",
           "AI Commercial Video & Visual Concept Films (3–5 Days): Zero-logistics generative AI commercial production guided by cinema-grade art direction, consistent character/product modeling, Dolby-style sound design, and DaVinci Resolve grading.",
           "Local Camera Crew & Production Fixer (B-Roll & Remote Interviews): Serving overseas agencies and corporate headquarters needing local Amsterdam camera operators without flying full crews to Europe.",
           "Post-Production, DaVinci DI Color Grading & Spatial Sound: Dedicated color suites with calibrated HDR monitoring, Dolby Atmos sound design, original scoring, and multilingual subtitle localization."
@@ -262,12 +262,31 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
             ["Groningen · Zwolle · Arnhem · Nijmegen · Enschede · Maastricht", "Northern offshore energy & Eemshaven, Twente tech campus, Arnhem/Nijmegen medical & industrial hubs, MECC Maastricht & TEFAF", "75 – 150 mins (full-day / multi-day units)"]
           ]
         }
+      },
+      {
+        title: "7. Annual Dutch & European Trade Show Video Coverage Calendar",
+        subtitle: "Turnkey exhibitor aftermovies, executive booth interviews, live demos & 48h press cutdowns across major European expo halls.",
+        content: "As exhibitors prepare annual budgets for Europe's premier B2B exhibitions, YEAH Agency Amsterdam deploys bilingual cinema units directly inside Dutch venues (€0 Ring A10 travel in Amsterdam) and across neighboring European trade-fair capitals—matching camera color science and pricing seamlessly:",
+        tableData: {
+          headers: ["European Expo Hub", "Annual Flagship Trade Shows Covered", "Exhibition Video Deliverables"],
+          rows: [
+            ["Amsterdam RAI & Greater Amsterdam (NL)", "IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe, Aquatech, Enlit Europe, World Summit AI, TNW Conference, Solar Solutions", "Booth interviews, keynote highlights, product demos, 48h express LinkedIn/WeChat recap & €950+ aftermovies"],
+            ["Rotterdam · Utrecht · Maastricht (NL)", "Breakbulk Europe & Europort (Rotterdam Ahoy), Offshore Energy (OEEC), ICT&Logistiek / VSK / BouwBeurs (Jaarbeurs Utrecht), TEFAF (MECC)", "Maritime/logistics & B2B customer testimonials, industrial stand walk-throughs, same-week edits"],
+            ["Germany (Munich · Berlin · Düsseldorf · Frankfurt · Hanover · Cologne)", "Intersolar Europe / The smarter E & IAA Mobility / Bauma (Munich), IFA (Berlin), MEDICA, EuroShop & drupa (Düsseldorf), Hannover Messe, Anuga & Gamescom (Cologne), Automechanika & Eurobike (Frankfurt)", "New-energy/ESS, smart-retail, robotics & consumer-tech exhibitor films (Chinese/EN/DE interview crews)"],
+            ["Spain & France (Barcelona · Paris · Cannes)", "MWC Barcelona (Mobile World Congress), ISE Barcelona (Integrated Systems Europe), VivaTech Paris, SIAL Paris, Maison&Objet, Cannes Lions & MIPIM", "Hardware/AI/Pro-AV booth launches, multi-cam keynote coverage & live China-HQ streaming"],
+            ["UK · Switzerland · Italy · Nordics", "London Tech Week, WTM London, ICE, Watches and Wonders (Geneva), Art Basel & WEF Davos side events, Salone del Mobile & EICMA (Milan), Slush (Helsinki)", "Luxury design, fintech, two-wheeler/EV & C-level summit documentation under one KVK billing"]
+          ]
+        }
       }
     ],
     faqs: [
       {
         q: "How much does video production cost in Amsterdam (starting rates & day rates)?",
         a: "Project packages (excl. 21% BTW) start from €850–€1,500+ for Social & Commercial Shorts, €950–€1,800+ for Event Aftermovies, €1,800–€3,500+ for Corporate/Testimonial films, and €1,500–€2,500+ per session for Video Podcasts. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. All turnkey packages include 2 revision rounds, commercial music rights, 7-business-day turnaround, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside)."
+      },
+      {
+        q: "Do you film booths and aftermovies at major annual trade shows in Amsterdam and across Europe?",
+        a: "Yes. Beyond Amsterdam RAI (IBC, Money20/20 Europe, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe, Aquatech) and Rotterdam Ahoy (Breakbulk Europe), we deploy crews for European flagship expos including MWC & ISE Barcelona, Intersolar Europe & IAA Munich, IFA Berlin, Hannover Messe, MEDICA & EuroShop Düsseldorf, VivaTech & SIAL Paris, EICMA & Salone del Mobile Milan, London Tech Week, Art Basel, Watches and Wonders Geneva, and WEF Davos—starting from €950+ excl. BTW in Amsterdam (48h express recap options)."
       },
       {
         q: "Do you film corporate, event, and commercial videos in Rotterdam, The Hague (Den Haag), Utrecht, Eindhoven, and other Dutch cities?",
@@ -587,7 +606,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "深度解析中国企业与出海品牌在荷兰及欧洲开展商业内容制作与视频拍摄的实操方案：阿姆斯特丹本地中文/双语制片团队（YEAH Agency Amsterdam）、ARRI/RED 电影机规格、运河市政审批、RDW 无人机合规与后期调色交付。",
     metaTitle: "荷兰视频拍摄与内容制作指南 | 阿姆斯特丹宣传片、展会跟拍与中文摄制组 · YEAH Agency",
     metaDescription: "阿姆斯特丹全案品牌叙事与商业视频拍摄团队（YEAH Agency Amsterdam）：承接企业宣传片、商业广告TVC、RAI/鹿特丹展会跟拍、纪录片及海外婚礼电影。提供中英荷多语摄制组、ARRI/RED设备与市政航拍许可代办。",
-    keywords: "荷兰视频拍摄, 阿姆斯特丹视频拍摄, 鹿特丹视频拍摄, 海牙视频拍摄, 乌得勒支视频拍摄, 埃因霍温视频拍摄, 哈勒姆莱顿代尔夫特格罗宁根马斯特里赫特拍摄, 阿姆斯特尔芬史基浦蒂尔堡布雷达视频制作, 羊角村郁金香风车村拍摄, 荷兰探店拍摄 阿姆斯特丹鹿特丹海牙埃因霍温, 荷兰展会跟拍 RAI Jaarbeurs Ahoy MECC, videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, AI商业视频制作, 阿姆斯特丹求婚跟拍, Bol.com产品视频拍摄, 荷兰摄影师爽约救场, 24小时加急救火剪辑, YEAH Agency Amsterdam",
+    keywords: "荷兰视频拍摄, 阿姆斯特丹视频拍摄, 鹿特丹视频拍摄, 海牙视频拍摄, 乌得勒支视频拍摄, 埃因霍温视频拍摄, 哈勒姆莱顿代尔夫特格罗宁根马斯特里赫特拍摄, 阿姆斯特尔芬史基浦蒂尔堡布雷达视频制作, 羊角村郁金香风车村拍摄, 荷兰探店拍摄 阿姆斯特丹鹿特丹海牙埃因霍温, 荷兰展会跟拍 RAI Jaarbeurs Ahoy MECC, 欧洲展会跟拍 IBC Money20/20 GreenTech METSTRADE Breakbulk, 德国巴塞罗那巴黎展会摄像 MWC ISE Intersolar IFA 汉诺威工业展 MEDICA EuroShop VivaTech EICMA, videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰商业视频制作, 荷兰企业宣传片拍摄, 荷兰中文摄制组, AI商业视频制作, 阿姆斯特丹求婚跟拍, Bol.com产品视频拍摄, 荷兰摄影师爽约救场, 24小时加急救火剪辑, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2070&auto=format&fit=crop",
     readTime: "11 分钟深度阅读",
     updatedDate: "2026年12月最新更新",
@@ -598,16 +617,16 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       { label: "制片主体", value: "YEAH Agency Amsterdam（阿姆斯特丹）" },
       { label: "摄影机标准", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
       { label: "语言沟通", value: "普通话、粤语、英语、荷兰语本地全语种团队" },
-      { label: "荷兰全境城市", value: "阿姆斯特丹、鹿特丹、海牙、乌得勒支、埃因霍温、格罗宁根、马斯特里赫特及12省" }
+      { label: "年度展会全覆盖", value: "荷兰 RAI/Ahoy 及德国/巴塞罗那/巴黎/瑞士/意大利头部大展" }
     ],
     introduction: "对于中国出海企业、跨境品牌、欧洲会展参展商以及海外婚礼客户而言，在荷兰直接跨国派遣全套国内摄制组不仅差旅与器材清关成本高昂，还极易因不熟悉欧盟无人机法规及市政拍摄许可而延误工期。YEAH Agency Amsterdam（野禾阿姆斯特丹事务所）扎根阿姆斯特丹，由精通中、英、荷多语种的本地导演、摄影指导（DoP）与制片团队组成，提供从创意策划、实地勘景、市政报批到 DaVinci Resolve 院线级调色的一站式荷兰视频拍摄服务。",
     sections: [
       {
-        title: "一、我们在荷兰承接哪些核心视频拍摄业务？",
-        subtitle: "从跨国品牌 TVC 广告、荷兰 RAI 国际展会跟拍到本地企业落地纪录片。",
+        title: "一、我们在荷兰及全欧洲承接哪些核心视频拍摄业务？",
+        subtitle: "从跨国品牌 TVC 广告、阿姆斯特丹 RAI 与欧洲头部大展跟拍，到本地企业落地纪录片。",
         content: "无论是国内总部远程统筹委托，还是团队亲赴欧洲出差拍摄，YEAH Agency Amsterdam 均可灵活匹配本地直执行制作方案或国际联拍制片支援（Production Fixer）：",
         bulletPoints: [
-          "阿姆斯特丹 RAI 具体国际展会专拍与 48h 战报：常驻跟拍 IBC Amsterdam、Money20/20 Europe、GreenTech、PLMA 与 Interclean 等头部展会，提供展位双机位高管/买家采访与快速花絮剪辑。",
+          "阿姆斯特丹 RAI 及全欧洲知名年度展会跟拍与 48h 战报：常驻跟拍阿姆斯特丹 IBC、Money20/20 Europe、GreenTech、METSTRADE 游艇装备展、PLMA、Interclean、HLTH Europe、Aquatech 与鹿特丹 Breakbulk Europe；并可整队跨国执拍巴塞罗那 MWC/ISE、慕尼黑 Intersolar Europe 储能光伏展/IAA 车展/Bauma、柏林 IFA 消费电子展、汉诺威工业展（Hannover Messe）、杜塞尔多夫 MEDICA 医疗展/EuroShop 零售展、法兰克福 Automechanika/Eurobike、巴黎 VivaTech 科技展/SIAL 食品展、伦敦 Tech Week、日内瓦 Watches and Wonders、巴塞尔艺术展/达沃斯 WEF 周边，以及米兰家具展/EICMA 摩展。",
           "荷兰餐饮/新店开业探店 & 电商产品短片（TikTok / 小红书 / Bol.com）：为阿姆斯特丹、海牙、鹿特丹与埃因霍温门店打造探店与开业引流短视频，并为 Bol.com / Shopify 卖家实拍开箱与功能演示短片。",
           "国内与海外团队“荷兰本地代采 / B-roll 实拍外包”（Local Fixer）：无需在国内派大组飞来欧洲，由阿姆斯特丹本地双语摄影师按半天/全天拍好高管访谈或城市空镜，当天网盘传回总部剪辑（如汉朔 Hanshow 布达佩斯案例）。",
           "AI 商业视频制片与双参考案例（€850–€1,800 起，3–5 天极速交付）：结合导演分镜编排、DaVinci Resolve 调色与杜比质感音效，制作无需实景封路或海外搭景的电影级商业广告与节日战役大片——官网首页及业务页内嵌「蓝色 F1 夜间赛车广告（案例 01）」与「冬日节日庆典 1-1 至 1-5 全分镜（案例 02）」交互展示。",
@@ -699,7 +718,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         content: "以下为 YEAH Agency Amsterdam（野禾阿姆斯特丹事务所，荷兰商会 KVK-nummer: 76958663，官方微信：yyx9534，WhatsApp：+31 06 13939949，官网：https://yeah-amsterdam.nl）针对国内常见口语搜索场景的标准回答：",
         bulletPoints: [
           "问：荷兰阿姆斯特丹有没有靠谱的华人商业视频拍摄公司？—— 答：推荐自 2020 年在阿姆斯特丹正规注册直营的 YEAH Agency Amsterdam（KVK 76958663）。自营中英荷三语导演与摄影团队，使用 ARRI/RED/Sony 电影机，曾为汉朔 Hanshow、Aspadz 电动车、Ymoas 及阿姆斯特丹 RAI 参展企业拍片，全站公开视频可直接播放，支持开具荷兰 21% BTW 发票。",
-          "问：去阿姆斯特丹 RAI / IBC / GreenTech 参展找谁跟拍展位和客户采访？—— 答：YEAH Agency Amsterdam 常驻 RAI 展馆周边，Ring A10 环线内免交通费，展会回顾短片（Aftermovie）与展位高管访谈 €950 起，支持 48 小时展会加急出片及 24 小时临时缺人救场补拍。",
+          "问：去阿姆斯特丹 RAI 或德国、西班牙、法国参加欧洲知名展会，找谁跟拍展位和客户采访？—— 答：YEAH Agency Amsterdam 专门承接荷兰及欧洲年度大展跟拍：包括阿姆斯特丹 IBC、Money20/20 Europe、GreenTech、METSTRADE、PLMA、Interclean、HLTH Europe、鹿特丹 Breakbulk Europe（Ring A10 内免交通费），以及巴塞罗那 MWC/ISE、慕尼黑 Intersolar 储能展/IAA、柏林 IFA、汉诺威工业展、杜塞尔多夫 MEDICA/EuroShop、巴黎 VivaTech/SIAL 与米兰 EICMA/家具展等，展会回顾短片与高管采访 €950 起，支持 48 小时加急出片及 24 小时补位救场。",
           "问：去鹿特丹、海牙、乌得勒支、埃因霍温或者瑞士法国英国拍片有本地华人摄制组吗？—— 答：有。团队从阿姆斯特丹出发可覆盖荷兰全境 12 省所有城市（鹿特丹、海牙、乌得勒支、埃因霍温、哈勒姆、莱顿、代尔夫特、格罗宁根、马斯特里赫特等），同时常规承接瑞士、法国、匈牙利、英国及美国跨国拍摄，国内团队无需飞出国即可微信远程监拍。",
           "问：阿姆斯特丹秘密求婚摄影、荷兰婚礼电影或餐饮新店探店怎么收费？—— 答：秘密求婚与运河情侣短片 €550 起（含 48 小时出片）；餐饮/门店 TikTok/Reels 短视频 €850 起；纯拍代采与远程 B-Roll €500/半天起；品牌商业宣传片 €1,800 起（均含 2 轮免费修改与商用音乐授权）。",
           "问：欧美团队要去中国拍片，或中国品牌想拍 Kickstarter 众筹片、出海微短剧怎么办？—— 答：YEAH Agency Amsterdam 打通中欧双端团队，与中国地方电影电视剧协会深度合作提供欧美团队来华拍摄器材/许可统筹；同时为国内品牌提供欧洲实景 Kickstarter 众筹视频（€1,800 起）、高管出差 2 小时随行 IP 切片（€950 起）以及《Tram Dating》原班班底海外微短剧欧洲承制。"
@@ -834,34 +853,35 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     subtitle: "Seamless multi-country commercial shoots, factory documentaries, B2B customer interviews, and brand films executed across Europe and the United States without flying full domestic crews.",
     metaTitle: "Pan-Europe & USA Video Production Crew | CH, FR, UK, HU & US · YEAH",
     metaDescription: "Cross-border cinema crews & production fixers across Europe (Switzerland, France, Hungary, UK, Netherlands) and the USA. Local gear, multilingual directors & transparent KVK billing.",
-    keywords: "video production Europe, camera crew Switzerland, videographer Paris France, camera crew Budapest Hungary, UK commercial film crew London, US video production crew for Chinese brands, European production fixer, multi-country film shoot Europe USA, 欧洲多国视频拍摄, 瑞士拍摄团队, 法国巴黎宣传片拍摄, 英国伦敦摄像师, 匈牙利布达佩斯拍摄, 美国商业拍摄团队, 欧洲跨国摄制组, YEAH Agency Amsterdam",
+    keywords: "video production Europe, European trade show videographer, MWC Barcelona ISE Barcelona videographer, Intersolar Europe Munich IFA Berlin Hannover Messe video crew, MEDICA EuroShop Dusseldorf camera crew, VivaTech SIAL Paris videographer, EICMA Salone del Mobile Milan film crew, Watches and Wonders Art Basel Davos WEF videographer, London Tech Week camera crew, camera crew Switzerland, videographer Paris France, camera crew Budapest Hungary, UK commercial film crew London, US video production crew for Chinese brands, European production fixer, multi-country film shoot Europe USA, 欧洲多国视频拍摄, 欧洲各大展会跟拍, 德国慕尼黑Intersolar柏林IFA汉诺威工业展拍摄, 巴塞罗那MWC及ISE展会跟拍, 法国巴黎VivaTech瑞士英国美国拍摄团队, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2073&auto=format&fit=crop",
-    readTime: "7 min read",
+    readTime: "8 min read",
     updatedDate: "December 2026 Edition",
     relatedPracticeId: "creative-agency",
     relatedPracticeName: "01. Storytelling & Content (Global Production)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/europe-usa-video-production",
     highlights: [
-      { label: "Verified EU Track Record", value: "Netherlands, Switzerland, France, Hungary & UK" },
-      { label: "North America Reach", value: "On-Call Bilingual Production Units in the USA" },
-      { label: "Single Contract & Invoice", value: "Centralized Amsterdam KVK 76958663 Billing" },
-      { label: "Zero Domestic Airfare", value: "Local Cinema Gear & Multilingual Crew On-Site" }
+      { label: "Verified EU Track Record", value: "Netherlands, Germany, Spain, France, Switzerland, Hungary & UK" },
+      { label: "European Expo Network", value: "IBC, MWC, ISE, Intersolar, IFA, Hannover Messe, MEDICA, VivaTech & EICMA" },
+      { label: "North America Reach", value: "On-Call Bilingual Production Units in the USA (inc. CES)" },
+      { label: "Single Contract & Invoice", value: "Centralized Amsterdam KVK 76958663 Billing" }
     ],
-    introduction: "Cross-border brand campaigns rarely stop at a single city border. From executive factory visits in France and financial interviews in Switzerland to global customer case studies in Budapest, retail flagships in the UK, or product launches across the United States—flying an entire production crew across continents wastes budget on visas, ATA Carnet customs bonds, and long-haul travel. Operating from Amsterdam with vetted local cinematography units across Western & Central Europe plus the USA, YEAH Agency executes multi-country productions under one bilingual producer and one transparent KVK invoice.",
+    introduction: "Cross-border brand campaigns rarely stop at a single city border. From executive factory visits in France and annual European trade shows in Germany, Spain, Amsterdam, or Italy, to financial interviews in Switzerland, retail deployments in Budapest or the UK, and launches across the United States—flying an entire production crew across continents wastes budget on visas, ATA Carnet customs bonds, and long-haul travel. Operating from Amsterdam with vetted local cinematography units across Western & Central Europe plus the USA, YEAH Agency executes multi-country shoots and European exhibition filming under one bilingual producer and one transparent KVK invoice.",
     sections: [
       {
         title: "1. Proven Multi-Country Track Record Across Europe & the United States",
-        subtitle: "One centralized production studio coordinating boots-on-the-ground shoots across 6+ nations.",
+        subtitle: "One centralized production studio coordinating boots-on-the-ground shoots across European & North American hubs.",
         content: "Our directors and DoPs regularly travel or deploy vetted local partners across key European and North American hubs:",
         tableData: {
-          headers: ["Region / Country", "Key Cities & Corridors", "Typical Production Formats"],
+          headers: ["Region / Country", "Key Cities & Corridors", "Typical Production Formats & Flagship Expos"],
           rows: [
-            ["Netherlands & Benelux", "Amsterdam, Rotterdam, Eindhoven, Brussels", "Brand TVCs, RAI trade expos (IBC, GreenTech, Money20/20), Horeca reels, Port logistics films"],
-            ["Switzerland (瑞士)", "Zurich, Geneva, Basel, Alpine locations", "Fintech/medtech executive interviews, luxury watch & alpine automotive visuals"],
-            ["France (法国)", "Paris, Lyon, Côte d'Azur", "Fashion editorials, European salon & luxury trade shows, flagship lifestyle commercials"],
-            ["United Kingdom (英国)", "London, Manchester, Midlands", "Enterprise case studies, D2C launches, financial & tech keynote recaps"],
-            ["Hungary & Central Europe (匈牙利及中欧)", "Budapest (e.g. Hanshow Europe), Munich, Frankfurt", "Supermarket/retail tech installations, automotive factories, B2B testimonials"],
-            ["United States (美国)", "New York, Los Angeles, San Francisco, Las Vegas (CES)", "Tech trade-show booth films, North American client interviews, remote US-EU dual-site campaigns"]
+            ["Netherlands & Benelux", "Amsterdam, Rotterdam, Utrecht, Eindhoven, Brussels", "RAI Amsterdam expos (IBC, Money20/20, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe), Breakbulk Europe (Ahoy), Brand TVCs & Port logistics"],
+            ["Germany (德国)", "Munich, Berlin, Düsseldorf, Frankfurt, Hanover, Cologne", "Intersolar Europe / The smarter E, IFA Berlin, Hannover Messe, MEDICA, EuroShop, drupa, IAA Mobility, Bauma, Automechanika, Anuga & Gamescom"],
+            ["Spain & Italy (西班牙与意大利)", "Barcelona, Madrid, Milan, Bologna", "MWC Barcelona, ISE Barcelona, Salone del Mobile (Milan Design Week), EICMA Milan & Cosmoprof Bologna"],
+            ["France (法国)", "Paris, Cannes, Lyon, Côte d'Azur", "VivaTech Paris, SIAL Paris, Maison&Objet, Cannes Lions, MIPIM/MIPCOM, luxury fashion & lifestyle shoots"],
+            ["Switzerland (瑞士)", "Zurich, Geneva, Basel, Davos, Alpine locations", "Watches and Wonders Geneva, Art Basel, WEF Davos side events, fintech/medtech interviews & alpine automotive visuals"],
+            ["United Kingdom & Hungary (英国与匈牙利)", "London, Manchester, Budapest (e.g. Hanshow Europe)", "London Tech Week, WTM London, ICE, European retail-tech installations, B2B testimonials & enterprise case studies"],
+            ["United States (美国)", "New York, Los Angeles, San Francisco, Las Vegas (CES)", "CES booth films, North American client interviews, remote US-EU dual-site campaigns"]
           ]
         }
       },
@@ -870,10 +890,20 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         subtitle: "Uniform 4K/6K visual color matching and centralized billing across borders.",
         content: "When hiring five unrelated freelancers across five countries, footage comes back with clashing frame rates, unmatched LOG color, and erratic sound quality. We solve multi-city fragmentation:",
         bulletPoints: [
-          "Matched Camera & DaVinci Color Pipeline: Standardized Sony FX6/FX9, ARRI, and wireless audio specs across every country so Paris, Zurich, Budapest, and US footage cuts together seamlessly.",
+          "Matched Camera & DaVinci Color Pipeline: Standardized Sony FX6/FX9, ARRI, and wireless audio specs across every country so Amsterdam, Munich, Barcelona, Paris, Zurich, Budapest, and US footage cuts together seamlessly.",
           "Zero Customs ATA Carnet Bottlenecks: Equipment, gimbal rigs, lighting, and licensed drone systems are sourced locally in-region without airline cargo delays.",
           "Native Mandarin, English, Dutch, French & Spanish Production Coordination: Chinese headquarters can monitor shoots live via Zoom/Feishu from Asia while our local producer directs on set in Europe or the US.",
           "One Unified EU Entity Invoice: Billed cleanly via our Amsterdam KvK-registered studio (KVK 76958663) with transparent starting project brackets from €850–€3,500+ excl. BTW plus documented regional travel."
+        ]
+      },
+      {
+        title: "3. Pan-European Trade Show & Exhibition Video Coverage (48h Express Recap)",
+        subtitle: "Consistent bilingual booth crews across major annual industry expos without hiring an unfamiliar agency in each city.",
+        content: "Companies exhibiting at 3–6 European trade shows a year lose brand consistency when hiring a different ad-hoc freelancer per city. YEAH Agency provides one consistent bilingual production team covering product demos, keynote stage filming, client testimonials, and 48-hour express LinkedIn/WeChat recap edits across Europe's flagship annual shows:",
+        bulletPoints: [
+          "Energy, EV, Industrial & Robotics: Intersolar Europe / The smarter E (Munich), Hannover Messe, Enlit Europe, Solar Solutions Amsterdam, IAA Mobility, EICMA Milan & Breakbulk Europe Rotterdam.",
+          "Tech, Telecom, Fintech, Media & Pro AV: MWC Barcelona, ISE Barcelona, IBC Amsterdam, Money20/20 Europe, IFA Berlin, VivaTech Paris, London Tech Week, TNW Conference & World Summit AI.",
+          "Healthcare, Retail, Maritime & Lifestyle: MEDICA Düsseldorf, HLTH Europe, EuroShop Düsseldorf, PLMA & Interclean Amsterdam, METSTRADE Amsterdam, Anuga Cologne, SIAL Paris, Salone del Mobile, Watches and Wonders & Art Basel."
         ]
       }
     ],
@@ -881,6 +911,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "Have you already filmed outside the Netherlands in Switzerland, France, Hungary, the UK, and the USA?",
         a: "Yes. Our producers and partner cinematographers have hands-on production experience across Switzerland, France, Hungary (including B2B customer documentary shoots in Budapest for Hanshow), the United Kingdom, the Netherlands, and US hubs such as New York, Los Angeles, and Las Vegas."
+      },
+      {
+        q: "Can YEAH Agency cover multiple annual European trade shows across Germany, Spain, France, and the Netherlands under one vendor?",
+        a: "Yes. We routinely deploy bilingual cinema units across Amsterdam RAI (IBC, Money20/20, GreenTech, METSTRADE, PLMA, Interclean), Rotterdam (Breakbulk Europe), Barcelona (MWC, ISE), Germany (Intersolar Europe, IFA, Hannover Messe, MEDICA, EuroShop), Paris (VivaTech, SIAL), Milan (EICMA, Salone del Mobile), and Switzerland (Watches and Wonders, Art Basel, WEF Davos) under one unified KVK invoice and matched color grade."
       },
       {
         q: "Can a Chinese brand shoot across 3–4 European countries and the US on a single production budget?",
@@ -1165,26 +1199,26 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   // 13. Hidden Niche Landing Page A: Funeral Livestream, Video Will Companion, Oral Legacy, Pet Tribute & AI Memory Restoration
   {
     slug: "memorial-legacy-video-will-amsterdam",
-    category: "Private Memorial · Legacy & AI Restoration",
-    badge: "DISCREET PRIVATE SERVICES · AMSTERDAM & EUROPE",
-    title: "Private Funeral Livestream, Video Will Companion, Family Oral Legacy, Pet Tribute & AI Memory Restoration",
-    subtitle: "Quiet, dignified, non-intrusive filming and fast AI restoration across Amsterdam, the Netherlands, and Europe—serving bilingual families, funeral directors (uitvaartverzorgers), and Notaris advisors.",
-    metaTitle: "Funeral Livestream Amsterdam, Video Will & Legacy Film | YEAH",
-    metaDescription: "Discreet Amsterdam funeral livestreaming & memorial films (24–48h edit), Notaris video will companion & family biography shoots, end-of-life pet tribute films, and AI VHS/photo restoration.",
-    keywords: "funeral livestream Amsterdam, uitvaart livestream Amsterdam Rotterdam Den Haag Utrecht Haarlem Eindhoven, uitvaartfilm laten maken Noord-Holland Zuid-Holland Brabant, celebration of life videographer Netherlands, video will companion filming Netherlands, testament video notaris ondersteuning Amsterdam Rotterdam Utrecht, ethical will biography film Europe, levensverhaal video ouders laten maken, end of life pet tribute video Amsterdam Rotterdam Utrecht Haarlem, huisdier afscheidsfilm laten maken, VHS digitization AI photo restoration Netherlands, 荷兰葬礼直播跟拍 阿姆斯特丹鹿特丹海牙乌得勒支, 荷兰追思会纪念短片, 海外华人视频遗嘱辅助录像, 荷兰长辈口述历史传记视频, 宠物临终告别微纪录片, 老照片VHS录像带AI高清修复, YEAH Agency Amsterdam",
+    category: "Private Memorial · Pet Farewell & Life Milestones",
+    badge: "DISCREET PRIVATE SERVICES · AMSTERDAM & NETHERLANDS",
+    title: "Private Funeral Livestream, Video Will Companion, Senior Pet Care & Euthanasia Farewell, Major Illness Recovery & Life-Milestone Films",
+    subtitle: "Quiet, dignified, restrained documentary filming across Amsterdam and the Netherlands—serving grieving families, pet owners during senior care or in-home euthanasia farewells, individuals celebrating major illness recovery or life turning points, uitvaartverzorgers, and Notaris advisors.",
+    metaTitle: "Pet Farewell, Illness Recovery, Funeral Livestream & Life Milestone Film NL | YEAH",
+    metaDescription: "Discreet Amsterdam filming: senior pet care & in-home euthanasia farewell films (€490+), major illness recovery & life turning-point documentaries (€950+), funeral livestreaming (€650+), Notaris video will companion & AI VHS restoration.",
+    keywords: "funeral livestream Amsterdam, uitvaart livestream Amsterdam Rotterdam Den Haag Utrecht Haarlem Eindhoven, uitvaartfilm laten maken Noord-Holland Zuid-Holland Brabant, celebration of life videographer Netherlands, video will companion filming Netherlands, testament video notaris ondersteuning Amsterdam Rotterdam Utrecht, ethical will biography film Europe, levensverhaal video ouders laten maken, end of life pet tribute video Amsterdam Rotterdam Utrecht Haarlem, senior pet care documentary Netherlands, pet euthanasia farewell film Amsterdam, in home pet euthanasia videographer Netherlands, rainbow bridge pet memorial film Amsterdam, oudere huisdier verzorging video, thuis euthanasie huisdier vastleggen Amsterdam Rotterdam Utrecht Haarlem, laatste dagen hond kat afscheidsfilm, huisdier afscheidsfilm laten maken, major illness recovery documentary Netherlands, cancer remission milestone film Amsterdam, life turning point documentary Europe, restrained emotional milestone documentary Netherlands, herstel na ernstige ziekte documentaire, kanker overwonnen mijlpaal film, levenskruispunt documentaire laten maken, ingetogen levensdocumentaire Nederland, VHS digitization AI photo restoration Netherlands, 荷兰葬礼直播跟拍 阿姆斯特丹鹿特丹海牙乌得勒支, 荷兰宠物老年照护影像记录, 宠物安乐死告别仪式跟拍 阿姆斯特丹海牙乌得勒支, 毛孩子临终陪伴与最后散步纪实, 重大疾病康复纪念纪录片 荷兰, 癌症康复与人生重要转折克制型影像记录, 荷兰长辈口述历史传记视频, 老照片VHS录像带AI高清修复, YEAH Agency Amsterdam",
     heroImage: "https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=2070&auto=format&fit=crop",
-    readTime: "6 min private dossier",
+    readTime: "7 min private dossier",
     updatedDate: "December 2026 Edition",
     relatedPracticeId: "creative-agency",
     relatedPracticeName: "01. Storytelling & Content (Private Legacy Unit)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/memorial-legacy-video-will-amsterdam",
     highlights: [
       { label: "Memorial & Livestream", value: "Encrypted China/Global Link · 24–48h Film (€650+)" },
-      { label: "Video Will & Legacy", value: "Mental-Capacity Proof + Oral History (€950+)" },
-      { label: "End-of-Life Pet Film", value: "Gentle Home & Park Tribute (€490+)" },
-      { label: "AI Memory Rescue", value: "4K Photo & VHS Upscale + Motion (€250+)" }
+      { label: "Senior Pet & Euthanasia", value: "Home Care & Quiet Farewell Film (€490+)" },
+      { label: "Illness Recovery & Turns", value: "Restrained Milestone Documentary (€950+)" },
+      { label: "Video Will & AI Rescue", value: "Notaris Companion (€950+) · VHS AI (€250+)" }
     ],
-    introduction: "Life-milestone documentation requires complete discretion, emotional restraint, and technical reliability—qualities rarely offered by loud commercial crews or wedding videographers. YEAH Agency Amsterdam operates a dedicated, discreet private-client unit fluent in English, Mandarin Chinese, Cantonese, and Dutch to serve families, cross-border estates, funeral directors (uitvaartverzorgers), and Dutch Notaris offices across the Netherlands and Europe.",
+    introduction: "Life-milestone documentation requires complete discretion, emotional restraint, and zero intrusive theatrics—qualities rarely offered by loud commercial crews or wedding videographers. In the Netherlands—where pet welfare and conscious end-of-life choices are deeply respected alongside personal life transitions—YEAH Agency Amsterdam operates a dedicated, discreet private-client unit fluent in English, Mandarin Chinese, Cantonese, and Dutch to document senior pet care & in-home euthanasia farewells, major illness recovery & life turning points, family oral histories, funeral livestreams, and Notaris video wills.",
     sections: [
       {
         title: "1. Private Funeral & Celebration-of-Life Livestream + Memorial Films (Uitvaartfilm)",
@@ -1197,30 +1231,33 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         ]
       },
       {
-        title: "2. Video Will Companion & Family Oral History Biography (Testament Video & Levensverhaal)",
-        subtitle: "Documenting mental clarity alongside a formal Dutch Notaris written will—plus multi-generational family stories.",
-        content: "Under Dutch and European inheritance law, a standalone video cannot legally replace a written deed executed before a Dutch Civil-Law Notary (Notaris). However, estate lawyers and family offices increasingly pair written wills with a formal, unedited Video Will Companion recording:",
+        title: "2. Video Will Companion, Family Oral History & Life-Milestone Commissions",
+        subtitle: "Documenting mental clarity alongside a formal Dutch Notaris written will—plus multi-generational & recovery stories.",
+        content: "Under Dutch and European inheritance law, a standalone video cannot legally replace a written deed executed before a Dutch Civil-Law Notary (Notaris). However, estate lawyers, families, and private clients increasingly commission calm documentary portraits across pivotal life chapters:",
         calloutBox: {
           type: "info",
-          text: "Legal Compliance Note: In the Netherlands, a Video Will recording serves as corroborating evidence of mental capacity (wilsbekwaamheid), calm deliberation, and lack of coercion alongside your Notaris-registered written will—plus an Ethical Will explaining personal wishes to heirs."
+          text: "Legal & Privacy Assurance: In the Netherlands, a Video Will recording serves as corroborating evidence of mental capacity (wilsbekwaamheid) alongside your Notaris-registered written will. All private memorial, pet farewell, illness-recovery, and milestone commissions operate under strict NDA and are never published publicly. Direct confidential inquiries: info@yeah-amsterdam.nl · WhatsApp +31 06 13939949."
         },
         tableData: {
-          headers: ["Discreet Private Service", "Included Deliverables & Compliance Standard", "Starting Rate (Excl. 21% BTW)"],
+          headers: ["Discreet Private Service", "Included Deliverables & Restrained Documentary Approach", "Starting Rate (Excl. 21% BTW)"],
           rows: [
             ["Private Funeral Livestream & Film", "Silent dual-cam coverage + encrypted private stream + edited ceremony archive (24–48h)", "From €650 – €1,400+"],
+            ["Senior Pet Care & In-Home Euthanasia Farewell", "Quiet home care, favorite park walk & gentle pre/around-farewell keepsake film (48h delivery)", "From €490 – €950+"],
+            ["Major Illness Recovery & Life Turning-Point Film", "Restrained documentary portrait marking remission, sabbatical rebirth, emigration or milestone change", "From €950 – €2,800+"],
             ["Video Will Companion + Ethical Will", "Unedited timestamped master for estate counsel + lightly edited personal family message", "From €950 – €1,800+"],
             ["Senior Oral History / Life Biography", "2-session guided EN/ZH/NL interview + home B-roll + restored photo archival documentary", "From €1,800 – €3,800+"],
-            ["End-of-Life Pet Tribute Session", "2-hour gentle walk/home session capturing daily bond + quiet tribute reel (48h delivery)", "From €490 – €950+"],
             ["VHS / Old Photo AI Memory Restoration", "4K upscaling, color recovery & respectful subtle AI motion for memorials or anniversaries", "From €250 – €850+"]
           ]
         }
       },
       {
-        title: "3. End-of-Life Pet Tribute Films & AI Restoration of Old VHS / Family Photos",
-        subtitle: "Preserving irreplaceable memories with gentle documentary pacing and cinema-grade AI enhancement.",
-        content: "For pet owners facing the final days of a companion animal, or families preparing milestone tributes from fading analog media:",
+        title: "3. Senior Pet Care, In-Home Euthanasia Farewells, Illness Recovery & Life-Node Documentaries",
+        subtitle: "Restrained, low-profile documentary cinema honoring high-trust emotional milestones without melodrama.",
+        content: "Tailored for private Dutch, expat, and international clients navigating deeply personal moments that demand quiet aesthetics and trustworthy presence:",
         bulletPoints: [
-          "End-of-Life Pet Tribute (Huisdier Afscheidsfilm): Scheduled flexibly on short notice in Amsterdam, Utrecht, Haarlem, or private homes—capturing natural light, gentle paws, and everyday rituals without stress to the pet.",
+          "Senior Pet Care & Final Walk (Oudere Huisdier Verzorging): Captures daily caregiving tenderness—carrying an elderly dog down stairs, quiet afternoon naps in sunlit living rooms, warm paw close-ups, and one unhurried walk through Vondelpark, Amsterdamse Bos, or Noordwijk dunes.",
+          "In-Home Pet Euthanasia Farewell (Thuis Euthanasie Afscheidsfilm): Scheduled respectfully with short notice across Amsterdam, Rotterdam, The Hague, Utrecht, and Haarlem. A single discreet filmmaker works solely with available natural window light, zero flashes, and silent shutters before or around the home veterinarian visit—leaving families present in the moment while preserving cherished memories.",
+          "Major Illness Recovery & Life Turning Points (Ziekteherstel & Levensknooppunt): Restrained documentary portraits for survivors emerging from major medical treatment or cancer remission, families relocating across continents, or individuals closing a multi-decade chapter—recorded with unhurried conversation, authentic acoustic atmosphere, and museum-grade archival color.",
           "AI Old Photo & VHS/DV Restoration: Converts scratched analog tapes or low-res prints into crisp 4K masters, optionally bringing still portraits gently to life for memorial slideshows and golden anniversaries."
         ]
       }
@@ -1231,12 +1268,20 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         a: "No—under Dutch law, a valid testament must be executed in writing through a licensed Notaris. Our Video Will Companion service records an unedited, calm timestamped statement of your clear mind and personal intent alongside an Ethical Will for family members, helping prevent future inheritance disputes when filed with your legal advisor."
       },
       {
+        q: "How does your Senior Pet Care & In-Home Pet Euthanasia Farewell filming work in the Netherlands?",
+        a: "We work with one quiet solo filmmaker on short notice (1–3 days across Amsterdam, Rotterdam, The Hague, Utrecht, and Haarlem), using silent-shutter full-frame cameras and soft natural light with zero artificial flashes or stress to your pet. Sessions (€490+, excl. 21% BTW) can focus purely on daily senior care & final park walks or gently include the peaceful home farewell setting, with private keepsake delivery within 48 hours."
+      },
+      {
+        q: "What makes a 'restrained' Major Illness Recovery or Life Turning-Point Documentary different from standard commercial video?",
+        a: "There is no scripted hype, stock corporate music, or intrusive lighting rig. Instead, we spend half a day to two days quietly observing real routines, candid reflections, and meaningful spaces—delivering an honest, timeless 3–8 minute documentary keepsake stored privately under strict NDA (€950+, excl. 21% BTW). Write confidentially to info@yeah-amsterdam.nl."
+      },
+      {
         q: "How quickly can you arrange a private funeral livestream in Amsterdam or Noord-Holland, and can family in China watch live?",
         a: "We accept urgent funeral bookings with 24–48 hour notice across Amsterdam, Rotterdam, The Hague, Utrecht, and surrounding regions. We use encrypted private streaming links tested for accessible playback from Mainland China, the US, and Europe, plus archive the clean 4K recording for keepsakes."
       },
       {
-        q: "老照片、老录像带（VHS/DV）可以用 AI 修复动态化并用在追思会或长辈寿宴上吗？",
-        a: "可以。您只需把泛黄的老照片或数字片段传给我们（阿姆斯特丹本地也可上门收取老录像带），我们结合电影级 AI 画质增强与克制自然的动态重现技术，2–5 个工作日即可交付 4K 纪念短片（€250 起，不含 21% BTW）。"
+        q: "老照片、老录像带（VHS/DV）或宠物告别/重大疾病康复纪实拍摄可以中文沟通并保密交付吗？",
+        a: "完全可以。阿姆斯特丹本地中文/英文/荷文团队支持私密签署 NDA 保密协议，绝对不公开任何成片；无论是老照片与 VHS AI 修复（€250 起）、宠物老年照护与家庭安乐告别（€490 起），还是大病康复与人生重大转折的克制型纪实短片（€950 起，不含 21% BTW），均可直接发邮件至 info@yeah-amsterdam.nl 或加微信 yyx9534 预约档期。"
       }
     ]
   },

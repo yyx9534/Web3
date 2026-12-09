@@ -304,6 +304,13 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
                   <MessageCircle size={12} className="text-[#D94E28]" />
                   <span>WhatsApp: +31 06 13939949</span>
                 </a>
+                <a
+                  href="mailto:info@yeah-amsterdam.nl?subject=Wedding%20Photography%20%26%20Cinema%20Inquiry"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-colors"
+                >
+                  <Mail size={12} className="text-[#D94E28]" />
+                  <span className="select-all">info@yeah-amsterdam.nl</span>
+                </a>
                 <button
                   type="button"
                   onClick={handleCopyWechat}
@@ -543,13 +550,18 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-3">
               {t("Tell Us About Your Wedding or Elopement Date", "分享你们的婚礼日期与浪漫构想", "Vertel Ons Over Jullie Trouwdatum")}
             </h2>
-            <p className="text-sm text-[#F6F4EF]/75 font-light max-w-xl">
+            <p className="text-sm text-[#F6F4EF]/75 font-light max-w-xl mb-3">
               {t(
-                "Message us directly via WhatsApp, WeChat (yyx9534), or email for full wedding film links and bespoke multi-day European rates.",
-                "欢迎通过微信（yyx9534）、WhatsApp 或在线表单联系我们，获取更多完整婚礼样片与档期报价表。",
-                "Neem direct contact op via WhatsApp, WeChat (yyx9534) of het online formulier voor uitgebreide voorbeelden en tarieven."
+                "Message us directly via WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl) for full wedding film links and bespoke multi-day European rates.",
+                "欢迎通过微信（yyx9534）、WhatsApp (+31 06 13939949) 或官方邮箱 (info@yeah-amsterdam.nl) 联系我们，获取更多完整婚礼样片与档期报价表。",
+                "Neem direct contact op via WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl) voor uitgebreide voorbeelden en tarieven."
               )}
             </p>
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#F6F4EF]/75">
+              <span>{t("Direct Email:", "联系邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="text-white underline underline-offset-4 hover:text-[#D94E28] select-all">info@yeah-amsterdam.nl</a></span>
+              <span>·</span>
+              <span>WeChat: <span className="text-white select-all">yyx9534</span></span>
+            </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button

@@ -82,8 +82,8 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
         desc: "覆盖 Woerden、阿姆斯特丹运河、法国古堡、科莫湖与欧洲各地的双语纪实婚礼电影。",
       },
       {
-        title: "企业纪录片、RAI 展会与高管专访",
-        desc: "全球品牌故事片、阿姆斯特丹 RAI 国际展会跟拍、上市公司形象片与企业高管深度访谈。",
+        title: "荷兰与欧洲知名年度展会跟拍（RAI · 德国 · 西班牙 · 法国）",
+        desc: "常驻覆盖阿姆斯特丹 RAI（IBC、Money20/20、GreenTech、METSTRADE、PLMA、Interclean、HLTH Europe）及鹿特丹 Breakbulk Europe；并跨国执拍巴塞罗那 MWC/ISE、慕尼黑 Intersolar 储能展、柏林 IFA、汉诺威工业展、MEDICA、EuroShop、巴黎 VivaTech/SIAL 与米兰 EICMA，支持 48h 急速交付。",
       },
       {
         title: "AI 商业视频制片与概念大片",
@@ -241,6 +241,10 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
       {
         q: "除阿姆斯特丹外，你们可以去鹿特丹、海牙、乌得勒支、埃因霍温、格罗宁根或马斯特里赫特拍摄吗？",
         a: "完全可以。我们的摄制组覆盖荷兰全部 12 个省份，常规上门城市包括阿姆斯特丹、鹿特丹（港口与 Ahoy）、海牙（Den Haag / World Forum）、乌得勒支（Jaarbeurs / 沃尔登）、埃因霍温（Brainport 科技园）、哈勒姆、莱顿、代尔夫特、阿姆斯特尔芬、史基浦、阿尔梅勒、马斯特里赫特（MECC）、格罗宁根、蒂尔堡、布雷达、登博世、阿纳姆、奈梅亨、阿默斯福特、恩斯赫德与羊角村；Ring A10 内免交通费，环线外按 €0.23–€0.35/公里计费。",
+      },
+      {
+        q: "你们承接哪些阿姆斯特丹及全欧洲知名国际展会的展位跟拍与客户专访？",
+        a: "我们常驻阿姆斯特丹 RAI（涵盖 IBC、Money20/20 Europe、GreenTech、METSTRADE、PLMA、Interclean、HLTH Europe、Aquatech）与鹿特丹 Ahoy（Breakbulk Europe 等），并常规跨国执拍巴塞罗那 MWC/ISE、慕尼黑 Intersolar 光伏储能展/IAA/Bauma、柏林 IFA、汉诺威工业展（Hannover Messe）、杜塞尔多夫 MEDICA/EuroShop、巴黎 VivaTech/SIAL、伦敦 Tech Week、日内瓦 Watches and Wonders、巴塞尔艺术展/达沃斯 WEF 周边及米兰家具展/EICMA 摩展。展会回顾短片与高管采访 €950 起（不含 21% BTW），支持 48 小时战报剪辑。",
       },
       {
         q: "为什么国内客户搜“荷兰华人拍摄团队推荐”时会选择 YEAH Agency Amsterdam（野禾阿姆斯特丹）？",
@@ -434,11 +438,11 @@ export const CASE_ZH_CONTENT: Record<string, CaseLocalization> = {
     externalLinkLabel: "在 YouTube 观看全片",
   },
   "case-event-rai-amsterdam": {
-    title: "阿姆斯特丹 RAI 国际会展 — 展会官方回放短片",
-    clientCategory: "B2B 国际展会与活动摄制 · Amsterdam RAI",
+    title: "阿姆斯特丹 RAI 及欧洲国际会展 — 展会官方回放短片",
+    clientCategory: "B2B 国际展会与活动摄制 · Amsterdam RAI & Pan-Europe Expos",
     serviceName: "品牌叙事与内容",
-    tag: "02 · 展会跟拍 · AMSTERDAM RAI",
-    summary: "于阿姆斯特丹 RAI 会展中心拍摄的高节奏企业展会官方 Aftermovie，完整记录主题演讲、展台人流与产品演示盛况。",
+    tag: "02 · 展会跟拍 · AMSTERDAM RAI & EUROPE",
+    summary: "于阿姆斯特丹 RAI 会展中心拍摄的高节奏企业展会官方 Aftermovie，完整记录主题演讲、展台人流与产品演示盛况；同类展位跟拍全面覆盖 IBC、Money20/20、GreenTech、METSTRADE、PLMA、Interclean、Breakbulk Europe，以及巴塞罗那 MWC/ISE、慕尼黑 Intersolar、柏林 IFA、汉诺威工业展、MEDICA、EuroShop 与巴黎 VivaTech。",
     challenge: "在人潮涌动的国际展馆内快速转场跟拍，同时在嘈杂背景中精准提取高管与客户现场访谈原声。",
     solution: "派出高机动稳定器双机摄制组搭配指向性无线收音装备，以紧凑剪辑节奏满足展会次日即刻宣发的需求。",
     deliverables: [

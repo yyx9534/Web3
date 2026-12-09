@@ -330,6 +330,12 @@ export const GuidePage: React.FC<{
             <span className="inline-flex items-center gap-1.5">
               <Calendar size={14} className="text-[#D94E28]" /> {guide.updatedDate}
             </span>
+            <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
+              className="inline-flex items-center gap-1.5 text-[#141413] hover:text-[#D94E28] underline underline-offset-4 transition-colors select-all"
+            >
+              <Mail size={14} className="text-[#D94E28]" /> info@yeah-amsterdam.nl
+            </a>
             <span>
               {t("Practice Lead:", "归属部门：", "Vakgebied:")} <Link to={`/services/${guide.relatedPracticeId}`} className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 ml-1">{guide.relatedPracticeName}</Link>
             </span>
@@ -521,7 +527,12 @@ export const GuidePage: React.FC<{
                 <span>{wechatCopied ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "WeChat gekopieerd: yyx9534") : t("WeChat: yyx9534", "微信号: yyx9534", "WeChat: yyx9534")}</span>
               </button>
               <span>WhatsApp: +31 06 13939949</span>
-              <span className="select-all text-white">{t("Email:", "邮箱:", "E-mail:")} info@yeah-amsterdam.nl</span>
+              <a
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
+                className="select-all text-white underline underline-offset-4 hover:text-[#D94E28] transition-colors"
+              >
+                {t("Email:", "邮箱:", "E-mail:")} info@yeah-amsterdam.nl
+              </a>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0 no-print">

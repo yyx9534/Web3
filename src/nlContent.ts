@@ -41,8 +41,8 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
         desc: "Cinematische trouwfilms in Woerden, langs de Amsterdamse grachten, op landgoederen en door heel Europa.",
       },
       {
-        title: "Bedrijfsdocumentaires & Amsterdam RAI Events",
-        desc: "Internationale merkdocumentaires, energieke Amsterdam RAI beurs-aftermovies en C-level executive interviews.",
+        title: "Nederlandse & Europese Vakbeurzen (RAI, Ahoy, Duitsland, Spanje, Frankrijk)",
+        desc: "Beurs-aftermovies, standinterviews en 48-uurs recaps op Amsterdam RAI (IBC, Money20/20, GreenTech, METSTRADE, PLMA, Interclean, HLTH Europe), Breakbulk Europe, MWC/ISE Barcelona, Intersolar München, IFA Berlijn, Hannover Messe, MEDICA, EuroShop & VivaTech Parijs.",
       },
       {
         title: "AI Commerciële Videoproductie & Conceptfilms",
@@ -405,12 +405,12 @@ export const CASE_NL_CONTENT: Record<string, CaseLocalization> = {
     externalLinkLabel: "Bekijk op YouTube",
   },
   "case-event-rai-amsterdam": {
-    title: "Amsterdam RAI — Internationale Vakbeurs & Event Aftermovie",
-    clientCategory: "B2B Beurs- & Evenementenproductie · Amsterdam RAI",
+    title: "Amsterdam RAI & Europese Vakbeurzen — Event Aftermovie",
+    clientCategory: "B2B Beurs- & Evenementenproductie · Amsterdam RAI & Europa",
     serviceName: "Storytelling & Content",
-    tag: "02 · EVENTPRODUCTIE · AMSTERDAM RAI",
+    tag: "02 · BEURSPRODUCTIE · AMSTERDAM RAI & EUROPA",
     summary:
-      "Dynamische beursregistratie en zakelijke aftermovie opgenomen in de Amsterdam RAI, met keynotes, standinteractie en live productdemo’s.",
+      "Dynamische beursregistratie en zakelijke aftermovie opgenomen in de Amsterdam RAI, met keynotes, standinteractie en live productdemo’s — inzetbaar op IBC, Money20/20, GreenTech, METSTRADE, PLMA, Interclean, Breakbulk Europe, MWC/ISE Barcelona, Intersolar München, IFA Berlijn, Hannover Messe, MEDICA, EuroShop & VivaTech.",
     challenge:
       "Snel navigeren door drukke internationale beurshallen met krappe deadlines en heldere spraakopnamen midden in beursrumoer.",
     solution:
