@@ -22,6 +22,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "./i18n";
 import { useDomainRealm, getDefaultPracticeForRealm, type DomainRealm } from "./domainRealm";
 import { submitInquiryOnline } from "./lib/submitInquiry";
+import { trackSiteEvent } from "./lib/analytics";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -87,6 +88,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     navigator.clipboard?.writeText(value);
     setCopiedField(field);
     setTimeout(() => setCopiedField((prev) => (prev === field ? null : prev)), 2500);
+    if (field === "wechat") {
+      trackSiteEvent("WeChat Copy", { source: "contact_modal", realm });
+    } else if (field === "email") {
+      trackSiteEvent("Email Copy", { source: "contact_modal", realm });
+    }
   };
 
   const formattedBrief = `【YEAH Agency Amsterdam Inquiry】
@@ -121,7 +127,7 @@ ${message}`;
     setErrorDetail("");
 
     try {
-      await submitInquiryOnline({
+      const res = await submitInquiryOnline({
         practice,
         subject: subject || practice,
         name: senderName || "Website Visitor",
@@ -130,6 +136,7 @@ ${message}`;
         source: typeof window !== "undefined" ? window.location.href : "yeah-amsterdam.nl",
       });
 
+      trackSiteEvent("Inquiry Submitted", { practice, realm, provider: res.provider });
       setSubmitState("success");
     } catch {
       setSubmitState("error");
@@ -203,6 +210,7 @@ ${message}`;
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackSiteEvent("WhatsApp Click", { source: "contact_modal", realm })}
               className="p-3.5 bg-white hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex flex-col justify-between gap-2 group"
             >
               <div className="flex items-center justify-between">

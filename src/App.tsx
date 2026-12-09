@@ -36,7 +36,9 @@ import {
 } from "lucide-react";
 import { useState, useEffect, Fragment, type MouseEvent as ReactMouseEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, useNavigate } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { cn } from "@/src/lib/utils";
+import { trackSiteEvent } from "@/src/lib/analytics";
 import { GuidePage } from "./GuidePage";
 import { WeddingStandalonePage } from "./WeddingStandalonePage";
 import { LegalPage } from "./LegalPage";
@@ -5134,14 +5136,18 @@ const RealmAppContent = () => {
   }, []);
 
   const openCalcWithCategory = (cat?: "consulting" | "video" | "wedding" | "software") => {
-    setCalcCategory(cat || realmDefaultCalc);
+    const targetCat = cat || realmDefaultCalc;
+    setCalcCategory(targetCat);
     setIsCalcOpen(true);
+    trackSiteEvent("Estimator Opened", { category: targetCat, realm });
   };
 
   const openContactWithPractice = (practiceId?: string, defaultSubject?: string) => {
-    setContactPractice(practiceId || realmDefaultPractice);
+    const targetPractice = practiceId || realmDefaultPractice;
+    setContactPractice(targetPractice);
     setContactSubject(defaultSubject);
     setIsContactOpen(true);
+    trackSiteEvent("Contact Modal Opened", { practice: targetPractice, realm });
   };
 
   return (
@@ -5185,6 +5191,7 @@ const RealmAppContent = () => {
           href="https://wa.me/31613939949"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackSiteEvent("WhatsApp Click", { source: "floating_dock", realm })}
           className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-all flex items-center justify-center"
           title={t("Chat on WhatsApp (+31 06 13939949)", "WhatsApp 直连 (+31 06 13939949)", "Chat via WhatsApp (+31 06 13939949)")}
         >
@@ -5227,6 +5234,7 @@ function AppShell() {
         <ScrollToTop />
         <RealmAppContent />
       </Router>
+      <Analytics />
     </MotionConfig>
   );
 }

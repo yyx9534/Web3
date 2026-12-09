@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { X, ExternalLink, ChevronLeft, ChevronRight, Loader2, Play, Layers } from "lucide-react";
 import type { CaseStudy } from "./App";
 import { useLanguage } from "./i18n";
+import { trackSiteEvent } from "./lib/analytics";
 
 interface CaseVideoPlayerModalProps {
   activeCase: CaseStudy | null;
@@ -93,6 +94,7 @@ export const CaseVideoPlayerModal = ({
       setIsFrameLoading(true);
       const maxLen = activeCase.galleryImages?.length || 1;
       setFrameIdx(Math.min(Math.max(0, initialFrameIndex), maxLen - 1));
+      trackSiteEvent("Case Film Opened", { caseId: activeCase.id, title: activeCase.title.slice(0, 80) });
     }
   }, [activeCase?.id, initialFrameIndex]);
 

@@ -24,6 +24,7 @@ import {
 import { useLanguage } from "./i18n";
 import { useDomainRealm, getDefaultCalculatorCategoryForRealm } from "./domainRealm";
 import { submitInquiryOnline } from "./lib/submitInquiry";
+import { trackSiteEvent } from "./lib/analytics";
 
 export type EstimatorLanguage = "en" | "nl" | "zh";
 
@@ -938,6 +939,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
     navigator.clipboard?.writeText("yyx9534");
     setWechatCopied(true);
     setTimeout(() => setWechatCopied(false), 2500);
+    trackSiteEvent("WeChat Copy", { source: "estimator_modal", category });
   };
 
   const subjectText = lang === "en" 
@@ -956,7 +958,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
     if (!quickContact.trim()) return;
     setSendingStatus("sending");
     try {
-      await submitInquiryOnline({
+      const res = await submitInquiryOnline({
         practice: `${category} · ${calculation.tierTitle}`,
         subject: subjectText,
         name: "Estimator Inquiry",
@@ -964,6 +966,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
         message: summaryBrief,
         source: typeof window !== "undefined" ? `${window.location.href}#estimator` : "yeah-amsterdam.nl#estimator",
       });
+      trackSiteEvent("Estimator Submitted", { category, tier: calculation.tierTitle, provider: res.provider });
       setSendingStatus("sent");
     } catch {
       setSendingStatus("error");
@@ -1561,6 +1564,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                     href={whatsappBriefUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackSiteEvent("WhatsApp Click", { source: "estimator_modal", category })}
                     className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
                   >
                     <MessageCircle size={13} />
