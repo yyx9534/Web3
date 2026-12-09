@@ -56,18 +56,19 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     id: "creative-agency",
     aliases: ["video-production", "creative-agency"],
     number: "01",
-    title: "Storytelling & Content (Video & Weddings) — YEAH Agency Amsterdam",
-    shortTitle: "Storytelling & Content | YEAH Agency Amsterdam",
-    badge: "BRAND STORYTELLING, COMMERCIAL CONTENT & WEDDINGS",
+    title: "Video Agency & Content Production Company Amsterdam — YEAH Agency Studio",
+    shortTitle: "Video Agency & Production Company Amsterdam | YEAH Agency",
+    badge: "HIGH-END VIDEO PRODUCTIE STUDIO · BUSINESS COMMS · YOUTUBE AGENCY",
     tagline:
-      "Commercial brand storytelling, content campaigns, broadcast reality series ('Tram Dating'), and luxury destination wedding cinematography across Europe.",
+      "High-end video agency & content production company in Amsterdam delivering business comms, YouTube series, brand commercials, event aftermovies & destination weddings.",
     description:
-      "Amsterdam storytelling & content studio at YEAH Agency Amsterdam: Woerden wedding short film, Amsterdam RAI events, Aspadz & Ymoas brand ads, Hanshow B2B interviews, Eindhoven ramen promo & documentary films.",
+      "High-end video production company & agency in Amsterdam: Business comms, YouTube series (€1,500+), brand commercials (€1,800+), RAI expos (€950+) & 24h crew.",
     keywords:
-      "Storytelling and Content Amsterdam, Brand Content Agency Netherlands, Video Production Amsterdam, Video Production Rotterdam The Hague Den Haag Utrecht Eindhoven, Videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰视频拍摄 阿姆斯特丹 鹿特丹 海牙 乌得勒支 埃因霍温 哈勒姆 莱顿 代尔夫特 格罗宁根 马斯特里赫特, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, filming permit China foreign crew, hire camera crew Shanghai Beijing Shenzhen Chengdu, China Film TV Association production support, Kickstarter video production Europe, Indiegogo hardware launch video, China factory EU buyer B2B documentary, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, remote European B-roll stock pack, seasonal AI ad refresh Black Friday, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew, 欧洲多国拍摄, 欧美团队来华拍摄协拍, 海外众筹视频, 出海微短剧欧洲承制",
+      "Video Agency Amsterdam, Video Production Agency Amsterdam, Video Production Company Amsterdam, Video Content Production Company Amsterdam, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, High-End Video Productie Studio, YEAH Agency, Storytelling and Content Amsterdam, Video Production Rotterdam The Hague Den Haag Utrecht Eindhoven, Videoproductie Rotterdam Den Haag Utrecht Eindhoven Haarlem Leiden Delft Groningen Maastricht, 荷兰视频拍摄 阿姆斯特丹 鹿特丹 海牙 乌得勒支 埃因霍温, Video Production Europe USA, Camera Crew Switzerland France Hungary UK, film fixer China, China Film TV Association production support, Kickstarter video production Europe, executive founder interview LinkedIn video Amsterdam, overseas micro-drama production Europe, AI Commercial Video Production Amsterdam, Last Minute Videographer Amsterdam, 24h Emergency Camera Crew",
     heroImage:
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1200&auto=format&fit=crop",
     highlights: [
+      "High-End Video Productie Studio & Agency in Amsterdam: Business Comms Video Production, YouTube Agency & Branded Podcasts (€1,500+/session)",
       "All 12 Dutch Provinces Covered: Amsterdam (Ring A10 €0 travel), Rotterdam, The Hague, Utrecht, Eindhoven, Haarlem, Leiden, Delft, Groningen & Maastricht",
       "Pan-Europe & USA Commercial Shoots: Proven shoots in Switzerland, France, Hungary, the UK, Netherlands & the USA",
       "China Line Production & Film/TV Association Support: Local ARRI/RED gear, crews & municipal permits for foreign teams filming in China",
@@ -83,7 +84,11 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     faqs: [
       {
         q: "How much does commercial video production or event filming cost in Amsterdam?",
-        a: "Starting rates (excl. 21% BTW): Social & Commercial Shorts from €850–€1,500+; Event Aftermovies from €950–€1,800+; Corporate Films & Testimonials from €1,800–€3,500+; Video Podcasts from €1,500–€2,500+ per session. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. Includes 2 revisions, commercial music license, 7-business-day delivery, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside).",
+        a: "Starting rates (excl. 21% BTW): Social & Commercial Shorts from €850–€1,500+; Event Aftermovies from €950–€1,800+; Corporate & Business Comms Films from €1,800–€3,500+; YouTube Agency & Video Podcasts from €1,500–€2,500+ per session. Shoot-only crew rates are €500–€750 (half-day ≤4h) or €850–€1,300 (full-day ≤8h), and editing/color is €75–€110/hr or €550–€800/day. Includes 2 revisions, commercial music license, 7-business-day delivery, and free travel inside Amsterdam Ring A10 (€0.23–€0.35/km outside).",
+      },
+      {
+        q: "Do you handle Business Comms video production and ongoing YouTube channel / podcast series in Amsterdam?",
+        a: "Yes. As a high-end video agency and content production company in Amsterdam, we produce corporate business comms films (CEO/executive announcements, town halls, stakeholder briefings from €1,800+ excl. BTW) as well as turnkey YouTube agency series & multi-cam podcasts (€1,500–€2,500+ per session including full YouTube edits plus 3–5 vertical cutdowns).",
       },
       {
         q: "Which cities in the Netherlands do you travel to outside Amsterdam for video production?",
@@ -131,7 +136,7 @@ const SERVICES_PRERENDER: ServicePreRenderMeta[] = [
     description:
       "Dutch Branch Office (Bijkantoor) & BV setup for foreign companies, IND corporate immigration & Kennismigrant visas (~21 days), and EU New Energy Battery Regulation (2023/1542) & EPR compliance.",
     keywords:
-      "Corporate Consulting Amsterdam, Netherlands Branch Office Bijkantoor, Dutch BV Formation, KvK Registration, Netherlands Corporate Immigration, Kennismigrant Visa, EU Battery Regulation 2023/1542 Compliance, Stibat Battery Registration Netherlands, EPR Registration Netherlands, Verpact Afvalfonds Verpakkingen, WEEE Stichting OPEN, 荷兰开分公司, 荷兰BV注册, 荷兰移民与工作签证, 欧盟新能源电池合规, 荷兰EPR注册",
+      "Corporate Consulting Amsterdam, EPR Registratie, EPR Registratie Nederland, Verpact Afvalfonds Verpakkingen, WEEE Stichting OPEN, Stibat Battery Registration Netherlands, EU Battery Regulation 2023/1542 Compliance, Netherlands Branch Office Bijkantoor, Dutch BV Formation, KvK Registration, Netherlands Corporate Immigration, Kennismigrant Visa, 荷兰开分公司, 荷兰BV注册, 荷兰移民与工作签证, 欧盟新能源电池合规, 荷兰EPR注册",
     heroImage:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
     highlights: [

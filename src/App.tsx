@@ -195,8 +195,12 @@ export const SERVICES: ServiceDefinition[] = [
         desc: "Cinematic destination wedding films across Woerden, Amsterdam canals, French châteaux, Lake Como, and historic European estates."
       },
       {
-        title: "Corporate Documentaries & Executive Profiles",
-        desc: "Global brand identity films, Amsterdam RAI exhibition coverage, listed company media suites, and C-level thought leadership interviews."
+        title: "Corporate Business Comms & Executive Video Production",
+        desc: "Executive leadership briefings, internal/external business comms video production in Amsterdam, town halls, Amsterdam RAI coverage, and C-level thought leadership interviews."
+      },
+      {
+        title: "YouTube Agency Series & Branded Video Podcasts",
+        desc: "End-to-end YouTube channel filming, studio/office multi-cam podcast capture, retention editing, thumbnails, and short-form vertical cutdowns for Amsterdam B2B and founder brands."
       },
       {
         title: "AI Commercial Video & Visual Concept Films",
@@ -354,6 +358,10 @@ export const SERVICES: ServiceDefinition[] = [
       {
         q: "Do you offer Kickstarter hardware launch shoots, 2-hour executive business-trip IP packs, EU branch visual launches, or micro-drama co-production?",
         a: "Yes. We combine European/US location shoots, China factory access, and our 'Tram Dating' broadcast pipeline to deliver Kickstarter/Indiegogo hardware videos (€1,800+), China–EU dual-continent B2B factory/buyer case studies, 2-hour Executive Travel IP sessions (1 master + 15 bilingual clips, €950+), EU Branch/EPR Day-1 visual packs (€1,500+), overseas micro-drama line production, and monthly European B-Roll / AI seasonal ad refreshes."
+      },
+      {
+        q: "Does YEAH Agency handle Business Comms video production or YouTube channel / podcast series in Amsterdam?",
+        a: "Yes. As a high-end video agency and content production company in Amsterdam, we produce corporate business comms films (CEO updates, investor/stakeholder films, town halls, and product rollouts from €1,800+ excl. BTW) as well as ongoing YouTube agency & video podcast production (€1,500–€2,500+ per session for full master episodes plus 3–5 vertical cutdowns)."
       },
       {
         q: "Which Dutch cities do you cover outside Amsterdam for video shoots and camera crew hire?",
@@ -4915,9 +4923,9 @@ const HomePage = ({
   onOpenCalc?: () => void;
 }) => {
   usePageSEO({
-    title: "YEAH Agency Amsterdam | Video Europe, USA & China",
-    description: "Amsterdam & global video studio (KVK 76958663): Filming across Europe (CH, FR, UK, HU, NL), USA & China Film/TV Association fixer support. Commercials €850+ & 24h rescue.",
-    keywords: "Video Production Amsterdam, Video Production Europe, Camera Crew Switzerland France UK Hungary USA, Filming in China Fixer EU US Brands, Film TV Association Support China, AI Commercial Video Amsterdam, Videoproductie Amsterdam, RAI Amsterdam IBC Money20/20 Videographer, Emergency Camera Crew 24h, 欧洲多国视频拍摄, 瑞士法国英国匈牙利美国拍摄团队, 欧美团队来华拍摄协拍, 电影电视剧协会合作制片, 荷兰中文摄制组",
+    title: "YEAH Agency | Video Agency & Production Company Amsterdam",
+    description: "High-end video agency & production company in Amsterdam (KVK 76958663): Business comms, YouTube series, RAI expos €950+, commercials €1,800+ & 24h rescue.",
+    keywords: "Video Agency Amsterdam, Video Production Company Amsterdam, Video Production Agency Amsterdam, Video Content Production Company Amsterdam, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, High-End Video Productie Studio, YEAH Agency, YEAH Agency Amsterdam, Video Production Europe, Camera Crew Switzerland France UK Hungary USA, Filming in China Fixer EU US Brands, AI Commercial Video Amsterdam, Videoproductie Amsterdam, RAI Amsterdam IBC Money20/20 Videographer, Emergency Camera Crew 24h, EPR Registratie Nederland",
     canonicalUrl: "https://yeah-amsterdam.nl/"
   });
 

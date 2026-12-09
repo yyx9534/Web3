@@ -155,9 +155,9 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     badge: "CINEMA STANDARD · YEAH AGENCY AMSTERDAM",
     title: "Commercial Video Production in Amsterdam & Europe: Full-Cycle Commercials, Reality TV, TVC & Camera Crew Hire",
     subtitle: "From script treatment to DaVinci Resolve color mastering: cinema-grade brand storytelling and content studio at YEAH Agency Amsterdam delivering global commercials, reality television, and luxury corporate films across Europe.",
-    metaTitle: "Commercial Video & Storytelling Amsterdam | YEAH Agency Content Studio",
-    metaDescription: "Full-service brand storytelling and commercial video production studio based in Amsterdam, Netherlands. Specializing in commercial brand films, TVC advertising, unscripted reality series ('Tram Dating'), 4K/6K ARRI & RED camera packages, and licensed drone cinematography across Europe.",
-    keywords: "storytelling and content Amsterdam, video production Amsterdam, video production Rotterdam, video production The Hague Den Haag, video production Utrecht, video production Eindhoven, video production Haarlem Leiden Delft, video production Maastricht Groningen, videoproductie Rotterdam, videoproductie Den Haag, videoproductie Utrecht, videoproductie Eindhoven, videoproductie Haarlem Leiden Delft, videoproductie Groningen Maastricht, bedrijfsfilm laten maken Rotterdam Utrecht Eindhoven Den Haag, commercial video production Netherlands, AI commercial video production Amsterdam Rotterdam Utrecht, horeca video laten maken Amsterdam Rotterdam Den Haag Eindhoven, tiktok video maken voor bedrijf, bol.com product video laten maken, local camera crew Amsterdam Rotterdam Utrecht Eindhoven, video production fixer Netherlands, IBC Amsterdam videographer, Ahoy Rotterdam Jaarbeurs Utrecht MECC Maastricht videographer, last minute videographer Amsterdam Rotterdam Utrecht, cameraman huren amsterdam spoed, YEAH Agency Amsterdam, DaVinci Resolve color grading Netherlands",
+    metaTitle: "Video Agency & Production Company Amsterdam | Business Comms — YEAH",
+    metaDescription: "High-end video content production company & agency in Amsterdam: Business comms, YouTube series (€1,500+), brand films (€1,800+), RAI expos (€950+) & 24h rescue.",
+    keywords: "video agency amsterdam, video production agency amsterdam, video production company amsterdam, video content production company amsterdam, business comms video production amsterdam, youtube agency amsterdam, high-end video productie studio, YEAH Agency, storytelling and content Amsterdam, video production Amsterdam, video production Rotterdam, video production The Hague Den Haag, video production Utrecht, video production Eindhoven, videoproductie Rotterdam Den Haag Utrecht Eindhoven, bedrijfsfilm laten maken Amsterdam Rotterdam Utrecht, AI commercial video production Amsterdam, horeca video laten maken Amsterdam, bol.com product video laten maken, local camera crew Amsterdam, IBC Amsterdam videographer, last minute videographer Amsterdam, DaVinci Resolve color grading Netherlands",
     heroImage: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=2059&auto=format&fit=crop",
     readTime: "10 min read",
     updatedDate: "December 2026 Edition",
@@ -165,22 +165,24 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/video-production-amsterdam",
     highlights: [
-      { label: "Studio Division", value: "YEAH Agency Storytelling & Content (Amsterdam)" },
+      { label: "Studio Division", value: "YEAH Agency — High-End Video Agency Amsterdam" },
       { label: "Camera Standard", value: "ARRI Alexa Mini LF / RED 8K / Sony FX9" },
       { label: "Dutch Cities Covered", value: "Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven & All 12 Provinces" },
       { label: "Travel Policy", value: "€0 inside Ring A10 · €0.23–€0.35/km Nationwide" }
     ],
-    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam's dedicated cinema and commercial video production practice delivers international broadcast brand campaigns, extreme-sports digital films, original reality television series like 'Tram Dating', and Olympic champion visual profiles that command cultural attention.",
+    introduction: "In an era of generic digital media, visual authority is defined by optical weight, narrative tension, and broadcast-grade color science. Operating from Amsterdam since 2020, YEAH Agency Amsterdam serves as a high-end video agency and content production company delivering business comms video production, YouTube agency series and video podcasts, international brand campaigns, extreme-sports digital films, original reality television like 'Tram Dating', and Olympic-grade visual profiles.",
     sections: [
       {
-        title: "1. Full-Cycle Production Capabilities: Commercial, Broadcast & Corporate",
+        title: "1. Full-Cycle Production Capabilities: Commercial, Business Comms & YouTube Series",
         subtitle: "Cinema-grade execution spanning every stage of creative development.",
-        content: "We provide end-to-end film production services across the Netherlands, Western Europe, and global production deployments:",
+        content: "We operate as a complete video production agency in Amsterdam serving Dutch, European, and international brands:",
         bulletPoints: [
           "Commercial TVC & Brand Campaigns: High-concept narrative brand commercials designed for multi-channel European broadcast and digital hero placements.",
-          "Horeca, Store Openings & E-Commerce Product Videos: Conversion-first TikTok/Reels & Instagram monthly content subscriptions (social media content abonnement), restaurant & hospitality promos (horeca video laten maken), and Bol.com / Shopify product demonstration reels.",
+          "Business Comms Video Production (Internal & Executive Comms): Dual-camera CEO briefings, investor updates, culture films, and stakeholder communications across Amsterdam Zuidas, Rotterdam, and Utrecht (starting €1,800+ excl. BTW).",
+          "YouTube Agency Production & Video Podcast Series: Multi-cam studio or office capture, retention-focused long-form editing, and vertical Shorts/Reels cutdowns built for corporate and founder channels (€1,500–€2,500+ per session).",
+          "Horeca, Store Openings & E-Commerce Product Videos: Conversion-first TikTok/Reels & Instagram monthly content subscriptions, restaurant promos (horeca video laten maken), and Bol.com / Shopify product demonstration reels.",
           "Major Amsterdam RAI Trade Shows (IBC, GreenTech, Money20/20 Europe, PLMA & Interclean): Agile booth film crews, executive buyer interviews, and optional 48h express aftermovies.",
-          "AI Commercial Video & Visual Concept Films (3–5 Days): Zero-logistics generative AI commercial production guided by cinema-grade art direction, consistent character/product modeling, Dolby-style sound design, and DaVinci Resolve grading—ideal for automotive/motorsport spectacles, seasonal festival campaigns, and luxury concept launches.",
+          "AI Commercial Video & Visual Concept Films (3–5 Days): Zero-logistics generative AI commercial production guided by cinema-grade art direction, consistent character/product modeling, Dolby-style sound design, and DaVinci Resolve grading.",
           "Local Camera Crew & Production Fixer (B-Roll & Remote Interviews): Serving overseas agencies and corporate headquarters needing local Amsterdam camera operators without flying full crews to Europe.",
           "Post-Production, DaVinci DI Color Grading & Spatial Sound: Dedicated color suites with calibrated HDR monitoring, Dolby Atmos sound design, original scoring, and multilingual subtitle localization."
         ]
@@ -286,6 +288,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "Do you produce AI Commercial Videos and visual concept brand campaigns?",
         a: "Yes. Starting from €850–€1,800+ (excl. 21% BTW) with 3–5 business day turnaround and 2 revision rounds included, YEAH Agency Amsterdam produces cinema-directed AI Commercial Videos—demonstrated by our Blue F1 Night Motorsport reference reel (Case 01) and Winter Holiday Festival campaign 1-1 to 1-5 (Case 02)—including DaVinci Resolve color grading, spatial sound design, and 16:9 + 9:16 deliverables."
+      },
+      {
+        q: "Do you handle Business Comms video production and ongoing YouTube agency series in Amsterdam?",
+        a: "Yes. As a high-end video agency and content production company in Amsterdam, we produce corporate business comms films (CEO/executive announcements, town halls, recruitment & ESG updates from €1,800+ excl. BTW) as well as YouTube agency & video podcast production (€1,500–€2,500+ per session including full YouTube master edits plus 3–5 vertical social cutdowns)."
       }
     ]
   },
@@ -383,22 +389,22 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
   {
     slug: "dutch-epr-packaging-weee-compliance",
     category: "Corporate Consulting · 环保合规与跨境电商",
-    badge: "2026 EU COMPLIANCE · 荷兰EPR包装法与WEEE注册",
-    title: "Netherlands EPR Registration Guide 2026: Afvalfonds Verpakkingen (Verpact), WEEE & Batteries Compliance",
-    subtitle: "Complete compliance roadmap for cross-border e-commerce brands, manufacturers, and European importers covering Dutch Packaging Waste (荷兰包装法), Electronics (Stichting OPEN / WEEE), and EU Batteries EPR.",
-    metaTitle: "Dutch EPR Registration Guide 2026 | Verpact Packaging & WEEE · YEAH Agency",
-    metaDescription: "Turnkey Netherlands EPR registration guide: Afvalfonds Verpakkingen (Verpact) packaging thresholds, Stichting OPEN WEEE electronics, EU Batteries compliance, and annual filings from Amsterdam.",
-    keywords: "EPR registration Netherlands, Afvalfonds Verpakkingen, Verpact registration, WEEE Netherlands Stichting OPEN, EU EPR compliance, 荷兰EPR注册, 荷兰包装法申报, 荷兰WEEE电子废弃物注册, 跨境电商荷兰EPR, EU Batteries Regulation Netherlands",
+    badge: "2026 EU COMPLIANCE · EPR REGISTRATIE NEDERLAND (VERPACT & WEEE)",
+    title: "EPR Registratie Nederland 2026: Afvalfonds Verpakkingen (Verpact), WEEE & Batterijen",
+    subtitle: "Complete EPR registratie & compliance roadmap for e-commerce brands, manufacturers, and European importers covering Verpact verpakkingen (荷兰包装法), Stichting OPEN / WEEE, and Stibat EU Batteries.",
+    metaTitle: "EPR Registratie Nederland 2026 | Verpact, WEEE & Stibat — YEAH",
+    metaDescription: "EPR registratie in Nederland (2026): directe aanmelding bij Verpact (Afvalfonds), Stichting OPEN (WEEE) & Stibat batterijen vanuit Amsterdam (KVK 76958663).",
+    keywords: "epr registratie, epr registratie nederland, EPR registration Netherlands, Verpact registratie, Afvalfonds Verpakkingen, WEEE registratie Nederland Stichting OPEN, Stibat batterijen registratie, EU EPR compliance, 荷兰EPR注册, 荷兰包装法申报, 荷兰WEEE电子废弃物注册, 跨境电商荷兰EPR, EU Batteries Regulation Netherlands",
     heroImage: "https://images.unsplash.com/photo-1554469384-e58fac16e23a?q=80&w=1974&auto=format&fit=crop",
     readTime: "8 min read",
-    updatedDate: "November 2026 Edition",
+    updatedDate: "December 2026 Edition",
     relatedPracticeId: "business-consulting",
     relatedPracticeName: "02. Corporate Consulting (企业咨询)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/dutch-epr-packaging-weee-compliance",
     highlights: [
       { label: "Packaging Authority", value: "Verpact / Afvalfonds Verpakkingen" },
       { label: "WEEE Authority", value: "Nationaal (W)EEE Register / Stichting OPEN" },
-      { label: "Registration Window", value: "2 - 3 Weeks Full Compliance Filing" },
+      { label: "Registration Window", value: "2 - 3 Weeks Full EPR Registratie" },
       { label: "Marketplace Scope", value: "Amazon EU, Bol.com, Zalando & Direct D2C" }
     ],
     introduction: "Under European Union Extended Producer Responsibility (EPR / 生产者责任延伸) directives and Dutch environmental legislation (Besluit beheer verpakkingen), any business placing packaged goods, electrical equipment, or batteries onto the Dutch market for the first time is legally classified as a Producer/Importer. Non-compliance leads directly to Amazon EU / Bol.com listing suspensions, Rotterdam customs holds, and retroactive municipal penalties. YEAH Agency Amsterdam manages full-cycle Dutch EPR registration, weight auditing, and annual Afvalfonds Verpakkingen & WEEE declarations.",
@@ -440,6 +446,10 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       {
         q: "What is the 50,000 kg threshold at Verpact (Afvalfonds Verpakkingen)?",
         a: "Companies placing 50,000 kg or less of regular packaging per calendar year onto the Dutch market are generally exempt from paying the standard per-kg waste management tariff, though record-keeping and Single-Use Plastic (SUP) declarations remain legally required if applicable."
+      },
+      {
+        q: "Hoe werkt EPR registratie in Nederland (Verpact, WEEE Stichting OPEN en Stibat batterijen)?",
+        a: "Voor geldige EPR registratie in Nederland meldt u als producent of importeur uw stromen afzonderlijk aan bij Verpact (verpakkingen / Afvalfonds Verpakkingen, incl. SUP-aangifte), Nationaal (W)EEE Register / Stichting OPEN (elektronica vanaf 1 stuk) en Stichting Stibat Services (batterijen & accu's onder EU 2023/1542). Zonder Nederlandse vestiging is een lokaal gevolmachtigde (Authorized Representative) vereist voor WEEE en batterijen — YEAH Agency Amsterdam regelt de volledige EPR registratie binnen 2–3 weken."
       }
     ]
   },

@@ -6,13 +6,13 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
     subBrand: "YEAH Agency Cinema & Content Studio",
     badge: "BRAND STORYTELLING · COMMERCIËLE CONTENT · BROADCAST",
     tagline:
-      "Cinematische merkverhalen, commerciële videocampagnes, event-aftermovies, realityseries en Europese bruiloftscinematografie.",
-    desc: "De in-house storytelling- en contentstudio van YEAH Agency Amsterdam voor bruiloftsfilms (Woerden), Amsterdam RAI beurs-aftermovies, merkcommercials en de realityserie ‘Tram Dating’.",
+      "High-end videoproductie studio & video agency in Amsterdam voor merkverhalen, business comms, YouTube-series, events en bruiloftsfilms.",
+    desc: "De in-house high-end videoproductie studio van YEAH Agency Amsterdam voor bedrijfsfilms, business comms video’s, YouTube-podcasts, Amsterdam RAI beurs-aftermovies, commercials en ‘Tram Dating’.",
     longOverview:
-      "Sinds 2020 actief in Amsterdam slaat onze studio de brug tussen cinematische visuele verhalen, merkstrategie en broadcastkwaliteit. Uitgerust met cinema-camerasystemen (ARRI, RED, Sony Cinema Line), gecertificeerde drones en eigen DaVinci Resolve kleurcorrectie leveren wij videocontent met internationale impact.",
+      "Sinds 2020 actief in Amsterdam slaat onze high-end videoproductie studio de brug tussen cinematische visuele verhalen, corporate business comms, YouTube-series en broadcastkwaliteit. Uitgerust met cinema-camerasystemen (ARRI, RED, Sony Cinema Line), gecertificeerde drones en eigen DaVinci Resolve kleurcorrectie leveren wij videocontent met internationale impact.",
     featuredSpotlight: {
-      title: "YEAH Agency Storytelling & Content — Amsterdam Studio",
-      subtitle: "Amsterdams Studio voor Merkverhalen & Commerciële Videoproductie",
+      title: "YEAH Agency High-End Videoproductie Studio — Amsterdam",
+      subtitle: "Amsterdams Video Agency voor Merkverhalen, Business Comms & YouTube-Series",
       description:
         "In-house content- en videoproductieteam gevestigd in Amsterdam. Uitgelicht werk omvat o.a. de bruiloftsfilm in Woerden, Amsterdam RAI beurs-aftermovies, Aspadz Fatbike Amsterdam, Hanshow Boedapest B2B-interviews, Ymoas, Eindhoven Ramen en de realityserie ‘Tram Dating’.",
       badge: "IN-HOUSE CONTENT & STORYTELLING STUDIO · AMSTERDAM",
@@ -239,8 +239,8 @@ export const SERVICE_NL_CONTENT: Record<string, ServiceLocalization> = {
         desc: "Aanvraag van IND Erkend Referentschap of snelle plaatsing via EOR (~21 werkdagen) voor kennismigrantenvisums, ICT-vergunningen en gezinshereniging.",
       },
       {
-        title: "EU Batterijverordening (2023/1542) & EPR-Compliance",
-        desc: "Complete regelgeving voor EV-, e-bike-, energieopslag (ESS)- en lithiumbatterijen: EU Batterijverordening, Batterijpaspoort-voorbereiding, Stichting Stibat, Verpact verpakkingen & WEEE (Stichting OPEN).",
+        title: "EPR Registratie Nederland (Verpact, WEEE) & EU Batterijverordening (2023/1542)",
+        desc: "Complete EPR registratie en naleving voor verpakkingen (Verpact / Afvalfonds), elektronica (WEEE / Stichting OPEN) en EV-, e-bike-, energieopslag (ESS)- en lithiumbatterijen (Stichting Stibat Services & Batterijpaspoort).",
       },
       {
         title: "Fiscale Structuur, Belastingdienst & 30%-Regeling",
