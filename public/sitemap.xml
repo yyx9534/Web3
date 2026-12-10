@@ -209,7 +209,19 @@
   </url>
   <url>
     <loc>https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam</loc>
-    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/trouwfotograaf-amsterdam" />
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/trouwfotograaf-amsterdam</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/trouwfotograaf-amsterdam" />
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

@@ -560,6 +560,15 @@ const renderHtmlForRoute = (baseHtml: string, route: PrerenderRoute): string => 
     <link rel="alternate" hreflang="zh-Hans" href="${BASE_ORIGIN}/guides/netherlands-video-production-zh" />
     <link rel="alternate" hreflang="zh-CN" href="${BASE_ORIGIN}/guides/netherlands-video-production-zh" />`;
   } else if (
+    route.canonicalUrl.endsWith("/guides/wedding-photography-amsterdam") ||
+    route.canonicalUrl.endsWith("/trouwfotograaf-amsterdam") ||
+    route.canonicalUrl.endsWith("/wedding-photography")
+  ) {
+    hreflangBlock = `<!-- Paired Wedding Alternate Links -->
+    <link rel="alternate" hreflang="x-default" href="${BASE_ORIGIN}/guides/wedding-photography-amsterdam" />
+    <link rel="alternate" hreflang="en" href="${BASE_ORIGIN}/guides/wedding-photography-amsterdam" />
+    <link rel="alternate" hreflang="nl" href="${BASE_ORIGIN}/trouwfotograaf-amsterdam" />`;
+  } else if (
     CHINA_FIXER_LOCALE_LIST.some((loc) => loc.canonicalUrl === route.canonicalUrl)
   ) {
     hreflangBlock = `<!-- Multilingual China Production Fixer Alternate Links -->
@@ -710,6 +719,126 @@ function runPrerender() {
       }
       routes.push(built);
     }
+  }
+
+  // Dedicated Dutch Wedding SEO Routes (/trouwfotograaf-amsterdam & /bruidsfotograaf-amsterdam)
+  const nlWeddingCanonical = `${BASE_ORIGIN}/trouwfotograaf-amsterdam`;
+  const nlWeddingTitle =
+    "Trouwfotograaf Amsterdam | Bruidsfotografie & 4K Trouwfilm (€550+) — YEAH";
+  const nlWeddingDesc =
+    "Trouwfotograaf en trouwfilm in Amsterdam vanaf €550 (excl. BTW). Stadhuis ceremonie, geheim aanzoek (€550+), elopement (€950+) en volledige trouwdag (€2.200+). Binnen 24u 15 previewfoto's.";
+  const nlWeddingKeywords =
+    "trouwfotograaf amsterdam, bruidsfotograaf amsterdam, trouwfilm amsterdam, trouwen stadhuis amsterdam fotograaf, aanzoek fotograaf amsterdam, bruidsfotografie kasteel de haar, elopement fotograaf nederland, trouwfotograaf utrecht rotterdam den haag, middenformaat analoge trouwfoto, YEAH Agency Amsterdam";
+  const nlWeddingFaqs = [
+    {
+      q: "Wat kost een trouwfotograaf of trouwfilm in Amsterdam bij YEAH?",
+      a: "Transparante starttarieven (excl. 21% BTW): Surprise Aanzoek & Koppelshoot vanaf €550 (2–3 uur), Stadhuis Amsterdam & Grachten Elopement vanaf €950 (4–6 uur foto + highlight video), Volledige Trouwdag Fotografie & 4K Trouwfilm vanaf €2.200 (10–12 uur dubbel team), en Europese Destination Bruiloft vanaf €3.400. Binnen Ring A10 €0 reiskosten.",
+    },
+    {
+      q: "Fotograferen jullie korte Stadhuis-ceremonies en geheime aanzoeken in Amsterdam?",
+      a: "Ja. Van Stadhuis Amsterdam (Stopera / Amstel 1) met aansluitende salonboot tot onopvallende surprise proposals op de Herengracht of Keizersgracht met verborgen audio en 48-uurs reel.",
+    },
+    {
+      q: "Wanneer krijgen wij de eerste foto's geleverd?",
+      a: "De ochtend na jullie bruiloft of shoot (binnen 24 uur) ontvangen jullie 15 zorgvuldig nabewerkte previewfoto's.",
+    },
+  ];
+  for (const nlPath of ["trouwfotograaf-amsterdam", "bruidsfotograaf-amsterdam"]) {
+    routes.push({
+      routePath: nlPath,
+      canonicalUrl: nlWeddingCanonical,
+      lang: "nl",
+      title: nlWeddingTitle,
+      description: nlWeddingDesc,
+      keywords: nlWeddingKeywords,
+      ogType: "website",
+      ogImage:
+        "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            name: "YEAH Trouwfilm & Bruidsfotografie Amsterdam",
+            url: nlWeddingCanonical,
+            description: nlWeddingDesc,
+            email: "info@yeah-amsterdam.nl",
+            telephone: "+31613939949",
+            priceRange: "€550 - €3.400+",
+            areaServed: [
+              "Amsterdam",
+              "Utrecht",
+              "Kasteel De Haar",
+              "Rotterdam",
+              "Den Haag",
+              "Keukenhof",
+              "Nederland",
+            ],
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Bruidsfotografie & Trouwfilm Pakketten Amsterdam",
+              itemListElement: [
+                {
+                  "@type": "Offer",
+                  name: "Verrassingsaanzoek & Grachten Reel (2–3 uur)",
+                  price: "550",
+                  priceCurrency: "EUR",
+                  url: nlWeddingCanonical,
+                },
+                {
+                  "@type": "Offer",
+                  name: "Stadhuis Amsterdam & Grachten Elopement (4–6 uur)",
+                  price: "950",
+                  priceCurrency: "EUR",
+                  url: nlWeddingCanonical,
+                },
+                {
+                  "@type": "Offer",
+                  name: "Volledige Trouwdag Fotografie & 4K Film (10–12 uur)",
+                  price: "2200",
+                  priceCurrency: "EUR",
+                  url: nlWeddingCanonical,
+                },
+                {
+                  "@type": "Offer",
+                  name: "Europese Destination Bruiloft (2–3 dagen)",
+                  price: "3400",
+                  priceCurrency: "EUR",
+                  url: nlWeddingCanonical,
+                },
+              ],
+            },
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: nlWeddingFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      },
+      semanticBodyHtml: `
+      ${renderSiteHeaderNav()}
+      <main style="padding: 28px 24px; background: #F6F4EF; color: #141413; max-width: 980px; margin: 0 auto;">
+        <article>
+          <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #D94E28;">TROUWFOTOGRAFIE &amp; 4K TROUWFILM AMSTERDAM · VANAF €550</p>
+          <h1>Trouwfotograaf Amsterdam: Stadhuis, Grachten, Aanzoek &amp; Kasteel De Haar</h1>
+          <p>${escapeHtml(nlWeddingDesc)}</p>
+          <h2>Transparante Starttarieven (excl. 21% BTW)</h2>
+          <ul>
+            <li><strong>Verrassingsaanzoek &amp; Kort Stadhuis (2–3 uur): vanaf €550</strong> — verborgen coördinatie op de grachten + 40+ foto's + 4K reel binnen 48 uur.</li>
+            <li><strong>Stadhuis Amsterdam &amp; Grachten Elopement (4–6 uur): vanaf €950</strong> — 250+ foto's, Kodak Portra 120 film &amp; 2–3 min highlightfilm.</li>
+            <li><strong>Volledige Trouwdag Fotografie &amp; 4K Trouwfilm (10–12 uur): vanaf €2.200</strong> — 2-persoons foto &amp; filmteam, RDW drone, 600+ foto's &amp; 5–8 min trouwfilm.</li>
+            <li><strong>Destination Europa (Parijs, Zwitserland, Comomeer): vanaf €3.400</strong> — maatwerk over 2–3 dagen.</li>
+          </ul>
+          <h2>Veelgestelde Vragen</h2>
+          ${nlWeddingFaqs.map((f) => `<section><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></section>`).join("\n          ")}
+          <p>Contact: <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · WhatsApp <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · KVK-nummer: 76958663</p>
+        </article>
+      </main>`,
+    });
   }
 
   const legalDocs: {

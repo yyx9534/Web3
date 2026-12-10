@@ -320,11 +320,11 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     slug: "wedding-photography-amsterdam",
     category: "Wedding Photography · 婚礼摄影与旅拍",
     badge: "DESTINATION WEDDINGS · AMSTERDAM & PAN-EUROPE",
-    title: "Luxury Destination Wedding Photography & Videography in Amsterdam & Europe: Canal Elopements, Dutch Castles & European Windmills",
-    subtitle: "Timeless documentary editorial photography, 4K cinema drone films, and bilingual Chinese-European wedding crews capturing unforgettable celebrations across the Netherlands and Western Europe.",
-    metaTitle: "Wedding Photography Amsterdam | Luxury Wedding Videographer Netherlands & Europe",
-    metaDescription: "Premier wedding photographer and luxury videographer based in Amsterdam. Specializing in European destination weddings, canal elopements, pre-wedding love story photoshoots, tulip fields, windmills, and castle celebrations with bilingual English-Chinese crews.",
-    keywords: "wedding photography Amsterdam, trouwfotograaf en trouwfilm Utrecht Rotterdam Den Haag Haarlem Eindhoven, wedding photographer Rotterdam The Hague Utrecht Haarlem Leiden Delft Maastricht, Kasteel De Haar Woerden Giethoorn Keukenhof Zaanse Schans wedding shoot, surprise proposal videographer Amsterdam Rotterdam Den Haag, couple photoshoot and reel Amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, 荷兰婚礼跟拍, 阿姆斯特丹鹿特丹海牙乌得勒支婚纱旅拍, 羊角村郁金香风车村城堡婚礼摄影, 4K drone wedding video Netherlands",
+    title: "Wedding Photography & Trouwfilm Amsterdam | Stadhuis, Canal Elopements, Dutch Castles & Proposals",
+    subtitle: "Transparent pricing from €550, 24-hour preview stills, 4K cinema films, medium-format Kodak film, and bilingual EN/NL/ZH wedding crews across Amsterdam and Europe.",
+    metaTitle: "Wedding Photographer & Trouwfotograaf Amsterdam | Photo & 4K Film (€550+) — YEAH",
+    metaDescription: "Bilingual wedding photographer & trouwfotograaf in Amsterdam (EN/NL/中文). Transparent pricing: Proposals from €550, Stadhuis & Canal Elopements from €950, Full-Day Castle Weddings from €2,200. Next-day 15 preview stills.",
+    keywords: "wedding photography Amsterdam, trouwfotograaf amsterdam, bruidsfotograaf amsterdam, trouwfilm amsterdam, trouwen stadhuis amsterdam fotograaf, aanzoek fotograaf amsterdam, elopement fotograaf nederland, bruidsfotografie kasteel de haar, trouwfotograaf Utrecht Rotterdam Den Haag Haarlem Eindhoven, Kasteel De Haar Woerden Giethoorn Keukenhof Zaanse Schans wedding shoot, surprise proposal videographer Amsterdam, couple photoshoot and reel Amsterdam, destination wedding photography Netherlands, luxury wedding videography Europe, 阿姆斯特丹市政厅领证跟拍, 荷兰秘密求婚摄影, 荷兰婚礼跟拍, 阿姆斯特丹鹿特丹海牙乌得勒支婚纱旅拍, 羊角村郁金香风车村城堡婚礼摄影, 中画幅胶片婚礼, 4K drone wedding video Netherlands",
     heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     readTime: "8 min read",
     updatedDate: "2026/2027 Booking Season",
@@ -332,74 +332,82 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     relatedPracticeName: "01. Storytelling & Content (品牌叙事与内容)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam",
     highlights: [
-      { label: "Style", value: "Timeless Editorial & Cinematic Documentary" },
-      { label: "Bilingual Team", value: "Fluent English, Mandarin, Cantonese & Dutch" },
-      { label: "Cinematography", value: "Dual 4K Cinema Cameras & Aerial Drone" },
-      { label: "Delivery", value: "Curated High-Res Gallery + 4K Cinema Film" }
+      { label: "Transparent Pricing", value: "Proposals €550+ · Elopements €950+ · Full-Day €2,200+ (excl. BTW)" },
+      { label: "Fast Previews", value: "15 Curated Preview Stills Delivered Next Day (24h)" },
+      { label: "Bilingual Team", value: "Fluent English, Dutch (NL), Mandarin & Cantonese" },
+      { label: "Analog + 4K", value: "Kodak Portra 120 Medium Format + Dual 4K Cinema & Drone" }
     ],
-    introduction: "Amsterdam's romantic 17th-century canal rings, historic wooden bridges, atmospheric brick courtyards, and ethereal golden hour light make it one of the world's most enchanting destinations for couples in love. Combined with the majestic windmill landscapes of Zaanse Schans, spring tulip gardens of Keukenhof, and fairytale historic castles such as Kasteel De Haar, the Netherlands offers a cinematic backdrop unlike anywhere else in Europe. Under YEAH Agency Amsterdam's dedicated cinema division, our wedding photography and cinematography collective brings cinema-grade visual storytelling to luxury destination weddings, elopements, and bespoke pre-wedding portrait sessions.",
+    introduction: "Amsterdam's romantic 17th-century canal rings, historic Stadhuis (City Hall) courtyards, atmospheric brick bridges, and ethereal golden hour light make it one of Europe's most sought-after places to elope, propose, or celebrate a full wedding. Combined with the fairytale moated grounds of Kasteel De Haar, spring tulip rows near Keukenhof, and iconic Zaanse Schans windmills, the Netherlands offers cinematic intimacy without crowds. Under YEAH Agency Amsterdam (KVK 76958663), our bilingual English–Dutch–Chinese photography and cinema team pairs relaxed documentary direction with clear, upfront pricing and next-day preview stills.",
     sections: [
       {
-        title: "1. The Visual Approach: Documentary Emotion Meets Fashion Editorial",
-        subtitle: "No stiff poses or artificial scripts — authentic emotional intimacy captured with cinema optics.",
-        content: "Our team merges documentary photojournalism with high-fashion editorial sensitivity. We allow your day to unfold naturally, capturing unscripted laughter, tender glances, and spontaneous celebrations while framing each composition with cinematic discipline, natural backlight, and nuanced film color tonality.",
+        title: "1. The Visual Approach: Documentary Emotion Meets Film Aesthetics",
+        subtitle: "No stiff poses or awkward scripts — authentic emotion captured on digital cinema & medium-format Kodak film.",
+        content: "We combine unhurried documentary storytelling with refined editorial framing. Whether capturing a discreet secret proposal along Herengracht, a 30-minute civil ceremony at Amsterdam Stadhuis, or a 200-guest castle celebration at Kasteel De Haar, you receive natural guidance around golden-hour light and crowd-free Dutch backstreets.",
         bulletPoints: [
-          "Documentary Storytelling: Unobtrusive observation of genuine emotion, family tears, and vibrant party energy.",
-          "Editorial Portraiture: Effortless, magazine-caliber couple portraits that showcase your couture attire, accessories, and natural chemistry.",
-          "Cinematic Wedding Film: 4K film master featuring original audio vows, emotional speeches, ambient acoustic sound design, and DaVinci Resolve color timing.",
-          "Bilingual Harmony: Our team speaks fluent English, Mandarin Chinese (普通话), Cantonese, and Dutch, ensuring seamless communication with international couples and multi-generational families."
+          "Documentary Storytelling: Unobtrusive observation of genuine emotion, family tears, and candid celebration.",
+          "Editorial Film Aesthetics: Real Kodak Portra 400 / 800 120 medium-format frames alongside crisp full-frame digital portraiture.",
+          "Cinematic 4K Wedding Film: Dual 4K cinema cameras, clean wireless vow & speech audio, RDW-licensed drone aerials, and DaVinci Resolve color grading.",
+          "Multilingual Fluency: Fluent English, Dutch (Nederlands), Mandarin Chinese (普通话), and Cantonese (粤语) for seamless international & multi-generational coordination."
         ]
       },
       {
-        title: "2. Iconic Photoshoot Locations Across Amsterdam & the Netherlands",
-        subtitle: "Curated locations combining timeless Dutch heritage and dramatic natural landscapes.",
-        content: "We provide bespoke location scouting tailored to your aesthetic preferences and seasonal timing:",
+        title: "2. Signature Locations & Crowd-Free Golden-Hour Timing",
+        subtitle: "Curated routes designed for serene light, private canal access, and reliable rain backups.",
+        content: "Every booking includes custom timeline & lighting advice tailored to your ceremony venue and Dutch weather patterns:",
         tableData: {
           headers: ["Destination", "Atmosphere & Visual Character", "Best Season & Golden Hour"],
           rows: [
-            ["Amsterdam Canal Ring (Keizersgracht & Jordaan)", "Historic 17th-century canal houses, blooming bicycle bridges, romantic private boat cruises", "All Year / Early morning sunrise & dusk blue hour"],
-            ["Kasteel De Haar (Utrecht)", "The largest and most luxurious neo-Gothic castle in the Netherlands, grand rose gardens and moat bridges", "Spring to Autumn / Romantic midday and golden hour"],
-            ["Zaanse Schans & Dutch Windmills", "Traditional green wooden heritage houses, authentic operating windmills, rural waterways", "All Year / Late afternoon warm sunset light"],
-            ["Keukenhof & Lisse Tulip Fields", "Vibrant oceans of blooming tulips, hyacinths, and daffodils in kaleidoscopic color", "April – Early May only (Peak Dutch spring blooming)"],
-            ["Bloemendaal aan Zee & Coastal Dunes", "Dramatic North Sea windswept sand dunes, coastal wild grasses, and expansive ocean horizon", "Summer & Autumn / Breathtaking seaside sunset"]
+            ["Amsterdam Canal Ring & Stadhuis (Herengracht / Jordaan)", "Civil ceremonies, historic canal houses, arched brick bridges, and private salon boat cruises", "All Year / Sunrise (07:30–09:30) or sunset blue hour"],
+            ["Kasteel De Haar (Utrecht & Woerden)", "The Netherlands' largest neo-Gothic fairytale castle, stone moat bridges, and rose gardens", "Spring to Autumn / Warm afternoon & golden hour"],
+            ["Zaanse Schans & Dutch Windmills", "Traditional wooden heritage homes, authentic operating windmills, and mirror water canals", "All Year / Late afternoon sunset glow"],
+            ["Keukenhof & Lisse Tulip Fields", "Blooming spring rows of tulips, hyacinths, and daffodils in soft morning mist", "Mid-April – Early May only (Early morning access)"],
+            ["Bloemendaal aan Zee & Coastal Dunes", "Windswept North Sea dunes, tall coastal grass, and expansive horizon silhouettes", "Summer & Autumn / Sunset golden hour"]
           ]
         }
       },
       {
-        title: "3. Curated Destination Wedding & Elopement Collections",
-        subtitle: "Transparent, comprehensive packages tailored for international celebrations.",
-        content: "Every collection includes full commercial usage rights, curated high-resolution digital galleries, and private online sharing:",
+        title: "3. Transparent Wedding, Elopement & Proposal Collections",
+        subtitle: "Clear starting rates (excl. 21% BTW), €0 travel inside Amsterdam Ring A10, and next-day preview stills.",
+        content: "Every collection includes commercial-grade cloud gallery delivery, clear written agreements, and free 24-hour weather-backup route adjustments:",
         bulletPoints: [
-          "Surprise Proposal & Canal Couple Reels (2–3 Hours, from €550 excl. BTW): Discreet undercover canal-bridge coordination capturing the exact YES moment on 4K cinema camera and wireless lavalier audio, delivering a 60–90s vertical reel + 40 curated photos within 48 hours.",
-          "Collection I: Amsterdam Canal Elopement & Pre-Wedding Story (4-6 Hours): Ideal for intimate couple celebrations, engagement portraits, and private canal boat cruises. Includes 250+ professionally edited high-res images and a 2-3 minute 4K cinematic highlight teaser film.",
-          "Collection II: Full-Day European Destination Wedding (10-12 Hours): Complete wedding day coverage from morning bridal preparation, first look, and church/civil ceremony to sunset cocktail hour and evening dance party. Dual principal photographer and cinematographer team, licensed drone aerial coverage, 600+ curated high-res photos, 5-8 minute cinematic feature film, and full documentary ceremony speech edit.",
-          "Collection III: Multi-Day European Grand Tour (Netherlands, Paris, Lake Como, Swiss Alps): Bespoke bespoke multi-day destination coverage combining welcome dinners, full wedding celebration, and post-wedding destination portrait editorial."
+          "Surprise Proposal & Canal Couple Reel (2–3 Hours · From €550 excl. BTW): Discreet undercover canal-bridge coordination capturing the exact YES moment on 4K cinema + wireless mic, delivering 40+ curated stills and a 60–90s vertical/horizontal reel within 48 hours.",
+          "Collection I — Amsterdam Stadhuis & Canal Elopement (4–6 Hours · From €950 excl. BTW): Ideal for Amsterdam City Hall civil weddings, private salon boat cruises, or Kasteel De Haar couple portraits. Includes 250+ edited high-res photos + Kodak Portra 120 film frames + 2–3 min 4K highlight film + 15 next-day preview stills.",
+          "Collection II — Full-Day Dutch Estate & Castle Wedding (10–12 Hours · From €2,200 excl. BTW): Lead Photographer + Cinema Filmmaker dual team from morning prep to evening dance floor. Includes RDW aerial drone, 600+ edited photos, 5–8 min 4K documentary feature film, full ceremony & speech edit, and 15 next-day preview stills.",
+          "Collection III — Multi-Day European Destination (2–3 Days · Bespoke from €3,400 excl. BTW): Seamless coverage across Paris, Lake Como, Swiss Alps, or Santorini combining welcome dinners, full wedding day, and sunrise editorial portraits."
         ]
       },
       {
-        title: "4. Technical Deliverables & Seamless International Workflow",
-        subtitle: "From customized shooting itineraries to 48-hour social previews.",
-        content: "We respect your time and provide rapid, reliable deliverables for international couples:",
+        title: "4. Fast Delivery & Stress-Free Planning Guarantees",
+        subtitle: "No 3-month wait — preview highlights arrive the very next morning.",
+        content: "Couples consistently tell us that prompt previews and bilingual calm on the wedding day matter as much as beautiful frames:",
         bulletPoints: [
-          "Personalized Itinerary & Logistics Consultation: Detailed timeline planning accounting for Dutch natural lighting angles, canal cruise boarding, and permit access.",
-          "48-Hour Sneak Peek Preview: 20-30 curated highlight photographs delivered within 48 hours for immediate social sharing with family and friends across the globe.",
-          "Private Cloud Delivery Gallery: Complete high-resolution print gallery with lifetime cloud backup and integrated fine art print ordering.",
-          "Archival USB Keepsake & Fine Art Photobook: Hand-bound archival linen albums crafted in Europe with museum-grade cotton paper."
+          "Next-Day Preview (24h): 15 curated highlight photos delivered the day after your shoot or wedding for family & social sharing.",
+          "Free Stadhuis & Golden-Hour Route Guide: Complimentary 15-minute lighting, boat boarding, and rain-backup planning before you commit.",
+          "10-Day Elopement / 3-Week Full-Wedding Gallery: Private high-resolution online gallery with print-ready files and lifetime cloud access.",
+          "€0 Amsterdam Travel & Flexible Rain Policy: Zero travel fees inside Ring A10 (€0.23–€0.35/km across the Netherlands) and complimentary weather rescheduling for outdoor couple sessions."
         ]
       }
     ],
     faqs: [
       {
+        q: "How much does a wedding photographer or trouwfotograaf in Amsterdam cost?",
+        a: "Transparent starting rates (excl. 21% BTW): Surprise Proposals & Canal Couple Sessions start from €550 (2–3h), Amsterdam Stadhuis civil ceremonies & Canal Elopements from €950 (4–6h photo + highlight film), Full-Day 10–12h Dual Photo + 4K Film Weddings from €2,200, and Multi-Day European Destination coverage from €3,400. All sessions include €0 travel inside Amsterdam Ring A10 and next-day preview stills."
+      },
+      {
+        q: "Do you photograph quick 1–2 hour Amsterdam Stadhuis civil ceremonies (trouwen stadhuis Amsterdam)?",
+        a: "Yes. We regularly cover Amsterdam Stadhuis (Stopera / Amstel 1) and stadsdeelkantoor civil weddings as well as boat or canal-house elopements. Our Stadhuis & Canal Elopement package starts from €950 (4–6h), and shorter 2-hour ceremony + canal portrait sessions start from €550."
+      },
+      {
+        q: "How do you keep a surprise proposal in Amsterdam completely secret?",
+        a: "We share exact GPS pins, pedestrian angles, and subtle clothing cues via WhatsApp beforehand so you walk naturally toward the pre-scouted Herengracht, Keizersgracht, or Brouwersgracht bridge. Our photographer blends into the scenery, captures the knee-drop reaction uninterrupted on tele-lens + hidden lavalier audio, and leads a relaxed 45-minute celebratory portrait walk afterwards."
+      },
+      {
         q: "What happens if it rains on our photoshoot or wedding day in the Netherlands?",
-        a: "The Dutch weather is famous for its dynamic character. Our team is fully prepared: we carry luxury transparent umbrellas that look stunning in photographs, coordinate historic indoor venues (such as the Rijksmuseum passage, elegant canal house hotels, or greenhouse orangeries), and dynamically adapt shooting windows around rain intervals."
+        a: "Dutch weather changes quickly, so we always prepare a Plan B: complimentary transparent classic umbrellas that photograph beautifully, covered historic architectural passages (Rijksmuseum passage, Pulitzer courtyards, greenhouse orangeries), or flexible same-week rescheduling for outdoor elopement & proposal shoots at zero extra charge."
       },
       {
-        q: "Can you assist with booking private canal salon boats for couple photoshoots?",
-        a: "Absolutely. We work directly with Amsterdam's premier historic salon boat operators. A private canal cruise allows you to sip champagne while avoiding street crowds, capturing peaceful canal reflections and historic bridges from the most flattering water-level perspective."
-      },
-      {
-        q: "How far in advance should we reserve our destination wedding date?",
-        a: "Due to high demand during the European wedding season (May through October), we recommend reserving your date 4 to 8 months in advance. For spring tulip season photoshoots (mid-April to early May), booking by January or February is strongly advised."
+        q: "Can you help book private canal salon boats and do you speak Dutch, English, and Chinese?",
+        a: "Yes. Our crew speaks fluent English, Dutch (Nederlands), Mandarin Chinese (普通话), and Cantonese (粤语), making multi-generational and international weddings effortless. We also coordinate trusted classic Amsterdam salon boat captains for private water-level portraits."
       }
     ]
   },

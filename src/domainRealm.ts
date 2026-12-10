@@ -82,6 +82,8 @@ export const getRouteRealm = (pathname: string): DomainRealm | null => {
 
   if (
     path.startsWith("/wedding-photography") ||
+    path.startsWith("/trouwfotograaf-amsterdam") ||
+    path.startsWith("/bruidsfotograaf-amsterdam") ||
     WEDDING_SLUGS.some((slug) => path.includes(slug))
   ) {
     return "wedding";

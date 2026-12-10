@@ -5101,6 +5101,14 @@ const AnimatedRoutes = ({
             path="/wedding-photography" 
             element={<WeddingStandalonePage onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
+          <Route 
+            path="/trouwfotograaf-amsterdam" 
+            element={<WeddingStandalonePage defaultDutch onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/bruidsfotograaf-amsterdam" 
+            element={<WeddingStandalonePage defaultDutch onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
           <Route
             path="/privacy-policy"
             element={<LegalPage type="privacy" onOpenContact={onOpenContact} />}
