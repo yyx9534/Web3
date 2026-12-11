@@ -495,7 +495,7 @@ const buildGuideRoute = (
           </section>`
               : ""
           }
-          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · WhatsApp: <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · Email: <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · KVK-nummer: 76958663</p>
+          <p>Lead Practice: <a href="/services/${escapeHtml(guide.relatedPracticeId)}">${escapeHtml(guide.relatedPracticeName)}</a> · Email: <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · WhatsApp: <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · KVK-nummer: 76958663</p>
         </article>
       </main>`;
 

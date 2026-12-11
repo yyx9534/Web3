@@ -55,10 +55,10 @@ const I18N = {
     whatsappButton: "Send on WhatsApp",
     wechatButton: "WeChat: yyx9534",
     wechatCopiedButton: "WeChat Copied: yyx9534",
-    contactPlaceholder: "Your Email / WeChat / WhatsApp to receive quote",
+    contactPlaceholder: "Your Email / WhatsApp / WeChat to receive quote",
     sendOnlineButton: "Send Brief Online",
     sentConfirmation: "Brief sent! Amsterdam partners will reply within 24h.",
-    sendError: "Could not relay online — please use WhatsApp or copy WeChat ID.",
+    sendError: "Could not relay online — please email info@yeah-amsterdam.nl, use WhatsApp, or copy WeChat ID.",
     disclaimer: "* KVK-nummer: 76958663 · Formal line-item quotations are issued within 24 business hours.",
     tabs: {
       video: "01. Storytelling & Content",
@@ -156,10 +156,10 @@ const I18N = {
     whatsappButton: "Stuur via WhatsApp",
     wechatButton: "WeChat: yyx9534",
     wechatCopiedButton: "WeChat Gekopieerd: yyx9534",
-    contactPlaceholder: "Uw e-mail / WeChat / WhatsApp voor offerte",
+    contactPlaceholder: "Uw e-mail / WhatsApp / WeChat voor offerte",
     sendOnlineButton: "Verstuur Briefing Online",
     sentConfirmation: "Briefing verzonden! Wij reageren binnen 24 kantooruren.",
-    sendError: "Online verzenden mislukt — gebruik WhatsApp of kopieer WeChat.",
+    sendError: "Online verzenden mislukt — mail naar info@yeah-amsterdam.nl, gebruik WhatsApp of kopieer WeChat.",
     disclaimer: "* KVK-nummer: 76958663 · Bindende offertes met uitsplitsing binnen 24 kantooruren.",
     tabs: {
       video: "01. Storytelling & Content",
@@ -257,10 +257,10 @@ const I18N = {
     whatsappButton: "WhatsApp 发送",
     wechatButton: "微信: yyx9534",
     wechatCopiedButton: "已复制微信: yyx9534",
-    contactPlaceholder: "填写您的邮箱 / 微信号 / WhatsApp 接收详细报价",
+    contactPlaceholder: "优先填写您的邮箱，或 WhatsApp / 微信号接收报价",
     sendOnlineButton: "在线提交需求简报",
     sentConfirmation: "需求简报已直接送达阿姆斯特丹事务所！24 小时内响应。",
-    sendError: "在线提交暂不可用，请点击 WhatsApp 发送或复制微信号 yyx9534。",
+    sendError: "在线提交暂不可用，请优先发邮件至 info@yeah-amsterdam.nl，或使用 WhatsApp / 微信 yyx9534。",
     disclaimer: "* KVK-nummer: 76958663 · 收到简报后，阿姆斯特丹事务所将在 24 小时内出具明细报价。",
     tabs: {
       video: "01. 品牌叙事与内容制作",
@@ -1559,13 +1559,21 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                   </form>
                 )}
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <a
+                    href={mailtoBriefUrl}
+                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                  >
+                    <Mail size={13} />
+                    <span>{lang === "zh" ? "邮箱发送" : lang === "nl" ? "E-mail" : "Email Brief"}</span>
+                  </a>
+
                   <a
                     href={whatsappBriefUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackSiteEvent("WhatsApp Click", { source: "estimator_modal", category })}
-                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#ECE8DF] hover:bg-[#141413] hover:text-white text-[#141413] border border-[#141413]/15 transition-all font-medium flex items-center justify-center gap-1.5 cursor-pointer text-center"
                   >
                     <MessageCircle size={13} />
                     <span>{t.whatsappButton}</span>
@@ -1574,7 +1582,7 @@ ${calculation.checklist.map((c, i) => `${i + 1}. ${c}`).join("\n")}
                   <button
                     type="button"
                     onClick={handleCopyWechat}
-                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-[#ECE8DF] hover:bg-[#141413] hover:text-white text-[#141413] border border-[#141413]/15 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                    className="py-2.5 px-3 rounded text-xs font-mono uppercase tracking-wider bg-white hover:bg-[#141413] hover:text-white text-[#141413] border border-[#141413]/15 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-center"
                   >
                     {wechatCopied ? <Check size={13} className="text-[#D94E28]" /> : <MessageSquare size={13} />}
                     <span>{wechatCopied ? t.wechatCopiedButton : t.wechatButton}</span>

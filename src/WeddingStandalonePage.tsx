@@ -87,6 +87,7 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [wechatCopied, setWechatCopied] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [activeFieldTab, setActiveFieldTab] = useState<"crowd-free" | "rain-plan">("crowd-free");
 
   const guide = DETAILED_GUIDES.find(
     (g) => g.slug === "wedding-photography-amsterdam"
@@ -137,7 +138,7 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
           },
           {
             q: "秘密求婚拍摄如何确保不被伴侣提前发现？",
-            a: "拍摄前我们会通过微信/WhatsApp 发送精确的运河拱桥定位与自然站位指引。摄影师提前隐蔽在人群与街角中，用长焦与隐藏式无线收音完整记录单膝下跪与感动落泪瞬间，随后再无缝衔接 45 分钟轻松自然的情侣街拍，48 小时内交付竖屏求婚 Reels 短片。",
+            a: "拍摄前我们会通过邮件/WhatsApp/微信发送精确的运河拱桥定位与自然站位指引。摄影师提前隐蔽在人群与街角中，用长焦与隐藏式无线收音完整记录单膝下跪与感动落泪瞬间，随后再无缝衔接 45 分钟轻松自然的情侣街拍，48 小时内交付竖屏求婚 Reels 短片。",
           },
           {
             q: "荷兰下雨怎么办？可以免费改期或室内备选吗？",
@@ -675,6 +676,13 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
 
               <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-mono text-[#141413]/70">
                 <a
+                  href="mailto:info@yeah-amsterdam.nl?subject=Wedding%20Photography%20%26%20Cinema%20Inquiry"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#D94E28]/35 hover:border-[#D94E28] text-[#141413] transition-colors"
+                >
+                  <Mail size={12} className="text-[#D94E28]" />
+                  <span className="select-all font-medium">info@yeah-amsterdam.nl</span>
+                </a>
+                <a
                   href={`https://wa.me/31613939949?text=${encodeURIComponent(
                     t(
                       "Hi YEAH Wedding Team, we would like to check availability & pricing for our wedding/proposal in the Netherlands.",
@@ -688,13 +696,6 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
                 >
                   <MessageCircle size={12} className="text-[#D94E28]" />
                   <span>WhatsApp: +31 06 13939949</span>
-                </a>
-                <a
-                  href="mailto:info@yeah-amsterdam.nl?subject=Wedding%20Photography%20%26%20Cinema%20Inquiry"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-colors"
-                >
-                  <Mail size={12} className="text-[#D94E28]" />
-                  <span className="select-all">info@yeah-amsterdam.nl</span>
                 </a>
                 <button
                   type="button"
@@ -959,6 +960,250 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
         </div>
       </section>
 
+      {/* Practical Field Playbook: Crowd-Free Map & Dutch Rain Plan B (Non-Salesy Value) */}
+      <section className="py-20 px-6 md:px-12 bg-white border-b border-[#141413]/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#141413]/12">
+            <div className="max-w-2xl">
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-2">
+                {t(
+                  "Open Amsterdam Field Notes · Use Even Without Booking",
+                  "新人备婚避坑实操笔记 · 不预订也能直接抄作业",
+                  "Praktische Veldgids · Gratis te Gebruiken"
+                )}
+              </span>
+              <h2 className="text-3xl md:text-4xl font-serif text-[#141413] leading-tight">
+                {t(
+                  "Crowd-Free Bridge Coordinates & Dutch Rain Plan B",
+                  "阿姆斯特丹领证求婚避坑图 & 荷兰雨天 B 计划清单",
+                  "Rustige Bruggen, Geheim Aanzoek & Regen Plan B"
+                )}
+              </h2>
+            </div>
+
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#ECE8DF] border border-[#141413]/12 self-start lg:self-auto">
+              <button
+                type="button"
+                onClick={() => setActiveFieldTab("crowd-free")}
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeFieldTab === "crowd-free"
+                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                    : "text-[#141413]/70 hover:text-[#141413]"
+                }`}
+              >
+                {t("01 · Crowd-Free & Coffee Decoy", "01 · 零人潮避坑图", "01 · Rustige Route & Aanzoek")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveFieldTab("rain-plan")}
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeFieldTab === "rain-plan"
+                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                    : "text-[#141413]/70 hover:text-[#141413]"
+                }`}
+              >
+                {t("02 · Rain Plan B List", "02 · 雨天室内备选清单", "02 · Regen Plan B Lijst")}
+              </button>
+            </div>
+          </div>
+
+          {activeFieldTab === "crowd-free" ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-7 bg-[#F6F4EF] border border-[#141413]/12 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-2 tabular-nums">
+                    07:30 – 09:00 CET · {t("Zero Tour-Boat Light", "避开逆光与游船人潮", "Zonder Drukte & Tegenlicht")}
+                  </span>
+                  <h3 className="text-xl font-serif text-[#141413] mb-3">
+                    {t("3 Canal Bridges Before Tourists Wake", "清晨不用 P 路人的 3 座顺光运河桥", "3 Grachtenbruggen Zonder Mensenmassa")}
+                  </h3>
+                  <ul className="space-y-2.5 text-xs text-[#141413]/80 font-light leading-relaxed">
+                    <li>
+                      <strong className="font-medium text-[#141413]">1. Staalmeestersbrug (Groenburgwal):</strong>{" "}
+                      {t(
+                        "Facing Zuiderkerk spire with calm mirror water and zero bus groups until 09:30.",
+                        "正对南教堂尖顶与倒影水面，09:30 前几乎没有旅行团经过，顺光不发黑。",
+                        "Uitzicht op de Zuiderkerk met spiegelend water en zacht ochtendlicht."
+                      )}
+                    </li>
+                    <li>
+                      <strong className="font-medium text-[#141413]">2. Reguliersgracht · 7 Bridges Corner:</strong>{" "}
+                      {t(
+                        "Clean multi-arch depth facing South; best 07:45–08:45 before canal boat traffic starts.",
+                        "经典七桥连拱纵深机位，07:45–08:45 之间游船未开航，水面最干净。",
+                        "De zeven bogen in beeld voordat de rondvaartboten om 09:30 starten."
+                      )}
+                    </li>
+                    <li>
+                      <strong className="font-medium text-[#141413]">3. Brouwersgracht / Herengracht Bend:</strong>{" "}
+                      {t(
+                        "Historic warehouse brick facades shelter wind and bounce warm soft light onto faces.",
+                        "红砖仓库立面自带天然柔光反光板，防风且避开自行车主干道拥堵。",
+                        "Historische pakhuizen geven beschutting tegen wind en hard zonlicht."
+                      )}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-7 bg-[#F6F4EF] border border-[#141413]/12 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-2 tabular-nums">
+                    ≤ 15 MIN FROM AMSTEL 1 · {t("Stopera Stadhuis Walk", "市政厅步行 15 分钟内", "Op Loopafstand van Stopera")}
+                  </span>
+                  <h3 className="text-xl font-serif text-[#141413] mb-3">
+                    {t("2 Dry Covered Arcades After Civil Vows", "Stopera 市政厅领证后 15 分钟内可达的 2 个躲雨拱廊", "2 Overdekte Arcades Direct Na het Stadhuis")}
+                  </h3>
+                  <ul className="space-y-2.5 text-xs text-[#141413]/80 font-light leading-relaxed">
+                    <li>
+                      <strong className="font-medium text-[#141413]">1. Oudemanhuispoort (3 min walk):</strong>{" "}
+                      {t(
+                        "18th-century covered book-market passage steps from Amstel 1 — stone arches keep drizzle completely off veil & suits.",
+                        "距离 Stopera 市政厅步行仅 3 分钟！百年拱形书廊与内部庭院完全遮雨，拍出来很有欧洲学院复古感。",
+                        "Slechts 3 minuten lopen van Amstel 1: overdekte historische boekenpassage en stenen bogen."
+                      )}
+                    </li>
+                    <li>
+                      <strong className="font-medium text-[#141413]">2. Rijksmuseum Vaulted Passage (12 min):</strong>{" "}
+                      {t(
+                        "Monumental vaulted brick hall open free all day — clean architectural echo, zero mud on wedding shoes.",
+                        "免费开放的国家博物馆宏大红砖穹顶通道，头顶全遮蔽不淋雨，地面平整不脏婚纱和皮鞋。",
+                        "Gratis toegankelijke gewelfde doorgang; droog, indrukwekkend en vriendelijk voor trouwschoenen."
+                      )}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-7 bg-[#F6F4EF] border border-[#141413]/12 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-2">
+                    {t("Anti-Awkward Decoy Script", "秘密求婚不露馅话术", "Onopvallend Aanzoek-Script")}
+                  </span>
+                  <h3 className="text-xl font-serif text-[#141413] mb-3">
+                    {t("The 'Morning Coffee' Proposal Routine", "怎么借口“喝杯咖啡”自然走到求婚桥不穿帮", "Met een 'Koffiewandeling' Zonder Argwaan")}
+                  </h3>
+                  <p className="text-xs text-[#141413]/80 font-light leading-relaxed mb-3">
+                    {t(
+                      "Partners instantly sense a setup when you insist on dressing up 'just for canal photos' or ask them to stand on a chalk X while a stranger raises a camera.",
+                      "如果突然要求对方穿得特别正式“去运河边打卡”或者停在人多的桥头等机位，90% 的人当场就会猜到。更自然的做法是：",
+                      "Een aanzoek valt op als u zonder reden naar één brug stuurt. Gebruik deze simpele koffie-route:"
+                    )}
+                  </p>
+                  <ul className="space-y-2 text-xs text-[#141413]/80 font-light leading-relaxed">
+                    <li>
+                      •{" "}
+                      {t(
+                        "Say: 'Let's walk via Groenburgwal to grab a cardamom bun & coffee near Staalstraat before sightseeing.'",
+                        "借口路线：约她「先沿着 Groenburgwal 散步去 Staalstraat 那边买杯热咖啡和肉桂卷，再去游船/逛街」。",
+                        "Zeg: 'Laten we via de Groenburgwal wandelen voor een goede espresso en kaneelbroodje.'"
+                      )}
+                    </li>
+                    <li>
+                      •{" "}
+                      {t(
+                        "Pause 15 seconds facing the Zuiderkerk spire reflection while our undercover photographer sits casually on a bench with a 70–200mm lens and hidden mic.",
+                        "路过 Staalmeestersbrug 时顺势停 15 秒指一下教堂水面倒影；我们的摄影师已提前坐在长椅或咖啡外摆位用长焦就位，全程零指令偷拍。",
+                        "Stop 15 seconden om het uitzicht te bekijken; onze fotograaf staat onopvallend op afstand klaar met telelens."
+                      )}
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="bg-[#F6F4EF] border border-[#141413]/12 overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs md:text-sm">
+                <thead>
+                  <tr className="border-b border-[#141413]/15 bg-[#ECE8DF] text-[#141413] font-mono uppercase tracking-wider text-[11px]">
+                    <th className="p-4 font-semibold">{t("Rain Backup Location", "高颜值防雨备选地点", "Overdekte Locatie")}</th>
+                    <th className="p-4 font-semibold">{t("Cost / Access", "门票与预约门槛", "Kosten / Toegang")}</th>
+                    <th className="p-4 font-semibold">{t("Why It Works on Rainy Days", "为什么雨天出片反而更好看", "Waarom Ideaal Bij Regen")}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#141413]/10 font-light text-[#141413]/85">
+                  <tr>
+                    <td className="p-4 font-medium text-[#141413]">
+                      Oudemanhuispoort (Amsterdam Centrum)
+                    </td>
+                    <td className="p-4 font-mono text-xs tabular-nums">
+                      {t("€0 Free · 3 min from Stadhuis", "免费开放 · 距市政厅 3 分钟", "€0 Gratis · 3 min v. Stopera")}
+                    </td>
+                    <td className="p-4">
+                      {t(
+                        "18th-century covered wooden book gallery & inner stone courtyard arches; warm diffused light without umbrellas.",
+                        "18 世纪复古书廊拱门与内庭院全顶部遮蔽，雨天无需撑伞就能拍出老电影质感。",
+                        "Overdekte historische boekengalerij en stenen binnenhof; geen paraplu nodig."
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-[#141413]">
+                      Rijksmuseum Vaulted Passage (Museumkwartier)
+                    </td>
+                    <td className="p-4 font-mono text-xs tabular-nums">
+                      {t("€0 Free · Open daily", "免费免门票 · 全天开放", "€0 Gratis · Dagelijks open")}
+                    </td>
+                    <td className="p-4">
+                      {t(
+                        "High brick cathedral vaults shelter wind and heavy rain while framing sweeping wide-angle silhouettes.",
+                        "宏伟红砖穹顶拱廊完全挡风遮雨，天然形成对称纵深构图，广角构图极具仪式感。",
+                        "Hoge bakstenen gewelven houden wind en regen tegen met diepe symmetrische lijnen."
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-[#141413]">
+                      Hortus Botanicus · Palm Greenhouse (Plantage)
+                    </td>
+                    <td className="p-4 font-mono text-xs tabular-nums">
+                      {t("~€13.50/person · 6 min from Stadhuis", "约 €13.50/人门票 · 距市政厅 6 分钟", "~€13,50 p.p. · 6 min lopen")}
+                    </td>
+                    <td className="p-4">
+                      {t(
+                        "Monumental 1912 glass conservatory full of tropical palms and warm diffused humidity—raindrops on glass roofs add cinematic atmosphere.",
+                        "百年历史玻璃棕榈温室与三层气候馆，既避寒避雨又能拍出热带绿植杂志感，雨滴落在玻璃顶上更有氛围。",
+                        "Monumentale palmenkas vol tropisch groen en zacht diffuus licht door het glazen dak."
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-[#141413]">
+                      Pandhof van de Dom (Utrecht Centrum)
+                    </td>
+                    <td className="p-4 font-mono text-xs tabular-nums">
+                      {t("€0 Free · Near Kasteel De Haar", "免费开放 · 乌得勒支教堂回廊", "€0 Gratis · Utrecht Centrum")}
+                    </td>
+                    <td className="p-4">
+                      {t(
+                        "14th-century covered Gothic stone cloister wrapping a tranquil herb garden—ideal paired with Kasteel De Haar or Woerden weddings.",
+                        "14 世纪哥特式有顶回廊环绕药草花园，前往古堡途中遇到阵雨时是最从容的免费备选场地。",
+                        "14e-eeuwse overdekte kloostergang rondom een binnentuin, ideaal vlak bij Kasteel De Haar."
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-[#141413]">
+                      {t("Private Salon Boat + 24h Weather Shift", "私密复古沙龙游船 + 24 小时免费微调档期", "Privé Salonboot + Flexibel Verplaatsen")}
+                    </td>
+                    <td className="p-4 font-mono text-xs tabular-nums">
+                      {t("Included Weather Flexibility", "户外旅拍支持免费微调改期", "Gratis Weersgarantie")}
+                    </td>
+                    <td className="p-4">
+                      {t(
+                        "Covered mahogany canal salon boats keep guests warm with champagne while gliding past historic gables; outdoor elopements can shift times free within the week.",
+                        "全封闭复古桃花心木游船内自带暖气与通透玻璃窗，雨中在船舱喝香槟航拍同样惬意；纯户外旅拍还支持同周免费灵活调换时段。",
+                        "Verwarmde salonboot met grote ramen over de grachten, of kosteloos verplaatsen binnen dezelfde week."
+                      )}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Light-Conversion Lead Magnet: Free Stadhuis & Golden-Hour Route Guide */}
       <section className="py-16 px-6 md:px-12 bg-[#ECE8DF]/75 border-b border-[#141413]/10">
         <div className="max-w-6xl mx-auto bg-white border border-[#141413]/15 p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
@@ -982,13 +1227,26 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
             </h2>
             <p className="text-sm text-[#141413]/75 font-light leading-relaxed">
               {t(
-                "Still comparing dates or venues? Send us your preferred month or Stadhuis time slot — within 24 hours we reply with exact crowd-free canal bridges, private salon boat boarding piers, and a tailored indoor rain backup list.",
-                "还在对比日期或场地？把你们意向的月份、市政厅时间段或求婚想法发给我们——24 小时内免费发你一份专属路线建议（含避开人群的桥梁定位、游船码头登船点与雨天室内备选清单）。",
-                "Twijfelen jullie nog over de beste datum of locatie? Stuur jullie gewenste maand of Stadhuis-tijdslot door en ontvang binnen 24 uur een gratis routeplan met rustige bruggen, opstapplekken voor een salonboot en een regen-back-up."
+                "Still comparing dates or venues? Email info@yeah-amsterdam.nl with your preferred month or Stadhuis time slot — within 24 hours we reply with exact crowd-free canal bridges, private salon boat boarding piers, and a tailored indoor rain backup list.",
+                "还在对比日期或场地？发邮件至 info@yeah-amsterdam.nl 告诉我们意向月份或市政厅领证时间段——24 小时内免费回寄一份专属路线建议（含避开人群的桥梁定位、游船登船点与雨天室内备选清单）。",
+                "Twijfelen jullie nog over de beste datum of locatie? Mail naar info@yeah-amsterdam.nl met jullie gewenste maand of Stadhuis-tijdslot en ontvang binnen 24 uur een gratis routeplan met rustige bruggen en regen-back-up."
               )}
             </p>
           </div>
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
+                t(
+                  "Free Amsterdam Stadhuis & Golden-Hour Route Guide Request",
+                  "领取免费阿姆斯特丹领证/求婚光线路线指南",
+                  "Aanvraag Gratis Amsterdam Route- & Lichtplan"
+                )
+              )}`}
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
+            >
+              <Mail size={14} />
+              <span>{t("Email for Route Plan", "发邮件免费领取路线", "Mail voor Routeplan")}</span>
+            </a>
             <button
               type="button"
               onClick={() =>
@@ -1001,10 +1259,10 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
                   )
                 )
               }
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer whitespace-nowrap"
             >
               <Compass size={14} />
-              <span>{t("Get Free Route Plan", "免费领取路线指南", "Vraag Gratis Routeplan Aan")}</span>
+              <span>{t("Request Online", "在线填表领取", "Online Aanvragen")}</span>
             </button>
             <a
               href={`https://wa.me/31613939949?text=${encodeURIComponent(
@@ -1090,9 +1348,9 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
             </span>
             <h3 className="text-2xl md:text-4xl font-serif text-[#141413] mb-8">
               {t(
-                "From First WhatsApp Message to Next-Day Previews",
-                "从首次咨询到次日清晨抢先看成片",
-                "Van Eerste Kennismaking tot 24-Uurs Preview"
+                "From First Email or Message to Next-Day Previews",
+                "从首次邮件或消息沟通到次日清晨抢先看成片",
+                "Van Eerste E-mail tot 24-Uurs Preview"
               )}
             </h3>
 
@@ -1206,13 +1464,15 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
             </h2>
             <p className="text-sm text-[#F6F4EF]/75 font-light max-w-xl mb-3">
               {t(
-                "Message us directly via WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl) for full uncropped couple galleries, Stadhuis timing tips, and custom European travel rates.",
-                "欢迎通过微信（yyx9534）、WhatsApp (+31 06 13939949) 或官方邮箱 (info@yeah-amsterdam.nl) 联系我们，获取完整婚礼全集相册、市政厅时间建议与定制报价表。",
-                "Neem direct contact op via WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl) voor complete trouwreportages en beschikbaarheid."
+                "Write to us first via email (info@yeah-amsterdam.nl), or message via WhatsApp (+31 06 13939949) or WeChat (yyx9534) for full uncropped couple galleries, Stadhuis timing tips, and custom European travel rates.",
+                "欢迎优先发送邮件至 info@yeah-amsterdam.nl，或通过 WhatsApp (+31 06 13939949) / 微信 (yyx9534) 联系我们，获取婚礼实拍全集、市政厅时间建议与定制报价表。",
+                "Stuur bij voorkeur een e-mail naar info@yeah-amsterdam.nl, of neem contact op via WhatsApp (+31 06 13939949) of WeChat (yyx9534) voor beschikbaarheid."
               )}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#F6F4EF]/75">
-              <span>{t("Direct Email:", "联系邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="text-white underline underline-offset-4 hover:text-[#D94E28] select-all">info@yeah-amsterdam.nl</a></span>
+              <span>{t("Email (Preferred):", "优先邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="text-white underline underline-offset-4 hover:text-[#D94E28] select-all">info@yeah-amsterdam.nl</a></span>
+              <span>·</span>
+              <span>WhatsApp: <a href="https://wa.me/31613939949" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#D94E28]">+31 06 13939949</a></span>
               <span>·</span>
               <span>WeChat: <span className="text-white select-all">yyx9534</span></span>
               <span>·</span>
@@ -1220,19 +1480,25 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href="mailto:info@yeah-amsterdam.nl?subject=Wedding%20%2F%20Proposal%20Inquiry"
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#D94E28] hover:bg-[#F6F4EF] text-white hover:text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
+            >
+              <Mail size={14} />
+              <span>{t("Email Us Directly", "发送咨询邮件", "Stuur E-mail")}</span>
+            </a>
             <button
               type="button"
               onClick={() => onOpenContact?.("wedding", "Wedding / Proposal Inquiry")}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#D94E28] hover:bg-[#F6F4EF] text-white hover:text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-4 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Mail size={14} />
-              <span>{t("Reserve Your Date", "立即咨询档期", "Reserveer Datum")}</span>
+              <span>{t("Online Form", "在线留档", "Formulier")}</span>
             </button>
             <a
               href="https://wa.me/31613939949"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-5 py-4 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors whitespace-nowrap"
             >
               <MessageCircle size={14} />
               <span>WhatsApp</span>

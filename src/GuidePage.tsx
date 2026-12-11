@@ -252,14 +252,16 @@ export const GuidePage: React.FC<{
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[#D94E28] mr-2">
               {guide.category}
             </span>
-            <button
-              onClick={() => onOpenCalculator?.(getCalcCategory())}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D94E28] hover:bg-[#141413] text-white transition-colors rounded-sm cursor-pointer"
-              title={t("Estimate Project Scope & Timeline", "测算预算与周期", "Bereken Projectindicatie")}
-            >
-              <Calculator size={12} />
-              <span>{t("Scope Estimator", "智能测算方案", "Prijscalculator")}</span>
-            </button>
+            {guide.slug !== "memorial-legacy-video-will-amsterdam" && (
+              <button
+                onClick={() => onOpenCalculator?.(getCalcCategory())}
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D94E28] hover:bg-[#141413] text-white transition-colors rounded-sm cursor-pointer"
+                title={t("Estimate Project Scope & Timeline", "测算预算与周期", "Bereken Projectindicatie")}
+              >
+                <Calculator size={12} />
+                <span>{t("Scope Estimator", "智能测算方案", "Prijscalculator")}</span>
+              </button>
+            )}
             <button
               onClick={handlePrint}
               className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#ECE8DF] text-[#141413] border border-[#141413]/15 transition-colors rounded-sm cursor-pointer"
@@ -508,16 +510,44 @@ export const GuidePage: React.FC<{
               )}
             </span>
             <h4 className="text-2xl md:text-3xl font-serif text-white mb-2">
-              {t("Ready to Initiate Your Engagement?", "准备开启您的荷兰项目或拍摄计划？", "Klaar om Uw Project in Amsterdam te Starten?")}
+              {guide.slug === "memorial-legacy-video-will-amsterdam"
+                ? t(
+                    "If You Would Rather Just Stay Present",
+                    "如果此刻怕手抖，或只想安心陪在旁边",
+                    "Als U Gewoon Aanwezig Wilt Zijn"
+                  )
+                : t("Ready to Initiate Your Engagement?", "准备开启您的荷兰项目或拍摄计划？", "Klaar om Uw Project in Amsterdam te Starten?")}
             </h4>
             <p className="text-xs text-[#F6F4EF]/75 font-light leading-relaxed mb-3">
-              {t(
-                "Contact our senior practice partners in Amsterdam via online inquiry, WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl) for bespoke assessment or production scheduling.",
-                "直接通过在线提交、WhatsApp (+31 06 13939949)、微信 (yyx9534) 或邮箱 (info@yeah-amsterdam.nl) 联系我们的阿姆斯特丹团队，获取定制评估与排期确认。",
-                "Neem direct contact op met onze partners in Amsterdam via het formulier, WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl)."
-              )}
+              {guide.slug === "memorial-legacy-video-will-amsterdam"
+                ? t(
+                    "Send a quiet note to info@yeah-amsterdam.nl whenever you are ready—no rushed calls or sales follow-ups. WhatsApp (+31 06 13939949) and WeChat (yyx9534) are also checked discreetly.",
+                    "不需要急着打电话，也不必担心商业推销；如果您觉得想让安静的第三双眼睛帮您留住家人或毛孩子的日常片段，只需给 info@yeah-amsterdam.nl 发一封简短邮件，或附带时间告知即可。WhatsApp (+31 06 13939949) 与微信 (yyx9534) 同样保持私密静默对接。",
+                    "Stuur gerust een kort, rustig bericht naar info@yeah-amsterdam.nl zonder enige druk of verkoopgesprek. WhatsApp (+31 06 13939949) en WeChat (yyx9534) zijn eveneens discreet bereikbaar."
+                  )
+                : t(
+                    "Contact our senior practice partners in Amsterdam primarily via email (info@yeah-amsterdam.nl) or online inquiry, as well as WhatsApp (+31 06 13939949) or WeChat (yyx9534).",
+                    "优先推荐通过官方邮箱 (info@yeah-amsterdam.nl) 或在线提交联系我们的阿姆斯特丹团队，也可通过 WhatsApp (+31 06 13939949) 或微信 (yyx9534) 获取评估与排期确认。",
+                    "Neem bij voorkeur contact op via e-mail (info@yeah-amsterdam.nl) of het formulier, of gebruik WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
+                  )}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/70">
+              <a
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
+                className="select-all text-white underline underline-offset-4 hover:text-[#D94E28] transition-colors font-medium"
+              >
+                {t("Email (Preferred):", "优先邮箱:", "E-mail:")} info@yeah-amsterdam.nl
+              </a>
+              <span>·</span>
+              <a
+                href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding: ${guide.title}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#D94E28] transition-colors"
+              >
+                WhatsApp: +31 06 13939949
+              </a>
+              <span>·</span>
               <button
                 type="button"
                 onClick={handleCopyWechat}
@@ -526,24 +556,16 @@ export const GuidePage: React.FC<{
                 {wechatCopied ? <Check size={12} className="text-[#D94E28]" /> : <Copy size={12} />}
                 <span>{wechatCopied ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "WeChat gekopieerd: yyx9534") : t("WeChat: yyx9534", "微信号: yyx9534", "WeChat: yyx9534")}</span>
               </button>
-              <span>WhatsApp: +31 06 13939949</span>
-              <a
-                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
-                className="select-all text-white underline underline-offset-4 hover:text-[#D94E28] transition-colors"
-              >
-                {t("Email:", "邮箱:", "E-mail:")} info@yeah-amsterdam.nl
-              </a>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0 no-print">
-            <button 
-              type="button"
-              onClick={() => onOpenCalculator?.(getCalcCategory())}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#D94E28] hover:bg-[#e55b35] text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
+            <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#D94E28] hover:bg-[#e55b35] text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap"
             >
-              <Calculator size={14} />
-              <span>{t("Scope Estimator", "智能预算测算", "Prijscalculator")}</span>
-            </button>
+              <Mail size={14} />
+              <span>{t("Email Directly", "发送邮件咨询", "Stuur E-mail")}</span>
+            </a>
             <button
               type="button"
               onClick={() =>
@@ -554,9 +576,18 @@ export const GuidePage: React.FC<{
               }
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F6F4EF] text-[#141413] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap cursor-pointer"
             >
-              <Mail size={14} />
+              <Calculator size={14} className="text-[#D94E28]" />
               <span>{t("Online Inquiry", "在线提交需求", "Online Aanvraag")}</span>
             </button>
+            {guide.slug !== "memorial-legacy-video-will-amsterdam" && (
+              <button 
+                type="button"
+                onClick={() => onOpenCalculator?.(getCalcCategory())}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors font-medium cursor-pointer whitespace-nowrap"
+              >
+                <span>{t("Scope Estimator", "预算测算", "Calculator")}</span>
+              </button>
+            )}
             <a
               href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding: ${guide.title}`)}`}
               target="_blank"

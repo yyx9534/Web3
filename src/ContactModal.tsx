@@ -99,7 +99,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 Practice: ${practice}
 Subject: ${subject}
 Name / Company: ${senderName || "Not provided"}
-Reply Contact (Email / WeChat / WhatsApp): ${senderContact || "Not provided"}
+Reply Contact (Email / WhatsApp / WeChat): ${senderContact || "Not provided"}
 
 Message:
 ${message}`;
@@ -115,8 +115,8 @@ ${message}`;
       setSubmitState("error");
       setErrorDetail(
         t(
-          "Please provide your Email / WeChat / WhatsApp and a brief message.",
-          "请填写您的邮箱 / 微信号 / WhatsApp 联系方式以及需求简述。",
+          "Please provide your Email / WhatsApp / WeChat and a brief message.",
+          "请填写您的邮箱 / WhatsApp / 微信号以及需求简述。",
           "Vul uw e-mailadres, WhatsApp of WeChat en een korte toelichting in."
         )
       );
@@ -142,9 +142,9 @@ ${message}`;
       setSubmitState("error");
       setErrorDetail(
         t(
-          "Our automated email gateway is busy right now — your brief is preserved below! Click WhatsApp or Email App below for 1-click pre-filled sending.",
-          "在线邮件中继通道暂忙，您的需求已自动保存在下方！可直接点击一键发送至 WhatsApp (+31 06 13939949) 或邮箱客户端，无需重写。",
-          "De automatische e-mailgateway is even bezet — uw bericht is hieronder bewaard! Verstuur met 1 klik via WhatsApp of uw E-mailapp."
+          "Our automated email gateway is busy right now — your brief is preserved below! Click Email App or WhatsApp below for 1-click pre-filled sending.",
+          "在线邮件中继通道暂忙，您的需求已自动保存在下方！请优先点击下方「一键打开邮箱发送」或转至 WhatsApp (+31 06 13939949) 发送，无需重写。",
+          "De automatische e-mailgateway is even bezet — uw bericht is hieronder bewaard! Verstuur met 1 klik via uw E-mailapp of WhatsApp."
         )
       );
     }
@@ -188,9 +188,9 @@ ${message}`;
               </h3>
               <p className="text-xs text-[#141413]/65 mt-1 font-light">
                 {t(
-                  "Instant messaging via WhatsApp / WeChat or submit your inquiry directly online — no desktop email client required.",
-                  "可通过 WhatsApp / 微信即时沟通，或直接在网页提交项目需求，无需跳转电脑邮件客户端。",
-                  "Chat direct via WhatsApp / WeChat of verstuur uw aanvraag online — zonder extern e-mailprogramma."
+                  "Submit your inquiry below, email info@yeah-amsterdam.nl, or message us via WhatsApp / WeChat.",
+                  "优先推荐提交在线需求或发邮件至 info@yeah-amsterdam.nl，也可通过 WhatsApp / 微信即时沟通。",
+                  "Stuur een e-mail naar info@yeah-amsterdam.nl, gebruik het formulier, of chat via WhatsApp / WeChat."
                 )}
               </p>
             </div>
@@ -203,9 +203,37 @@ ${message}`;
             </button>
           </div>
 
-          {/* Instant Messaging & Direct Contact Channels */}
+          {/* Direct Contact Channels (Priority: Email -> WhatsApp -> WeChat) */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-            {/* WhatsApp */}
+            {/* 1. Email (Primary) */}
+            <a
+              href={`mailto:${EMAIL_ADDRESS}`}
+              onClick={() => handleCopy(EMAIL_ADDRESS, "email")}
+              className="p-3.5 bg-white hover:bg-[#ECE8DF] border border-[#D94E28]/35 hover:border-[#D94E28] rounded-sm transition-colors flex flex-col justify-between gap-2 text-left cursor-pointer group"
+            >
+              <div className="flex items-center justify-between w-full">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] flex items-center gap-1.5">
+                  <Mail size={12} /> {t("Email · Preferred", "优先 · 官方邮箱", "E-mail · Voorkeur")}
+                </span>
+                {copiedField === "email" ? (
+                  <Check size={12} className="text-[#D94E28]" />
+                ) : (
+                  <Copy size={12} className="text-[#141413]/40 group-hover:text-[#D94E28]" />
+                )}
+              </div>
+              <div>
+                <div className="font-mono text-xs font-semibold text-[#141413] truncate select-all">
+                  {EMAIL_ADDRESS}
+                </div>
+                <div className="text-[10px] text-[#141413]/55 mt-0.5">
+                  {copiedField === "email"
+                    ? t("Email copied!", "邮箱已复制！", "E-mail gekopieerd!")
+                    : t("Click to email & copy", "点击写信并复制邮箱", "Klik om te mailen")}
+                </div>
+              </div>
+            </a>
+
+            {/* 2. WhatsApp */}
             <a
               href={WHATSAPP_URL}
               target="_blank"
@@ -221,19 +249,19 @@ ${message}`;
               </div>
               <div>
                 <div className="font-mono text-xs font-semibold text-[#141413]">{WHATSAPP_DISPLAY}</div>
-                <div className="text-[10px] text-[#141413]/55 mt-0.5">{t("Tap to chat instantly", "点击立即发起对话", "Tik om direct te chatten")}</div>
+                <div className="text-[10px] text-[#141413]/55 mt-0.5">{t("Tap to chat instantly", "点击发起 WhatsApp 对话", "Tik om direct te chatten")}</div>
               </div>
             </a>
 
-            {/* WeChat */}
+            {/* 3. WeChat */}
             <button
               type="button"
               onClick={() => handleCopy(WECHAT_ID, "wechat")}
               className="p-3.5 bg-white hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex flex-col justify-between gap-2 text-left cursor-pointer group"
             >
               <div className="flex items-center justify-between w-full">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] flex items-center gap-1.5">
-                  <MessageSquare size={12} /> {t("WeChat · 微信", "微信咨询", "WeChat · 微信")}
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#141413]/65 flex items-center gap-1.5">
+                  <MessageSquare size={12} className="text-[#D94E28]" /> {t("WeChat · 微信", "微信咨询", "WeChat · 微信")}
                 </span>
                 {copiedField === "wechat" ? (
                   <Check size={12} className="text-[#D94E28]" />
@@ -246,35 +274,7 @@ ${message}`;
                 <div className="text-[10px] text-[#141413]/55 mt-0.5">
                   {copiedField === "wechat"
                     ? t("Copied to clipboard!", "已复制微信号！", "Gekopieerd!")
-                    : t("Click to copy WeChat ID", "点击一键复制微信号", "Klik om WeChat-ID te kopiëren")}
-                </div>
-              </div>
-            </button>
-
-            {/* Copy Email */}
-            <button
-              type="button"
-              onClick={() => handleCopy(EMAIL_ADDRESS, "email")}
-              className="p-3.5 bg-white hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex flex-col justify-between gap-2 text-left cursor-pointer group"
-            >
-              <div className="flex items-center justify-between w-full">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#141413]/60">
-                  {t("Direct Email", "官方邮箱", "Directe E-mail")}
-                </span>
-                {copiedField === "email" ? (
-                  <Check size={12} className="text-[#D94E28]" />
-                ) : (
-                  <Copy size={12} className="text-[#141413]/40 group-hover:text-[#D94E28]" />
-                )}
-              </div>
-              <div>
-                <div className="font-mono text-xs font-medium text-[#141413] truncate select-all">
-                  {EMAIL_ADDRESS}
-                </div>
-                <div className="text-[10px] text-[#141413]/55 mt-0.5">
-                  {copiedField === "email"
-                    ? t("Email copied!", "邮箱已复制！", "E-mail gekopieerd!")
-                    : t("Click to copy address", "点击复制邮箱地址", "Klik om adres te kopiëren")}
+                    : t("Click to copy WeChat ID", "点击复制微信号", "Klik om WeChat-ID te kopiëren")}
                 </div>
               </div>
             </button>
@@ -396,12 +396,12 @@ ${message}`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-[11px] font-mono text-[#141413]/65 uppercase tracking-wider block mb-1">
-                    {t("Your Email / WeChat / WhatsApp *", "您的邮箱 / 微信号 / WhatsApp *", "Uw E-mail / WhatsApp / WeChat *")}
+                    {t("Your Email / WhatsApp / WeChat *", "您的邮箱 / WhatsApp / 微信号 *", "Uw E-mail / WhatsApp / WeChat *")}
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder={t("name@company.com or WeChat / WhatsApp", "便于我们直接回复您的联系方式", "naam@bedrijf.nl of WhatsApp-nummer")}
+                    placeholder={t("name@company.com or WhatsApp / WeChat", "优先填写邮箱，或填写 WhatsApp / 微信号", "naam@bedrijf.nl of WhatsApp-nummer")}
                     value={senderContact}
                     onChange={(e) => setSenderContact(e.target.value)}
                     className="w-full bg-white border border-[#141413]/15 px-3 py-2 text-xs text-[#141413] rounded-sm focus:border-[#D94E28] outline-none font-mono placeholder:text-[#141413]/35"

@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
   Film,
   Globe,
+  Mail,
 } from "lucide-react";
 import { useLanguage } from "./i18n";
 import { VIDEO_PRODUCTION_CASES, type CaseStudy } from "./videoCasesData";
@@ -310,6 +311,13 @@ export const StudioProofSection: React.FC<StudioProofSectionProps> = ({ onOpenCo
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a
+                    href="mailto:info@yeah-amsterdam.nl"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-[11px] uppercase tracking-wider transition-colors"
+                  >
+                    <Mail size={12} />
+                    <span>{t("Email", "发邮件", "E-mail")}</span>
+                  </a>
                   <a
                     href="https://wa.me/31613939949"
                     target="_blank"

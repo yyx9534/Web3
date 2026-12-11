@@ -296,9 +296,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             {filteredItems.length === 0 ? (
               <div className="p-8 text-center text-[#141413]/55 text-xs font-mono">
                 {t(
-                  `No matches found for "${query}". Email info@yeah-amsterdam.nl or WhatsApp +31 06 13939949.`,
-                  `未找到与 "${query}" 相关的业务或指南，可直接联系 WhatsApp +31 06 13939949 或微信 yyx9534。`,
-                  `Geen resultaten voor "${query}". Neem direct contact op via WhatsApp +31 06 13939949 of info@yeah-amsterdam.nl.`
+                  `No matches found for "${query}". Email info@yeah-amsterdam.nl, WhatsApp +31 06 13939949, or WeChat yyx9534.`,
+                  `未找到与 "${query}" 相关的业务或指南，请优先发邮件至 info@yeah-amsterdam.nl，或联系 WhatsApp +31 06 13939949 / 微信 yyx9534。`,
+                  `Geen resultaten voor "${query}". Mail naar info@yeah-amsterdam.nl of neem contact op via WhatsApp +31 06 13939949.`
                 )}
               </div>
             ) : (

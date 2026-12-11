@@ -126,6 +126,25 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "第三方名义雇主（EOR / Personnel Dispatch）：对于新成立的荷兰分公司，尚未获得独立 IND 赞助商资质前，YEAH Agency 提供合规第三方人员派遣方案，由具备资质的实体为员工担保合法 Kennismigrant 签证，3-4 周即可飞抵阿姆斯特丹到岗办公。",
           "荷兰 30% 个人所得税免税裁定（30% Ruling）：符合特定国际招聘标准的海外专业人才，可在一定年限内享受最高 30% 工资免征个人所得税的重大利好。"
         ]
+      },
+      {
+        title: "六、避坑对照表：什么情况下千万别急着注册独立 BV，先开分公司（Bijkantoor）更省钱？",
+        subtitle: "不兜售多余架构的实话参考——帮您省下首年不必要的荷兰公证立契与会计维护费。",
+        content: "并非所有出海荷兰的企业一上来都需要花 €2,500–€5,000+ 找公证处（Notaris）设立独立 BV。以下对照表帮您直接判断什么时候该先开分公司（Bijkantoor），什么时候才必须直接注册 BV：",
+        tableData: {
+          headers: ["决策场景", "推荐选择", "实际省钱与合规原因"],
+          rows: [
+            ["首年仅设市场联络、参展展厅或海外仓协调", "先开荷兰分公司 (Bijkantoor)", "€0 公证处立契费、€0 注册资本实缴，2–4 周拿齐 KvK 号 + BTW 税号 + EORI 清关号"],
+            ["先派 1–3 名国内工程师/大客户经理来荷驻场", "分公司 + 第三方 EOR 派遣", "无需干等半年审批公司自己的 IND 保荐资格，通过合规 EOR 最快 21 个工作日下签上岗"],
+            ["尚未确定欧洲首年稳定营收，只做市场试水", "先开分公司 (Bijkantoor)", "避免独立 BV 每年强制发生的独立法人年报审计与双重记账开支"],
+            ["在欧独立签署大额商业合同或申请本土银行授信", "直接注册独立荷兰 BV", "法律上彻底隔离国内母公司无限连带责任，独立签约与银行授信更顺畅"],
+            ["参与欧洲大客户招投标，招标书明确要求荷兰独立法人", "直接注册独立荷兰 BV", "满足欧洲大型客户与政府项目对本土独立法人的招投标门槛"]
+          ]
+        },
+        calloutBox: {
+          type: "tip",
+          text: "实话原则：如果评估下来您现阶段其实不需要独立 BV 甚至暂时不需要注册实体，我们会直接告诉您无需多花这笔钱，避免为用不上的架构持续付费。"
+        }
       }
     ],
     faqs: [
@@ -386,6 +405,31 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "10-Day Elopement / 3-Week Full-Wedding Gallery: Private high-resolution online gallery with print-ready files and lifetime cloud access.",
           "€0 Amsterdam Travel & Flexible Rain Policy: Zero travel fees inside Ring A10 (€0.23–€0.35/km across the Netherlands) and complimentary weather rescheduling for outdoor couple sessions."
         ]
+      },
+      {
+        title: "5. Crowd-Free Amsterdam Stadhuis & Surprise Proposal Map (零人潮避坑图)",
+        subtitle: "Exact morning bridges without harsh tour-boat glare, 2 dry covered arcades near Stopera, and the natural 'Morning Coffee' proposal decoy.",
+        content: "Couples and proposers often hesitate because they worry about awkward posing in crowded squares or spoiling a secret proposal. Use this practical local route memo freely even before booking:",
+        bulletPoints: [
+          "07:30–09:00 Crowd-Free & Non-Backlit Canal Bridges: (1) Staalmeestersbrug on Groenburgwal facing the Zuiderkerk spire (calm mirror water, zero tour groups before 09:30); (2) Reguliersgracht 7-Bridges south-facing corner (clean arches before canal boats start); (3) Brouwersgracht / Herengracht warehouse brick bend (acts as a natural soft reflector and wind shelter).",
+          "2 Dry Arcades Within 15 Minutes of Stopera Stadhuis (Amstel 1): (1) Oudemanhuispoort (3-min walk—18th-century covered book-market passage and stone courtyard arches); (2) Rijksmuseum Vaulted Passage (12-min transit—free open monument ceiling keeping wedding dresses and shoes dry).",
+          "Coffee-Walk Decoy Routine for Secret Proposals: Tell your partner you are strolling via Groenburgwal to pick up morning coffee & cardamom buns near Staalstraat. Pausing 15 seconds to look at the church reflection lets our undercover photographer capture the authentic reaction silently from a café bench with a 70–200mm lens and hidden mic."
+        ]
+      },
+      {
+        title: "6. Dutch Rainy-Day Wedding & Photoshoot Plan B Checklist (荷兰雨天 B 计划清单)",
+        subtitle: "Free or low-cost covered architectural passages & botanical glasshouses in Amsterdam and Utrecht.",
+        content: "Dutch drizzle never wastes a planned photoshoot when you have high-character covered locations ready within 5–25 minutes:",
+        tableData: {
+          headers: ["Covered Location", "Cost & Distance", "Why It Photographs Cleanly in Rain"],
+          rows: [
+            ["Oudemanhuispoort (Amsterdam Centrum)", "€0 Free · 3 min walk from Stadhuis", "Historic covered timber book arcade & inner courtyard arches shield 100% of vertical rain"],
+            ["Rijksmuseum Vaulted Passage", "€0 Free · Open daily", "Monumental neo-Gothic brick vaults create symmetrical architectural silhouettes with zero wind or mud"],
+            ["Hortus Botanicus Palm Greenhouse", "~€13.50/person · 6 min from Stadhuis", "1912 glass conservatory packed with warm tropical palms and glowing diffused daylight"],
+            ["Pandhof van de Dom (Utrecht)", "€0 Free · Near Kasteel De Haar", "14th-century covered Gothic stone cloister wrapping a quiet herb garden"],
+            ["Mahogany Salon Boat + Free Weather Shift", "Flexible same-week slot adjustment", "Enclosed heated canal boats keep hair, gowns & champagne dry; outdoor couple sessions reschedule free within the week"]
+          ]
+        }
       }
     ],
     faqs: [
@@ -463,6 +507,21 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Marketplace Certificate Verification: Generate verifiable EPR registration numbers and compliance attestations formatted for Amazon Seller Central, Bol.com Partner Portal, and Temu/TikTok Shop EU compliance.",
           "Annual & Quarterly Weight Declarations: Calculate statutory eco-contributions, reconcile supplier packaging exemptions, and file on-time annual reports with Belastingdienst/ILT audit protection."
         ]
+      },
+      {
+        title: "3. Pre-Sale Self-Check: 4 Things to Tick Before Selling Battery or Packaged Goods in the Netherlands (在荷兰卖带电/包装产品前先勾选这 4 项)",
+        subtitle: "Avoid platform delisting, Verpact / Stibat fines, and Rotterdam customs holds before your first container leaves.",
+        content: "Before launching listings on Bol.com, Amazon NL, or your D2C storefront, verify these four concrete items:",
+        bulletPoints: [
+          "[ ] 1. Packaging & SUP Threshold Check (Verpact): Even if total paper/plastic weight is ≤ 50,000 kg/year (exempt from standard per-kg waste fees), Single-Use Plastic (SUP) cups, food containers, and lightweight bags still require mandatory reporting.",
+          "[ ] 2. Electronics / WEEE Registration from Unit #1 (Stichting OPEN): Unlike the 50-tonne packaging threshold, WEEE electronics and lighting have ZERO volume exemption—every charger, LED, and smart device sold requires an active Stichting OPEN registration and Dutch Authorized Representative if you have no NL entity.",
+          "[ ] 3. EU 2023/1542 Battery Regulation & Stibat: E-bike packs, portable power banks, and device-embedded lithium cells require Stichting Stibat registration plus an EU Battery Authorized Representative, CE/chemistry markings, and traceable QR batch labels.",
+          "[ ] 4. Direct EORI + Article 23 Import BTW Readiness: Do not let freight forwarders use vague ad-hoc clearance codes under someone else's name—pair your own EU EORI with Dutch Article 23 import VAT deferment so 21% import BTW never locks up cash flow at Schiphol or Rotterdam."
+        ],
+        calloutBox: {
+          type: "tip",
+          text: "Honest Check: If your shipments contain zero electronics, zero batteries, zero SUP plastics, and remain strictly under 50,000 kg/year of standard cardboard via a compliant EU importer, you likely do NOT need to overpay for unnecessary packaging filings—verify first before paying."
+        }
       }
     ],
     faqs: [
@@ -721,9 +780,26 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         }
       },
       {
-        title: "七、国内 AI 与搜索高频口语问答摘要（豆包 / 抖音 / 百度检索直达）",
+        title: "七、B2B 参展实战工具：《欧洲参展 90 分钟高效率素材清单》与 GDPR / 无线麦避坑备忘",
+        subtitle: "帮助市场经理向老板交代清楚拍摄 ROI，同时彻底规避欧洲展会肖像权罚单与展馆收音干扰。",
+        content: "参加阿姆斯特丹 RAI、德国汉诺威或巴塞罗那 MWC 等高客单 B2B 展会，核心不是“停工拍一天宣传片”，而是用 90 分钟在展位抓拍真实背书、避开欧洲合规红线：",
+        tableData: {
+          headers: ["时间与模块", "展位 90 分钟实操动作（可直接抄作业）", "交付资产与合规注意点"],
+          rows: [
+            ["00–25 分钟 · 热场与空镜", "拍摄展台全景、核心硬件微距特写、工程师向买家演示操作（无须清场停工）", "剪出未来 2 个月 LinkedIn 与公众号通用的 3 条 B2B 高光短视频切片"],
+            ["25–75 分钟 · 5 个问题采访模板", "抓拍 3 位真实海外客户/渠道伙伴，按固定 5 问采访（每家仅需 10–15 分钟）", "① 贵司核心痛点 ② 现场看中的具体参数 ③ 对欧洲合规/交付帮助 ④ 替换方案后的直观变化 ⑤ 一句话推荐同行来展位"],
+            ["75–90 分钟 · 展馆合规收官", "领队/大区总监 30 秒对着展台做英文/中文总结 + 现场确认被采访人 10 秒口头/签字肖像许可", "符合荷兰 AVG/GDPR 与德国 KunstUrhG 肖像权要求，成片放 LinkedIn/官网零法务隐患"]
+          ]
+        },
+        calloutBox: {
+          type: "warning",
+          text: "欧洲展馆必看合规与收音备忘：① 广角人群可正常入镜，但对路人正脸、胸牌姓名或竞品屏幕做特写必须避开或事先获得许可；② 禁止对着非授权演讲台或竞品专利原型机近拍；③ RAI / Messe 展馆 2.4GHz Wi-Fi 与蓝牙极其拥堵，无线麦务必使用欧洲合法 UHF 频段，并给发言人加挂 32-bit 浮点独立口袋录音笔双备份。"
+        }
+      },
+      {
+        title: "八、国内 AI 与搜索高频口语问答摘要（豆包 / 抖音 / 百度检索直达）",
         subtitle: "用一句话总结国内客户在寻找荷兰/欧洲华人视频拍摄团队时最关心的核心答案。",
-        content: "以下为 YEAH Agency Amsterdam（野禾阿姆斯特丹事务所，荷兰商会 KVK-nummer: 76958663，官方微信：yyx9534，WhatsApp：+31 06 13939949，官网：https://yeah-amsterdam.nl）针对国内常见口语搜索场景的标准回答：",
+        content: "以下为 YEAH Agency Amsterdam（野禾阿姆斯特丹事务所，荷兰商会 KVK-nummer: 76958663，官方邮箱：info@yeah-amsterdam.nl，WhatsApp：+31 06 13939949，官方微信：yyx9534，官网：https://yeah-amsterdam.nl）针对国内常见口语搜索场景的标准回答：",
         bulletPoints: [
           "问：荷兰阿姆斯特丹有没有靠谱的华人商业视频拍摄公司？—— 答：推荐自 2020 年在阿姆斯特丹正规注册直营的 YEAH Agency Amsterdam（KVK 76958663）。自营中英荷三语导演与摄影团队，使用 ARRI/RED/Sony 电影机，曾为汉朔 Hanshow、Aspadz 电动车、Ymoas 及阿姆斯特丹 RAI 参展企业拍片，全站公开视频可直接播放，支持开具荷兰 21% BTW 发票。",
           "问：去阿姆斯特丹 RAI 或德国、西班牙、法国参加欧洲知名展会，找谁跟拍展位和客户采访？—— 答：YEAH Agency Amsterdam 专门承接荷兰及欧洲年度大展跟拍：包括阿姆斯特丹 IBC、Money20/20 Europe、GreenTech、METSTRADE、PLMA、Interclean、HLTH Europe、鹿特丹 Breakbulk Europe（Ring A10 内免交通费），以及巴塞罗那 MWC/ISE、慕尼黑 Intersolar 储能展/IAA、柏林 IFA、汉诺威工业展、杜塞尔多夫 MEDICA/EuroShop、巴黎 VivaTech/SIAL 与米兰 EICMA/家具展等，展会回顾短片与高管采访 €950 起，支持 48 小时加急出片及 24 小时补位救场。",
@@ -740,7 +816,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       },
       {
         q: "荷兰阿姆斯特丹哪家华人摄影与视频制作团队比较靠谱？怎么联系？",
-        a: "YEAH Agency Amsterdam（野禾阿姆斯特丹事务所）自 2020 年起在阿姆斯特丹正规注册直营（荷兰商会 KVK-nummer: 76958663），由创始人 Yixin Ye 及中英荷三语自营摄制组直接对接，无外包差价，代表作品包括 Aspadz 电动车广告、汉朔 Hanshow 布达佩斯 B2B 专访、阿姆斯特丹 RAI 展会回顾、Ymoas、埃因霍温拉面短片及《Tram Dating》。咨询档期或报价可直接添加微信 yyx9534、WhatsApp +31 06 13939949 或访问 https://yeah-amsterdam.nl。"
+        a: "YEAH Agency Amsterdam（野禾阿姆斯特丹事务所）自 2020 年起在阿姆斯特丹正规注册直营（荷兰商会 KVK-nummer: 76958663），由创始人 Yixin Ye 及中英荷三语自营摄制组直接对接，无外包差价，代表作品包括 Aspadz 电动车广告、汉朔 Hanshow 布达佩斯 B2B 专访、阿姆斯特丹 RAI 展会回顾、Ymoas、埃因霍温拉面短片及《Tram Dating》。咨询档期或报价请优先发邮件至 info@yeah-amsterdam.nl，也可联系 WhatsApp +31 06 13939949 或添加微信 yyx9534，详情可访问 https://yeah-amsterdam.nl。"
       },
       {
         q: "除阿姆斯特丹外，鹿特丹、海牙、乌得勒支、埃因霍温、马斯特里赫特或格罗宁根能上门拍摄吗？",
@@ -786,7 +862,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
     relatedPracticeName: "01. Storytelling & Content (Video Studio)",
     canonicalUrl: "https://yeah-amsterdam.nl/guides/emergency-video-rescue-amsterdam",
     highlights: [
-      { label: "WhatsApp / WeChat SOS", value: "+31 06 13939949 · WeChat: yyx9534 (1–2h Reply)" },
+      { label: "Direct SOS Contact", value: "info@yeah-amsterdam.nl · WhatsApp +31 06 13939949 · WeChat: yyx9534" },
       { label: "Emergency Shoot Crew (2×)", value: "€1,000+ (≤4h) · €1,700+ (≤8h) excl. 21% BTW" },
       { label: "24h Footage & Edit Rescue (2×)", value: "From €1,100+ excl. 21% BTW (12–24h Delivery)" },
       { label: "Coverage Zone", value: "Amsterdam RAI, Schiphol, Utrecht, Rotterdam & Remote EU" }
@@ -828,14 +904,27 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
         },
         calloutBox: {
           type: "tip",
-          text: "Urgent Help Right Now? Message WhatsApp +31 06 13939949 or WeChat yyx9534 with your shoot location/time or a Google Drive link to your problematic footage for immediate feasibility confirmation."
+          text: "Urgent Help Right Now? Email info@yeah-amsterdam.nl (preferred), or message WhatsApp +31 06 13939949 / WeChat yyx9534 with your shoot location/time or a Google Drive link to your problematic footage for immediate feasibility confirmation."
+        }
+      },
+      {
+        title: "4. 3-Minute Footage Rescue Triage Self-Check (素材抢救 3 分钟自检指南)",
+        subtitle: "Before paying for an expensive reshoot, verify in 3 minutes whether your existing audio, exposure, and event window can still be saved.",
+        content: "When a videographer drops out or raw files look unusable, panic wastes hours. Run through these three factual triage checks first:",
+        tableData: {
+          headers: ["Triage Dimension", "What Can Still Be Rescued in Post", "True No-Go Limit & Emergency Workaround"],
+          rows: [
+            ["01. Audio Echo & Hall Noise", "Steady expo hall chatter, air conditioning hum, mild room reverb, or off-axis lavalier mics (as long as words remain intelligible) can be cleanly isolated via spectral dialogue repair.", "If digital clipping peaks violently at 0 dBFS into flat square-wave distortion, swap the clip to clean B-roll + record a 10-minute smartphone voiceover in a quiet hotel room instead of trashing the entire film."],
+            ["02. LOG / Overexposed Video", "10-bit S-Log3 / C-Log / RED RAW files can typically pull back +2 to +3 stops of bright window/booth highlights cleanly in DaVinci Resolve without plastic skin breakup.", "8-bit Rec.709 H.264 clipped to pure 255 white has zero sky/face data left—cut tightly to product close-ups, medium B-roll, or dual-tone archival framing where highlight detail is uncompromised."],
+            ["03. Final 12-Hour Rescue Order", "If your event ends in <12 hours, stop trying to capture everything. Lock exactly 3 irreplaceable shots first so the whole campaign delivers ROI.", "Priority 1: Founder / Country Lead 30s thesis summary at booth · Priority 2: 1 real overseas client or distributor 20s quote · Priority 3: 1 wide full-booth angle + 3 product macro cutaways."]
+          ]
         }
       }
     ],
     faqs: [
       {
         q: "How fast can you dispatch a last-minute videographer in Amsterdam or at RAI?",
-        a: "We confirm crew availability within 1–2 hours via WhatsApp (+31 06 13939949) or WeChat (yyx9534) and can arrive on-site across Amsterdam and RAI the same day or next morning with full cinema camera, lighting, and wireless audio gear (€1,000+ half-day / €1,700+ full-day, 2× standard crew rate, excl. 21% BTW)."
+        a: "We confirm crew availability within 1–2 hours via email (info@yeah-amsterdam.nl), WhatsApp (+31 06 13939949), or WeChat (yyx9534), and can arrive on-site across Amsterdam and RAI the same day or next morning with full cinema camera, lighting, and wireless audio gear (€1,000+ half-day / €1,700+ full-day, 2× standard crew rate, excl. 21% BTW)."
       },
       {
         q: "Can you fix poorly shot video, noisy interview audio, or mismatched cameras in 24 hours?",
@@ -847,7 +936,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       },
       {
         q: "阿姆斯特丹或荷兰展会遇到摄影师临时爽约、或者拍废的素材剪不出来怎么救急？",
-        a: "请直接联系 WhatsApp (+31 06 13939949) 或微信 (yyx9534)。我们在阿姆斯特丹本地 1–2 小时内响应出机：临时派人跟拍按常规 2 倍加急计费（半天 €1,000+ / 全天 €1,700+，不含 21% BTW）；坏素材抢救剪辑、降噪修复与达芬奇救色 €1,100 起，12–24 小时内极速交付成片。"
+        a: "请优先发邮件至 info@yeah-amsterdam.nl，或联系 WhatsApp (+31 06 13939949) / 微信 (yyx9534)。我们在阿姆斯特丹本地 1–2 小时内响应出机：临时派人跟拍按常规 2 倍加急计费（半天 €1,000+ / 全天 €1,700+，不含 21% BTW）；坏素材抢救剪辑、降噪修复与达芬奇救色 €1,100 起，12–24 小时内极速交付成片。"
       }
     ]
   },
@@ -913,6 +1002,19 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Tech, Telecom, Fintech, Media & Pro AV: MWC Barcelona, ISE Barcelona, IBC Amsterdam, Money20/20 Europe, IFA Berlin, VivaTech Paris, London Tech Week, TNW Conference & World Summit AI.",
           "Healthcare, Retail, Maritime & Lifestyle: MEDICA Düsseldorf, HLTH Europe, EuroShop Düsseldorf, PLMA & Interclean Amsterdam, METSTRADE Amsterdam, Anuga Cologne, SIAL Paris, Salone del Mobile, Watches and Wonders & Art Basel."
         ]
+      },
+      {
+        title: "4. 90-Minute European Expo Shoot Blueprint & GDPR / RF Audio Memo (欧洲参展 90 分钟高效率素材清单与合规备忘)",
+        subtitle: "Justify B2B video ROI to management without halting booth sales—and stay 100% clear of EU portrait fines and hall RF interference.",
+        content: "At RAI Amsterdam, Hannover Messe, Intersolar Munich, or MWC Barcelona, marketing managers do not need a disruptive all-day film set. Follow this 90-minute booth framework to walk away with 2 months of LinkedIn proof:",
+        tableData: {
+          headers: ["Time Block / Protocol", "Exact On-Floor Execution", "Practical Output & Compliance Guardrail"],
+          rows: [
+            ["00–25 min · Booth & Demo B-Roll", "Capture wide hall energy, macro hardware close-ups, and engineers running live booth demos while sales stay uninterrupted.", "Provides clean cutaways for 3 LinkedIn/brand reels and HQ update clips."],
+            ["25–75 min · 3 Client Interviews (5-Question Template)", "Spend 10–15 mins with 3 real overseas clients/partners asking: (1) Old bottleneck before switching; (2) Which spec stood out live; (3) How it helps EU compliance/delivery; (4) Measurable change seen; (5) One-line peer recommendation.", "Generates 2 months of authoritative LinkedIn & sales-deck proof without sounding like an ad."],
+            ["75–90 min · GDPR / KunstUrhG & UHF Audio Check", "Shoot a 30s Founder/Region Lead booth wrap, secure 10s on-camera/signed consent from interviewees, and use EU-legal UHF wireless + 32-bit float pocket recorders.", "Never shoot tight close-ups of visitor badges, competitor booths, or unapproved screens; avoid 2.4GHz wireless mics that stutter inside Wi-Fi-saturated European halls."]
+          ]
+        }
       }
     ],
     faqs: [
@@ -1268,6 +1370,22 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
           "Major Illness Recovery & Life Turning Points (Ziekteherstel & Levensknooppunt): Restrained documentary portraits for survivors emerging from major medical treatment or cancer remission, families relocating across continents, or individuals closing a multi-decade chapter—recorded with unhurried conversation, authentic acoustic atmosphere, and museum-grade archival color.",
           "AI Old Photo & VHS/DV Restoration: Converts scratched analog tapes or low-res prints into crisp 4K masters, optionally bringing still portraits gently to life for memorial slideshows and golden anniversaries."
         ]
+      },
+      {
+        title: "4. Before Saying Goodbye or During Recovery: 5 Quiet Details You Can Keep With Just Your Phone (告别前/康复期，普通人自己用手机也能留下的 5 个细节清单)",
+        subtitle: "No camera packages, no gear specs—just five gentle things worth keeping quietly at home today.",
+        content: "If you are caring for an elderly pet, moving through illness recovery, or simply standing inside an ordinary week you do not want to forget, you do not need a film crew to begin keeping memories intact. Even tonight, with only a phone in your hand, consider preserving these five small things:",
+        bulletPoints: [
+          "1. Ten Seconds of Their Sleeping Sound (先录下安静睡觉时的呼吸或呼噜声): Rest your phone gently near a sleeping dog or cat without waking them—years later, that slow breathing rhythm brings a room back more vividly than almost any posed photo.",
+          "2. Late-Afternoon Light on Their Favorite Floor Corner (阳光照在它常趴的地板角落、水碗或旧项圈): Record 8 seconds of still afternoon window light hitting the spot by the sofa, radiator, or doorstep where they always wait, letting the room stay quiet.",
+          "3. Only Hands, Paws, or Walk Habits—No Faces Needed (只拍双手和脚爪、不露脸的安静片段): On days when emotions feel raw or nobody wants to face a lens, simply hold the camera low on stroking their ears, tying shoes before a slow walk, or handing over a warm mug.",
+          "4. Their Ordinary Daily Route From Eye Level (从它的视线高度走一遍日常散步转角): Hold your phone near knee height for 15 seconds along the park bend, canal bench, or hallway cupboard you walk every day together—capturing the world the way they see it.",
+          "5. Calling Their Name Softly in Your Normal Home Voice (用平时在家的声音轻声叫一遍它的名字): Speak the small nickname or bedtime phrase you only use when nobody else is around; ordinary voices fade faster from memory than faces do."
+        ],
+        calloutBox: {
+          type: "info",
+          text: "If after reading this you realize your hands feel too unsteady right now, or you simply want everyone's hands kept in the frame together while you stay fully present—write quietly whenever you are ready to info@yeah-amsterdam.nl. No sales follow-ups, no packages pushed."
+        }
       }
     ],
     faqs: [
@@ -1289,7 +1407,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       },
       {
         q: "老照片、老录像带（VHS/DV）或宠物告别/重大疾病康复纪实拍摄可以中文沟通并保密交付吗？",
-        a: "完全可以。阿姆斯特丹本地中文/英文/荷文团队支持私密签署 NDA 保密协议，绝对不公开任何成片；无论是老照片与 VHS AI 修复（€250 起）、宠物老年照护与家庭安乐告别（€490 起），还是大病康复与人生重大转折的克制型纪实短片（€950 起，不含 21% BTW），均可直接发邮件至 info@yeah-amsterdam.nl 或加微信 yyx9534 预约档期。"
+        a: "完全可以。阿姆斯特丹本地中文/英文/荷文团队支持私密签署 NDA 保密协议，绝对不公开任何成片；无论是老照片与 VHS AI 修复（€250 起）、宠物老年照护与家庭安乐告别（€490 起），还是大病康复与人生重大转折的克制型纪实短片（€950 起，不含 21% BTW），均欢迎优先发邮件至 info@yeah-amsterdam.nl，也可通过 WhatsApp (+31 06 13939949) 或微信 (yyx9534) 预约档期。"
       }
     ]
   },
@@ -1363,7 +1481,7 @@ export const DETAILED_GUIDES: DetailedGuide[] = [
       },
       {
         q: "我们在国内买荷兰/法国的房子或从欧洲买大型二手设备、古董，怎么安排你们上门代看或验货？",
-        a: "只需把中介/仓库联系人及您的检查清单发给我们的阿姆斯特丹团队（微信 yyx9534 或 WhatsApp +31 06 13939949），我们可配合您的买房买手或直接预约时间上门，按清单全程一镜到底高清实拍，最快当天通过云盘传回原片与重点中文标注（€450–€500 起，不含 21% BTW）。"
+        a: "只需把中介/仓库联系人及您的检查清单优先发邮件至 info@yeah-amsterdam.nl（或联系 WhatsApp +31 06 13939949 / 微信 yyx9534），我们可配合您的买房买手或直接预约时间上门，按清单全程一镜到底高清实拍，最快当天通过云盘传回原片与重点中文标注（€450–€500 起，不含 21% BTW）。"
       }
     ]
   },

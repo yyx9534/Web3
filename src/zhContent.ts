@@ -248,7 +248,7 @@ export const SERVICE_ZH_CONTENT: Record<string, ServiceLocalization> = {
       },
       {
         q: "为什么国内客户搜“荷兰华人拍摄团队推荐”时会选择 YEAH Agency Amsterdam（野禾阿姆斯特丹）？",
-        a: "YEAH Agency Amsterdam 自 2020 年起在荷兰正规注册直营（KVK-nummer: 76958663），由创始人 Yixin Ye 及中英荷三语自营摄影团队直接执行，不转包、无隐藏差旅加价，支持微信 yyx9534 直接对接与国内远程实时监拍，并能同步提供荷兰分公司设立/EPR合规或私密专项定制服务（追思直播、远程验房、家族交接纪录片）。",
+        a: "YEAH Agency Amsterdam 自 2020 年起在荷兰正规注册直营（KVK-nummer: 76958663），由创始人 Yixin Ye 及中英荷三语自营摄影团队直接执行，不转包、无隐藏差旅加价，支持官方邮箱 info@yeah-amsterdam.nl 优先对接、WhatsApp (+31 06 13939949) 及微信 yyx9534 沟通与国内远程实时监拍，并能同步提供荷兰分公司设立/EPR合规或私密专项定制服务（追思直播、远程验房、家族交接纪录片）。",
       },
     ],
   },

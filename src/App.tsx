@@ -1081,29 +1081,39 @@ const Navbar = ({
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 mb-6">
+            <div className="space-y-2 mb-6">
               <a
-                href="https://wa.me/31613939949"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:info@yeah-amsterdam.nl"
                 onClick={() => setIsOpen(false)}
-                className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-3 bg-white border border-[#D94E28]/35 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
               >
-                <MessageCircle size={13} className="text-[#D94E28]" />
-                <span>WhatsApp</span>
+                <Mail size={13} className="text-[#D94E28]" />
+                <span className="select-all">info@yeah-amsterdam.nl</span>
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  navigator.clipboard?.writeText("yyx9534");
-                  setWechatCopied(true);
-                  setTimeout(() => setWechatCopied(false), 2000);
-                }}
-                className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                {wechatCopied ? <Check size={13} className="text-[#D94E28]" /> : <Copy size={12} className="text-[#D94E28]" />}
-                <span>{wechatCopied ? t("Copied: yyx9534", "已复制: yyx9534", "Gekopieerd") : "WeChat: yyx9534"}</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href="https://wa.me/31613939949"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle size={13} className="text-[#D94E28]" />
+                  <span>WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText("yyx9534");
+                    setWechatCopied(true);
+                    setTimeout(() => setWechatCopied(false), 2000);
+                  }}
+                  className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  {wechatCopied ? <Check size={13} className="text-[#D94E28]" /> : <Copy size={12} className="text-[#D94E28]" />}
+                  <span>{wechatCopied ? t("Copied: yyx9534", "已复制: yyx9534", "Gekopieerd") : "WeChat: yyx9534"}</span>
+                </button>
+              </div>
             </div>
 
             <div className="space-y-4 text-xs font-mono uppercase tracking-widest text-[#141413]/80">
@@ -1570,6 +1580,13 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
           <div className="mt-6 py-4 border-y border-[#141413]/12 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-[11px] font-mono">
             <div className="flex flex-wrap items-center gap-2 text-[#141413]/75">
               <a
+                href="mailto:info@yeah-amsterdam.nl"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#141413] text-[#141413] hover:text-white border border-[#D94E28]/35 transition-colors select-all font-medium"
+              >
+                <Mail size={12} className="text-[#D94E28]" />
+                <span>info@yeah-amsterdam.nl</span>
+              </a>
+              <a
                 href="https://wa.me/31613939949"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1595,10 +1612,6 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                     : t("WeChat: yyx9534", "微信: yyx9534", "WeChat: yyx9534")}
                 </span>
               </button>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-[#141413] border border-[#141413]/12 select-all">
-                <Mail size={12} className="text-[#D94E28]" />
-                <span>info@yeah-amsterdam.nl</span>
-              </span>
               <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[#141413]/60">
                 <ShieldCheck size={12} className="text-[#D94E28]" />
                 <span>{t("€0 Travel Ring A10", "Ring A10 内免车费", "€0 Reiskosten Ring A10")}</span>
@@ -1744,6 +1757,8 @@ const DivisionPortals = ({
     cs: CaseStudy;
     frame: number;
   } | null>(null);
+  const [activeExpoTab, setActiveExpoTab] = useState<"blueprint" | "gdpr">("blueprint");
+  const [copiedBlueprint, setCopiedBlueprint] = useState(false);
 
   const rawMotorsportCase = VIDEO_PRODUCTION_CASES.find(
     (c) => c.id === "case-ai-motorsport-blue"
@@ -2182,6 +2197,19 @@ const DivisionPortals = ({
                     <ArrowRight size={13} />
                   </button>
                   <a
+                    href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
+                      t(
+                        "Inquiry: AI Commercial Video & Concept Film (€850–€1,800+)",
+                        "咨询：AI 商业视频定制拍摄与制作（€850–€1,800 起）",
+                        "Aanvraag: AI Commerciële Video & Conceptfilm (Vanaf €850)"
+                      )
+                    )}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
+                  >
+                    <Mail size={13} />
+                    <span>{t("Email", "邮件咨询", "E-mail")}</span>
+                  </a>
+                  <a
                     href={`https://wa.me/31613939949?text=${encodeURIComponent(
                       t(
                         "Hi YEAH Agency, I would like to commission an AI Commercial Video (like Case 01 Motorsport or Case 02 Festival).",
@@ -2383,19 +2411,17 @@ const DivisionPortals = ({
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
                   t(
-                    "URGENT 24h Video Rescue Request: I need emergency event crew or broken-footage editing rescue in the Netherlands.",
-                    "紧急求助：我需要 YEAH Agency 24 小时影视急救方案（临时活动补拍 / 问题素材抢救成片）。",
-                    "SPOED 24u Video Rescue: Ik heb direct een cameraman of montage-redding nodig."
+                    "URGENT 24h Video Rescue Request",
+                    "紧急求助：YEAH Agency 24 小时影视急救方案",
+                    "SPOED 24u Video Rescue Aanvraag"
                   )
                 )}`}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D94E28] hover:bg-white text-white hover:text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap"
               >
-                <MessageCircle size={14} />
-                <span>{t("WhatsApp 24h SOS", "WhatsApp 紧急呼叫救火", "WhatsApp 24u Spoedlijn")}</span>
+                <Mail size={14} />
+                <span>{t("Email 24h SOS", "紧急邮件求助", "E-mail 24u Spoed")}</span>
               </a>
               <button
                 type="button"
@@ -2414,6 +2440,21 @@ const DivisionPortals = ({
                 <Clock size={13} />
                 <span>{t("Send 24h Rescue Brief", "在线提交急救需求", "Stuur Spoedaanvraag")}</span>
               </button>
+              <a
+                href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                  t(
+                    "URGENT 24h Video Rescue Request: I need emergency event crew or broken-footage editing rescue in the Netherlands.",
+                    "紧急求助：我需要 YEAH Agency 24 小时影视急救方案（临时活动补拍 / 问题素材抢救成片）。",
+                    "SPOED 24u Video Rescue: Ik heb direct een cameraman of montage-redding nodig."
+                  )
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 hover:bg-white text-white/85 hover:text-[#141413] border border-white/15 font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
+              >
+                <MessageCircle size={13} />
+                <span>{t("WhatsApp 24h SOS", "WhatsApp 救火", "WhatsApp Spoedlijn")}</span>
+              </a>
             </div>
           </div>
 
@@ -2438,7 +2479,7 @@ const DivisionPortals = ({
                 )}
               </p>
               <div className="text-[11px] font-mono text-[#F6F4EF]/55">
-                {t("Response time: Within 1–2h via WhatsApp / WeChat (yyx9534)", "响应速度：WhatsApp / 微信 (yyx9534) 1–2 小时内确认出机", "Reactie: Binnen 1–2 uur via WhatsApp / WeChat")}
+                {t("Response time: Within 1–2h via Email (info@yeah-amsterdam.nl) / WhatsApp / WeChat", "响应速度：官方邮箱 info@yeah-amsterdam.nl / WhatsApp / 微信 (yyx9534) 1–2 小时内确认", "Reactie: Binnen 1–2 uur via E-mail / WhatsApp / WeChat")}
               </div>
             </div>
 
@@ -2463,6 +2504,66 @@ const DivisionPortals = ({
               </p>
               <div className="text-[11px] font-mono text-[#F6F4EF]/55">
                 {t("Turnaround: 12–24h express delivery in 16:9 & 9:16", "交付周期：12–24 小时极速交付 16:9 / 9:16 成片", "Levertijd: 12–24 uur spoedoplevering in 16:9 & 9:16")}
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Minute Footage Rescue Triage Self-Check (Practical Certainty Before Reshooting) */}
+          <div className="relative z-10 mt-6 p-6 bg-white/[0.03] border border-white/12">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#D94E28] block mb-1">
+                  {t(
+                    "3-Minute Self-Diagnostic · Check Before Panic-Reshooting",
+                    "素材抢救 3 分钟自检指南 · 先别急着全部重拍",
+                    "3-Minuten Zelfcheck · Controleer Voor U Opnieuw Filmt"
+                  )}
+                </span>
+                <h4 className="text-lg md:text-xl font-serif text-white">
+                  {t(
+                    "Can Your Damaged Footage Still Be Saved Tonight?",
+                    "先对照这 3 条基准，判断手里的废片能不能今晚直接抢救成片：",
+                    "Is Uw Beschadigde Materiaal Vannacht Nog te Redden?"
+                  )}
+                </h4>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-light leading-relaxed text-[#F6F4EF]/80">
+              <div className="p-4 bg-[#141413]/70 border border-white/10">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
+                  01 · {t("Audio Echo & Hall Noise Limit", "声音底噪与展馆回声临界线", "Audio-Ruis & Galmgrens")}
+                </div>
+                <p>
+                  {t(
+                    "If voices aren't digitally clipped at 0 dBFS into harsh distortion, spectral voice isolation can pull intelligible speech out of loud RAI expo halls or windy streets. Total dropout? We lock clean B-roll to a quick 10-min re-recorded VO.",
+                    "只要人声没有严重爆音削波（0 dBFS 方波失真），展馆混响、空调底噪或大风呼啸通常可用频谱人声分离抢救回来；若麦克风彻底没录上声音，可直接保留画面空镜并在酒店 10 分钟补录清晰旁白配平。",
+                    "Zolang stemmen niet digitaal geclipt zijn op 0 dBFS, haalt spectrale spraakisolatie veel galm en beurslawaai weg."
+                  )}
+                </p>
+              </div>
+              <div className="p-4 bg-[#141413]/70 border border-white/10">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
+                  02 · {t("LOG Overexposure Tolerance", "LOG 灰片过曝拉回极限", "LOG Overbelichting Limiet")}
+                </div>
+                <p>
+                  {t(
+                    "10-bit LOG (S-Log3 / C-Log / LogC) safely recovers +2 to +3 stops of bright highlights with natural skin tones. Only hard-clipped 8-bit Rec.709 pure white (255) lacks texture—which we cut around using B-roll reaction cutaways.",
+                    "10-bit 灰片素材（S-Log3 / C-Log / Arri LogC）在过曝 2–3 档以内仍能稳妥拉回高光与自然肤色；仅当 8-bit 普通模式已经完全死白（255 纯白）时无法还原纹理，需通过穿插空镜与局部调色遮掩。",
+                    "10-bit LOG (S-Log3/C-Log) herstelt tot +2 à +3 stops overbelichting. Alleen geclipt 8-bit wit vereist slimme B-roll cuts."
+                  )}
+                </p>
+              </div>
+              <div className="p-4 bg-[#141413]/70 border border-white/10">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
+                  03 · {t("Final 12h Shoot Triage Priority", "最后 12 小时先保哪 3 个镜头", "Laatste 12u: Welke 3 Shots Eerst")}
+                </div>
+                <p>
+                  {t(
+                    "Running out of event hours before tear-down? Capture these 3 first: (1) Founder / Country Lead 30s summary at the booth, (2) 1 overseas buyer's 20s verdict, (3) 1 clean booth wide + hero product macro. That alone guarantees a publishable cut.",
+                    "若撤展前只剩最后 12 小时，按顺序先保住这 3 个人/景：① 负责人站在展位前讲 30 秒核心结论；② 抓 1 位海外买家或合伙人聊 20 秒评价；③ 1 条稳健展台全景 + 产品特写。有这 3 条就能稳稳交差。",
+                    "Nog maar weinig tijd voor beursafbouw? Film eerst: (1) Directie-samenvatting van 30s, (2) 1 klantquote van 20s, (3) Standtotaal + productdetail."
+                  )}
+                </p>
               </div>
             </div>
           </div>
@@ -2829,6 +2930,187 @@ const DivisionPortals = ({
             )}
           </p>
         </div>
+
+        {/* European Expo Marketing Manager Playbook: 90-Min LinkedIn Blueprint & EU GDPR/RF Memo */}
+        <EditorialBlock id="expo-field-playbook" className="mt-8 bg-white border border-[#141413]/15 p-6 md:p-8 shadow-[0_12px_36px_rgba(20,20,19,0.04)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-6 border-b border-[#141413]/12">
+            <div className="max-w-2xl">
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
+                {t(
+                  "For B2B Marketing Managers & Overseas Exhibitors",
+                  "写给参展市场经理与品牌出海负责人 · 直接抄作业",
+                  "Voor B2B Marketingmanagers & Europese Exposanten"
+                )}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-serif text-[#141413]">
+                {t(
+                  "90-Minute European Expo Shoot Blueprint & GDPR / RF Compliance Memo",
+                  "《欧洲参展 90 分钟高效率素材清单》与《欧洲拍摄 GDPR / 无线麦避坑备忘》",
+                  "90-Minuten Beurs Blueprint & AVG / GDPR Filmgids Europa"
+                )}
+              </h3>
+            </div>
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#ECE8DF] border border-[#141413]/12 self-start lg:self-auto">
+              <button
+                type="button"
+                onClick={() => setActiveExpoTab("blueprint")}
+                className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeExpoTab === "blueprint"
+                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                    : "text-[#141413]/70 hover:text-[#141413]"
+                }`}
+              >
+                {t("01 · 90-Min Shoot Checklist", "01 · 90 分钟 5 问素材清单", "01 · 90-Min Blueprint")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveExpoTab("gdpr")}
+                className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  activeExpoTab === "gdpr"
+                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                    : "text-[#141413]/70 hover:text-[#141413]"
+                }`}
+              >
+                {t("02 · GDPR & RF Audio Memo", "02 · GDPR 肖像权与频段避坑", "02 · GDPR & Audio Memo")}
+              </button>
+            </div>
+          </div>
+
+          {activeExpoTab === "blueprint" ? (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 space-y-4">
+                <p className="text-xs md:text-sm text-[#141413]/80 font-light leading-relaxed">
+                  {t(
+                    "Exhibiting at Amsterdam RAI, Hannover Messe, Intersolar Munich, or MWC Barcelona? You do NOT need to halt booth sales for 8 hours. Block just 90 quiet minutes to ask 3 visiting European clients these 5 questions + 20 min hardware B-roll — yielding enough proof clips for 2 full months of LinkedIn B2B trust posts:",
+                    "来荷兰 RAI、德国汉诺威、慕尼黑 Intersolar 或巴塞罗那 MWC 参展，不需要停工配合拍摄一整天。只要按这套 5 个问题模板在展位抓 3 位海外客户聊 90 分钟，再配 20 分钟展品特写，就能直接剪出未来 2 个月在 LinkedIn 用的真实客户背书视频，轻松向老板交代参展 ROI：",
+                    "Geen hele beursdag blokkeren op RAI, Hannover Messe of MWC: volg deze 5 interviewvragen met 3 bezoekende klanten in 90 minuten voor 2 maanden aan LinkedIn B2B-bewijsmateriaal:"
+                  )}
+                </p>
+                <ol className="space-y-2.5 text-xs text-[#141413]/85 font-light">
+                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
+                    <strong className="font-mono text-[#D94E28] mr-2">Q1.</strong>
+                    {t(
+                      "\"What operational bottleneck made your team look for a European supplier/solution like ours this year?\"",
+                      "「是什么具体业务卡点，让您团队今年来展会寻找这类新方案？」（帮客户痛点开场）",
+                      "\"Welk concreet knelpunt bracht jullie dit jaar naar een oplossing zoals de onze?\""
+                    )}
+                  </li>
+                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
+                    <strong className="font-mono text-[#D94E28] mr-2">Q2.</strong>
+                    {t(
+                      "\"Which compliance spec, lead time, or live demo detail stood out most when testing at the booth?\"",
+                      "「刚才在展台上手看演示后，哪个技术规格、欧盟合规细节或交付周期最打动您？」",
+                      "\"Welke technische specificatie of demo viel vandaag het meeste op?\""
+                    )}
+                  </li>
+                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
+                    <strong className="font-mono text-[#D94E28] mr-2">Q3.</strong>
+                    {t(
+                      "\"What changed in daily downtime or unit cost after deploying our hardware/software?\"",
+                      "「上线或试样后，你们现场效率或维护成本最直观的变化是什么？」",
+                      "\"Wat is het merkbare verschil in efficiëntie of kosten sinds de uitrol?\""
+                    )}
+                  </li>
+                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
+                    <strong className="font-mono text-[#D94E28] mr-2">Q4.</strong>
+                    {t(
+                      "\"What would you tell an industry peer who is hesitant to switch vendors across Europe?\"",
+                      "「如果同行还在犹豫要不要从传统欧系/旧方案切换过来，您会给他们什么真实建议？」",
+                      "\"Wat zou u een branchegenoot adviseren die nog twijfelt om over te stappen?\""
+                    )}
+                  </li>
+                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
+                    <strong className="font-mono text-[#D94E28] mr-2">Q5.</strong>
+                    {t(
+                      "\"Looking ahead 12 months, what milestone are our two teams scaling next in Europe?\"",
+                      "「展望未来 12 个月，两家团队在欧洲下一阶段最期待共同落地的里程碑是什么？」",
+                      "\"Welke mijlpaal gaan onze teams de komende 12 maanden samen in Europa realiseren?\""
+                    )}
+                  </li>
+                </ol>
+              </div>
+              <div className="lg:col-span-5 p-6 bg-[#F6F4EF] border border-[#141413]/12 space-y-4">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block">
+                  {t("90-Minute Schedule Allocation", "90 分钟现场时间分配表", "90-Minuten Tijdschema")}
+                </span>
+                <div className="space-y-2.5 text-xs font-mono text-[#141413]/85 tabular-nums">
+                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
+                    <span>00–15 min</span>
+                    <span className="font-sans font-light">{t("Mic check + booth framing away from aisle glare", "选角避光 + 双频段无线麦测试", "Geluidstest + rustig standhoekje")}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
+                    <span>15–60 min</span>
+                    <span className="font-sans font-light">{t("3× 12-min overseas client / partner interviews", "连续拍摄 3 位海外客户/渠道商快访（各 12 分钟）", "3× 12-min korte klantinterviews")}</span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
+                    <span>60–80 min</span>
+                    <span className="font-sans font-light">{t("Product macro hands-on + crowd energy B-roll", "硬件屏幕操作特写 + 展台洽谈氛围空镜", "Productdetail shots + standdrukte")}</span>
+                  </div>
+                  <div className="flex justify-between pb-1">
+                    <span>80–90 min</span>
+                    <span className="font-sans font-light">{t("Country Lead 30s LinkedIn intro & wrap", "欧洲区负责人 30 秒结尾呼吁与数据备份", "30s Directie intro & back-up")}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const text = `90-Min EU Expo Interview Blueprint (5 Questions):\n1. What operational bottleneck made your team look for a solution like ours this year?\n2. Which compliance spec, lead time, or demo detail stood out most at the booth?\n3. What changed in daily efficiency or cost after testing/deploying?\n4. What would you tell a European peer hesitant to switch vendors?\n5. What milestone are we scaling next over the next 12 months?`;
+                    navigator.clipboard?.writeText(text);
+                    setCopiedBlueprint(true);
+                    setTimeout(() => setCopiedBlueprint(false), 2200);
+                  }}
+                  className="w-full py-2.5 px-4 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {copiedBlueprint ? <Check size={13} /> : <Copy size={13} />}
+                  <span>
+                    {copiedBlueprint
+                      ? t("5-Question Checklist Copied!", "已复制 5 问采访清单！", "5-Vragenlijst Gekopieerd!")
+                      : t("Copy 5-Question Script for Your Team", "一键复制给团队照抄使用", "Kopieer 5-Vragenlijst")}
+                  </span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs font-light leading-relaxed text-[#141413]/80">
+              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
+                  01 · {t("GDPR / AVG & KunstUrhG Portrait Rules", "肖像权与 GDPR 什么能拍、什么不能拍", "AVG / GDPR Portretrecht")}
+                </div>
+                <p>
+                  {t(
+                    "In the Netherlands & Germany, wide atmospheric crowd shots across official trade-fair aisles are generally fine for B2B recaps—but zooming closely onto recognizable passersby, visitor lanyard name badges, or private screen quotes without a signed 1-tap release invites GDPR/DPA takedown notices.",
+                    "在荷兰及德国展会，正常距离拍摄大场景走道人群通常合规；但切忌用长焦特写未授权路人的清晰正脸、胸牌姓名或电脑屏幕上的私密报价单。凡是出镜开口或单独特写的海外客户，我们现场均备有 10 秒电子版 GDPR 肖像授权卡签字留档。",
+                    "Overzichtsshots van beursgangpaden zijn gangbaar, maar close-ups van herkenbare bezoekersbadges of schermen vereisen expliciete toestemming."
+                  )}
+                </p>
+              </div>
+              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
+                  02 · {t("Neighboring Booth IP & Hall Accreditation", "邻近竞品背景避让与展馆媒体证", "Concurrenten & Beursaccreditatie")}
+                </div>
+                <p>
+                  {t(
+                    "Never leave adjacent competitors' branding or NDA prototypes sitting in shallow background blur—angle interviews slightly inward toward your own architecture. Major halls (RAI, Hannover, Messe München, Fira Barcelona) also require exhibitor filming notices or official press/photo permits.",
+                    "很多国内团队在展台随手拍采访，把对面竞品大 Logo 或未公开样机参数拍进背景里造成公关风险。此外 RAI、慕尼黑与汉诺威展馆需提前确认参展商自用拍摄报备，避免被保安中途叫停设备。",
+                    "Vermijd logo's van concurrerende stands in de achtergrond en meld filmopnames vooraf bij de beursorganisatie (RAI / Messe)."
+                  )}
+                </p>
+              </div>
+              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
+                  03 · {t("Beat 2.4GHz Expo Wireless Interference", "欧洲展馆无线麦频段防断频方案", "2.4GHz Interferentie in Beurshallen")}
+                </div>
+                <p>
+                  {t(
+                    "Consumer 2.4 GHz wireless mics routinely stutter inside dense halls like MWC or IBC due to thousands of Wi-Fi beacons. We run EU-allocated UHF RF bands paired with onboard 32-bit float bodypack recording—zero dropped syllables.",
+                    "在 MWC、IBC 或汉诺威等高密度展馆，常见消费级 2.4GHz 无线麦极易受海量 Wi-Fi 与蓝牙信号干扰出现爆音卡顿。我们全部使用符合欧洲 UHF 合法频段的专业无线系统 + 发射器内置 32-bit 防爆音本地备份，确保高管采访零失误。",
+                    "Consumenten-microfoons op 2.4 GHz storen in drukke beurshallen; wij gebruiken legale EU UHF-frequenties plus interne 32-bit float back-up."
+                  )}
+                </p>
+              </div>
+            </div>
+          )}
+        </EditorialBlock>
 
         <div className="mt-6 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
           <span>
@@ -3386,9 +3668,9 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
           </h2>
           <p className="text-base md:text-xl text-[#141413]/70 font-light max-w-2xl mx-auto mb-12">
             {t(
-              "Message our Amsterdam producers directly on WhatsApp or WeChat, or pick your production format below to send a brief.",
-              "选择您的拍摄需求类型后，可直接添加阿姆斯特丹制片团队 WhatsApp、微信，或直接提交在线拍摄简报。",
-              "Stuur onze Amsterdamse producers direct een bericht via WhatsApp of WeChat, of kies hieronder het gewenste videoformaat."
+              "Pick your production format below to email our Amsterdam producers directly, reach us on WhatsApp or WeChat, or submit a brief.",
+              "选择您的拍摄需求类型后，请优先发送邮件至 info@yeah-amsterdam.nl 对接阿姆斯特丹制片团队，也可通过 WhatsApp、微信或在线简报联系。",
+              "Kies hieronder uw gewenste videoformaat om direct te e-mailen naar onze Amsterdamse producers, of neem contact op via WhatsApp of WeChat."
             )}
           </p>
         </EditorialBlock>
@@ -3430,6 +3712,27 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 py-4 border-y border-[#141413]/10 mb-6">
             <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Shoot Inquiry: ${selectedShoot}`)}`}
+              onClick={() => handleCopy("info@yeah-amsterdam.nl", "email")}
+              className="p-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#D94E28]/35 hover:border-[#D94E28] rounded-sm transition-colors flex items-center justify-between gap-2 text-left cursor-pointer"
+              title={t("Email or copy address", "点击写邮件或复制邮箱", "Mail of kopieer e-mailadres")}
+            >
+              <div className="min-w-0">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-0.5">
+                  {t("Email · Preferred", "优先 · 官方邮箱", "E-mail · Voorkeur")}
+                </span>
+                <span className="text-xs font-mono font-semibold text-[#141413] truncate block">
+                  {copiedField === "email" ? t("Copied!", "已复制！", "Gekopieerd!") : "info@yeah-amsterdam.nl"}
+                </span>
+              </div>
+              {copiedField === "email" ? (
+                <Check size={15} className="text-[#D94E28] shrink-0" />
+              ) : (
+                <Mail size={15} className="text-[#D94E28] shrink-0" />
+              )}
+            </a>
+
+            <a
               href={`https://wa.me/31613939949?text=${encodeURIComponent(
                 `Hi YEAH Agency, I would like to inquire about: ${selectedShoot}`
               )}`}
@@ -3453,7 +3756,7 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
               title={t("Click to copy WeChat ID", "点击复制微信号", "Klik om WeChat-ID te kopiëren")}
             >
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-0.5">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#141413]/60 block mb-0.5">
                   WeChat · 微信
                 </span>
                 <span className="text-xs font-mono font-semibold text-[#141413]">
@@ -3461,27 +3764,6 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
                 </span>
               </div>
               {copiedField === "wechat" ? (
-                <Check size={15} className="text-[#D94E28] shrink-0" />
-              ) : (
-                <Copy size={14} className="text-[#141413]/45 shrink-0" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleCopy("info@yeah-amsterdam.nl", "email")}
-              className="p-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex items-center justify-between gap-2 text-left cursor-pointer"
-              title={t("Click to copy email address", "点击复制邮箱地址", "Klik om e-mailadres te kopiëren")}
-            >
-              <div className="min-w-0">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#141413]/55 block mb-0.5">
-                  {t("Email (Copy)", "官方邮箱（点击复制）", "E-mail (Kopieer)")}
-                </span>
-                <span className="text-xs font-mono font-medium text-[#141413] truncate block">
-                  {copiedField === "email" ? t("Copied!", "已复制！", "Gekopieerd!") : "info@yeah-amsterdam.nl"}
-                </span>
-              </div>
-              {copiedField === "email" ? (
                 <Check size={15} className="text-[#D94E28] shrink-0" />
               ) : (
                 <Copy size={14} className="text-[#141413]/45 shrink-0" />
@@ -3703,6 +3985,15 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
             <div className="space-y-2 text-xs font-mono text-[#141413]/75">
               <p>{t("Amsterdam, The Netherlands", "荷兰阿姆斯特丹", "Amsterdam, Nederland")}</p>
               <p>
+                {t("Email (Preferred):", "优先邮箱:", "E-mail:")}{" "}
+                <a
+                  href="mailto:info@yeah-amsterdam.nl"
+                  className="text-[#141413] font-medium hover:text-[#D94E28] underline underline-offset-4 select-all transition-colors"
+                >
+                  info@yeah-amsterdam.nl
+                </a>
+              </p>
+              <p>
                 WhatsApp:{" "}
                 <a
                   href="https://wa.me/31613939949"
@@ -3714,15 +4005,6 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                 </a>
               </p>
               <p>{t("WeChat:", "微信:", "WeChat:")} <span className="text-[#141413] select-all">yyx9534</span></p>
-              <p>
-                {t("Email:", "邮箱:", "E-mail:")}{" "}
-                <a
-                  href="mailto:info@yeah-amsterdam.nl"
-                  className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 select-all transition-colors"
-                >
-                  info@yeah-amsterdam.nl
-                </a>
-              </p>
               {onOpenContact && (
                 <div className="pt-2">
                   <button
@@ -3872,6 +4154,7 @@ const ServicePage = ({
   const id = defaultId || params.id;
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
   const [activeVideoFrame, setActiveVideoFrame] = useState<number>(0);
+  const [eprChecked, setEprChecked] = useState<Record<string, boolean>>({});
 
   const rawService = SERVICES.find((s) => s.id === id);
   const service = rawService ? getLocalizedService(rawService, lang) : undefined;
@@ -4028,6 +4311,13 @@ const ServicePage = ({
                 {t("Inquire With Practice Partners", "联系该板块合伙人", "Neem Contact Op met Partners")} <ArrowRight size={14} />
               </button>
               <a
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry: ${rawService.title}`)}`}
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs tracking-wider border border-[#D94E28]/35 transition-colors select-all font-medium"
+              >
+                <Mail size={13} className="text-[#D94E28]" />
+                <span>info@yeah-amsterdam.nl</span>
+              </a>
+              <a
                 href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding ${rawService.title}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -4035,13 +4325,6 @@ const ServicePage = ({
               >
                 <MessageCircle size={13} className="text-[#D94E28]" />
                 <span>WhatsApp +31 06 13939949</span>
-              </a>
-              <a
-                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry: ${rawService.title}`)}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs tracking-wider border border-[#141413]/15 transition-colors select-all"
-              >
-                <Mail size={13} className="text-[#D94E28]" />
-                <span>info@yeah-amsterdam.nl</span>
               </a>
               {service.externalUrl && (
                 <a 
@@ -4086,6 +4369,156 @@ const ServicePage = ({
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Corporate & EPR Pre-Check + Contrarian BV vs Branch Advice (For Practice 02) */}
+        {service.id === "business-consulting" && (
+          <EditorialBlock className="py-16 border-b border-[#141413]/12">
+            <div className="mb-8">
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-2">
+                {t(
+                  "Objective Compliance Self-Check · Know When NOT to Overspend",
+                  "出海合规自查表 & 「什么情况先别花钱」避坑对照",
+                  "Objectieve Zelfcheck · Voorkom Onnodige Kosten"
+                )}
+              </span>
+              <h2 className="text-2xl md:text-4xl font-serif text-[#141413]">
+                {t(
+                  "Dutch EPR Pre-Sale Checklist & Branch Office vs. BV Reality Check",
+                  "《在荷兰卖带电/包装产品前 4 项自查》与《何时先别急着注册 BV》",
+                  "4-Punten EPR Zelfcheck & Bijkantoor vs. BV Keuzehulp"
+                )}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Interactive 4-Item Pre-Sale EPR Checklist */}
+              <div className="lg:col-span-6 bg-white border border-[#141413]/15 p-7 space-y-4">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#141413]/10">
+                  <h3 className="text-xl font-serif text-[#141413]">
+                    {t(
+                      "Check These 4 Items Before Selling in NL",
+                      "在荷兰销售带电/带包装产品前先勾选这 4 项",
+                      "Vink Deze 4 Punten Af Voor U in NL Verkoopt"
+                    )}
+                  </h3>
+                  <span className="text-[11px] font-mono text-[#D94E28] tabular-nums shrink-0">
+                    {Object.values(eprChecked).filter(Boolean).length} / 4
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  {[
+                    {
+                      id: "pkg",
+                      title: t("01 · Regular Packaging ≤ 50,000 kg/yr? (Verpact Exemption)", "01 · 年普通包装重是否低于 50,000 公斤？（可能免缴垃圾费）", "01 · Minder dan 50.000 kg verpakkingen p/j? (Verpact)"),
+                      note: t(
+                        "If total non-SUP cardboard/plastic weight is ≤ 50t/yr, you are exempt from Verpact per-kg tariff fees—don't pay unnecessary packaging retainers unless shipping Single-Use Plastics (SUP).",
+                        "如果全年出口荷兰的普通纸箱/缠绕膜总重不超过 5 万公斤，可免缴常规包装回收年费，不必花冤枉钱；但若含一次性塑料（SUP），从第 1 件起必须申报。",
+                        "Onder 50.000 kg p/j bent u vrijgesteld van de afvalbeheerbijdrage, behalve bij eenmalige kunststoffen (SUP)."
+                      ),
+                    },
+                    {
+                      id: "weee",
+                      title: t("02 · Any Electronics, Cables or LEDs? (Stichting OPEN)", "02 · 是否含电子器件、充电器、灯具？（WEEE 零豁免）", "02 · Elektronica, kabels of LED's? (Stichting OPEN)"),
+                      note: t(
+                        "WEEE applies from unit #1 sold on Amazon/Bol.com or B2B. Without a Dutch legal entity, EU law mandates a Dutch Authorized Representative.",
+                        "带插头或电路板的产品在荷兰没有最低免征额，从第 1 台起就必须登记 Nationaal (W)EEE Register；非荷兰公司须指定荷兰授权代表（AR）。",
+                        "Verplicht vanaf het allereerste product; zonder NL-entiteit is een gevolmachtigde vereist."
+                      ),
+                    },
+                    {
+                      id: "bat",
+                      title: t("03 · Lithium Batteries / EV / ESS? (EU 2023/1542 & Stibat)", "03 · 是否含锂电池、电摩电池或储能？（欧盟新电池法）", "03 · Lithium-accu's of opslag? (EU 2023/1542 & Stibat)"),
+                      note: t(
+                        "Separate from WEEE: lithium-ion packs, e-bike batteries, and solar storage require Stibat registration, AR appointment, and EU Battery Passport readiness.",
+                        "电池与整机 WEEE 分开监管：含锂电池、电动滑板车/自行车电池及工商业储能必须单独对接 Stibat 备案、指定欧盟授权代表并准备电池护照数据。",
+                        "Staat los van WEEE: vereist registratie bij Stibat, een Authorized Representative en Batterijpaspoort-voorbereiding."
+                      ),
+                    },
+                    {
+                      id: "customs",
+                      title: t("04 · Direct Rotterdam/Schiphol Clearance? (EORI + Art. 23)", "04 · 是否自己包税清关？（决定需不需要申请 Article 23）", "04 · Directe douane-inklaring via Rotterdam/Schiphol?"),
+                      note: t(
+                        "Only need Dutch Article 23 import-VAT deferment if acting as Importer of Record via NL ports; if 100% platform-fulfilled via existing EU distributor, skip unnecessary customs filings.",
+                        "只有贵司自己做进口商（IOR）从鹿特丹/史基浦清关才需要办理 EORI 与 Article 23 递延免垫付 21% 增值税；若全权交由欧洲总代清关，这一步可暂缓省钱。",
+                        "Alleen nodig als u zelf als Importer of Record inklaringen verzorgt."
+                      ),
+                    },
+                  ].map((item) => {
+                    const checked = Boolean(eprChecked[item.id]);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setEprChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))}
+                        className={`w-full text-left p-4 border transition-colors flex items-start gap-3 cursor-pointer ${
+                          checked
+                            ? "bg-[#F6F4EF] border-[#D94E28]/50"
+                            : "bg-[#F6F4EF]/50 border-[#141413]/12 hover:border-[#141413]/35"
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 w-4 h-4 border flex items-center justify-center shrink-0 transition-colors ${
+                            checked ? "bg-[#D94E28] border-[#D94E28] text-white" : "bg-white border-[#141413]/30"
+                          }`}
+                        >
+                          {checked && <Check size={11} />}
+                        </span>
+                        <div>
+                          <div className="text-xs font-mono font-medium text-[#141413] mb-1">{item.title}</div>
+                          <p className="text-xs text-[#141413]/75 font-light leading-relaxed">{item.note}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Objective Contrarian Advice: Branch Office vs BV */}
+              <div className="lg:col-span-6 bg-[#161514] text-[#F6F4EF] border border-[#141413] p-7 space-y-5">
+                <div>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+                    {t("Honest Advisory Benchmark", "不兜售多余架构的实话参考", "Eerlijk Structuuradvies")}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-serif text-white">
+                    {t(
+                      "When NOT to Rush Into a Dutch BV (Start With a Branch Office Instead)",
+                      "什么情况下千万别急着注册独立 BV，先开荷兰分公司（Bijkantoor）更省钱？",
+                      "Wanneer NIET Meteen een BV Oprichten (Start Met een Bijkantoor)"
+                    )}
+                  </h3>
+                </div>
+
+                <div className="space-y-3 text-xs font-light leading-relaxed text-[#F6F4EF]/85">
+                  <div className="p-4 bg-white/[0.04] border border-white/12">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1">
+                      {t("Save €2,500–€5,000+ Year 1 · Open a Branch Office First If:", "这 3 种情况先开 Bijkantoor 分公司，首年直接省下 €2,500–€5,000+：", "Bespaar €2.500–€5.000+ in Jaar 1 · Kies Eerst Voor een Bijkantoor Als:")}
+                    </div>
+                    <p>
+                      {t(
+                        "Your Year-1 goal in Europe is market validation, trade show presence, after-sales showroom, or hiring 1–3 engineers/sales reps via EOR dispatch. A Branch requires €0 notary formation deed, €0 share-capital deposit, and gets a real 8-digit KvK + BTW + EORI number in 2–4 weeks.",
+                        "如果您进入欧洲第一年只是设立展厅/售后联络点、挂靠海外仓联络、或先派驻 1–3 名中国销售/技术工程师（可配合我方第三方 EOR 21 天下签），先开分公司完全免除荷兰公证处立契费、免实缴资本金，2–4 周就能拿齐 KvK 号 + BTW + EORI。",
+                        "Ideaal als u in jaar 1 eerst de markt test, een showroom opent of 1–3 specialisten via EOR uitzendt: €0 notariskosten en binnen 2–4 weken KvK + BTW geregeld."
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-white/[0.04] border border-white/12">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-white mb-1">
+                      {t("Upgrade to an Independent Dutch BV Only When:", "只有遇到这 3 种硬需求，才建议直接上独立 BV 子公司：", "Kies Wel Direct Voor een BV Als:")}
+                    </div>
+                    <p>
+                      {t(
+                        "(1) Signing large European liability contracts where you must legally firewall the Chinese/US parent company; (2) Participating in tenders requiring a standalone Dutch legal entity; or (3) Building long-term independent IND Recognized Sponsor status under your own entity.",
+                        "① 在欧洲独立签署大额商业合同，必须在法律上与国内母公司做债务风险隔离；② 投标欧洲大客户明确要求投标方为荷兰独立法人；③ 计划未来以自己名义长期独立担保外籍员工工签并申请荷兰本地银行授信。",
+                        "(1) Aansprakelijkheid volledig afschermen van het moederbedrijf; (2) Aanbestedingen die een aparte NL rechtspersoon eisen; (3) Zelfstandige IND-erkend referentschap opbouwen."
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </EditorialBlock>
+        )}
 
         {/* Featured Spotlight (Warm Obsidian Contrast Showcase Frame) */}
         {service.featuredSpotlight && (
@@ -4694,26 +5127,32 @@ const ServicePage = ({
             </h3>
             <p className="text-xs text-[#F6F4EF]/70 font-light max-w-xl mb-3">
               {t(
-                "Direct consultation with our senior practice partners in Amsterdam via online brief, WhatsApp (+31 06 13939949), WeChat (yyx9534), or email (info@yeah-amsterdam.nl).",
-                "可通过在线需求表、WhatsApp (+31 06 13939949)、微信 (yyx9534) 或邮箱 (info@yeah-amsterdam.nl) 直接联系阿姆斯特丹资深业务合伙人。",
-                "Direct contact met onze Amsterdamse partners via het online aanvraagformulier, WhatsApp (+31 06 13939949), WeChat (yyx9534) of e-mail (info@yeah-amsterdam.nl)."
+                "Direct consultation with our senior practice partners in Amsterdam primarily via email (info@yeah-amsterdam.nl) or online brief, as well as WhatsApp (+31 06 13939949) or WeChat (yyx9534).",
+                "优先推荐通过官方邮箱 (info@yeah-amsterdam.nl) 或在线需求表联系阿姆斯特丹业务团队，也可通过 WhatsApp (+31 06 13939949) 或微信 (yyx9534) 对接。",
+                "Direct contact met onze Amsterdamse partners bij voorkeur via e-mail (info@yeah-amsterdam.nl) of het aanvraagformulier, of via WhatsApp (+31 06 13939949) en WeChat (yyx9534)."
               )}
             </p>
             <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/75">
-              <span>WhatsApp: +31 06 13939949</span>
+              <span>{t("Email (Preferred):", "优先邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="select-all text-white underline underline-offset-4 hover:text-[#D94E28]">info@yeah-amsterdam.nl</a></span>
+              <span>·</span>
+              <span>WhatsApp: <a href="https://wa.me/31613939949" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#D94E28]">+31 06 13939949</a></span>
               <span>·</span>
               <span>WeChat: <span className="select-all">yyx9534</span></span>
-              <span>·</span>
-              <span>{t("Email:", "邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="select-all text-white underline underline-offset-4 hover:text-[#D94E28]">info@yeah-amsterdam.nl</a></span>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry for Practice ${rawService.number}: ${rawService.title}`)}`}
+              className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#D94E28] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#F6F4EF] hover:text-[#141413] transition-colors font-medium shrink-0"
+            >
+              <Mail size={14} /> {t("Email Directly", "发送邮件", "Stuur E-mail")}
+            </a>
             <button
               type="button"
               onClick={() => onOpenContact?.(service.id, `Engagement Inquiry for Practice ${service.number}: ${service.title}`)}
-              className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#D94E28] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#F6F4EF] hover:text-[#141413] transition-colors font-medium shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-4 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors font-medium shrink-0 cursor-pointer"
             >
-              {t("Send Online Inquiry", "发送在线需求", "Verstuur Online Aanvraag")} <ArrowRight size={14} />
+              {t("Online Form", "在线提交", "Formulier")} <ArrowRight size={14} />
             </button>
             <a
               href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, inquiry for Practice ${rawService.number}: ${rawService.title}`)}`}
@@ -4807,21 +5246,36 @@ const VerifiedTrustSection = () => {
               )}
             </h2>
           </div>
-          <a
-            href={`https://wa.me/31613939949?text=${encodeURIComponent(
-              t(
-                "Hi YEAH Agency, I saw your portfolio online and want to discuss a shoot in the Netherlands.",
-                "你好 YEAH Agency，我在官网看到了你们的公开案例，想咨询荷兰商业拍摄档期。",
-                "Hallo YEAH Agency, ik zag jullie werk online en wil graag een videoproductie bespreken."
-              )
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-widest transition-colors shrink-0 self-start lg:self-auto"
-          >
-            <MessageCircle size={13} />
-            <span>{t("Check Shoot Availability", "咨询近期拍摄档期", "Check Beschikbaarheid")}</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-auto">
+            <a
+              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
+                t(
+                  "Shoot Availability Inquiry — YEAH Agency Amsterdam",
+                  "咨询荷兰商业拍摄档期 — YEAH Agency Amsterdam",
+                  "Aanvraag Beschikbaarheid — YEAH Agency Amsterdam"
+                )
+              )}`}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-widest transition-colors shrink-0"
+            >
+              <Mail size={13} />
+              <span>{t("Email Availability", "邮件咨询拍摄档期", "Mail Beschikbaarheid")}</span>
+            </a>
+            <a
+              href={`https://wa.me/31613939949?text=${encodeURIComponent(
+                t(
+                  "Hi YEAH Agency, I saw your portfolio online and want to discuss a shoot in the Netherlands.",
+                  "你好 YEAH Agency，我在官网看到了你们的公开案例，想咨询荷兰商业拍摄档期。",
+                  "Hallo YEAH Agency, ik zag jullie werk online en wil graag een videoproductie bespreken."
+                )
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-3 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors shrink-0"
+            >
+              <MessageCircle size={13} className="text-[#D94E28]" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </EditorialBlock>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -5215,23 +5669,23 @@ const RealmAppContent = () => {
           <Calculator size={13} />
           <span className="font-medium">{t("Estimator", "测算", "Calculator")}</span>
         </button>
+        <button 
+          onClick={() => openContactWithPractice()}
+          className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#141413] text-[#141413] hover:text-white transition-all flex items-center justify-center cursor-pointer"
+          title={t("Email & Online Inquiry (info@yeah-amsterdam.nl)", "邮箱及在线咨询 (info@yeah-amsterdam.nl)", "E-mail & Online Contact (info@yeah-amsterdam.nl)")}
+        >
+          <Mail size={13} />
+        </button>
         <a
           href="https://wa.me/31613939949"
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackSiteEvent("WhatsApp Click", { source: "floating_dock", realm })}
           className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-all flex items-center justify-center"
-          title={t("Chat on WhatsApp (+31 06 13939949)", "WhatsApp 直连 (+31 06 13939949)", "Chat via WhatsApp (+31 06 13939949)")}
+          title={t("Chat on WhatsApp (+31 06 13939949)", "WhatsApp 沟通 (+31 06 13939949)", "Chat via WhatsApp (+31 06 13939949)")}
         >
           <MessageCircle size={13} />
         </a>
-        <button 
-          onClick={() => openContactWithPractice()}
-          className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#141413] text-[#141413] hover:text-white transition-all flex items-center justify-center cursor-pointer"
-          title={t("Open Direct Contact (WeChat: yyx9534)", "打开在线咨询（微信：yyx9534）", "Open Direct Contact")}
-        >
-          <Mail size={13} />
-        </button>
       </div>
 
       {/* Global Modals Scoped Automatically to Active Realm */}

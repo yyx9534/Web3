@@ -293,12 +293,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/31613939949"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:info@yeah-amsterdam.nl"
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D94E28] hover:bg-white hover:text-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors"
             >
-              <MessageCircle size={13} /> WhatsApp
+              <Mail size={13} /> info@yeah-amsterdam.nl
             </a>
             {onOpenContact && (
               <button
@@ -314,6 +312,14 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
                 <Mail size={13} /> {t("Request Packet", "索取书面文件", "Document Aanvragen")}
               </button>
             )}
+            <a
+              href="https://wa.me/31613939949"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white hover:text-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors"
+            >
+              <MessageCircle size={13} /> WhatsApp
+            </a>
           </div>
         </div>
       </div>
