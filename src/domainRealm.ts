@@ -90,6 +90,8 @@ export const getRouteRealm = (pathname: string): DomainRealm | null => {
   }
 
   if (
+    path.startsWith("/rates") ||
+    path.startsWith("/playbooks") ||
     path.startsWith("/services/creative-agency") ||
     path.startsWith("/services/video-production") ||
     path.startsWith("/video-production") ||

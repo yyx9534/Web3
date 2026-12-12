@@ -4,8 +4,6 @@ import {
   Menu, 
   X, 
   ChevronDown, 
-  ChevronLeft,
-  ChevronRight,
   ArrowLeft, 
   ExternalLink, 
   Building2, 
@@ -15,26 +13,19 @@ import {
   Mail, 
   ArrowUpRight,
   HelpCircle,
-  Eye,
   FileText,
-  Download,
-  BookOpen,
   Search,
   Calculator,
-  Sparkles,
   Copy,
   Check,
   Play,
   MessageCircle,
-  MessageSquare,
   ShieldCheck,
   Globe,
   Maximize2,
-  Zap,
-  Clock,
   Layers
 } from "lucide-react";
-import { useState, useEffect, Fragment, type MouseEvent as ReactMouseEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { cn } from "@/src/lib/utils";
@@ -42,7 +33,8 @@ import { trackSiteEvent } from "@/src/lib/analytics";
 import { GuidePage } from "./GuidePage";
 import { WeddingStandalonePage } from "./WeddingStandalonePage";
 import { LegalPage } from "./LegalPage";
-import { StudioProofSection } from "./StudioProofSection";
+import { RatesPlaybooksPage } from "./RatesPlaybooksPage";
+import founderPortrait from "./assets/images/team_yixin_ye_1796319639775.jpg";
 import {
   useDomainRealm,
   getRealmHomePath,
@@ -64,13 +56,8 @@ import {
 } from "./videoCasesData";
 export type { CaseStudy };
 import {
-  AmbientGalleryMesh,
-  EditorialMarquee,
-  AgencyCustomCursor,
   ScrollProgressHairline,
-  AmsterdamLiveClock,
   MagneticWrapper,
-  ArchitecturalCornerMarks,
   EDITORIAL_EASE,
   editorialPageVariants,
   editorialSectionVariants,
@@ -813,6 +800,14 @@ const Navbar = ({
     location.pathname === "/videoproductie-amsterdam" ||
     location.pathname === "/creative-agency";
 
+  const isRatesRoute =
+    location.pathname.startsWith("/rates") ||
+    location.pathname.startsWith("/playbooks");
+
+  const isDarkStudio =
+    realm === "studio" &&
+    (location.pathname === "/" || isRatesRoute);
+
   const realmSubtitle =
     realm === "advisory"
       ? t("Corporate Advisory", "企业咨询", "Bedrijfsadvies")
@@ -834,12 +829,25 @@ const Navbar = ({
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 w-full z-50 backdrop-blur-xl border-b border-[#141413]/10 px-6 md:px-12 flex items-center justify-between gap-6 transition-all duration-300 no-print",
-        scrolled ? "bg-[#F6F4EF]/92 py-3 shadow-xs" : "bg-[#F6F4EF]/80 py-4"
+        "fixed top-0 left-0 w-full z-50 backdrop-blur-xl border-b px-6 md:px-12 flex items-center justify-between gap-6 transition-all duration-300 no-print",
+        isDarkStudio
+          ? scrolled
+            ? "bg-[#0B0B0A]/92 border-white/10 text-[#F2F0EA] py-3"
+            : "bg-[#0B0B0A]/60 border-white/10 text-[#F2F0EA] py-4"
+          : scrolled
+          ? "bg-[#F6F4EF]/92 border-[#141413]/10 py-3 shadow-xs"
+          : "bg-[#F6F4EF]/80 border-[#141413]/10 py-4"
       )}
     >
       <Link to={homePath} className="inline-flex items-baseline gap-2.5 whitespace-nowrap shrink-0 group">
-        <span className="font-serif text-2xl tracking-widest text-[#141413] uppercase group-hover:text-[#D94E28] transition-colors">
+        <span
+          className={cn(
+            "uppercase transition-colors",
+            isDarkStudio
+              ? "font-display font-bold text-xl tracking-[0.14em] text-[#F2F0EA] group-hover:text-[#E54B2B]"
+              : "font-serif text-2xl tracking-widest text-[#141413] group-hover:text-[#D94E28]"
+          )}
+        >
           YEAH
         </span>
         {realmSubtitle && (
@@ -931,20 +939,47 @@ const Navbar = ({
           </>
         ) : (
           <>
-            <a href="/#work" className="text-[#141413]/70 hover:text-[#141413] transition-colors py-1.5 whitespace-nowrap shrink-0">
+            <a
+              href="/#work"
+              className={cn(
+                "transition-colors py-1.5 whitespace-nowrap shrink-0",
+                isDarkStudio ? "text-[#F2F0EA]/70 hover:text-white" : "text-[#141413]/70 hover:text-[#141413]"
+              )}
+            >
               {t("Works", "精选作品", "Portfolio")}
             </a>
-            <a href="/#packages" className="text-[#141413]/70 hover:text-[#141413] transition-colors py-1.5 whitespace-nowrap shrink-0">
-              {t("Rates & Packages", "套餐与报价", "Tarieven")}
-            </a>
+            <Link
+              to="/rates"
+              className={cn(
+                "relative transition-colors py-1.5 whitespace-nowrap shrink-0",
+                isRatesRoute
+                  ? "text-[#E54B2B] font-medium"
+                  : isDarkStudio
+                  ? "text-[#F2F0EA]/70 hover:text-white"
+                  : "text-[#141413]/70 hover:text-[#141413]"
+              )}
+            >
+              {t("Rates & Playbooks", "报价与手册", "Tarieven & Gids")}
+              {isRatesRoute && (
+                <motion.span
+                  layoutId="nav-active-bar"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#E54B2B]"
+                />
+              )}
+            </Link>
             <Link
               to="/services/creative-agency"
               className={cn(
                 "relative transition-colors py-1.5 whitespace-nowrap shrink-0",
-                isPortfolioRoute ? "text-[#D94E28] font-medium" : "text-[#141413]/70 hover:text-[#141413]"
+                isPortfolioRoute
+                  ? "text-[#D94E28] font-medium"
+                  : isDarkStudio
+                  ? "text-[#F2F0EA]/70 hover:text-white"
+                  : "text-[#141413]/70 hover:text-[#141413]"
               )}
             >
-              {t("Showreel", "完整案例", "Studio Dossier")}
+              {t("Archive", "完整案例", "Archief")}
               {isPortfolioRoute && (
                 <motion.span
                   layoutId="nav-active-bar"
@@ -957,7 +992,11 @@ const Navbar = ({
               to="/guides/video-production-amsterdam"
               className={cn(
                 "relative transition-colors py-1.5 whitespace-nowrap shrink-0",
-                isGuideRoute ? "text-[#D94E28] font-medium" : "text-[#141413]/70 hover:text-[#141413]"
+                isGuideRoute
+                  ? "text-[#D94E28] font-medium"
+                  : isDarkStudio
+                  ? "text-[#F2F0EA]/70 hover:text-white"
+                  : "text-[#141413]/70 hover:text-[#141413]"
               )}
             >
               {t("Guides", "制片指南", "Gidsen")}
@@ -978,16 +1017,23 @@ const Navbar = ({
         <div
           role="group"
           aria-label="Language switcher"
-          className="inline-flex items-center bg-white border border-[#141413]/15 rounded-sm p-0.5 shrink-0"
+          className={cn(
+            "inline-flex items-center rounded-sm p-0.5 shrink-0 border",
+            isDarkStudio ? "bg-white/5 border-white/15" : "bg-white border-[#141413]/15"
+          )}
         >
-          <Globe size={11} className="text-[#D94E28] ml-1.5 mr-1 hidden sm:inline shrink-0" />
+          <Globe size={11} className={cn("ml-1.5 mr-1 hidden sm:inline shrink-0", isDarkStudio ? "text-[#E54B2B]" : "text-[#D94E28]")} />
           <button
             type="button"
             onClick={() => setLang("en")}
             className={cn(
               "px-2 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer",
               lang === "en"
-                ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                ? isDarkStudio
+                  ? "bg-white text-[#0B0B0A] font-medium"
+                  : "bg-[#141413] text-[#F6F4EF] font-medium"
+                : isDarkStudio
+                ? "text-[#F2F0EA]/65 hover:text-white"
                 : "text-[#141413]/65 hover:text-[#141413]"
             )}
           >
@@ -999,7 +1045,11 @@ const Navbar = ({
             className={cn(
               "px-2 py-1 text-[10px] font-mono uppercase tracking-wider rounded-[2px] transition-colors cursor-pointer",
               lang === "nl"
-                ? "bg-[#141413] text-[#F6F4EF] font-medium"
+                ? isDarkStudio
+                  ? "bg-white text-[#0B0B0A] font-medium"
+                  : "bg-[#141413] text-[#F6F4EF] font-medium"
+                : isDarkStudio
+                ? "text-[#F2F0EA]/65 hover:text-white"
                 : "text-[#141413]/65 hover:text-[#141413]"
             )}
           >
@@ -1011,7 +1061,9 @@ const Navbar = ({
             className={cn(
               "px-2 py-1 text-[10px] font-mono rounded-[2px] transition-colors cursor-pointer",
               lang === "zh"
-                ? "bg-[#D94E28] text-white font-medium"
+                ? "bg-[#E54B2B] text-white font-medium"
+                : isDarkStudio
+                ? "text-[#F2F0EA]/65 hover:text-white"
                 : "text-[#141413]/65 hover:text-[#141413]"
             )}
           >
@@ -1022,33 +1074,51 @@ const Navbar = ({
         {/* Estimator Button */}
         <button
           onClick={onOpenCalc}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#D94E28] bg-[#D94E28]/10 hover:bg-[#D94E28] hover:text-white border border-[#D94E28]/25 rounded-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
+          className={cn(
+            "hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider border rounded-sm transition-all cursor-pointer whitespace-nowrap shrink-0",
+            isDarkStudio
+              ? "text-[#F2F0EA]/80 hover:text-white bg-white/5 hover:bg-white/15 border-white/15"
+              : "text-[#D94E28] bg-[#D94E28]/10 hover:bg-[#D94E28] hover:text-white border-[#D94E28]/25"
+          )}
           title={t("Scope & Budget Estimator", "方案与预算测算", "Prijscalculator")}
         >
-          <Calculator size={12} />
-          <span>{t("Estimator", "方案测算", "Calculator")}</span>
+          <Calculator size={12} className={isDarkStudio ? "text-[#E54B2B]" : ""} />
+          <span>{t("Estimator", "测算", "Calculator")}</span>
         </button>
 
         {/* Global Search Button */}
         <button
           onClick={onOpenSearch}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono text-[#141413]/70 hover:text-[#141413] bg-white hover:bg-[#ECE8DF] border border-[#141413]/12 rounded-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
+          className={cn(
+            "inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-mono border rounded-sm transition-all cursor-pointer whitespace-nowrap shrink-0",
+            isDarkStudio
+              ? "text-[#F2F0EA]/75 hover:text-white bg-white/5 hover:bg-white/15 border-white/15"
+              : "text-[#141413]/70 hover:text-[#141413] bg-white hover:bg-[#ECE8DF] border-[#141413]/12"
+          )}
           title={t("Search (Cmd+K)", "检索内容 (Cmd+K)", "Zoeken (Cmd+K)")}
         >
           <Search size={12} />
-          <kbd className="hidden md:inline text-[9px] bg-[#ECE8DF] px-1 py-0.5 rounded font-mono text-[#141413]/60">⌘K</kbd>
+          <kbd className={cn("hidden md:inline text-[9px] px-1 py-0.5 rounded font-mono", isDarkStudio ? "bg-white/10 text-[#F2F0EA]/70" : "bg-[#ECE8DF] text-[#141413]/60")}>⌘K</kbd>
         </button>
 
         <button 
           onClick={onOpenContact}
-          className="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] transition-all rounded-sm cursor-pointer whitespace-nowrap shrink-0"
+          className={cn(
+            "hidden lg:inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-all rounded-sm cursor-pointer whitespace-nowrap shrink-0",
+            isDarkStudio
+              ? "bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-medium"
+              : "bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF]"
+          )}
         >
           <Mail size={12} /> {ctaLabel}
         </button>
 
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2 text-[#141413] hover:text-[#D94E28] transition-colors lg:hidden cursor-pointer"
+          className={cn(
+            "p-2 transition-colors lg:hidden cursor-pointer",
+            isDarkStudio ? "text-[#F2F0EA] hover:text-[#E54B2B]" : "text-[#141413] hover:text-[#D94E28]"
+          )}
           aria-label="Toggle navigation"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -1062,19 +1132,34 @@ const Navbar = ({
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-0 top-[65px] bg-[#F6F4EF]/98 backdrop-blur-xl z-40 flex flex-col p-6 lg:hidden border-t border-[#141413]/10 overflow-y-auto"
+            className={cn(
+              "fixed inset-0 top-[65px] backdrop-blur-xl z-40 flex flex-col p-6 lg:hidden border-t overflow-y-auto",
+              isDarkStudio
+                ? "bg-[#0B0B0A]/98 text-[#F2F0EA] border-white/10"
+                : "bg-[#F6F4EF]/98 text-[#141413] border-[#141413]/10"
+            )}
           >
             <div className="grid grid-cols-2 gap-2 mb-3">
               <button
                 onClick={() => { setIsOpen(false); onOpenCalc?.(); }}
-                className="py-2.5 px-3 bg-[#D94E28]/10 border border-[#D94E28]/25 text-[#D94E28] text-xs font-mono rounded flex items-center justify-center gap-1.5 font-medium"
+                className={cn(
+                  "py-2.5 px-3 border text-xs font-mono rounded flex items-center justify-center gap-1.5 font-medium",
+                  isDarkStudio
+                    ? "bg-[#E54B2B]/15 border-[#E54B2B]/40 text-[#E54B2B]"
+                    : "bg-[#D94E28]/10 border-[#D94E28]/25 text-[#D94E28]"
+                )}
               >
                 <Calculator size={13} />
                 <span>{t("Estimator", "方案测算", "Calculator")}</span>
               </button>
               <button
                 onClick={() => { setIsOpen(false); onOpenSearch?.(); }}
-                className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
+                className={cn(
+                  "py-2.5 px-3 border text-xs font-mono rounded flex items-center justify-center gap-1.5",
+                  isDarkStudio
+                    ? "bg-white/5 border-white/15 text-[#F2F0EA]"
+                    : "bg-white border-[#141413]/12 text-[#141413]"
+                )}
               >
                 <Search size={13} />
                 <span>{t("Search (⌘K)", "搜索 (⌘K)", "Zoeken (⌘K)")}</span>
@@ -1085,9 +1170,14 @@ const Navbar = ({
               <a
                 href="mailto:info@yeah-amsterdam.nl"
                 onClick={() => setIsOpen(false)}
-                className="w-full py-2.5 px-3 bg-white border border-[#D94E28]/35 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
+                className={cn(
+                  "w-full py-2.5 px-3 border text-xs font-mono rounded flex items-center justify-center gap-1.5",
+                  isDarkStudio
+                    ? "bg-white/5 border-[#E54B2B]/45 text-[#F2F0EA]"
+                    : "bg-white border-[#D94E28]/35 text-[#141413]"
+                )}
               >
-                <Mail size={13} className="text-[#D94E28]" />
+                <Mail size={13} className="text-[#E54B2B]" />
                 <span className="select-all">info@yeah-amsterdam.nl</span>
               </a>
               <div className="grid grid-cols-2 gap-2">
@@ -1096,9 +1186,14 @@ const Navbar = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
-                  className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5"
+                  className={cn(
+                    "py-2.5 px-3 border text-xs font-mono rounded flex items-center justify-center gap-1.5",
+                    isDarkStudio
+                      ? "bg-white/5 border-white/15 text-[#F2F0EA]"
+                      : "bg-white border-[#141413]/12 text-[#141413]"
+                  )}
                 >
-                  <MessageCircle size={13} className="text-[#D94E28]" />
+                  <MessageCircle size={13} className="text-[#E54B2B]" />
                   <span>WhatsApp</span>
                 </a>
                 <button
@@ -1108,15 +1203,20 @@ const Navbar = ({
                     setWechatCopied(true);
                     setTimeout(() => setWechatCopied(false), 2000);
                   }}
-                  className="py-2.5 px-3 bg-white border border-[#141413]/12 text-[#141413] text-xs font-mono rounded flex items-center justify-center gap-1.5 cursor-pointer"
+                  className={cn(
+                    "py-2.5 px-3 border text-xs font-mono rounded flex items-center justify-center gap-1.5 cursor-pointer",
+                    isDarkStudio
+                      ? "bg-white/5 border-white/15 text-[#F2F0EA]"
+                      : "bg-white border-[#141413]/12 text-[#141413]"
+                  )}
                 >
-                  {wechatCopied ? <Check size={13} className="text-[#D94E28]" /> : <Copy size={12} className="text-[#D94E28]" />}
+                  {wechatCopied ? <Check size={13} className="text-[#E54B2B]" /> : <Copy size={12} className="text-[#E54B2B]" />}
                   <span>{wechatCopied ? t("Copied: yyx9534", "已复制: yyx9534", "Gekopieerd") : "WeChat: yyx9534"}</span>
                 </button>
               </div>
             </div>
 
-            <div className="space-y-4 text-xs font-mono uppercase tracking-widest text-[#141413]/80">
+            <div className={cn("space-y-4 text-xs font-mono uppercase tracking-widest", isDarkStudio ? "text-[#F2F0EA]/85" : "text-[#141413]/80")}>
               {realm === "advisory" ? (
                 <>
                   <Link to={homePath} onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Advisory Overview", "咨询业务总览", "Overzicht")}</Link>
@@ -1138,19 +1238,19 @@ const Navbar = ({
                 </>
               ) : (
                 <>
-                  <Link to="/" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Home", "首页", "Home")}</Link>
-                  <a href="/#work" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Selected Works", "精选商业作品", "Portfolio")}</a>
-                  <a href="/#packages" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Packages & Pricing", "拍摄套餐与透明报价", "Tarieven & Pakketten")}</a>
-                  <Link to="/services/creative-agency" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10">{t("Full Film Portfolio", "全部视频案例", "Alle Producties")}</Link>
-                  <Link to="/guides/video-production-amsterdam" onClick={() => setIsOpen(false)} className="block py-2 border-b border-[#141413]/10 text-[#D94E28]">{t("Production Guides", "拍摄实操指南", "Productiegidsen")}</Link>
+                  <Link to="/" onClick={() => setIsOpen(false)} className={cn("block py-2 border-b", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>{t("Director Showcase", "导演作品展映", "Studio Home")}</Link>
+                  <a href="/#work" onClick={() => setIsOpen(false)} className={cn("block py-2 border-b", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>{t("Selected Works", "精选商业作品", "Portfolio")}</a>
+                  <Link to="/rates" onClick={() => setIsOpen(false)} className={cn("block py-2 border-b text-[#E54B2B]", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>{t("Rates, Expo & AI Playbooks", "报价表、参展与急救手册", "Tarieven & Draaiboeken")}</Link>
+                  <Link to="/services/creative-agency" onClick={() => setIsOpen(false)} className={cn("block py-2 border-b", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>{t("Full Film Portfolio", "全部视频案例", "Alle Producties")}</Link>
+                  <Link to="/guides/video-production-amsterdam" onClick={() => setIsOpen(false)} className={cn("block py-2 border-b", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>{t("Production Guides", "拍摄实操指南", "Productiegidsen")}</Link>
                 </>
               )}
             </div>
 
-            <div className="mt-auto pt-8 border-t border-[#141413]/10">
+            <div className={cn("mt-auto pt-8 border-t", isDarkStudio ? "border-white/10" : "border-[#141413]/10")}>
               <button 
                 onClick={() => { setIsOpen(false); onOpenContact?.(); }}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-[#141413] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest font-medium hover:bg-[#D94E28] transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-[#E54B2B] text-white font-mono text-xs uppercase tracking-widest font-medium hover:bg-white hover:text-[#0B0B0A] transition-colors"
               >
                 <Mail size={14} /> info@yeah-amsterdam.nl
               </button>
@@ -1162,7 +1262,7 @@ const Navbar = ({
   );
 };
 
-// --- Home Hero Section (Full-Width Widescreen Commercial Film Stage) ---
+// --- Home Hero Section (Full-Bleed Darkroom Cinema Stage) ---
 
 const HERO_CASE_IDS = [
   "case-aspadz-fatbike",
@@ -1182,7 +1282,16 @@ const toHeroAutoplayUrl = (rawUrl: string): string => {
   return canonical;
 };
 
-const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
+const toHeroSilentBackdropUrl = (rawUrl?: string): string | null => {
+  if (!rawUrl) return null;
+  const canonical = toCanonicalVideoEmbedUrl(rawUrl);
+  if (/player\.vimeo\.com\/video\//i.test(canonical)) {
+    return `${canonical}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1`;
+  }
+  return null;
+};
+
+const Hero = () => {
   const { lang, t } = useLanguage();
   const heroCases = HERO_CASE_IDS
     .map((id) => VIDEO_PRODUCTION_CASES.find((c) => c.id === id))
@@ -1193,543 +1302,247 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
   );
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isPlayingInline, setIsPlayingInline] = useState(false);
-  const [wechatCopied, setWechatCopied] = useState(false);
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
 
   useEffect(() => {
-    if (isPaused || isPlayingInline || activeVideoCase || heroCases.length === 0) return;
+    if (isPlayingInline || activeVideoCase || heroCases.length === 0) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % heroCases.length);
-    }, 6500);
+    }, 9000);
     return () => window.clearInterval(timer);
-  }, [isPaused, isPlayingInline, activeVideoCase, heroCases.length]);
+  }, [isPlayingInline, activeVideoCase, heroCases.length]);
 
   const activeFilm = heroCases[activeIndex] || heroCases[0];
-
-  const handleCopyWechat = () => {
-    navigator.clipboard?.writeText("yyx9534");
-    setWechatCopied(true);
-    setTimeout(() => setWechatCopied(false), 2200);
-  };
-
-  const heroPillars = [
-    {
-      num: "01",
-      label: t("PILLAR 01", "核心服务 01", "PIJLER 01"),
-      title: t("Brand Commercials & Spots", "品牌商业广告与产品 TVC", "Merkcommercials & Spots"),
-      meta: t("From €1,800 excl. BTW · 4K Master", "€1,800 起（不含 BTW）· 4K 成片", "Vanaf €1.800 excl. BTW · 4K Master"),
-    },
-    {
-      num: "02",
-      label: t("PILLAR 02", "核心服务 02", "PIJLER 02"),
-      title: t("Amsterdam RAI & Event Films", "阿姆斯特丹 RAI 展会与活动回顾", "Amsterdam RAI & Eventfilms"),
-      meta: t("From €950 excl. BTW · 48h Rush Option", "€950 起（不含 BTW）· 可选 48h 加急", "Vanaf €950 excl. BTW · 48u Optie"),
-    },
-    {
-      num: "03",
-      label: t("PILLAR 03", "核心服务 03", "PIJLER 03"),
-      title: t("Social Reels & Bilingual Crew", "商业短视频批量制片与双语摄制组", "Social Reels & Tweetalige Crew"),
-      meta: t("Reels €850+ · Crew €500+/4h", "短视频 €850 起 · 纯拍团队 €500+/4h", "Reels €850+ · Crew €500+/4u"),
-    },
-  ];
+  const silentBackdropUrl = toHeroSilentBackdropUrl(activeFilm?.embedUrl);
 
   const shortFilmLabels = [
-    t("Aspadz Commercial", "Aspadz 商业广告", "Aspadz Commercial"),
-    t("Amsterdam RAI Expo", "RAI 国际展会片", "Amsterdam RAI Beurs"),
-    t("Hanshow Europe B2B", "Hanshow 欧洲专访", "Hanshow Europa B2B"),
-    t("Ymoas Product Ad", "Ymoas 产品广告", "Ymoas Productfilm"),
+    t("Aspadz TVC", "Aspadz 商业广告", "Aspadz Spot"),
+    t("Amsterdam RAI", "RAI 国际展会", "Amsterdam RAI"),
+    t("Hanshow Europe", "Hanshow 欧洲", "Hanshow Europa"),
+    t("Ymoas Ad", "Ymoas 产品片", "Ymoas Video"),
   ];
 
   return (
     <>
-      <section className="relative overflow-hidden pt-24 pb-12 md:pt-28 md:pb-16 px-6 md:px-12 bg-[#F6F4EF]">
-        <AmbientGalleryMesh />
-
-        <div className="relative z-10 max-w-7xl mx-auto">
-          {/* Compact Editorial Above-the-Fold Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-end mb-6 md:mb-8">
-            <div className="lg:col-span-7">
+      <section className="relative min-h-[90vh] w-full bg-[#0B0B0A] text-[#F2F0EA] overflow-hidden flex flex-col justify-between pt-24 pb-10 md:pb-14 px-6 md:px-12 border-b border-white/10">
+        {/* Background Ambient Cinema Canvas */}
+        {activeFilm && !isPlayingInline && (
+          <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
+            <AnimatePresence mode="wait">
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.26em] text-[#141413]/65 mb-3.5"
+                key={activeFilm.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
+                className="absolute inset-0"
               >
-                <span className="text-[#D94E28] font-medium">
-                  {t("Amsterdam Commercial Film Studio", "阿姆斯特丹商业影视制片工作室", "Commerciële Videostudio Amsterdam")}
-                </span>
-                <span aria-hidden="true">·</span>
-                <AmsterdamLiveClock />
-                <span aria-hidden="true">·</span>
-                <span>KVK 76958663</span>
+                <img
+                  src={activeFilm.image}
+                  alt={`${activeFilm.title} — YEAH Agency Amsterdam`}
+                  fetchPriority={activeIndex === 0 ? "high" : "auto"}
+                  decoding="async"
+                  className="w-full h-full object-cover scale-[1.03] brightness-[0.68] contrast-[1.06]"
+                  referrerPolicy="no-referrer"
+                />
+                {silentBackdropUrl && (
+                  <iframe
+                    src={silentBackdropUrl}
+                    title={`${activeFilm.title} ambient loop`}
+                    allow="autoplay; fullscreen"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125vw] h-[125vh] min-w-full min-h-full opacity-80 border-0 pointer-events-none"
+                  />
+                )}
               </motion.div>
+            </AnimatePresence>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/45 to-[#0B0B0A]/75" />
+          </div>
+        )}
 
-              <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ opacity: 0, y: 32 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.7, delay: 0.06, ease: EDITORIAL_EASE }}
-                  className="text-3xl sm:text-5xl lg:text-[3.3rem] xl:text-[3.75rem] font-serif font-normal tracking-tight text-[#141413] leading-[1.06] text-balance"
-                >
-                  {lang === "zh" ? (
-                    <>
-                      阿姆斯特丹{" "}
-                      <span className="relative inline-block italic text-[#D94E28] font-normal">
-                        商业视频制片
-                        <motion.span
-                          aria-hidden="true"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: 0.7, delay: 0.4, ease: EDITORIAL_EASE }}
-                          className="absolute left-0 right-0 bottom-1 h-[2px] bg-[#D94E28]/35 origin-left"
-                        />
-                      </span>{" "}
-                      与展会影像工作室。
-                    </>
-                  ) : lang === "nl" ? (
-                    <>
-                      Commerciële{" "}
-                      <span className="relative inline-block italic text-[#D94E28] font-normal">
-                        Videoproductie
-                        <motion.span
-                          aria-hidden="true"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: 0.7, delay: 0.4, ease: EDITORIAL_EASE }}
-                          className="absolute left-0 right-0 bottom-1 h-[2px] bg-[#D94E28]/35 origin-left"
-                        />
-                      </span>{" "}
-                      &amp; Eventfilms in Amsterdam.
-                    </>
-                  ) : (
-                    <>
-                      Commercial Video &amp;{" "}
-                      <span className="relative inline-block italic text-[#D94E28] font-normal">
-                        Event Production
-                        <motion.span
-                          aria-hidden="true"
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ duration: 0.7, delay: 0.4, ease: EDITORIAL_EASE }}
-                          className="absolute left-0 right-0 bottom-1 h-[2px] bg-[#D94E28]/35 origin-left"
-                        />
-                      </span>{" "}
-                      in Amsterdam.
-                    </>
-                  )}
-                </motion.h1>
+        {/* Inline Unmuted Fullscreen Player Stage */}
+        {isPlayingInline && activeFilm?.embedUrl ? (
+          <div className="relative z-20 max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center py-4">
+            <div className="w-full bg-black border border-white/15 overflow-hidden">
+              <div className="px-4 sm:px-6 py-3 bg-[#121211] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  {heroCases.map((film, idx) => (
+                    <button
+                      key={film.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={cn(
+                        "px-3 py-1.5 text-[11px] font-mono transition-colors whitespace-nowrap cursor-pointer border",
+                        activeIndex === idx
+                          ? "bg-[#E54B2B] border-[#E54B2B] text-white font-medium"
+                          : "bg-white/5 border-white/10 text-[#F2F0EA]/70 hover:text-white"
+                      )}
+                    >
+                      0{idx + 1} · {shortFilmLabels[idx]}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2 ml-auto shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideoCase(activeFilm)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <Maximize2 size={11} />
+                    <span>{t("Theater", "影院模式", "Theater")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsPlayingInline(false)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-[#E54B2B] text-white text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    <X size={12} />
+                    <span>{t("Exit Player", "退出播放", "Sluiten")}</span>
+                  </button>
+                </div>
+              </div>
+              <div className="aspect-[16/9] w-full bg-black">
+                <iframe
+                  key={activeFilm.id}
+                  src={toHeroAutoplayUrl(activeFilm.embedUrl)}
+                  title={activeFilm.title}
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Top Minimal Reel Switcher Row */}
+            <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#F2F0EA]/65">
+                {activeFilm ? (
+                  <span>
+                    <span className="text-[#E54B2B] mr-2">REEL 0{activeIndex + 1}</span>
+                    {activeFilm.title}
+                  </span>
+                ) : (
+                  "AMSTERDAM COMMERCIAL STUDIO"
+                )}
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                {heroCases.map((film, idx) => (
+                  <button
+                    key={film.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={cn(
+                      "px-2.5 py-1 text-[10px] font-mono tracking-wider transition-colors border cursor-pointer whitespace-nowrap",
+                      activeIndex === idx
+                        ? "bg-[#E54B2B] border-[#E54B2B] text-white"
+                        : "bg-[#0B0B0A]/60 border-white/15 text-[#F2F0EA]/65 hover:text-white hover:border-white/35"
+                    )}
+                  >
+                    0{idx + 1}
+                    <span className="hidden md:inline"> · {shortFilmLabels[idx]}</span>
+                  </button>
+                ))}
               </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.6, delay: 0.14, ease: EDITORIAL_EASE }}
-              className="lg:col-span-5 flex flex-col lg:items-end gap-4"
-            >
-              <p className="text-sm md:text-[15px] text-[#141413]/75 font-light leading-relaxed lg:text-right max-w-md">
-                {t(
-                  "In-house 4K/6K crew for European brand films & Amsterdam RAI expos — fixed packages from €850 (excl. BTW) with 7-day delivery.",
-                  "阿姆斯特丹直营 4K/6K 摄制团队，专攻企业广告与 RAI 国际展会跟拍——明码套餐 €850 起，7 个工作日准时交片。",
-                  "Eigen 4K/6K filmcrew voor merkfilms & RAI-beurzen — vaste pakketten vanaf €850 (excl. BTW), oplevering binnen 7 werkdagen."
-                )}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <MagneticWrapper>
-                  <button
-                    type="button"
-                    onClick={onOpenContact}
-                    className="inline-flex items-center gap-2.5 px-5 py-3.5 bg-[#141413] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest hover:bg-[#D94E28] hover:text-white transition-colors font-medium whitespace-nowrap shadow-[0_8px_24px_rgba(20,20,19,0.12)] cursor-pointer"
+            {/* Bottom Key-Art Editorial Title + Clean Controls */}
+            <div className="relative z-10 max-w-7xl mx-auto w-full mt-auto pt-36 md:pt-48">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <div className="lg:col-span-8">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
+                    className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#E54B2B] mb-4"
                   >
-                    {t("Book Shoot & Quote", "预约拍摄档期与报价", "Offerte & Datum")} <ArrowRight size={14} />
-                  </button>
-                </MagneticWrapper>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (activeFilm?.embedUrl) {
-                      setIsPlayingInline(true);
-                    }
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors border border-[#141413]/15 hover:border-[#D94E28] whitespace-nowrap cursor-pointer"
-                >
-                  <Play size={12} className="text-[#D94E28] fill-current" />
-                  <span>{t("Watch Showreel", "立即播放作品集", "Bekijk Showreel")}</span>
-                </button>
-              </div>
-            </motion.div>
-          </div>
+                    {t(
+                      "YEAH AGENCY AMSTERDAM · EST. 2020 · KVK 76958663",
+                      "YEAH AGENCY AMSTERDAM · 2020 年创立 · KVK 76958663",
+                      "YEAH AGENCY AMSTERDAM · SINDS 2020 · KVK 76958663"
+                    )}
+                  </motion.div>
 
-          {/* GIANT FULL-WIDTH WIDESCREEN CINEMA SHOWCASE STAGE */}
-          {activeFilm && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: EDITORIAL_EASE }}
-              onMouseEnter={() => setIsPaused(true)}
-              onMouseLeave={() => setIsPaused(false)}
-              className="relative group w-full aspect-[16/9] sm:aspect-[16/9] lg:aspect-auto lg:h-[540px] xl:h-[600px] bg-[#161514] border border-[#141413]/20 shadow-[0_28px_72px_rgba(20,20,19,0.18)] overflow-hidden flex flex-col justify-between"
-            >
-              <ArchitecturalCornerMarks dark />
+                  <motion.h1
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.65, delay: 0.05, ease: EDITORIAL_EASE }}
+                    className="text-4xl sm:text-6xl lg:text-[4.4rem] font-display font-semibold tracking-tight text-white leading-[0.98]"
+                  >
+                    {lang === "zh" ? (
+                      <>
+                        阿姆斯特丹商业影视
+                        <br />
+                        与品牌广告制片。
+                      </>
+                    ) : lang === "nl" ? (
+                      <>
+                        Commerciële Film
+                        <br />
+                        &amp; Regie in Amsterdam.
+                      </>
+                    ) : (
+                      <>
+                        Commercial Film
+                        <br />
+                        &amp; Direction.
+                      </>
+                    )}
+                  </motion.h1>
 
-              {isPlayingInline && activeFilm.embedUrl ? (
-                <>
-                  {/* Sleek Inline Cinema Top Control Strip */}
-                  <div className="relative z-30 px-4 sm:px-6 py-3 bg-[#141413]/95 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                      {heroCases.map((film, idx) => (
-                        <button
-                          key={film.id}
-                          type="button"
-                          onClick={() => setActiveIndex(idx)}
-                          className={cn(
-                            "px-3 py-1.5 text-[11px] font-mono transition-colors whitespace-nowrap cursor-pointer border",
-                            activeIndex === idx
-                              ? "bg-[#D94E28] border-[#D94E28] text-white font-medium"
-                              : "bg-white/5 border-white/10 text-[#F6F4EF]/75 hover:text-white hover:border-white/30"
-                          )}
-                        >
-                          0{idx + 1} · {shortFilmLabels[idx] || film.clientCategory}
-                        </button>
-                      ))}
-                    </div>
+                  <p className="mt-5 text-sm md:text-base text-[#F2F0EA]/75 font-light max-w-xl leading-relaxed">
+                    {t(
+                      "Amsterdam · Europe · China — Brand commercials, RAI trade expos & AI cinema directed by our bilingual in-house crew.",
+                      "立足阿姆斯特丹、面向欧洲与中国——自营三语影视团队打造品牌商业广告、RAI 国际展会片与 AI 概念广告。",
+                      "Amsterdam · Europa · China — Merkfilms, RAI-beurzen en AI-cinema door ons eigen drietalige regieteam."
+                    )}
+                  </p>
+                </div>
 
-                    <div className="flex items-center gap-2 ml-auto shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => setActiveVideoCase(activeFilm)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
-                      >
-                        <Maximize2 size={11} />
-                        <span className="hidden sm:inline">{t("Theater", "影院模式", "Theater")}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsPlayingInline(false)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-[#D94E28] text-white text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
-                        aria-label={t("Exit inline video", "退出播放", "Sluit speler")}
-                      >
-                        <X size={12} />
-                        <span>{t("Close", "关闭", "Sluiten")}</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Direct Full-Stage Embedded Player */}
-                  <div className="relative flex-1 w-full bg-black">
-                    <iframe
-                      key={activeFilm.id}
-                      src={toHeroAutoplayUrl(activeFilm.embedUrl)}
-                      title={activeFilm.title}
-                      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                      allowFullScreen
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      className="w-full h-full border-0"
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  {/* Widescreen Animated Cover Image */}
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeFilm.id}
-                      initial={{ opacity: 0, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.99 }}
-                      transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                      className="absolute inset-0"
-                    >
-                      <img
-                        src={activeFilm.image}
-                        alt={`${activeFilm.title} — YEAH Agency Amsterdam`}
-                        fetchPriority={activeIndex === 0 ? "high" : "auto"}
-                        decoding="async"
-                        className="w-full h-full object-cover saturate-[1.08] group-hover:scale-[1.02] transition-transform duration-700"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/92 via-[#141413]/25 to-[#141413]/45" />
-                    </motion.div>
-                  </AnimatePresence>
-
-                  {/* Top Selector Tabs Across Full Stage Width */}
-                  <div className="relative z-10 p-4 sm:p-6 flex flex-wrap items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#141413]/75 backdrop-blur-md border border-white/15">
-                      <span className="w-2 h-2 rounded-full bg-[#D94E28] animate-pulse" />
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#F6F4EF] whitespace-nowrap">
-                        {t("4K Commercial Showreel · Click Play", "4K 商业成片展映 · 点击即播", "4K Commerciële Showreel")}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-1 bg-[#141413]/80 backdrop-blur-md p-1 border border-white/15">
-                      {heroCases.map((film, idx) => (
-                        <button
-                          key={film.id}
-                          type="button"
-                          onClick={() => setActiveIndex(idx)}
-                          className={cn(
-                            "relative px-2.5 sm:px-3 py-1 text-[10px] font-mono transition-colors cursor-pointer whitespace-nowrap z-10",
-                            activeIndex === idx ? "text-white font-medium" : "text-[#F6F4EF]/75 hover:text-white"
-                          )}
-                          aria-label={`Preview film 0${idx + 1}: ${film.title}`}
-                        >
-                          {activeIndex === idx && (
-                            <motion.span
-                              layoutId="hero-preview-pill"
-                              transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                              className="absolute inset-0 bg-[#D94E28] -z-10"
-                            />
-                          )}
-                          <span>0{idx + 1}</span>
-                          <span className="hidden md:inline"> · {shortFilmLabels[idx]}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Centered Oversized Cinema Play Trigger */}
-                  {activeFilm.embedUrl && (
-                    <div className="relative z-10 flex flex-col items-center justify-center my-auto px-4">
+                <div className="lg:col-span-4 flex flex-col lg:items-end gap-3.5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {activeFilm?.embedUrl && (
                       <button
                         type="button"
                         onClick={() => setIsPlayingInline(true)}
-                        data-cursor="PLAY REEL ▶"
-                        aria-label={t(`Play ${activeFilm.title}`, `播放 ${activeFilm.title}`, `Speel ${activeFilm.title}`)}
-                        className="group/play relative flex flex-col items-center gap-3 cursor-pointer"
+                        className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
                       >
-                        <span className="relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#F6F4EF]/95 group-hover/play:bg-[#D94E28] text-[#141413] group-hover/play:text-white group-hover/play:scale-105 transition-all duration-300 shadow-[0_18px_46px_rgba(0,0,0,0.55)]">
-                          <span className="absolute -inset-2 rounded-full border border-white/30 group-hover/play:border-[#D94E28]/70 animate-ping opacity-40 pointer-events-none" />
-                          <Play size={28} className="ml-1 fill-current" />
-                        </span>
-                        <span className="px-4 py-1.5 bg-[#141413]/85 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-white group-hover/play:border-[#D94E28] transition-colors">
-                          {t("Click to Play Film Inline ▶", "点击直接在首屏播放成片 ▶", "Klik om Video Direct te Spelen ▶")}
-                        </span>
+                        <Play size={13} className="fill-current" />
+                        <span>{t("Watch Showreel", "播放导演作品集", "Bekijk Showreel")}</span>
                       </button>
-                    </div>
-                  )}
+                    )}
+                    <a
+                      href="#work"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
+                    >
+                      <span>{t("Selected Works ↓", "精选作品 ↓", "Portfolio ↓")}</span>
+                    </a>
+                  </div>
 
-                  {/* Bottom Widescreen Film Title & Actions Overlay */}
-                  <div className="relative z-10 p-5 sm:p-7 md:p-8 mt-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
-                    <div className="max-w-2xl">
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] mb-1.5">
-                        {activeFilm.clientCategory}
-                      </div>
-                      <h2 className="text-xl sm:text-3xl md:text-4xl font-serif text-white leading-tight mb-2">
-                        {activeFilm.title}
-                      </h2>
-                      <p className="hidden sm:block text-xs md:text-sm text-[#F6F4EF]/80 font-light line-clamp-2 leading-relaxed">
-                        {activeFilm.summary}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 shrink-0">
-                      {activeFilm.embedUrl && (
-                        <>
-                          <button
-                            type="button"
-                            onClick={() => setIsPlayingInline(true)}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D94E28] hover:bg-white text-white hover:text-[#141413] text-[11px] font-mono uppercase tracking-widest transition-colors whitespace-nowrap cursor-pointer font-medium"
-                          >
-                            <Play size={11} className="fill-current" />
-                            <span>{t("Play Now", "立即播放", "Speel Nu")}</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setActiveVideoCase(activeFilm)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#141413]/80 hover:bg-white text-white hover:text-[#141413] border border-white/25 text-[11px] font-mono uppercase tracking-widest transition-colors whitespace-nowrap cursor-pointer"
-                          >
-                            <Maximize2 size={11} />
-                            <span>{t("Theater", "影院弹窗", "Theater")}</span>
-                          </button>
-                        </>
+                  <Link
+                    to="/rates"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F2F0EA]/65 hover:text-[#E54B2B] transition-colors"
+                  >
+                    <span>
+                      {t(
+                        "Transparent Rates & Expo Playbooks →",
+                        "查看透明报价表与参展急救手册 →",
+                        "Tarieven & Beursdraaiboek →"
                       )}
-                      <Link
-                        to="/services/creative-agency"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-[11px] font-mono uppercase tracking-widest transition-colors whitespace-nowrap"
-                      >
-                        <span>{t("All Films", "全部作品", "Alle Producties")}</span>
-                        <ArrowUpRight size={13} />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Animated Cycle Progress Hairline at bottom edge of stage */}
-                  <div className="relative z-20 h-[3px] w-full bg-white/15 overflow-hidden">
-                    <motion.div
-                      key={`${activeFilm.id}-${isPaused}`}
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: isPaused ? 0 : 1 }}
-                      transition={{ duration: isPaused ? 0.2 : 6.5, ease: "linear" }}
-                      className="h-full w-full bg-[#D94E28] origin-left"
-                    />
-                  </div>
-                </>
-              )}
-            </motion.div>
-          )}
-
-          {/* Direct Contact + Quick WhatsApp Booking Strip Below Giant Stage */}
-          <div className="mt-6 py-4 border-y border-[#141413]/12 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-[11px] font-mono">
-            <div className="flex flex-wrap items-center gap-2 text-[#141413]/75">
-              <a
-                href="mailto:info@yeah-amsterdam.nl"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#141413] text-[#141413] hover:text-white border border-[#D94E28]/35 transition-colors select-all font-medium"
-              >
-                <Mail size={12} className="text-[#D94E28]" />
-                <span>info@yeah-amsterdam.nl</span>
-              </a>
-              <a
-                href="https://wa.me/31613939949"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#141413] text-[#141413] hover:text-white border border-[#141413]/12 transition-colors"
-              >
-                <MessageCircle size={12} className="text-[#D94E28]" />
-                <span>WhatsApp: +31 06 13939949</span>
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyWechat}
-                className="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-[#141413] text-[#141413] hover:text-white border border-[#141413]/12 transition-colors cursor-pointer"
-                title={t("Click to copy WeChat ID", "点击复制微信号", "Klik om WeChat-ID te kopiëren")}
-              >
-                {wechatCopied ? (
-                  <Check size={12} className="text-[#D94E28]" />
-                ) : (
-                  <Copy size={11} className="text-[#D94E28]" />
-                )}
-                <span>
-                  {wechatCopied
-                    ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "Gekopieerd: yyx9534")
-                    : t("WeChat: yyx9534", "微信: yyx9534", "WeChat: yyx9534")}
-                </span>
-              </button>
-              <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[#141413]/60">
-                <ShieldCheck size={12} className="text-[#D94E28]" />
-                <span>{t("€0 Travel Ring A10", "Ring A10 内免车费", "€0 Reiskosten Ring A10")}</span>
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[#D94E28] uppercase tracking-wider font-medium mr-1">
-                {t("Quick Book:", "极速档期确认:", "Snel Boeken:")}
-              </span>
-              <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                  t(
-                    "Hi YEAH Agency, I want to check availability for an Event / RAI Aftermovie shoot (from €950).",
-                    "你好 YEAH Agency，我想咨询预约荷兰展会/活动跟拍（€950 起）。",
-                    "Hallo YEAH Agency, ik wil beschikbaarheid checken voor een Event / RAI Aftermovie (vanaf €950)."
-                  )
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1.5 bg-[#ECE8DF] hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
-              >
-                {t("Event / RAI (€950+)", "展会活动跟拍 (€950+)", "Event / RAI (€950+)")}
-              </a>
-              <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                  t(
-                    "Hi YEAH Agency, I want to book Social Reels / Commercial Shorts (from €850).",
-                    "你好 YEAH Agency，我想预约商业短视频 / Reels 拍摄（€850 起）。",
-                    "Hallo YEAH Agency, ik wil Social Reels / Commercial Shorts boeken (vanaf €850)."
-                  )
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1.5 bg-[#ECE8DF] hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
-              >
-                {t("Reels / Shorts (€850+)", "商业短视频 (€850+)", "Reels / Shorts (€850+)")}
-              </a>
-              <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                  t(
-                    "Hi YEAH Agency, I need Shoot-Only Camera Crew in Amsterdam (€500 half-day / €850 full-day).",
-                    "你好 YEAH Agency，我想预约阿姆斯特丹纯拍摄团队档期（半天 €500+ / 全天 €850+）。",
-                    "Hallo YEAH Agency, ik wil een cameraman / crew inhuren in Amsterdam (vanaf €500 halve dag)."
-                  )
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1.5 bg-[#ECE8DF] hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
-              >
-                {t("Crew Hire (€500+/4h)", "纯拍团队 (€500+/半天)", "Cameraman (€500+/4u)")}
-              </a>
-              <a
-                href="/#ai-video-service"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#ECE8DF] hover:bg-[#D94E28] text-[#141413] hover:text-white transition-colors"
-              >
-                <Sparkles size={11} className="text-[#D94E28]" />
-                <span>{t("AI Video (€850+)", "AI 商业视频 (€850+)", "AI Video (€850+)")}</span>
-              </a>
-              <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                  t(
-                    "URGENT SOS: I need YEAH Agency's 24h Emergency Video Rescue (last-minute event crew or footage edit fix).",
-                    "紧急救火 SOS：我需要 YEAH Agency 的 24 小时影视急救方案（临时活动补拍或素材抢救剪辑）。",
-                    "SPOED SOS: Ik heb de 24-uurs Video Rescue nodig (spoedcameraman of montage-redding)."
-                  )
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#141413] hover:bg-[#D94E28] text-white transition-colors font-medium"
-              >
-                <Zap size={11} className="text-[#D94E28] fill-current" />
-                <span>{t("24h SOS Rescue", "24h 紧急救火", "24u Spoed Rescue")}</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Interactive 3-Pillar Commercial Video Jump Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.6, delay: 0.25, ease: EDITORIAL_EASE }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6"
-          >
-            {heroPillars.map((pillar, idx) => (
-              <a
-                key={pillar.num}
-                href="/#packages"
-                onMouseEnter={() => {
-                  if (!isPlayingInline) setActiveIndex(idx % heroCases.length);
-                }}
-                onFocus={() => {
-                  if (!isPlayingInline) setActiveIndex(idx % heroCases.length);
-                }}
-                data-cursor="RATES ↗"
-                className={cn(
-                  "p-5 bg-white/85 hover:bg-white border transition-all duration-300 group shadow-[0_2px_12px_rgba(20,20,19,0.03)] hover:shadow-[0_12px_28px_rgba(20,20,19,0.07)] hover:-translate-y-1",
-                  activeIndex === idx ? "border-[#D94E28] bg-white" : "border-[#141413]/10"
-                )}
-              >
-                <div className="flex items-center justify-between text-xs font-mono text-[#141413]/45 mb-2">
-                  <span className={cn("transition-colors", activeIndex === idx ? "text-[#D94E28] font-medium" : "group-hover:text-[#D94E28]")}>
-                    {pillar.label}
-                  </span>
-                  <ArrowUpRight size={14} className={cn("transition-all", activeIndex === idx ? "text-[#D94E28] translate-x-0.5 -translate-y-0.5" : "text-[#141413]/40 group-hover:text-[#D94E28]")} />
+                    </span>
+                  </Link>
                 </div>
-                <h4 className="font-serif text-base text-[#141413] group-hover:italic transition-all line-clamp-1">{pillar.title}</h4>
-                <p className="text-[11px] text-[#141413]/60 font-mono mt-1 line-clamp-1">{pillar.meta}</p>
-              </a>
-            ))}
-          </motion.div>
-        </div>
+              </div>
+            </div>
+          </>
+        )}
       </section>
-
-      <EditorialBlock>
-        <EditorialMarquee />
-      </EditorialBlock>
 
       <CaseVideoPlayerModal
         activeCase={activeVideoCase}
@@ -1741,1717 +1554,355 @@ const Hero = ({ onOpenContact }: { onOpenContact?: () => void }) => {
   );
 };
 
-// --- Commercial Video Production Packages & Transparent Pricing (#packages) ---
+// --- 01 · Asymmetric Director's Selected Works Gallery & Credits Index ---
 
-const DivisionPortals = ({
-  onOpenContact,
-  onOpenCalc,
-}: {
-  onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
-  onOpenCalc?: () => void;
-}) => {
-  const { lang, t } = useLanguage();
-  const [motorsportFrame, setMotorsportFrame] = useState(2);
-  const [holidayFrame, setHolidayFrame] = useState(0);
-  const [activeStoryboardModal, setActiveStoryboardModal] = useState<{
-    cs: CaseStudy;
-    frame: number;
-  } | null>(null);
-  const [activeExpoTab, setActiveExpoTab] = useState<"blueprint" | "gdpr">("blueprint");
-  const [copiedBlueprint, setCopiedBlueprint] = useState(false);
-
-  const rawMotorsportCase = VIDEO_PRODUCTION_CASES.find(
-    (c) => c.id === "case-ai-motorsport-blue"
-  );
-  const rawHolidayCase = VIDEO_PRODUCTION_CASES.find(
-    (c) => c.id === "case-ai-winter-festival"
-  );
-  const motorsportCase = rawMotorsportCase
-    ? getLocalizedCase(rawMotorsportCase, lang)
-    : null;
-  const holidayCase = rawHolidayCase
-    ? getLocalizedCase(rawHolidayCase, lang)
-    : null;
-  const allInteractiveCases = VIDEO_PRODUCTION_CASES.filter((c) =>
-    Boolean(c.embedUrl || c.galleryImages?.length)
-  ).map((c) => getLocalizedCase(c, lang));
-
-  const packages = [
-    {
-      num: "01",
-      tag: t("Flagship Commercial", "旗舰品牌商业片", "Vlaggenschip Commercial"),
-      title: t(
-        "Brand Commercial & Product Film",
-        "品牌商业广告片与产品宣传片",
-        "Merkcommercial & Productfilm"
-      ),
-      price: t("From €1,800", "€1,800 起", "Vanaf €1.800"),
-      vat: t("excl. 21% BTW · 7-Day Master", "不含 21% BTW · 7个工作日交片", "excl. 21% BTW · 7 Werkdagen"),
-      desc: t(
-        "Full-cycle commercial spot engineered for brand launches, hardware, mobility, and European B2B authority.",
-        "适合硬件品牌出海、欧洲本土市场推广及官网首页形象片的全流程商业广告摄制。",
-        "Volledige commerciële productie voor merklanceringen, e-commerce en Europese B2B-autoriteit."
-      ),
-      deliverables: [
-        t("Pre-production script, storyboard & location scouting", "前期脚本策划、分镜与堪景", "Script, storyboard & locatiescouting"),
-        t("1 Full-Day 4K/6K Cinema Crew + Pro Lighting + Wireless Audio", "全天 4K/6K 电影机双人组+电影灯光+无线收音", "Volledige dag 4K/6K crew + licht + audio"),
-        t("1x Hero Commercial (60–120s) + 2x Vertical Social Cutdowns", "1条主广告片 (60–120秒) + 2条竖屏剪辑", "1x Hoofdfilm (60–120s) + 2x Social Cutdowns"),
-        t("DaVinci Resolve color grade, licensed music & 2 revision rounds", "达芬奇调色、商用配乐授权及 2 轮免费修改", "DaVinci grading, muzieklicentie & 2 revisies"),
-      ],
-      subject: t(
-        "Brand Commercial / Product Film (From €1,800)",
-        "咨询商业广告片套餐（€1,800 起）",
-        "Merkcommercial / Productfilm (Vanaf €1.800)"
-      ),
-    },
-    {
-      num: "02",
-      tag: t("Exhibitions & Live Events", "国际展会与活动", "Beurzen & Events"),
-      title: t(
-        "Amsterdam RAI & Expo Aftermovie",
-        "阿姆斯特丹 RAI 展会与企业活动片",
-        "Amsterdam RAI & Event Aftermovie"
-      ),
-      price: t("From €950", "€950 起", "Vanaf €950"),
-      vat: t("excl. 21% BTW · 48h Rush Option", "不含 21% BTW · 可选 48h 加急", "excl. 21% BTW · 48u Spoedoptie"),
-      desc: t(
-        "High-energy booth, keynote, and buyer-interview films tailored for IBC, GreenTech, Money20/20 Europe, PLMA & Interclean at RAI Amsterdam.",
-        "专为阿姆斯特丹 RAI 展会（IBC 广电展、GreenTech、Money20/20、PLMA、Interclean 等）的展台人气、高管访谈及展会战报打造。",
-        "Dynamische beursregistratie, keynotes en interviews voor exposanten op IBC, GreenTech, Money20/20, PLMA en Interclean in RAI Amsterdam."
-      ),
-      deliverables: [
-        t("Half-Day (4h) or Full-Day (8h) agile gimbal & interview unit", "半天 4 小时或全天 8 小时机动双语摄制组", "Halve (4u) of hele dag (8u) gimbal + interview"),
-        t("Booth atmosphere, product demos & on-site buyer interviews", "展位人潮实况、产品演示与现场买家采访", "Beursimpressie, demo's & klantinterviews"),
-        t("1x High-Impact Aftermovie (60–90s) + Multi-language subtitles", "1条高燃展会回顾片 (60–90秒) + 中英双语字幕", "1x Krachtige Aftermovie (60–90s) + ondertiteling"),
-        t("Optional 48h express turnaround for immediate LinkedIn PR", "可选 48 小时极速剪辑交付用于领英新闻发布", "Optionele 48-uurs spoedlevering voor PR"),
-      ],
-      subject: t(
-        "Amsterdam RAI / Expo Aftermovie (IBC, GreenTech, Money20/20 · From €950)",
-        "咨询 RAI 展会与活动跟拍（IBC / GreenTech / Money20/20 · €950 起）",
-        "RAI / Beurs Aftermovie (IBC, GreenTech, Money20/20 · Vanaf €950)"
-      ),
-    },
-    {
-      num: "03",
-      tag: t("Horeca, Bol.com & TikTok", "门店探店 · 电商产品 · Reels", "Horeca, Webshop & TikTok"),
-      title: t(
-        "Social Reels, Horeca & E-Com Product Batch",
-        "门店开业探店 / 电商产品 / Reels 短视频",
-        "Social Reels, Horeca & Productvideo"
-      ),
-      price: t("From €850", "€850 起", "Vanaf €850"),
-      vat: t("excl. 21% BTW · Monthly Retainer Ready", "不含 21% BTW · 可按月包月", "excl. 21% BTW · Ook per Maand"),
-      desc: t(
-        "Conversion-driven vertical TikTok/Reels & product demo videos built for Amsterdam restaurants, store openings, Bol.com & Shopify sellers.",
-        "专为阿姆斯特丹餐饮探店、新店开业、小红书/TikTok 本地引流，以及 Bol.com / Shopify 独立站产品演示打造。",
-        "Conversiegerichte TikToks, Instagram Reels en productvideo's voor horeca, winkelopeningen en Bol.com / Shopify webshops."
-      ),
-      deliverables: [
-        t("4h Storefront, Kitchen or Studio Shoot (Ring A10 €0 travel)", "4 小时上门实拍或棚拍（阿姆斯特丹 Ring A10 内免车费）", "4 uur in zaak, keuken of studio (€0 reiskosten A10)"),
-        t("3x to 5x Edited 9:16 TikTok/Reels or Bol.com Product Demos (15–35s)", "3–5 条精剪 TikTok/Reels 探店或 Bol.com 产品开箱展示 (15–35s)", "3x tot 5x Gemonteerde Reels / TikToks of productdemo's"),
-        t("Subtitles, motion hooks & licensed audio ready for paid ads", "含强钩子字幕动效与商用音效，直接适配投流与小红书发布", "Ondertiteling, hooks & muziek klaar voor advertenties"),
-        t("Optional monthly content subscription (€1,500+/mo) · 7-day master", "支持门店月度内容代拍订阅 · 7 个工作日内交片", "Maandelijks content abonnement mogelijk · Binnen 7 werkdagen"),
-      ],
-      subject: t(
-        "Horeca Opening / Bol.com Product / Social Reels Batch (From €850)",
-        "咨询餐饮探店 / Bol.com 产品短视频 / Reels 套餐（€850 起）",
-        "Horeca / Bol.com Productvideo / Social Reels (Vanaf €850)"
-      ),
-    },
-    {
-      num: "04",
-      tag: t("Local Fixer & Overseas B-Roll", "本地代采 · 地陪摄影日租", "Lokale Fixer & B-Roll Crew"),
-      title: t(
-        "Local Fixer & Bilingual Camera Crew Hire",
-        "阿姆斯特丹本地代采 / 双语摄制组日租",
-        "Lokale Camera Crew & Fixer Huren"
-      ),
-      price: t("€500 / 4h · €850 / 8h", "半天 €500 · 全天 €850", "€500 / 4u · €850 / 8u"),
-      vat: t("excl. 21% BTW · Raw 4K Transfer", "不含 21% BTW · 当日网盘传原片", "excl. 21% BTW · Direct Ruw Beeld"),
-      desc: t(
-        "Save overseas flights & hotel costs: hire our local Amsterdam DoP for remote executive interviews, city B-roll, and agency production support.",
-        "省去国内团队飞荷兰机酒：直接雇佣阿姆斯特丹本地摄影师拍高管远程采访或城市 B-roll 空镜，当日回传剪辑。",
-        "Bespaar vliegkosten: huur onze Amsterdamse DoP in voor remote interviews, B-roll opnames en productieondersteuning."
-      ),
-      deliverables: [
-        t("1x Senior Bilingual Cameraman / Local Fixer (EN / NL / ZH)", "1名资深三语摄影师兼本地制片协助（中/英/荷全语种）", "1x Ervaren Tweetalige Cameraman / Fixer (NL / EN / ZH)"),
-        t("4K 10-bit Cinema Camera, Prime Lenses, Gimbal & Wireless Mics", "含 4K 10-bit 电影机、大光圈镜头、稳定器与无线麦", "4K 10-bit Cinema Camera, lenzen, gimbal & audio"),
-        t("Remote live director monitoring via Zoom/WeChat + RDW drone option", "支持微信/Zoom 远程监看指导，可选持证 RDW 无人机航拍", "Live meekijken op afstand + optionele RDW-drone"),
-        t("Same-day Frame.io / Google Drive / SSD proxy & LOG offload", "拍摄当天 Frame.io / 网盘极速直传原片给总部后期", "Zelfde dag Frame.io / cloud upload voor direct gebruik"),
-      ],
-      subject: t(
-        "Local Fixer / B-Roll / Remote Interview Crew (€500 / 4h or €850 / 8h)",
-        "预约阿姆斯特丹本地代采/高管采访纯拍（€500/半天）",
-        "Lokale Camera Crew / B-Roll Fixer (€500 / 4u of €850 / 8u)"
-      ),
-    },
-  ];
-
-  const fastBookingNiches = [
-    {
-      badge: t("Secret Proposal & Canal Reel", "高频热门 · 秘密求婚/旅拍"),
-      title: t("Amsterdam Surprise Proposal & Couple Film", "阿姆斯特丹运河秘密求婚 & 情侣短片", "Verrassingsaanzoek & Koppel Film"),
-      price: t("From €550", "€550 起", "Vanaf €550"),
-      desc: t(
-        "Undercover canal-bridge timing, discrete 4K capture of the YES moment, 60–90s vertical reel + 40 curated stills within 48 hours.",
-        "运河桥点踩点潜伏抓拍、隐蔽无线麦收录说 Yes 瞬间，48 小时内交付 60–90 秒竖屏电影短片 + 40 张精修照。",
-        "Onopvallende opname op de grachten, draadloze audio van het ja-woord, 60–90s reel + 40 foto's binnen 48 uur."
-      ),
-      subject: t(
-        "Amsterdam Surprise Proposal / Couple Reel Shoot (From €550)",
-        "咨询阿姆斯特丹运河求婚跟拍 / 情侣旅拍短片（€550 起）",
-        "Verrassingsaanzoek / Koppelfilm Amsterdam (Vanaf €550)"
-      ),
-    },
-    {
-      badge: t("Horeca & Store Openings", "本地门店 · 餐饮开店引流"),
-      title: t("Restaurant Opening, TikTok & Xiaohongshu Pack", "餐饮新店开业探店 · TikTok / 小红书", "Horeca Video & TikTok Abonnement"),
-      price: t("From €850", "€850 起", "Vanaf €850"),
-      desc: t(
-        "Fast-cut food prep, ambiance, and owner hooks built to fill tables across Amsterdam, The Hague, Rotterdam & Eindhoven.",
-        "专拍明厨烟火气、菜品特写与店长钩子，适配小红书、TikTok 与 IG Reels 本地吃喝玩乐流量转化。",
-        "Smaakvolle keuken-shots, sfeerbeelden en hooks voor restaurants, cafés en nieuwe winkels in de Randstad."
-      ),
-      subject: t(
-        "Horeca Opening / TikTok & Reels Short Video Shoot (From €850)",
-        "咨询餐饮/新店开业短视频与小红书探店代拍（€850 起）",
-        "Horeca Video / TikTok & Reels Laten Maken (Vanaf €850)"
-      ),
-    },
-    {
-      badge: t("Bol.com & Shopify E-Commerce", "荷兰电商 · 卖货转化视频"),
-      title: t("Bol.com, Amazon NL & Shopify Product Videos", "Bol.com / Shopify 电商产品演示短片", "Productvideo Bol.com & Webshop"),
-      price: t("From €850", "€850 起", "Vanaf €850"),
-      desc: t(
-        "Clean studio unboxing, lifestyle usage scenes, and feature callouts formatted for Bol.com listings, Meta Ads & D2C landing pages.",
-        "针对荷兰 Bol.com、Amazon NL 及独立站卖家的痛点开箱、场景演示与广告切片，提高商品点击率与转化率。",
-        "Strakke productdemo's, unboxing en lifestyle-shots speciaal voor Bol.com-verkopers, Meta Ads en Shopify."
-      ),
-      subject: t(
-        "Bol.com / Shopify Product Video Production (From €850)",
-        "咨询 Bol.com / Shopify 电商产品视频拍摄（€850 起）",
-        "Bol.com / Webshop Productvideo Laten Maken (Vanaf €850)"
-      ),
-    },
-    {
-      badge: t("2026/2027 RAI Expo Unit", "具体展会卡位 · 48h 快剪"),
-      title: t("IBC · Money20/20 · GreenTech · PLMA Booth Video", "IBC · Money20/20 · GreenTech · PLMA 专拍", "IBC · Money20/20 · GreenTech Video"),
-      price: t("From €950", "€950 起", "Vanaf €950"),
-      desc: t(
-        "Dedicated booth film crews for major Amsterdam RAI & European expos—interview buyers on-site and publish your LinkedIn recap within 48h.",
-        "精准驻守阿姆斯特丹 RAI 各大国际展会，展位实地拍买家采访与产品演示，支持 48 小时内出片发领英/微信。",
-        "Gespecialiseerde beurs-crews op RAI Amsterdam voor snelle klantinterviews en aftermovies binnen 48 uur."
-      ),
-      subject: t(
-        "Amsterdam RAI Show Video (IBC / Money20/20 / GreenTech / PLMA · From €950)",
-        "预约 RAI 具体展会展位拍摄（IBC / Money20/20 / GreenTech · €950 起）",
-        "RAI Beursvideo (IBC / Money20/20 / GreenTech / PLMA · Vanaf €950)"
-      ),
-    },
-  ];
-
-  return (
-    <section id="packages" className="py-24 md:py-32 px-6 md:px-12 bg-[#F6F4EF] border-b border-[#141413]/10">
-      <div className="max-w-7xl mx-auto">
-        <EditorialBlock className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 pb-8 border-b border-[#141413]/12 gap-6">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
-              {t("Transparent Studio Pricing", "明码标价 · 透明制作预算", "Transparante Tarieven")}
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif text-[#141413] leading-tight text-balance">
-              {lang === "zh" ? (
-                <>
-                  商业视频拍摄 <span className="italic font-normal">套餐与报价</span>
-                </>
-              ) : lang === "nl" ? (
-                <>
-                  Productiepakketten &amp; <span className="italic font-normal">Tarieven</span>
-                </>
-              ) : (
-                <>
-                  Production Packages &amp; <span className="italic font-normal">Rates</span>
-                </>
-              )}
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            {onOpenCalc && (
-              <button
-                type="button"
-                onClick={onOpenCalc}
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer"
-              >
-                <Calculator size={14} />
-                <span>{t("Open Budget Calculator", "打开智能预算测算", "Open Prijscalculator")}</span>
-              </button>
-            )}
-            <Link
-              to="/videoproductie-amsterdam"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors"
-            >
-              <span>{t("Full Rate Sheet & Specs", "查看完整器材与报价明细", "Volledige Tarievenlijst")}</span>
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
-        </EditorialBlock>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {packages.map((pkg, index) => (
-            <motion.div
-              key={pkg.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: "some" }}
-              transition={{ duration: 0.5, delay: index * 0.06, ease: EDITORIAL_EASE }}
-              className="bg-white border border-[#141413]/12 hover:border-[#D94E28]/60 shadow-[0_8px_28px_rgba(20,20,19,0.04)] hover:shadow-[0_20px_48px_rgba(20,20,19,0.09)] transition-all duration-300 flex flex-col justify-between p-8"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-4 pb-6 border-b border-[#141413]/10">
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#D94E28] block mb-2">
-                      {pkg.num} · {pkg.tag}
-                    </span>
-                    <h3 className="text-2xl md:text-3xl font-serif text-[#141413] leading-snug">
-                      {pkg.title}
-                    </h3>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-2xl md:text-3xl font-serif text-[#141413] tabular-nums">
-                      {pkg.price}
-                    </div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#141413]/55 mt-1">
-                      {pkg.vat}
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-sm text-[#141413]/75 font-light leading-relaxed my-6">
-                  {pkg.desc}
-                </p>
-
-                <ul className="space-y-3 mb-8">
-                  {pkg.deliverables.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-[#141413]/80 font-light">
-                      <CheckCircle2 size={15} className="text-[#D94E28] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-6 border-t border-[#141413]/10 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenContact?.("video-production", pkg.subject)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
-                >
-                  <span>{t("Book This Package", "预约此拍摄套餐", "Boek Dit Pakket")}</span>
-                  <ArrowRight size={14} />
-                </button>
-                <a
-                  href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                    `${t("Hi YEAH Agency, I would like to inquire about:", "你好 YEAH Agency，我想咨询以下套餐：", "Hallo YEAH Agency, ik heb interesse in:")} ${pkg.subject}`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
-                >
-                  <MessageCircle size={13} className="text-[#D94E28]" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* High-Demand Specialized Amsterdam Shoots Strip (Quick-Booking Niche Demands) */}
-        <EditorialBlock className="mt-8 bg-[#ECE8DF]/75 border border-[#141413]/12 p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#141413]/10">
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
-                {t(
-                  "Fast-Turnaround Specialty Shoots · Amsterdam",
-                  "高需求细分场景快约 · 阿姆斯特丹直营",
-                  "Direct Beschikbare Specialisaties"
-                )}
-              </span>
-              <h3 className="text-xl md:text-2xl font-serif text-[#141413]">
-                {t(
-                  "Proposals, Store Openings, Bol.com Products & Major RAI Trade Shows",
-                  "求婚旅拍、餐饮新店探店、Bol.com 电商及热门展会专拍",
-                  "Aanzoeken, Horeca TikToks, Bol.com Productvideo’s & RAI Beurzen"
-                )}
-              </h3>
-            </div>
-            <span className="text-[11px] font-mono text-[#141413]/60">
-              {t("Excl. 21% BTW · €0 Travel inside Ring A10", "不含 21% BTW · 阿姆斯特丹环内免车费", "Excl. 21% BTW · €0 Reiskosten A10")}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {fastBookingNiches.map((niche, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-[#141413]/12 hover:border-[#D94E28] p-5 flex flex-col justify-between transition-colors"
-              >
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] block mb-1.5">
-                    {niche.badge}
-                  </span>
-                  <h4 className="text-base font-serif text-[#141413] leading-snug mb-2">
-                    {niche.title}
-                  </h4>
-                  <p className="text-xs text-[#141413]/70 font-light leading-relaxed mb-4">
-                    {niche.desc}
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-[#141413]/10 flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono font-semibold text-[#141413]">
-                    {niche.price}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onOpenContact?.("video-production", niche.subject)}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#D94E28] hover:text-[#141413] cursor-pointer font-medium"
-                  >
-                    <span>{t("Book Now", "立即预约", "Boek Direct")}</span>
-                    <ArrowRight size={12} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </EditorialBlock>
-
-        {/* AI Commercial Video Production & Dual Reference Case Studies */}
-        {motorsportCase && holidayCase && (
-          <EditorialBlock
-            id="ai-video-service"
-            className="mt-8 bg-white border border-[#141413]/15 p-6 md:p-10 shadow-[0_16px_42px_rgba(20,20,19,0.06)]"
-          >
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-[#141413]/12">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] mb-2">
-                  <Sparkles size={13} />
-                  <span>
-                    {t(
-                      "AI Commercial Video Production · 3–5 Business Days",
-                      "新增业务 · AI 商业视频制片与概念大片（3–5 工作日交付）",
-                      "AI Commerciële Videoproductie · Binnen 3–5 Werkdagen"
-                    )}
-                  </span>
-                </div>
-                <h3 className="text-2xl md:text-4xl font-serif text-[#141413] leading-tight mb-2.5">
-                  {lang === "zh" ? (
-                    <>
-                      AI 商业视频制片：<span className="italic font-normal text-[#D94E28]">极夜赛车</span> 与{" "}
-                      <span className="italic font-normal text-[#D94E28]">冰雪节日盛典</span> 双案例参考
-                    </>
-                  ) : lang === "nl" ? (
-                    <>
-                      AI Commercial Video’s: <span className="italic font-normal text-[#D94E28]">Motorsport</span> &amp;{" "}
-                      <span className="italic font-normal text-[#D94E28]">Feestdagen</span> Referentiecases
-                    </>
-                  ) : (
-                    <>
-                      AI Commercial Video: <span className="italic font-normal text-[#D94E28]">Motorsport</span> &amp;{" "}
-                      <span className="italic font-normal text-[#D94E28]">Festival</span> Visual Cases
-                    </>
-                  )}
-                </h3>
-                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed">
-                  {t(
-                    "Full directorial storyboarding, locked vehicle & character continuity, spatial sound design, and DaVinci Resolve finishing—achieving cinema-level car races and enchanted seasonal spectacles without six-figure circuit closures or 8-week CGI pipelines.",
-                    "由阿姆斯特丹导演团队统筹分镜与一致性锁定，结合达芬奇调色与空间声效混音，无需高昂封路实拍或数月传统三维特效周期，3–5 天极速交付 16:9 横屏与 9:16 竖屏商业大片。",
-                    "Regiegestuurde AI-campagnes met vaste voertuig- en karaktercontinuïteit, sound design en DaVinci Resolve grading—bioscoopwaardig resultaat zonder wekenlange CGI of dure circuitafsluitingen."
-                  )}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3 shrink-0">
-                <div className="text-left lg:text-right">
-                  <div className="text-2xl md:text-3xl font-serif text-[#141413] tabular-nums">
-                    {t("From €850 – €1,800+", "€850 – €1,800 起", "Vanaf €850 – €1.800+")}
-                  </div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#141413]/55">
-                    {t("excl. 21% BTW · 2 Revisions Included", "不含 21% BTW · 含 2 轮修改与配乐", "excl. 21% BTW · Incl. 2 Revisies")}
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenContact?.(
-                        "ai-video",
-                        t(
-                          "AI Commercial Video & Concept Film (€850–€1,800+)",
-                          "咨询 AI 商业视频定制拍摄与制作（€850–€1,800 起）",
-                          "AI Commerciële Video & Conceptfilm (Vanaf €850)"
-                        )
-                      )
-                    }
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
-                  >
-                    <span>{t("Book AI Video", "定制 AI 视频", "Boek AI Video")}</span>
-                    <ArrowRight size={13} />
-                  </button>
-                  <a
-                    href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
-                      t(
-                        "Inquiry: AI Commercial Video & Concept Film (€850–€1,800+)",
-                        "咨询：AI 商业视频定制拍摄与制作（€850–€1,800 起）",
-                        "Aanvraag: AI Commerciële Video & Conceptfilm (Vanaf €850)"
-                      )
-                    )}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
-                  >
-                    <Mail size={13} />
-                    <span>{t("Email", "邮件咨询", "E-mail")}</span>
-                  </a>
-                  <a
-                    href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                      t(
-                        "Hi YEAH Agency, I would like to commission an AI Commercial Video (like Case 01 Motorsport or Case 02 Festival).",
-                        "你好 YEAH Agency，我想咨询定制 AI 商业视频（参考赛车案例 01 或节日活动案例 02）。",
-                        "Hallo YEAH Agency, ik wil graag een AI Commercial Video aanvragen (referentie Motorsport of Feestdagen)."
-                      )
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-3 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-wider transition-colors whitespace-nowrap"
-                  >
-                    <MessageCircle size={13} className="text-[#D94E28]" />
-                    <span>WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-              {[
-                {
-                  caseItem: motorsportCase,
-                  badgeLabel: t(
-                    "AI VIDEO CASE 01 · MOTORSPORT (6 FRAMES)",
-                    "AI 视频案例 01 · 蓝色 F1 赛车商业大片（6 镜连贯）",
-                    "AI VIDEO CASE 01 · MOTORSPORT (6 SHOTS)"
-                  ),
-                  activeFrameIdx: motorsportFrame,
-                  setActiveFrameIdx: setMotorsportFrame,
-                  ctaLabel: t("Open 6-Shot Storyboard", "全屏查看 6 镜分镜细节", "Open 6-Shot Storyboard"),
-                },
-                {
-                  caseItem: holidayCase,
-                  badgeLabel: t(
-                    "AI VIDEO CASE 02 · FESTIVAL CAMPAIGN (1-1 TO 1-5)",
-                    "AI 视频案例 02 · 冬季冰雪节日活动短片（1-1 至 1-5）",
-                    "AI VIDEO CASE 02 · FEESTDAGEN (1-1 T/M 1-5)"
-                  ),
-                  activeFrameIdx: holidayFrame,
-                  setActiveFrameIdx: setHolidayFrame,
-                  ctaLabel: t("Open 1-1 to 1-5 Sequence", "全屏浏览 1-1 至 1-5 剧情序幕", "Open 1-1 t/m 1-5 Reeks"),
-                },
-              ].map(({ caseItem, badgeLabel, activeFrameIdx, setActiveFrameIdx, ctaLabel }) => {
-                const frames = caseItem.galleryImages || [];
-                const activeFrame = frames[activeFrameIdx] || frames[0];
-                return (
-                  <div
-                    key={caseItem.id}
-                    className="bg-[#F6F4EF]/65 border border-[#141413]/12 hover:border-[#D94E28]/60 transition-colors flex flex-col justify-between overflow-hidden"
-                  >
-                    <div>
-                      <div className="relative aspect-[16/9] bg-[#141413] overflow-hidden group">
-                        {activeFrame && (
-                          <img
-                            src={activeFrame.src}
-                            alt={activeFrame.caption || caseItem.title}
-                            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                          />
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/85 via-transparent to-[#141413]/35 pointer-events-none" />
-                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                          <span className="bg-[#141413]/85 backdrop-blur-md text-white px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider border border-white/15">
-                            {badgeLabel}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActiveStoryboardModal({
-                                cs: caseItem,
-                                frame: activeFrameIdx,
-                              })
-                            }
-                            aria-label={ctaLabel}
-                            className="inline-flex items-center gap-1.5 bg-[#D94E28] hover:bg-white text-white hover:text-[#141413] px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
-                          >
-                            <Maximize2 size={11} />
-                            <span>{t("Zoom", "全屏大图", "Vergroot")}</span>
-                          </button>
-                        </div>
-
-                        {activeFrame?.caption && (
-                          <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-3 text-white pointer-events-none">
-                            <p className="text-[11px] sm:text-xs font-light leading-snug text-[#F6F4EF]/95 line-clamp-2">
-                              {activeFrame.caption}
-                            </p>
-                            <span className="text-[10px] font-mono text-[#D94E28] bg-[#141413]/85 px-2 py-0.5 shrink-0 tabular-nums border border-white/10">
-                              {String(activeFrameIdx + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Interactive Shot / Scene Switcher Strip */}
-                      <div className="p-3 bg-[#161514] border-y border-[#141413] flex items-center gap-2 overflow-x-auto">
-                        {frames.map((frame, fIdx) => (
-                          <button
-                            key={frame.src}
-                            type="button"
-                            onClick={() => setActiveFrameIdx(fIdx)}
-                            className={cn(
-                              "relative shrink-0 w-20 sm:w-24 aspect-video overflow-hidden border transition-all cursor-pointer",
-                              fIdx === activeFrameIdx
-                                ? "border-[#D94E28] ring-1 ring-[#D94E28] opacity-100"
-                                : "border-white/15 opacity-55 hover:opacity-95"
-                            )}
-                          >
-                            <img
-                              src={frame.src}
-                              alt={frame.label || `Frame ${fIdx + 1}`}
-                              className="w-full h-full object-cover"
-                            />
-                            <span className="absolute bottom-0.5 left-0.5 right-0.5 bg-[#141413]/85 px-1 py-0.5 text-[8px] font-mono text-white truncate text-center">
-                              {frame.label || String(fIdx + 1).padStart(2, "0")}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-
-                      <div className="p-6">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
-                          {caseItem.clientCategory}
-                        </span>
-                        <h4 className="text-xl font-serif text-[#141413] leading-snug mb-2">
-                          {caseItem.title}
-                        </h4>
-                        <p className="text-xs text-[#141413]/75 font-light leading-relaxed mb-4">
-                          {caseItem.summary}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="px-6 pb-6 pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveStoryboardModal({
-                            cs: caseItem,
-                            frame: activeFrameIdx,
-                          })
-                        }
-                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#141413] hover:bg-[#D94E28] text-[#F6F4EF] font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
-                      >
-                        <Layers size={12} />
-                        <span>{ctaLabel}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onOpenContact?.("ai-video", caseItem.title)}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#D94E28] hover:text-[#141413] cursor-pointer font-medium"
-                      >
-                        <span>{t("Commission Similar", "定制同款视觉短片", "Bestel Vergelijkbaar")}</span>
-                        <ArrowRight size={12} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </EditorialBlock>
-        )}
-
-        {/* 24-Hour Emergency Video Rescue Banner (Temporary Event Crew + Footage Edit Fix) */}
-        <EditorialBlock className="mt-8 bg-[#161514] text-[#F6F4EF] border border-[#141413] p-8 md:p-10 shadow-[0_24px_60px_rgba(20,20,19,0.16)]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-white/12">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] mb-2.5">
-                <Zap size={13} className="fill-current" />
-                <span>
-                  {t(
-                    "24h Emergency Video Rescue · Same-Day Dispatch",
-                    "24 小时影视急救方案 · 临时救火专线",
-                    "24-Uurs Video Spoedservice · Directe Inzet"
-                  )}
-                </span>
-              </div>
-              <h3 className="text-2xl md:text-4xl font-serif text-white leading-tight mb-2.5">
-                {lang === "zh" ? (
-                  <>
-                    临时活动缺人手、或者现有素材剪不出来？<span className="italic text-[#D94E28] font-normal">24 小时内现场救火交付。</span>
-                  </>
-                ) : lang === "nl" ? (
-                  <>
-                    Last-minute event of vastgelopen montage? <span className="italic text-[#D94E28] font-normal">Binnen 24 uur opgelost.</span>
-                  </>
-                ) : (
-                  <>
-                    Last-Minute Event Crew or Uncut Footage? <span className="italic text-[#D94E28] font-normal">Rescued Within 24 Hours.</span>
-                  </>
-                )}
-              </h3>
-              <p className="text-xs md:text-sm text-[#F6F4EF]/75 font-light leading-relaxed">
-                {t(
-                  "When a scheduled videographer cancels, an urgent VIP/RAI event pops up tomorrow, or raw footage has broken audio, mismatched LOG profiles, and chaotic timelines—our senior Amsterdam crew and post engineers step in immediately.",
-                  "无论遇到原定摄影师临时爽约、明天展会/活动突发加拍，还是手里素材收音嘈杂、色彩不统一、逻辑混乱剪不成片——阿姆斯特丹直营主创与高级后期剪辑师 24 小时响应接管救场。",
-                  "Valt uw cameraman uit, is er morgen een spoedevent of krijgt u het ruwe beeldmateriaal niet gemonteerd door slechte audio of wisselende kleurprofielen? Ons Amsterdamse team springt direct bij."
-                )}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <a
-                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
-                  t(
-                    "URGENT 24h Video Rescue Request",
-                    "紧急求助：YEAH Agency 24 小时影视急救方案",
-                    "SPOED 24u Video Rescue Aanvraag"
-                  )
-                )}`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#D94E28] hover:bg-white text-white hover:text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap"
-              >
-                <Mail size={14} />
-                <span>{t("Email 24h SOS", "紧急邮件求助", "E-mail 24u Spoed")}</span>
-              </a>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenContact?.(
-                    "video-rescue",
-                    t(
-                      "24h Emergency Video Rescue (Crew Dispatch / Edit Fix)",
-                      "24 小时影视急救方案（临时跟拍 / 素材抢救剪辑）",
-                      "24-Uurs Video Spoedservice (Crew / Montage)"
-                    )
-                  )
-                }
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/10 hover:bg-white text-white hover:text-[#141413] border border-white/20 font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <Clock size={13} />
-                <span>{t("Send 24h Rescue Brief", "在线提交急救需求", "Stuur Spoedaanvraag")}</span>
-              </button>
-              <a
-                href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                  t(
-                    "URGENT 24h Video Rescue Request: I need emergency event crew or broken-footage editing rescue in the Netherlands.",
-                    "紧急求助：我需要 YEAH Agency 24 小时影视急救方案（临时活动补拍 / 问题素材抢救成片）。",
-                    "SPOED 24u Video Rescue: Ik heb direct een cameraman of montage-redding nodig."
-                  )
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 hover:bg-white text-white/85 hover:text-[#141413] border border-white/15 font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
-              >
-                <MessageCircle size={13} />
-                <span>{t("WhatsApp 24h SOS", "WhatsApp 救火", "WhatsApp Spoedlijn")}</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8">
-            <div className="p-6 bg-white/[0.04] border border-white/12">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#D94E28]">
-                  {t("Rescue 01 · On-Site Crew Dispatch (2× Rate)", "急救情景 01 · 临时活动缺人救场（常规 2 倍加急价）", "Spoed 01 · Last-Minute Cameraman (2× Tarief)")}
-                </span>
-                <span className="text-xs font-mono text-white font-medium">
-                  {t("€1,000+/4h · €1,700+/8h", "半天 €1,000+ · 全天 €1,700+", "€1.000+/4u · €1.700+/8u")}
-                </span>
-              </div>
-              <h4 className="text-xl font-serif text-white mb-2">
-                {t("Same-Day / Next-Morning Emergency Shoot Crew", "当天 / 次日极速到场补拍", "Dezelfde Dag of Morgen Op Locatie")}
-              </h4>
-              <p className="text-xs md:text-sm text-[#F6F4EF]/70 font-light leading-relaxed mb-4">
-                {t(
-                  "Rapid dispatch across Amsterdam, RAI, Utrecht & Rotterdam with cinema camera, gimbal, lighting & wireless audio—plus optional same-night rough cut (2× standard crew day rate, excl. 21% BTW).",
-                  "阿姆斯特丹、RAI 展馆及全荷快速出警：携带全套 4K 电影机、稳定器、灯光及无线收音即时顶岗补拍，支持当晚出粗剪回顾（按标准拍摄档期 2 倍加急计费，不含 21% BTW）。",
-                  "Snelle inzet in Amsterdam, RAI, Utrecht & Rotterdam met cinema-camera, gimbal, licht en audio — optioneel met directe nachtmontage (2× regulier crew-tarief, excl. BTW)."
-                )}
-              </p>
-              <div className="text-[11px] font-mono text-[#F6F4EF]/55">
-                {t("Response time: Within 1–2h via Email (info@yeah-amsterdam.nl) / WhatsApp / WeChat", "响应速度：官方邮箱 info@yeah-amsterdam.nl / WhatsApp / 微信 (yyx9534) 1–2 小时内确认", "Reactie: Binnen 1–2 uur via E-mail / WhatsApp / WeChat")}
-              </div>
-            </div>
-
-            <div className="p-6 bg-white/[0.04] border border-white/12">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#D94E28]">
-                  {t("Rescue 02 · Broken Footage & Edit Fix (2× Rate)", "急救情景 02 · 素材翻车/剪不出来抢救（常规 2 倍加急价）", "Spoed 02 · Montage Redding (2× Tarief)")}
-                </span>
-                <span className="text-xs font-mono text-white font-medium">
-                  {t("From €1,100+ excl. BTW", "€1,100 起（不含 21% BTW）", "Vanaf €1.100+ excl. BTW")}
-                </span>
-              </div>
-              <h4 className="text-xl font-serif text-white mb-2">
-                {t("24h Footage Recovery, Color Match & Final Cut", "问题素材 24 小时结构重组与成片抢救", "24u Beeldherstel, Kleurmatch & Eindmontage")}
-              </h4>
-              <p className="text-xs md:text-sm text-[#F6F4EF]/70 font-light leading-relaxed mb-4">
-                {t(
-                  "Send us your tangled Google Drive / Frame.io / SSD footage. Our senior editors rebuild the story arc, repair dialogue noise, match mixed camera LOG/Rec709 colors, and stabilize shaky shots within 24 hours (2× standard post rate).",
-                  "把杂乱、晃动、偏色或收音噪点严重的网盘/硬盘素材发给我们：资深剪辑与达芬奇调色师停下常规排期优先通宵接管，24 小时内重构叙事节奏、降噪人声、统一肤色与防抖交付（常规后期 2 倍加急价）。",
-                  "Stuur uw losse bestanden of vastgelopen project via Drive/Frame.io. Binnen 24 uur herstellen wij ruisende audio, matchen kleurprofielen en leveren een strakke eindmontage (2× regulier spoedtarief)."
-                )}
-              </p>
-              <div className="text-[11px] font-mono text-[#F6F4EF]/55">
-                {t("Turnaround: 12–24h express delivery in 16:9 & 9:16", "交付周期：12–24 小时极速交付 16:9 / 9:16 成片", "Levertijd: 12–24 uur spoedoplevering in 16:9 & 9:16")}
-              </div>
-            </div>
-          </div>
-
-          {/* 3-Minute Footage Rescue Triage Self-Check (Practical Certainty Before Reshooting) */}
-          <div className="relative z-10 mt-6 p-6 bg-white/[0.03] border border-white/12">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#D94E28] block mb-1">
-                  {t(
-                    "3-Minute Self-Diagnostic · Check Before Panic-Reshooting",
-                    "素材抢救 3 分钟自检指南 · 先别急着全部重拍",
-                    "3-Minuten Zelfcheck · Controleer Voor U Opnieuw Filmt"
-                  )}
-                </span>
-                <h4 className="text-lg md:text-xl font-serif text-white">
-                  {t(
-                    "Can Your Damaged Footage Still Be Saved Tonight?",
-                    "先对照这 3 条基准，判断手里的废片能不能今晚直接抢救成片：",
-                    "Is Uw Beschadigde Materiaal Vannacht Nog te Redden?"
-                  )}
-                </h4>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-light leading-relaxed text-[#F6F4EF]/80">
-              <div className="p-4 bg-[#141413]/70 border border-white/10">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
-                  01 · {t("Audio Echo & Hall Noise Limit", "声音底噪与展馆回声临界线", "Audio-Ruis & Galmgrens")}
-                </div>
-                <p>
-                  {t(
-                    "If voices aren't digitally clipped at 0 dBFS into harsh distortion, spectral voice isolation can pull intelligible speech out of loud RAI expo halls or windy streets. Total dropout? We lock clean B-roll to a quick 10-min re-recorded VO.",
-                    "只要人声没有严重爆音削波（0 dBFS 方波失真），展馆混响、空调底噪或大风呼啸通常可用频谱人声分离抢救回来；若麦克风彻底没录上声音，可直接保留画面空镜并在酒店 10 分钟补录清晰旁白配平。",
-                    "Zolang stemmen niet digitaal geclipt zijn op 0 dBFS, haalt spectrale spraakisolatie veel galm en beurslawaai weg."
-                  )}
-                </p>
-              </div>
-              <div className="p-4 bg-[#141413]/70 border border-white/10">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
-                  02 · {t("LOG Overexposure Tolerance", "LOG 灰片过曝拉回极限", "LOG Overbelichting Limiet")}
-                </div>
-                <p>
-                  {t(
-                    "10-bit LOG (S-Log3 / C-Log / LogC) safely recovers +2 to +3 stops of bright highlights with natural skin tones. Only hard-clipped 8-bit Rec.709 pure white (255) lacks texture—which we cut around using B-roll reaction cutaways.",
-                    "10-bit 灰片素材（S-Log3 / C-Log / Arri LogC）在过曝 2–3 档以内仍能稳妥拉回高光与自然肤色；仅当 8-bit 普通模式已经完全死白（255 纯白）时无法还原纹理，需通过穿插空镜与局部调色遮掩。",
-                    "10-bit LOG (S-Log3/C-Log) herstelt tot +2 à +3 stops overbelichting. Alleen geclipt 8-bit wit vereist slimme B-roll cuts."
-                  )}
-                </p>
-              </div>
-              <div className="p-4 bg-[#141413]/70 border border-white/10">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-[#D94E28] mb-1.5">
-                  03 · {t("Final 12h Shoot Triage Priority", "最后 12 小时先保哪 3 个镜头", "Laatste 12u: Welke 3 Shots Eerst")}
-                </div>
-                <p>
-                  {t(
-                    "Running out of event hours before tear-down? Capture these 3 first: (1) Founder / Country Lead 30s summary at the booth, (2) 1 overseas buyer's 20s verdict, (3) 1 clean booth wide + hero product macro. That alone guarantees a publishable cut.",
-                    "若撤展前只剩最后 12 小时，按顺序先保住这 3 个人/景：① 负责人站在展位前讲 30 秒核心结论；② 抓 1 位海外买家或合伙人聊 20 秒评价；③ 1 条稳健展台全景 + 产品特写。有这 3 条就能稳稳交差。",
-                    "Nog maar weinig tijd voor beursafbouw? Film eerst: (1) Directie-samenvatting van 30s, (2) 1 klantquote van 20s, (3) Standtotaal + productdetail."
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
-            <span className="text-[#F6F4EF]/55">
-              {t(
-                "Covering: Last-Minute Crew Replacement · Broken Audio/Color Recovery · Unfinished Edit Takeover",
-                "涵盖：摄影师爽约当天补位 · 问题素材降噪救色 · 烂尾剪辑接盘",
-                "Inclusief: Vervanging Cameraman · Audio/Kleurherstel · Spoedmontage Overname"
-              )}
-            </span>
-            <Link
-              to="/guides/emergency-video-rescue-amsterdam"
-              className="inline-flex items-center gap-1.5 text-[#D94E28] hover:text-white transition-colors uppercase tracking-wider"
-            >
-              <span>{t("Read 24h Rescue Specs & SLA", "查看 24 小时急救详情与标准", "Bekijk 24u Spoedvoorwaarden")}</span>
-              <ArrowRight size={12} />
-            </Link>
-          </div>
-        </EditorialBlock>
-
-        {/* Global Cross-Border Production Network: Pan-Europe, USA & China Film/TV Association Bridge */}
-        <EditorialBlock id="global-corridor" className="mt-8 bg-white border border-[#141413]/12 p-8 md:p-10 shadow-[0_12px_36px_rgba(20,20,19,0.04)]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#141413]/12 mb-7">
-            <div className="max-w-3xl">
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-2">
-                {t(
-                  "Cross-Border Production Network · Europe, USA & China",
-                  "跨国直营制片网络 · 全欧洲 · 美国 · 中国影视协拍",
-                  "Grensoverschrijdend Productienetwerk · Europa, VS & China"
-                )}
-              </span>
-              <h3 className="text-2xl md:text-3xl font-serif text-[#141413] leading-tight">
-                {lang === "zh" ? (
-                  <>
-                    全欧洲与美国跨国拍片 <span className="italic text-[#D94E28] font-normal">⇄ 中国本土影视协会协拍网络</span>
-                  </>
-                ) : lang === "nl" ? (
-                  <>
-                    Pan-Europa &amp; VS Opnamen <span className="italic text-[#D94E28] font-normal">⇄ China Film- &amp; TV-Netwerk</span>
-                  </>
-                ) : (
-                  <>
-                    Pan-Europe &amp; USA Shoots <span className="italic text-[#D94E28] font-normal">⇄ China Line Production Network</span>
-                  </>
-                )}
-              </h3>
-            </div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#141413]/65 shrink-0">
-              <Globe size={14} className="text-[#D94E28]" />
-              <span>
-                {t(
-                  "CH · FR · UK · HU · NL · USA · CN",
-                  "瑞士 · 法国 · 英国 · 匈牙利 · 荷兰 · 美国 · 中国",
-                  "CH · FR · VK · HU · NL · VS · CN"
-                )}
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Corridor 01: Pan-Europe & USA */}
-            <div className="p-6 bg-[#F6F4EF] border border-[#141413]/10 flex flex-col justify-between gap-5">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
-                  {t(
-                    "01 · Proven Across 6+ Western Markets",
-                    "01 · 全欧洲与美国跨国摄制执行",
-                    "01 · Pan-Europa & Verenigde Staten"
-                  )}
-                </div>
-                <h4 className="text-xl font-serif text-[#141413] mb-2.5">
-                  {t(
-                    "Switzerland, France, Hungary, UK, Netherlands & USA",
-                    "瑞士、法国、匈牙利、英国、荷兰及美国全境实拍",
-                    "Zwitserland, Frankrijk, Hongarije, VK, NL & VS"
-                  )}
-                </h4>
-                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed mb-4">
-                  {t(
-                    "Already filmed in Switzerland, France, Hungary (Budapest), the UK, and the Netherlands—and deploying bilingual crews across the USA. Matched 4K/6K cinema specs across borders under one Amsterdam KvK invoice, zero domestic flight waste.",
-                    "拥有瑞士、法国、匈牙利（布达佩斯案例）、英国、荷兰及美国多国实拍经验：统一 4K/6K 电影机色彩管线与阿姆斯特丹单一企业开票，帮助出海品牌与海外团队省去大组跨洲差旅成本。",
-                    "Bewezen producties in Zwitserland, Frankrijk, Hongarije (Boedapest), het VK, Nederland en de VS — met consistente 4K/6K cinema-specs en één overzichtelijke KVK-factuur."
-                  )}
-                </p>
-              </div>
-              <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  to="/guides/europe-usa-video-production"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
-                >
-                  <span>{t("Europe & USA Dossier", "查看欧洲与美国制片指南", "Europa & VS Dossier")}</span>
-                  <ArrowRight size={12} />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenContact?.(
-                      "europe-usa-shoot",
-                      t(
-                        "Pan-Europe / USA Shoot Inquiry (CH / FR / UK / HU / US)",
-                        "跨国视频拍摄需求（全欧洲 / 瑞士 / 法国 / 英国 / 匈牙利 / 美国）",
-                        "Aanvraag Pan-Europa / VS Productie"
-                      )
-                    )
-                  }
-                  className="px-4 py-2 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
-                >
-                  {t("Book EU / US Crew", "预约欧洲 / 美国团队", "Boek EU / VS Crew")}
-                </button>
-              </div>
-            </div>
-
-            {/* Corridor 02: China Line Production & Film/TV Association Support */}
-            <div className="p-6 bg-[#F6F4EF] border border-[#141413]/10 flex flex-col justify-between gap-5">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
-                  {t(
-                    "02 · For US & European Teams Filming in China",
-                    "02 · 欧美客户来华拍摄协拍 · 影视协会深度合作",
-                    "02 · Voor Europese & Amerikaanse Teams in China"
-                  )}
-                </div>
-                <h4 className="text-xl font-serif text-[#141413] mb-2.5">
-                  {t(
-                    "China Fixer Network, Gear & Film/TV Association Support",
-                    "中国庞大拍摄人脉：本地器材、制片统筹与电影电视剧协会协拍",
-                    "China Fixer Netwerk, Apparatuur & Film-/TV-Verenigingen"
-                  )}
-                </h4>
-                <p className="text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed mb-4">
-                  {t(
-                    "Backed by deep partnerships with local Film & Television Associations across China (Shanghai, Beijing, Shenzhen, Chengdu). We solve municipal permits, local ARRI/RED rentals, studio stages, and bilingual HOD crews for Western agencies.",
-                    "在中国各地拥有深厚的影视制片人脉资源，并与地方电影电视剧协会深度合作：协助欧美品牌与海外制作团队解决在华拍摄许可审批、ARRI/RED 本地器材调配、专业制片统筹与场地难题。",
-                    "Dankzij onze diepgaande samenwerking met lokale Film- en Televisieverenigingen in China regelen wij vergunningen, lokale ARRI/RED-apparatuur en tweetalige crews voor westerse teams."
-                  )}
-                </p>
-              </div>
-              <div>
-                <div className="pt-3 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#141413]/60 mb-3">
-                  <Link to="/tournage-chine-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">FR · Tournage Chine</Link>
-                  <Link to="/filmproduktion-china-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">DE · Filmproduktion China</Link>
-                  <Link to="/rodaje-china-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">ES · Rodaje China</Link>
-                  <Link to="/china-productie-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">NL · Filmen in China</Link>
-                  <Link to="/ja-china-film-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">日本語 · 中国撮影</Link>
-                  <Link to="/ko-china-film-fixer" className="px-2 py-0.5 border border-[#141413]/12 hover:border-[#D94E28] hover:text-[#D94E28] transition-colors">한국어 · 중국 촬영</Link>
-                </div>
-                <div className="pt-4 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-3">
-                  <Link
-                    to="/guides/china-film-production-fixer"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] transition-colors font-medium"
-                  >
-                    <span>{t("China Fixer Dossier", "查看中国来华协拍详情", "China Productiedossier")}</span>
-                    <ArrowRight size={12} />
-                  </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenContact?.(
-                      "china-fixer",
-                      t(
-                        "Filming in China Inquiry (Gear, Permits & Association Support)",
-                        "欧美团队赴华拍摄协拍需求（器材/制片/影视协会审批）",
-                        "Aanvraag Filmen in China (Crew & Vergunningen)"
-                      )
-                    )
-                  }
-                  className="px-4 py-2 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
-                >
-                  {t("Book China Fixer", "预约中国协拍制片", "Boek China Fixer")}
-                </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </EditorialBlock>
-
-        {/* Cross-Border Growth & Specialized Production Formats (6 High-ROI Offerings) */}
-        <EditorialBlock id="growth-formats" className="mt-8 p-6 md:p-8 bg-[#ECE8DF]/45 border border-[#141413]/12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
-                {t("Growth Formats & Specialized Retainers", "出海增长与跨国高客单业务矩阵", "Groeiformaten & Gespecialiseerde Retainers")}
-              </span>
-              <h3 className="text-2xl md:text-3xl font-serif text-[#141413]">
-                {t(
-                  "Hardware Launches, Executive IP, EU Entry & Micro-Dramas",
-                  "众筹出海 · 高管随行IP · 欧盟落地视觉 · 微短剧与返单包月",
-                  "Hardware-lanceringen, Executive IP, EU-entree & Micro-drama's"
-                )}
-              </h3>
-            </div>
-            <p className="text-xs font-mono text-[#141413]/65 max-w-md">
-              {t(
-                "Engineered directly from YEAH Agency's EU/US/China crews, Tram Dating broadcast pipeline, and Dutch corporate desk.",
-                "深度打通欧美实拍、中国影视协会资源、《Tram Dating》综艺制片与荷兰公司落地咨询优势。",
-                "Direct gebouwd op onze EU/VS/China-crews, Tram Dating-ervaring en Nederlandse adviespraktijk."
-              )}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Format 01: Kickstarter & Dual-Continent B2B */}
-            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
-                  {t("01 · Hardware & Dual-Site B2B · From €1,800+", "01 · 众筹出海 & 中欧双端背书 · €1,800 起", "01 · Crowdfunding & Dual-Site B2B · Vanaf €1.800+")}
-                </div>
-                <h4 className="text-lg font-serif text-[#141413] mb-2">
-                  {t(
-                    "Kickstarter Launches & China–EU B2B Trust Films",
-                    "Kickstarter 硬件出海广告 & 中欧工厂/客户双端背书片",
-                    "Kickstarter Campagnes & China–EU B2B Bedrijfsfilms"
-                  )}
-                </h4>
-                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
-                  {t(
-                    "Shoot European actors & street proof in EU/US, pair with China factory engineering via our Mainland crew, plus black-friday/holiday AI seasonal ad refreshes built from original product footage.",
-                    "支持产品寄拍：在欧美拍外籍真人口播与实景测评，联动国内智造工厂验厂拍摄，并以「实拍底片+AI换季重塑」极速迭代黑五/圣诞新款投流片。",
-                    "Authentieke Europese lifestyle-opnames gecombineerd met Chinese fabrieksproductie plus seizoensgebonden AI-advertenties zonder nieuwe draaidagen."
-                  )}
-                </p>
-              </div>
-              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  to="/guides/crowdfunding-b2b-video-europe-china"
-                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
-                >
-                  <span>{t("Conversion Brief", "查看众筹/B2B方案", "Bekijk Dossier")}</span>
-                  <ArrowRight size={11} />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenContact?.(
-                      "crowdfunding-b2b",
-                      t(
-                        "Kickstarter / Dual-Continent B2B / Seasonal AI Remix Inquiry",
-                        "海外众筹 / 中欧双端B2B背书片 / AI换季返单需求",
-                        "Aanvraag Kickstarter / B2B Dual-Continent Video"
-                      )
-                    )
-                  }
-                  className="px-3 py-1.5 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
-                >
-                  {t("Book Package", "预约方案", "Boek Pakket")}
-                </button>
-              </div>
-            </div>
-
-            {/* Format 02: 2h Executive IP & EU Branch Visual Pack */}
-            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
-                  {t("02 · Travel IP & EU Market Entry · €950+ / €1,500+", "02 · 差旅高管IP & 荷兰落地包 · €950+ / €1,500+", "02 · Executive IP & NL Vestigingspakket · €950+")}
-                </div>
-                <h4 className="text-lg font-serif text-[#141413] mb-2">
-                  {t(
-                    "2h Executive Travel IP & Branch Launch Visuals",
-                    "高管赴欧随行 2h IP 包 & 分公司落地首月视觉包",
-                    "2u Executive Travel IP & NL Marktintroductie Pakket"
-                  )}
-                </h4>
-                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
-                  {t(
-                    "Extract 1 flagship film + 15 bilingual LinkedIn/WeChat clips in 2 hours during Amsterdam/EU trips—or bundle Day-1 office, warehouse & English founder films when opening your Dutch Branch/EPR entity.",
-                    "趁高管赴欧参展或出差抽 2 小时，一次性拍完 1 条故事主片+15条双语口播切片；或随荷兰分公司/EPR合规同步交付海外仓、团队实拍与英文宣传片。",
-                    "Maak in 2 uur 15 tweetalige LinkedIn/WeChat-clips tijdens een zakenreis, of bundel kantoor- en teamvideo's bij de start van uw Nederlandse Bijkantoor/BV."
-                  )}
-                </p>
-              </div>
-              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  to="/guides/executive-ip-microdrama-europe-production"
-                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
-                >
-                  <span>{t("IP & Entry Guide", "查看高管IP/落地包", "Bekijk IP Dossier")}</span>
-                  <ArrowRight size={11} />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenContact?.(
-                      "executive-ip",
-                      t(
-                        "2h Executive Travel IP / EU Market-Entry Launch Visual Inquiry",
-                        "高管赴欧随行2小时IP包 / 荷兰分公司首月视觉包咨询",
-                        "Aanvraag Executive IP / NL Vestiging Visueel Pakket"
-                      )
-                    )
-                  }
-                  className="px-3 py-1.5 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
-                >
-                  {t("Book Slot", "锁定档期", "Boek Slot")}
-                </button>
-              </div>
-            </div>
-
-            {/* Format 03: Overseas Micro-Drama & Remote B-Roll Retainers */}
-            <div className="p-5 bg-white border border-[#141413]/12 flex flex-col justify-between gap-4">
-              <div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D94E28] mb-1.5">
-                  {t("03 · Broadcast Co-Prod & Retainers · €500+ / Custom", "03 · 出海微短剧承制 & 欧美代采订阅 · €500+ / 定制", "03 · Micro-Drama Coproductie & B-Roll Abonnement")}
-                </div>
-                <h4 className="text-lg font-serif text-[#141413] mb-2">
-                  {t(
-                    "EU Micro-Drama / Variety & Remote B-Roll Packs",
-                    "海外微短剧/品牌微综艺欧洲承制 & 实景素材代采包月",
-                    "Europese Micro-Drama Productie & Remote B-Roll Packs"
-                  )}
-                </h4>
-                <p className="text-xs text-[#141413]/75 font-light leading-relaxed">
-                  {t(
-                    "Built by the creators of 'Tram Dating': multi-cam permits & European actors for overseas micro-dramas, plus recurring €500+/4h European street/retail B-Roll packs for e-commerce brands & MCNs.",
-                    "依托《Tram Dating》原班制片管线承接出海短剧、跨文化街头综艺与外籍演员/许可统筹；同步面向跨境卖家提供 €500+/半天的欧美实景 4K 原素材代采订阅。",
-                    "Opgezet door de makers van 'Tram Dating': vergunningen en cast voor Europese micro-drama's plus maandelijkse 4K B-Roll-pakketten (€500+/4u)."
-                  )}
-                </p>
-              </div>
-              <div className="pt-3 border-t border-[#141413]/10 flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  to="/guides/executive-ip-microdrama-europe-production"
-                  className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#141413] hover:text-[#D94E28] font-medium"
-                >
-                  <span>{t("Co-Prod & Specs", "了解承制与代采细节", "Details & Tarieven")}</span>
-                  <ArrowRight size={11} />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenContact?.(
-                      "microdrama-broll",
-                      t(
-                        "EU Micro-Drama Co-Production / Remote B-Roll Subscription Inquiry",
-                        "海外微短剧/品牌微综艺欧洲承制或实景素材代采订阅咨询",
-                        "Aanvraag Micro-Drama / Remote B-Roll Abonnement"
-                      )
-                    )
-                  }
-                  className="px-3 py-1.5 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
-                >
-                  {t("Inquire Now", "咨询合作", "Vraag Aan")}
-                </button>
-              </div>
-            </div>
-          </div>
-        </EditorialBlock>
-
-        {/* Nationwide Netherlands City Coverage Strip */}
-        <div className="mt-8 p-6 bg-white border border-[#141413]/12">
-          <div className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#D94E28] mb-2">
-            {t(
-              "All 12 Dutch Provinces · On-Location Film Crews Across The Netherlands",
-              "覆盖荷兰 12 省 · 全荷兰主力城市上门实拍网络",
-              "Alle 12 Provincies · Videoproductie door Heel Nederland"
-            )}
-          </div>
-          <p className="text-xs md:text-sm text-[#141413]/80 font-light leading-relaxed">
-            {t(
-              "Amsterdam (RAI / Zuidas / Canal Ring) · Rotterdam (Port / Ahoy) · The Hague / Den Haag (World Forum) · Utrecht (Jaarbeurs / Woerden) · Eindhoven (Brainport / High Tech Campus) · Haarlem · Leiden · Delft · Amstelveen · Schiphol · Almere · Maastricht (MECC) · Groningen · Tilburg · Breda · 's-Hertogenbosch · Arnhem · Nijmegen · Amersfoort · Enschede · Zwolle · Giethoorn.",
-              "阿姆斯特丹（RAI / Zuidas / 运河区）· 鹿特丹（港口 / Ahoy）· 海牙（Den Haag / 国际会议中心）· 乌得勒支（Jaarbeurs / 沃尔登）· 埃因霍温（Brainport 科技园）· 哈勒姆 · 莱顿 · 代尔夫特 · 阿姆斯特尔芬 · 史基浦 · 阿尔梅勒 · 马斯特里赫特 · 格罗宁根 · 蒂尔堡 · 布雷达 · 登博世 · 阿纳姆 · 奈梅亨 · 阿默斯福特 · 恩斯赫德 · 兹沃勒 · 羊角村。",
-              "Amsterdam (RAI / Zuidas) · Rotterdam (Haven / Ahoy) · Den Haag (World Forum) · Utrecht (Jaarbeurs / Woerden) · Eindhoven (Brainport) · Haarlem · Leiden · Delft · Amstelveen · Schiphol · Almere · Maastricht · Groningen · Tilburg · Breda · 's-Hertogenbosch · Arnhem · Nijmegen · Amersfoort · Enschede · Zwolle · Giethoorn."
-            )}
-          </p>
-        </div>
-
-        {/* European Expo Marketing Manager Playbook: 90-Min LinkedIn Blueprint & EU GDPR/RF Memo */}
-        <EditorialBlock id="expo-field-playbook" className="mt-8 bg-white border border-[#141413]/15 p-6 md:p-8 shadow-[0_12px_36px_rgba(20,20,19,0.04)]">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-6 border-b border-[#141413]/12">
-            <div className="max-w-2xl">
-              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
-                {t(
-                  "For B2B Marketing Managers & Overseas Exhibitors",
-                  "写给参展市场经理与品牌出海负责人 · 直接抄作业",
-                  "Voor B2B Marketingmanagers & Europese Exposanten"
-                )}
-              </span>
-              <h3 className="text-2xl md:text-3xl font-serif text-[#141413]">
-                {t(
-                  "90-Minute European Expo Shoot Blueprint & GDPR / RF Compliance Memo",
-                  "《欧洲参展 90 分钟高效率素材清单》与《欧洲拍摄 GDPR / 无线麦避坑备忘》",
-                  "90-Minuten Beurs Blueprint & AVG / GDPR Filmgids Europa"
-                )}
-              </h3>
-            </div>
-            <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#ECE8DF] border border-[#141413]/12 self-start lg:self-auto">
-              <button
-                type="button"
-                onClick={() => setActiveExpoTab("blueprint")}
-                className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  activeExpoTab === "blueprint"
-                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
-                    : "text-[#141413]/70 hover:text-[#141413]"
-                }`}
-              >
-                {t("01 · 90-Min Shoot Checklist", "01 · 90 分钟 5 问素材清单", "01 · 90-Min Blueprint")}
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveExpoTab("gdpr")}
-                className={`px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  activeExpoTab === "gdpr"
-                    ? "bg-[#141413] text-[#F6F4EF] font-medium"
-                    : "text-[#141413]/70 hover:text-[#141413]"
-                }`}
-              >
-                {t("02 · GDPR & RF Audio Memo", "02 · GDPR 肖像权与频段避坑", "02 · GDPR & Audio Memo")}
-              </button>
-            </div>
-          </div>
-
-          {activeExpoTab === "blueprint" ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs md:text-sm text-[#141413]/80 font-light leading-relaxed">
-                  {t(
-                    "Exhibiting at Amsterdam RAI, Hannover Messe, Intersolar Munich, or MWC Barcelona? You do NOT need to halt booth sales for 8 hours. Block just 90 quiet minutes to ask 3 visiting European clients these 5 questions + 20 min hardware B-roll — yielding enough proof clips for 2 full months of LinkedIn B2B trust posts:",
-                    "来荷兰 RAI、德国汉诺威、慕尼黑 Intersolar 或巴塞罗那 MWC 参展，不需要停工配合拍摄一整天。只要按这套 5 个问题模板在展位抓 3 位海外客户聊 90 分钟，再配 20 分钟展品特写，就能直接剪出未来 2 个月在 LinkedIn 用的真实客户背书视频，轻松向老板交代参展 ROI：",
-                    "Geen hele beursdag blokkeren op RAI, Hannover Messe of MWC: volg deze 5 interviewvragen met 3 bezoekende klanten in 90 minuten voor 2 maanden aan LinkedIn B2B-bewijsmateriaal:"
-                  )}
-                </p>
-                <ol className="space-y-2.5 text-xs text-[#141413]/85 font-light">
-                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
-                    <strong className="font-mono text-[#D94E28] mr-2">Q1.</strong>
-                    {t(
-                      "\"What operational bottleneck made your team look for a European supplier/solution like ours this year?\"",
-                      "「是什么具体业务卡点，让您团队今年来展会寻找这类新方案？」（帮客户痛点开场）",
-                      "\"Welk concreet knelpunt bracht jullie dit jaar naar een oplossing zoals de onze?\""
-                    )}
-                  </li>
-                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
-                    <strong className="font-mono text-[#D94E28] mr-2">Q2.</strong>
-                    {t(
-                      "\"Which compliance spec, lead time, or live demo detail stood out most when testing at the booth?\"",
-                      "「刚才在展台上手看演示后，哪个技术规格、欧盟合规细节或交付周期最打动您？」",
-                      "\"Welke technische specificatie of demo viel vandaag het meeste op?\""
-                    )}
-                  </li>
-                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
-                    <strong className="font-mono text-[#D94E28] mr-2">Q3.</strong>
-                    {t(
-                      "\"What changed in daily downtime or unit cost after deploying our hardware/software?\"",
-                      "「上线或试样后，你们现场效率或维护成本最直观的变化是什么？」",
-                      "\"Wat is het merkbare verschil in efficiëntie of kosten sinds de uitrol?\""
-                    )}
-                  </li>
-                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
-                    <strong className="font-mono text-[#D94E28] mr-2">Q4.</strong>
-                    {t(
-                      "\"What would you tell an industry peer who is hesitant to switch vendors across Europe?\"",
-                      "「如果同行还在犹豫要不要从传统欧系/旧方案切换过来，您会给他们什么真实建议？」",
-                      "\"Wat zou u een branchegenoot adviseren die nog twijfelt om over te stappen?\""
-                    )}
-                  </li>
-                  <li className="p-3 bg-[#F6F4EF] border border-[#141413]/10">
-                    <strong className="font-mono text-[#D94E28] mr-2">Q5.</strong>
-                    {t(
-                      "\"Looking ahead 12 months, what milestone are our two teams scaling next in Europe?\"",
-                      "「展望未来 12 个月，两家团队在欧洲下一阶段最期待共同落地的里程碑是什么？」",
-                      "\"Welke mijlpaal gaan onze teams de komende 12 maanden samen in Europa realiseren?\""
-                    )}
-                  </li>
-                </ol>
-              </div>
-              <div className="lg:col-span-5 p-6 bg-[#F6F4EF] border border-[#141413]/12 space-y-4">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block">
-                  {t("90-Minute Schedule Allocation", "90 分钟现场时间分配表", "90-Minuten Tijdschema")}
-                </span>
-                <div className="space-y-2.5 text-xs font-mono text-[#141413]/85 tabular-nums">
-                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
-                    <span>00–15 min</span>
-                    <span className="font-sans font-light">{t("Mic check + booth framing away from aisle glare", "选角避光 + 双频段无线麦测试", "Geluidstest + rustig standhoekje")}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
-                    <span>15–60 min</span>
-                    <span className="font-sans font-light">{t("3× 12-min overseas client / partner interviews", "连续拍摄 3 位海外客户/渠道商快访（各 12 分钟）", "3× 12-min korte klantinterviews")}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-[#141413]/10 pb-2">
-                    <span>60–80 min</span>
-                    <span className="font-sans font-light">{t("Product macro hands-on + crowd energy B-roll", "硬件屏幕操作特写 + 展台洽谈氛围空镜", "Productdetail shots + standdrukte")}</span>
-                  </div>
-                  <div className="flex justify-between pb-1">
-                    <span>80–90 min</span>
-                    <span className="font-sans font-light">{t("Country Lead 30s LinkedIn intro & wrap", "欧洲区负责人 30 秒结尾呼吁与数据备份", "30s Directie intro & back-up")}</span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const text = `90-Min EU Expo Interview Blueprint (5 Questions):\n1. What operational bottleneck made your team look for a solution like ours this year?\n2. Which compliance spec, lead time, or demo detail stood out most at the booth?\n3. What changed in daily efficiency or cost after testing/deploying?\n4. What would you tell a European peer hesitant to switch vendors?\n5. What milestone are we scaling next over the next 12 months?`;
-                    navigator.clipboard?.writeText(text);
-                    setCopiedBlueprint(true);
-                    setTimeout(() => setCopiedBlueprint(false), 2200);
-                  }}
-                  className="w-full py-2.5 px-4 bg-[#141413] hover:bg-[#D94E28] text-white font-mono text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  {copiedBlueprint ? <Check size={13} /> : <Copy size={13} />}
-                  <span>
-                    {copiedBlueprint
-                      ? t("5-Question Checklist Copied!", "已复制 5 问采访清单！", "5-Vragenlijst Gekopieerd!")
-                      : t("Copy 5-Question Script for Your Team", "一键复制给团队照抄使用", "Kopieer 5-Vragenlijst")}
-                  </span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs font-light leading-relaxed text-[#141413]/80">
-              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
-                  01 · {t("GDPR / AVG & KunstUrhG Portrait Rules", "肖像权与 GDPR 什么能拍、什么不能拍", "AVG / GDPR Portretrecht")}
-                </div>
-                <p>
-                  {t(
-                    "In the Netherlands & Germany, wide atmospheric crowd shots across official trade-fair aisles are generally fine for B2B recaps—but zooming closely onto recognizable passersby, visitor lanyard name badges, or private screen quotes without a signed 1-tap release invites GDPR/DPA takedown notices.",
-                    "在荷兰及德国展会，正常距离拍摄大场景走道人群通常合规；但切忌用长焦特写未授权路人的清晰正脸、胸牌姓名或电脑屏幕上的私密报价单。凡是出镜开口或单独特写的海外客户，我们现场均备有 10 秒电子版 GDPR 肖像授权卡签字留档。",
-                    "Overzichtsshots van beursgangpaden zijn gangbaar, maar close-ups van herkenbare bezoekersbadges of schermen vereisen expliciete toestemming."
-                  )}
-                </p>
-              </div>
-              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
-                  02 · {t("Neighboring Booth IP & Hall Accreditation", "邻近竞品背景避让与展馆媒体证", "Concurrenten & Beursaccreditatie")}
-                </div>
-                <p>
-                  {t(
-                    "Never leave adjacent competitors' branding or NDA prototypes sitting in shallow background blur—angle interviews slightly inward toward your own architecture. Major halls (RAI, Hannover, Messe München, Fira Barcelona) also require exhibitor filming notices or official press/photo permits.",
-                    "很多国内团队在展台随手拍采访，把对面竞品大 Logo 或未公开样机参数拍进背景里造成公关风险。此外 RAI、慕尼黑与汉诺威展馆需提前确认参展商自用拍摄报备，避免被保安中途叫停设备。",
-                    "Vermijd logo's van concurrerende stands in de achtergrond en meld filmopnames vooraf bij de beursorganisatie (RAI / Messe)."
-                  )}
-                </p>
-              </div>
-              <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-[#D94E28] mb-2">
-                  03 · {t("Beat 2.4GHz Expo Wireless Interference", "欧洲展馆无线麦频段防断频方案", "2.4GHz Interferentie in Beurshallen")}
-                </div>
-                <p>
-                  {t(
-                    "Consumer 2.4 GHz wireless mics routinely stutter inside dense halls like MWC or IBC due to thousands of Wi-Fi beacons. We run EU-allocated UHF RF bands paired with onboard 32-bit float bodypack recording—zero dropped syllables.",
-                    "在 MWC、IBC 或汉诺威等高密度展馆，常见消费级 2.4GHz 无线麦极易受海量 Wi-Fi 与蓝牙信号干扰出现爆音卡顿。我们全部使用符合欧洲 UHF 合法频段的专业无线系统 + 发射器内置 32-bit 防爆音本地备份，确保高管采访零失误。",
-                    "Consumenten-microfoons op 2.4 GHz storen in drukke beurshallen; wij gebruiken legale EU UHF-frequenties plus interne 32-bit float back-up."
-                  )}
-                </p>
-              </div>
-            </div>
-          )}
-        </EditorialBlock>
-
-        <div className="mt-6 p-6 bg-[#ECE8DF]/70 border border-[#141413]/10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono text-[#141413]/75">
-          <span>
-            {t(
-              "All packages include €0 travel within Amsterdam Ring A10 (€0.23–€0.35/km across NL), commercial music license, and official Dutch 21% BTW invoicing (KVK 76958663).",
-              "以上报价均免阿姆斯特丹 Ring A10 内交通费（荷兰外埠 €0.23–€0.35/km），含商用音乐授权及荷兰正规 21% BTW 企业发票（KVK 76958663）。",
-              "Alle pakketten zijn inclusief €0 reiskosten binnen Ring A10 Amsterdam (€0,23–€0,35/km buiten Ring A10), muzieklicentie en officiële 21% BTW factuur."
-            )}
-          </span>
-          <Link
-            to="/services/creative-agency"
-            className="text-[#D94E28] hover:text-[#141413] uppercase tracking-wider font-medium shrink-0 inline-flex items-center gap-1.5"
-          >
-            <span>{t("View Equipment & Full Subpage →", "查看器材清单与作品全页 →", "Bekijk Apparatuur & Portfolio →")}</span>
-          </Link>
-        </div>
-      </div>
-
-      <CaseVideoPlayerModal
-        activeCase={activeStoryboardModal?.cs ?? null}
-        initialFrameIndex={activeStoryboardModal?.frame ?? 0}
-        playableCases={allInteractiveCases}
-        onSelectCase={(nextCase) => setActiveStoryboardModal({ cs: nextCase, frame: 0 })}
-        onClose={() => setActiveStoryboardModal(null)}
-      />
-    </section>
-  );
-};
-
-// --- Interactive Selected Works Deck (Scrubbable & Clickable Highlight Reel) ---
-
-const FEATURED_CASE_IDS = [
+const FILM_INDEX_IDS = [
   "case-aspadz-fatbike",
   "case-event-rai-amsterdam",
+  "case-hanshow-budapest",
+  "case-ymoas-pet-commercial",
+  "case-eindhoven-ramen",
   "case-ai-motorsport-blue",
   "case-ai-winter-festival",
-  "case-hanshow-budapest",
+  "case-wedding-woerden",
   "case-tram-dating",
-];
+] as const;
 
-const InteractiveShowcaseReel = () => {
+const SelectedWorksWall = () => {
   const { lang, t } = useLanguage();
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
-  const featuredCases = FEATURED_CASE_IDS
-    .map((id) => CASE_STUDIES.find((c) => c.id === id))
-    .filter((c): c is CaseStudy => Boolean(c))
-    .map((c) => getLocalizedCase(c, lang));
-  const playableCases = CASE_STUDIES.filter((c) =>
+  const [hoveredCreditId, setHoveredCreditId] = useState<string>(FILM_INDEX_IDS[0]);
+
+  const playableCases = VIDEO_PRODUCTION_CASES.filter((c) =>
     Boolean(c.embedUrl || c.galleryImages?.length)
   ).map((c) => getLocalizedCase(c, lang));
 
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const currentCase = featuredCases[currentIdx] || featuredCases[0];
+  const filmIndexCases = FILM_INDEX_IDS
+    .map((id) => VIDEO_PRODUCTION_CASES.find((c) => c.id === id))
+    .filter((c): c is CaseStudy => Boolean(c))
+    .map((c) => getLocalizedCase(c, lang));
 
-  const handlePrev = () => {
-    setCurrentIdx((prev) => (prev === 0 ? featuredCases.length - 1 : prev - 1));
+  const flagshipWork = filmIndexCases[0];
+  const expoWork = filmIndexCases[1];
+  const budapestWork = filmIndexCases[2];
+  const activePreview =
+    filmIndexCases.find((c) => c.id === hoveredCreditId) || filmIndexCases[0];
+
+  const creditMeta: Record<string, { role: string; spec: string }> = {
+    "case-aspadz-fatbike": {
+      role: t("TVC Commercial · Amsterdam", "品牌商业广告 · 阿姆斯特丹", "TVC Commercial · Amsterdam"),
+      spec: "0:57 · Vimeo",
+    },
+    "case-event-rai-amsterdam": {
+      role: t("Trade Expo · Amsterdam RAI", "国际展会回顾 · RAI", "Beurs Aftermovie · RAI"),
+      spec: "YouTube",
+    },
+    "case-hanshow-budapest": {
+      role: t("Enterprise B2B · Budapest", "企业客户专访 · 布达佩斯", "B2B Klantfilm · Boedapest"),
+      spec: "3:19 · Vimeo",
+    },
+    "case-ymoas-pet-commercial": {
+      role: t("D2C Product Spot · EU", "跨境电商广告 · 欧洲", "D2C Productvideo · EU"),
+      spec: "0:22 · Vimeo",
+    },
+    "case-eindhoven-ramen": {
+      role: t("Hospitality Film · Eindhoven", "餐饮品牌视觉 · 埃因霍温", "Horeca Film · Eindhoven"),
+      spec: "YouTube",
+    },
+    "case-ai-motorsport-blue": {
+      role: t("AI Cinema · 6-Shot Sequence", "AI 商业广告 · 6 镜连贯", "AI Cinema · 6 Shots"),
+      spec: "Storyboard",
+    },
+    "case-ai-winter-festival": {
+      role: t("AI Campaign · 1-1 to 1-5", "AI 节日宣传 · 1-1 至 1-5", "AI Campagne · 1-1 t/m 1-5"),
+      spec: "Storyboard",
+    },
+    "case-wedding-woerden": {
+      role: t("Wedding Cinema · Woerden", "目的地婚礼电影 · 乌尔登", "Trouwfilm · Woerden"),
+      spec: "YouTube",
+    },
+    "case-tram-dating": {
+      role: t("Reality Series · Netherlands", "原创电车真人秀 · 荷兰", "Realityserie · NL"),
+      spec: t("Production", "制作中", "In Productie"),
+    },
   };
-
-  const handleNext = () => {
-    setCurrentIdx((prev) => (prev === featuredCases.length - 1 ? 0 : prev + 1));
-  };
-
-  const handleKeyDown = (e: ReactKeyboardEvent<HTMLElement>) => {
-    if (e.key === "ArrowLeft") handlePrev();
-    if (e.key === "ArrowRight") handleNext();
-  };
-
-  if (!currentCase) return null;
 
   return (
     <section
       id="work"
-      onKeyDown={handleKeyDown}
-      tabIndex={0}
-      aria-label={t("Selected Agency Works Interactive Stage", "精选案例作品交互展示台", "Interactieve Selectie van Projecten")}
-      className="py-20 md:py-28 px-6 md:px-12 bg-[#EFECE4]/60 border-b border-[#141413]/10 focus:outline-none"
+      className="py-24 md:py-32 px-6 md:px-12 bg-[#0B0B0A] text-[#F2F0EA] border-b border-white/10"
     >
       <div className="max-w-7xl mx-auto">
-        {/* Header Bar + Chapter Tabs */}
-        <EditorialBlock className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        {/* Section Header */}
+        <EditorialBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-14 border-b border-white/10">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-2">
-              {t("Selected Deliverables", "精选代表案例", "Geselecteerd Werk")}
+            <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#E54B2B] block mb-2.5">
+              01 / {t("SELECTED WORKS", "精选导演成片", "GESELECTEERD WERK")}
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif text-[#141413]">
-              {lang === "zh" ? (
-                <>
-                  精选作品交互<span className="italic font-normal">展台</span>
-                </>
-              ) : lang === "nl" ? (
-                <>
-                  Interactief Portfolio <span className="italic font-normal">Overzicht</span>
-                </>
-              ) : (
-                <>
-                  Interactive Showcase <span className="italic font-normal">Reel</span>
-                </>
+            <h2 className="text-3xl md:text-5xl font-display font-semibold tracking-tight text-white">
+              {t(
+                "Commercials, Expos & Directed Works.",
+                "商业广告、国际展会与导演作品集。",
+                "Commercials, Beurzen & Regiewerk."
               )}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {featuredCases.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setCurrentIdx(idx)}
-                className={cn(
-                  "relative px-3 py-2 text-[11px] font-mono uppercase tracking-wider border transition-colors cursor-pointer whitespace-nowrap z-10",
-                  currentIdx === idx
-                    ? "text-[#F6F4EF] border-[#141413] font-medium"
-                    : "bg-white text-[#141413]/70 border-[#141413]/12 hover:border-[#D94E28] hover:text-[#141413]"
-                )}
-              >
-                {currentIdx === idx && (
-                  <motion.span
-                    layoutId="reel-tab-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 bg-[#141413] -z-10"
-                  />
-                )}
-                0{idx + 1} · {item.serviceName.split(" ")[0]}
-              </button>
-            ))}
+          <Link
+            to="/services/creative-agency"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F2F0EA]/70 hover:text-[#E54B2B] transition-colors shrink-0"
+          >
+            <span>{t("Open Full Production Archive", "浏览完整成片档案库", "Open Volledig Portfolio")}</span>
+            <ArrowUpRight size={14} />
+          </Link>
+        </EditorialBlock>
 
-            <div className="flex items-center gap-1.5 ml-1">
+        {/* Block A: Flagship Widescreen Split */}
+        {flagshipWork && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-20">
+            <div className="lg:col-span-8">
               <button
                 type="button"
-                onClick={handlePrev}
-                aria-label={t("Previous work", "上一个案例", "Vorig project")}
-                className="w-9 h-9 bg-white border border-[#141413]/15 hover:border-[#D94E28] hover:text-[#D94E28] flex items-center justify-center transition-colors cursor-pointer"
+                onClick={() => setActiveVideoCase(flagshipWork)}
+                className="group relative block w-full aspect-[16/9] overflow-hidden bg-[#121211] border border-white/10 cursor-pointer text-left focus:outline-none"
+                aria-label={`Play ${flagshipWork.title}`}
               >
-                <ChevronLeft size={16} />
+                <img
+                  src={flagshipWork.image}
+                  alt={flagshipWork.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
+                  <span className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#E54B2B] group-hover:bg-white text-white group-hover:text-[#0B0B0A] font-mono text-[11px] uppercase tracking-widest transition-colors">
+                    <Play size={11} className="fill-current" />
+                    <span>{t("Play Commercial · 0:57", "播放广告成片 · 0:57", "Bekijk Spot · 0:57")}</span>
+                  </span>
+                  <span className="hidden sm:inline text-[11px] font-mono uppercase tracking-widest text-[#F2F0EA]/75">
+                    VIMEO MASTER
+                  </span>
+                </div>
               </button>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col justify-between space-y-6">
+              <div>
+                <span className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#E54B2B] block mb-2">
+                  {flagshipWork.tag}
+                </span>
+                <h3 className="text-2xl md:text-3xl font-display font-medium text-white leading-snug mb-4">
+                  {flagshipWork.title}
+                </h3>
+                <p className="text-sm text-[#F2F0EA]/70 font-light leading-relaxed mb-5">
+                  {flagshipWork.summary}
+                </p>
+                <p className="text-xs font-mono text-[#F2F0EA]/55 leading-relaxed border-t border-white/10 pt-4">
+                  {flagshipWork.outcome}
+                </p>
+              </div>
+
               <button
                 type="button"
-                onClick={handleNext}
-                aria-label={t("Next work", "下一个案例", "Volgend project")}
-                className="w-9 h-9 bg-white border border-[#141413]/15 hover:border-[#D94E28] hover:text-[#D94E28] flex items-center justify-center transition-colors cursor-pointer"
+                onClick={() => setActiveVideoCase(flagshipWork)}
+                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#F2F0EA] hover:text-[#E54B2B] transition-colors self-start cursor-pointer"
               >
-                <ChevronRight size={16} />
+                <Play size={12} className="fill-current text-[#E54B2B]" />
+                <span>{t("Watch Film", "观看成片", "Bekijk Film")}</span>
               </button>
             </div>
           </div>
-        </EditorialBlock>
+        )}
 
-        {/* Draggable & Scrubbable Featured Showcase Stage */}
-        <motion.div
-          variants={editorialSectionVariants}
-          custom={0.08}
-          initial="hidden"
-          whileInView="visible"
-          exit="exit"
-          viewport={{ once: false, amount: "some" }}
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.14}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -60) handleNext();
-            if (info.offset.x > 60) handlePrev();
-          }}
-          className="relative bg-white border border-[#141413]/12 shadow-[0_22px_55px_rgba(20,20,19,0.08)] overflow-hidden cursor-grab active:cursor-grabbing"
-        >
-          {/* Animated Chapter Progress Hairline */}
-          <div className="h-[2.5px] w-full bg-[#ECE8DF]">
-            <motion.div
-              animate={{ width: `${((currentIdx + 1) / featuredCases.length) * 100}%` }}
-              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="h-full bg-[#D94E28]"
-            />
+        {/* Block B: Asymmetric Staggered Diptych */}
+        {expoWork && budapestWork && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-24">
+            <div className="lg:col-span-7">
+              <button
+                type="button"
+                onClick={() => setActiveVideoCase(expoWork)}
+                className="group block w-full text-left cursor-pointer focus:outline-none"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#121211] border border-white/10 mb-5">
+                  <img
+                    src={expoWork.image}
+                    alt={expoWork.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/75 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B0B0A]/85 border border-white/20 text-[10px] font-mono uppercase tracking-widest text-white group-hover:bg-[#E54B2B] group-hover:border-[#E54B2B] transition-colors">
+                    <Play size={10} className="fill-current" />
+                    <span>{t("Watch Expo Cut", "播放展会成片", "Bekijk Beursfilm")}</span>
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#E54B2B] block mb-1.5">
+                  {expoWork.tag}
+                </span>
+                <h3 className="text-xl md:text-2xl font-display font-medium text-white group-hover:text-[#E54B2B] transition-colors mb-2">
+                  {expoWork.title}
+                </h3>
+                <p className="text-xs md:text-sm text-[#F2F0EA]/65 font-light leading-relaxed max-w-xl">
+                  {expoWork.outcome}
+                </p>
+              </button>
+            </div>
+
+            <div className="lg:col-span-5 lg:pt-16">
+              <button
+                type="button"
+                onClick={() => setActiveVideoCase(budapestWork)}
+                className="group block w-full text-left cursor-pointer focus:outline-none"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#121211] border border-white/10 mb-5">
+                  <img
+                    src={budapestWork.image}
+                    alt={budapestWork.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/75 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-[#0B0B0A]/85 border border-white/20 text-[10px] font-mono uppercase tracking-widest text-white group-hover:bg-[#E54B2B] group-hover:border-[#E54B2B] transition-colors">
+                    <Play size={10} className="fill-current" />
+                    <span>{t("Watch Case · 3:19", "播放案例 · 3:19", "Bekijk Case · 3:19")}</span>
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-[#E54B2B] block mb-1.5">
+                  {budapestWork.tag}
+                </span>
+                <h3 className="text-xl md:text-2xl font-display font-medium text-white group-hover:text-[#E54B2B] transition-colors mb-2">
+                  {budapestWork.title}
+                </h3>
+                <p className="text-xs md:text-sm text-[#F2F0EA]/65 font-light leading-relaxed">
+                  {budapestWork.outcome}
+                </p>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Block C: Director's Credits Index with Hover Frame Preview */}
+        <div className="pt-8 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.28em] text-[#E54B2B] block mb-1.5">
+                {t("Director's Filmography & Credits", "导演作品目录与可核验成片索引", "Filmografie & Productie-Index")}
+              </span>
+              <h3 className="text-xl md:text-2xl font-display font-medium text-white">
+                {t(
+                  "Click any production to watch or inspect AI storyboards",
+                  "点击任意行即可直接播放商业成片或查验 AI 分镜序列",
+                  "Klik op een productie om direct te bekijken"
+                )}
+              </h3>
+            </div>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${currentCase.id}-${lang}`}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
-              className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
-            >
-              {/* Left Visual Plate */}
-              <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:min-h-[410px] overflow-hidden bg-[#ECE8DF] group">
-                <ArchitecturalCornerMarks dark />
-                {currentCase.embedUrl || currentCase.galleryImages?.length ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 divide-y divide-white/10 border-y border-white/10">
+              {filmIndexCases.map((item, idx) => {
+                const isPlayable = Boolean(item.embedUrl || item.galleryImages?.length);
+                const meta = creditMeta[item.id];
+                const isHovered = hoveredCreditId === item.id;
+                return (
                   <button
+                    key={item.id}
                     type="button"
-                    onClick={() => setActiveVideoCase(currentCase)}
-                    data-cursor={currentCase.embedUrl ? "PLAY FILM ▶" : "STORYBOARD ⊞"}
-                    className="block w-full h-full relative cursor-pointer text-left focus:outline-none"
-                    aria-label={t(`Open ${currentCase.title}`, `查看 ${currentCase.title}`, `Bekijk ${currentCase.title}`)}
+                    onMouseEnter={() => setHoveredCreditId(item.id)}
+                    onFocus={() => setHoveredCreditId(item.id)}
+                    onClick={() => isPlayable && setActiveVideoCase(item)}
+                    className={cn(
+                      "w-full py-4 px-2 flex items-center justify-between gap-4 text-left transition-colors",
+                      isPlayable ? "cursor-pointer" : "cursor-default",
+                      isHovered ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
+                    )}
                   >
-                    <img
-                      src={currentCase.image}
-                      alt={currentCase.title}
-                      className="w-full h-full object-cover saturate-[1.06] group-hover:scale-105 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/15 to-transparent" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-16 h-16 rounded-full bg-[#F6F4EF]/95 text-[#141413] group-hover:bg-[#D94E28] group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-[0_14px_34px_rgba(0,0,0,0.42)] flex items-center justify-center">
-                        {currentCase.embedUrl ? (
-                          <Play size={22} className="ml-0.5 fill-current" />
-                        ) : (
-                          <Layers size={22} />
+                    <div className="flex items-baseline gap-4 min-w-0">
+                      <span
+                        className={cn(
+                          "font-mono text-xs tabular-nums shrink-0 transition-colors",
+                          isHovered ? "text-[#E54B2B]" : "text-[#F2F0EA]/40"
                         )}
+                      >
+                        0{idx + 1}
                       </span>
+                      <div className="min-w-0">
+                        <div
+                          className={cn(
+                            "text-sm md:text-base font-display transition-colors truncate",
+                            isHovered ? "text-white" : "text-[#F2F0EA]/85"
+                          )}
+                        >
+                          {item.title}
+                        </div>
+                        <div className="text-[11px] font-mono text-[#F2F0EA]/45 truncate mt-0.5">
+                          {meta?.role || item.clientCategory}
+                        </div>
+                      </div>
                     </div>
-                    <div className="absolute top-4 right-4 z-10 bg-[#D94E28] text-white px-3 py-1 text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 shadow-sm">
-                      {currentCase.embedUrl ? (
-                        <>
-                          <Play size={10} className="fill-current" />
-                          <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Layers size={10} />
-                          <span>
-                            {lang === "zh"
-                              ? `浏览 ${currentCase.galleryImages?.length || 0} 帧分镜`
-                              : lang === "nl"
-                              ? `Bekijk ${currentCase.galleryImages?.length || 0} Frames`
-                              : `Inspect ${currentCase.galleryImages?.length || 0} Frames`}
-                          </span>
-                        </>
-                      )}
+
+                    <div className="shrink-0 flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+                      <span className={cn(isHovered ? "text-[#E54B2B]" : "text-[#F2F0EA]/55")}>
+                        {meta?.spec || "Master"}
+                      </span>
+                      {isPlayable ? (
+                        item.embedUrl ? (
+                          <Play size={11} className="fill-current text-[#E54B2B]" />
+                        ) : (
+                          <Layers size={11} className="text-[#E54B2B]" />
+                        )
+                      ) : null}
                     </div>
                   </button>
-                ) : (
-                  <>
+                );
+              })}
+            </div>
+
+            {/* Pinned Hover Preview Monitor on Desktop */}
+            {activePreview && (
+              <div className="hidden lg:block lg:col-span-5 sticky top-28">
+                <div className="bg-[#121211] border border-white/12 p-4">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black mb-4">
                     <img
-                      src={currentCase.image}
-                      alt={currentCase.title}
-                      className="w-full h-full object-cover saturate-[1.06] group-hover:scale-105 transition-transform duration-700"
+                      src={activePreview.image}
+                      alt={activePreview.title}
+                      className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/70 via-transparent to-transparent" />
-                  </>
-                )}
-                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[#F6F4EF] text-[11px] font-mono pointer-events-none">
-                  <span className="bg-[#141413]/85 backdrop-blur-md px-3 py-1 uppercase tracking-widest">
-                    {currentCase.serviceName}
-                  </span>
-                  <span className="bg-[#D94E28] px-2.5 py-1 tabular-nums">
-                    0{currentIdx + 1} / 0{featuredCases.length}
-                  </span>
-                </div>
-              </div>
-
-              {/* Right Narrative & Direct Portals */}
-              <div className="lg:col-span-6 p-8 md:p-10 flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#D94E28] uppercase tracking-widest mb-3">
-                    <span>{currentCase.clientCategory}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-[#141413]/55">{t("Drag Card or Use Arrows", "左右滑动或点击箭头切换", "Sleep Kaart of Gebruik Pijlen")}</span>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-serif text-[#141413] mb-4 leading-snug">
-                    {currentCase.title}
-                  </h3>
-                  <p className="text-sm text-[#141413]/75 font-light leading-relaxed mb-6">
-                    {currentCase.summary}
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#E54B2B] mb-1">
+                    {activePreview.clientCategory}
+                  </div>
+                  <div className="text-base font-display font-medium text-white mb-2">
+                    {activePreview.title}
+                  </div>
+                  <p className="text-xs text-[#F2F0EA]/65 font-light leading-relaxed mb-4 line-clamp-2">
+                    {activePreview.summary}
                   </p>
-
-                  {currentCase.metrics && currentCase.metrics.length > 0 && (
-                    <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#141413]/10 mb-6">
-                      {currentCase.metrics.map((m, mIdx) => (
-                        <div key={mIdx}>
-                          <span className="text-xl font-serif text-[#141413] block tabular-nums">{m.value}</span>
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-[#141413]/55">{m.label}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="text-xs text-[#141413]/65 font-light leading-relaxed">
-                    <strong className="font-mono text-[10px] uppercase tracking-wider text-[#141413] mr-2">
-                      {t("Outcome:", "交付成果：", "Resultaat:")}
-                    </strong>
-                    {currentCase.outcome}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-8">
-                  {(currentCase.embedUrl || currentCase.galleryImages?.length) && (
+                  {(activePreview.embedUrl || activePreview.galleryImages?.length) && (
                     <button
                       type="button"
-                      onClick={() => setActiveVideoCase(currentCase)}
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] text-white hover:bg-[#141413] font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap cursor-pointer"
+                      onClick={() => setActiveVideoCase(activePreview)}
+                      className="w-full py-2.5 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      {currentCase.embedUrl ? (
+                      {activePreview.embedUrl ? (
                         <>
-                          <Play size={13} className="fill-current" />
-                          <span>{t("Play Film", "直接播放短片", "Bekijk Video")}</span>
+                          <Play size={11} className="fill-current" />
+                          <span>{t("Play Film", "直接播放短片", "Speel Video")}</span>
                         </>
                       ) : (
                         <>
-                          <Layers size={13} />
-                          <span>{t("Inspect Storyboard", "查看分镜案例图", "Bekijk Storyboard")}</span>
+                          <Layers size={11} />
+                          <span>{t("Inspect AI Frames", "查看 AI 分镜组图", "Bekijk AI Frames")}</span>
                         </>
                       )}
                     </button>
                   )}
-
-                  <Link
-                    to={`/services/${currentCase.serviceId}`}
-                    data-cursor="OPEN CASE ↗"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap"
-                  >
-                    <span>{t("Explore Practice Dossier", "查看完整案例与业务", "Bekijk Dossier & Cases")}</span>
-                    <ArrowRight size={14} />
-                  </Link>
-
-                  {currentCase.externalLink && (
-                    <a
-                      href={currentCase.externalLink.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-3 bg-[#F6F4EF] hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs uppercase tracking-wider border border-[#141413]/15 transition-colors whitespace-nowrap"
-                    >
-                      <span>{currentCase.externalLink.label}</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
-
-                  {currentCase.pdfLink && (
-                    <a
-                      href={currentCase.pdfLink.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-3 bg-[#D94E28]/10 hover:bg-[#D94E28] text-[#D94E28] hover:text-white font-mono text-xs uppercase tracking-wider border border-[#D94E28]/25 transition-colors whitespace-nowrap"
-                    >
-                      <FileText size={12} />
-                      <span>{currentCase.pdfLink.label}</span>
-                    </a>
-                  )}
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
+            )}
+          </div>
+        </div>
       </div>
 
       <CaseVideoPlayerModal
@@ -3464,111 +1915,164 @@ const InteractiveShowcaseReel = () => {
   );
 };
 
-// --- About & Operational Foundations Section (Editorial Warm Obsidian Contrast Band) ---
+// --- 02 · Minimal Studio Ethos & 4 Commercial Disciplines (#packages) ---
 
-const AboutSection = () => {
+const StudioEthosAndDisciplines = ({
+  onOpenCalc,
+}: {
+  onOpenCalc?: () => void;
+}) => {
   const { t } = useLanguage();
-  const workflowSteps = [
+
+  const disciplines = [
     {
-      num: "01 · 24h Turnaround",
-      title: t("Brief, Treatment & Exact Quote", "沟通需求 · 24 小时出分镜与报价", "Briefing, Script & Vaste Offerte"),
-      desc: t(
-        "Share your launch date, venue (RAI Amsterdam, office, or street locations), and format targets. Receive a clear call sheet and fixed-fee proposal within 24 business hours.",
-        "告诉我们拍摄时间、地点（阿姆斯特丹 RAI 展馆、公司实景或街头外景）与成片规格，24 小时内提供明确分镜思路与一口价报价单。",
-        "Deel je datum, locatie en doelformat. Binnen 24 kantooruren ontvang je een helder draaiboek en een vaste prijsopgave."
-      ),
+      num: "01",
+      title: t("Brand Commercials & Product Films", "品牌商业广告片与出海产品宣传片", "Merkcommercials & Productfilms"),
+      rate: t("From €1,800", "€1,800 起", "Vanaf €1.800"),
+      meta: t("4K/6K Master · Multi-ratio social cuts · 7-day delivery", "全套策划 + 电影机双人组 + 达芬奇调色", "4K/6K Cinema · Inclusief kleurcorrectie"),
+      to: "/rates",
     },
     {
-      num: "02 · On-Location Execution",
-      title: t("Bilingual Cinema Shoot in AMS & EU", "阿姆斯特丹及欧洲实地多机位拍摄", "Opnames Op Locatie in NL & Europa"),
-      desc: t(
-        "Our in-house DoP, lighting lead, and bilingual producer arrive ready with ARRI/RED/Sony Cinema rigs and wireless interview audio — €0 travel fee inside Ring A10.",
-        "自营摄影指导、灯光师与双语制片携带 4K/6K 电影机及无线访谈收音准时进场，阿姆斯特丹 A10 环线内免差旅费。",
-        "Ons eigen camerateam met bioscoopoptiek, lichtset en draadloze audio draait direct op locatie — €0 reiskosten binnen Ring A10."
-      ),
+      num: "02",
+      title: t("Amsterdam RAI & European Trade Expos", "阿姆斯特丹 RAI 展会与欧洲跨国跟拍", "Amsterdam RAI & Europese Beurzen"),
+      rate: t("From €950", "€950 起", "Vanaf €950"),
+      meta: t("90-min booth interview unit · 48h LinkedIn rush · GDPR compliant", "90 分钟展位采访方案 · 可选 48h 极速交付", "90-min beursdraaiboek · 48u optie"),
+      to: "/rates",
     },
     {
-      num: "03 · 7-Day Master Delivery",
-      title: t("Edit, DaVinci Color & Multi-Ratio Cuts", "剪辑调色与多比例商业母带交付", "Montage, Grading & Levering in 7 Dagen"),
-      desc: t(
-        "Receive calibrated 16:9 brand masters plus 9:16 social cutdowns within 7 business days (48h rush available for trade shows), backed by 2 included revision rounds.",
-        "7 个工作日内交付 16:9 横屏主片与 9:16 竖屏切片（展会支持 48 小时加急出片），均包含 2 轮免费修改与商用音乐授权。",
-        "Binnen 7 werkdagen ontvang je 16:9 masters én 9:16 social cutdowns (48u spoed optioneel), inclusief 2 revisierondes."
-      ),
+      num: "03",
+      title: t("AI Commercial Cinema & Multi-Country Fixer", "AI 商业广告片与欧美/中国跨国协拍", "AI Commerciële Video & Fixer Network"),
+      rate: t("From €850", "€850 起", "Vanaf €850"),
+      meta: t("Shot-locked AI spots (3–5 days) · EU/US crews · China Association support", "AI 商业短片 3–5 日交片 · 瑞法英匈美及中国本地制片网", "AI Spots in 3–5 dagen · EU, VS & China"),
+      to: "/rates",
+    },
+    {
+      num: "04",
+      title: t("Local Crew Hire & 24h Emergency Rescue", "Ring A10 本地纯拍日租与 24h 影视急救", "Lokale Camera Crew & 24u Spoedhulp"),
+      rate: t("€500/4h · 2× SOS", "半天 €500 · 急救 2 倍", "€500/4u · 2× Spoed"),
+      meta: t("€0 travel Ring A10 · Last-minute event replacement & broken LOG/audio rescue", "阿姆斯特丹环线内免车费 · 3 分钟废片可救自检", "€0 reiskosten Ring A10 · Directe redding"),
+      to: "/rates",
     },
   ];
 
   return (
-    <section id="about" className="relative overflow-hidden py-24 md:py-32 px-6 md:px-12 bg-[#161514] text-[#F6F4EF] border-b border-white/10">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
-        <div
-          className="absolute -top-40 right-[-10%] w-[540px] h-[540px] rounded-full opacity-25 blur-[130px]"
-          style={{
-            background: "radial-gradient(circle, rgba(217,78,40,0.42) 0%, rgba(22,21,20,0) 70%)",
-          }}
-        />
-      </div>
+    <section
+      id="packages"
+      className="py-24 md:py-32 px-6 md:px-12 bg-[#111110] text-[#F2F0EA] border-b border-white/10"
+    >
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Founder & In-House Credentials */}
+          <EditorialBlock className="lg:col-span-5 space-y-6">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#E54B2B] block mb-2.5">
+                02 / {t("THE STUDIO", "工作室档案", "DE STUDIO")}
+              </span>
+              <h2 className="text-3xl md:text-4xl font-display font-semibold text-white leading-tight">
+                {t(
+                  "Direct Director-Led Execution. Zero Agency Bloat.",
+                  "主创直接执导交付，无层层转包溢价。",
+                  "Directe Regie. Zonder Tussenpersonen."
+                )}
+              </h2>
+            </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <EditorialBlock className="lg:col-span-5">
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
-              {t("Production Workflow", "标准化制片交付流程", "Productieproces")}
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif text-[#F6F4EF] mb-6 leading-tight text-balance">
-              {t(
-                "How We Take Your Shoot From Brief to Broadcast.",
-                "从开机需求到成片上线，三步可控落地交付。",
-                "In Drie Heldere Stappen Van Briefing Tot Oplevering."
-              )}
-            </h2>
-            <p className="text-[#F6F4EF]/75 font-light leading-relaxed text-base mb-8">
-              {t(
-                "International brands and Amsterdam exhibitors rely on predictable timelines, clear local Dutch invoicing (21% BTW), and crews fluent in English, Dutch, and Mandarin.",
-                "欧洲本土企业与出海参展品牌看重确定性：明确排期、荷兰正规 21% BTW 发票，以及无需翻译转达的三语现场沟通效率。",
-                "Internationale merken en exposanten kiezen voor vaste deadlines, heldere Nederlandse BTW-facturatie en directe drietalige communicatie."
-              )}
-            </p>
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-6 items-start pt-2">
+              <div className="w-full sm:w-48 lg:w-72 aspect-[4/3] overflow-hidden bg-[#0B0B0A] border border-white/12">
+                <img
+                  src={founderPortrait}
+                  alt="Yixin Ye — Founder & Director at YEAH Agency Amsterdam"
+                  className="w-full h-full object-cover object-top grayscale-[25%] contrast-[1.06]"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-3">
+                <div className="text-sm font-display font-medium text-white">
+                  Yixin Ye <span className="font-mono text-xs text-[#E54B2B] ml-2">Founder & Lead Director</span>
+                </div>
+                <p className="text-xs md:text-sm text-[#F2F0EA]/70 font-light leading-relaxed">
+                  {t(
+                    "Registered in Amsterdam since 2020 (KVK 76958663). Direct trilingual communication (EN / 中文 / NL) with in-house ARRI, RED & Sony Cinema packages, certified RDW drone ops, and DaVinci Resolve mastering.",
+                    "2020 年在阿姆斯特丹正规注册直营（KVK 76958663）。中/英/荷三语主创团队自带 ARRI / RED / Sony 电影机、持证航拍与达芬奇调色系统，开具 21% BTW 正规发票。",
+                    "Sinds 2020 gevestigd in Amsterdam (KVK 76958663). Drietalig (NL / EN / ZH) met eigen ARRI, RED & Sony Cinema apparatuur, RDW-drones en DaVinci Resolve."
+                  )}
+                </p>
+              </div>
+            </div>
 
-            <div className="pt-8 border-t border-white/15 grid grid-cols-3 gap-6 text-left">
-              <div>
-                <span className="text-2xl md:text-3xl font-serif text-white block tabular-nums">
-                  24h
-                </span>
-                <span className="text-[10px] font-mono text-[#F6F4EF]/55 uppercase tracking-wider">
-                  {t("Quote SLA", "报价响应", "Offerte Binnen")}
-                </span>
-              </div>
-              <div>
-                <span className="text-2xl md:text-3xl font-serif text-white block tabular-nums">
-                  7 Days
-                </span>
-                <span className="text-[10px] font-mono text-[#F6F4EF]/55 uppercase tracking-wider">
-                  {t("Master Edit", "成品交期", "Oplevertijd")}
-                </span>
-              </div>
-              <div>
-                <span className="text-xl md:text-2xl font-serif text-[#D94E28] block tabular-nums">
-                  76958663
-                </span>
-                <span className="text-[10px] font-mono text-[#F6F4EF]/55 uppercase tracking-wider">
-                  KVK-nummer
-                </span>
-              </div>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <Link
+                to="/rates"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors font-medium"
+              >
+                <span>{t("Open Full Rates & Expo Playbooks", "打开完整报价表与参展急救手册", "Bekijk Tarieven & Draaiboeken")}</span>
+                <ArrowRight size={13} />
+              </Link>
+              <Link
+                to="/terms"
+                className="text-xs font-mono text-[#F2F0EA]/60 hover:text-[#E54B2B] underline underline-offset-4 transition-colors"
+              >
+                {t("B2B SLA & Terms", "交付标准与条款", "Voorwaarden")}
+              </Link>
             </div>
           </EditorialBlock>
 
-          <div className="lg:col-span-7 grid grid-cols-1 gap-4">
-            {workflowSteps.map((step) => (
-              <div
-                key={step.num}
-                className="p-8 bg-white/[0.04] border border-white/10"
+          {/* 4 Hairline Commercial Disciplines */}
+          <div className="lg:col-span-7">
+            <div className="flex items-center justify-between pb-4 border-b border-white/12 mb-2">
+              <span className="text-[11px] font-mono uppercase tracking-[0.26em] text-[#F2F0EA]/55">
+                {t("Core Production Formats", "核心制片板块", "Productiedisciplines")}
+              </span>
+              <span className="text-[11px] font-mono text-[#F2F0EA]/45">
+                {t("Excl. 21% BTW · €0 Ring A10", "不含 21% BTW · A10 内免车费", "Excl. 21% BTW")}
+              </span>
+            </div>
+
+            <div className="divide-y divide-white/12 border-b border-white/12">
+              {disciplines.map((d) => (
+                <Link
+                  key={d.num}
+                  to={d.to}
+                  className="group py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-1 transition-colors"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-[#E54B2B]">{d.num}</span>
+                      <h3 className="text-lg md:text-xl font-display font-medium text-white group-hover:text-[#E54B2B] transition-colors">
+                        {d.title}
+                      </h3>
+                    </div>
+                    <p className="text-xs text-[#F2F0EA]/60 font-light pl-7">
+                      {d.meta}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-4 pl-7 sm:pl-0 shrink-0">
+                    <span className="font-mono text-sm text-white tabular-nums">{d.rate}</span>
+                    <ArrowUpRight size={15} className="text-[#F2F0EA]/45 group-hover:text-[#E54B2B] transition-colors" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
+              {onOpenCalc && (
+                <button
+                  type="button"
+                  onClick={onOpenCalc}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/5 hover:bg-white/15 border border-white/15 text-[#F2F0EA] font-mono text-xs uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  <Calculator size={13} className="text-[#E54B2B]" />
+                  <span>{t("Launch Interactive Budget Estimator", "打开智能预算测算工具", "Open Prijscalculator")}</span>
+                </button>
+              )}
+              <Link
+                to="/services/creative-agency"
+                className="text-xs font-mono uppercase tracking-widest text-[#F2F0EA]/65 hover:text-[#E54B2B] transition-colors"
               >
-                <span className="text-xs font-mono text-[#D94E28] block mb-2">{step.num}</span>
-                <h3 className="text-lg md:text-xl font-serif text-white mb-2">{step.title}</h3>
-                <p className="text-xs md:text-sm text-[#F6F4EF]/70 leading-relaxed font-light">{step.desc}</p>
-              </div>
-            ))}
+                {t("Full Equipment Kit & Case Studies →", "查看全部器材清单与长文案例 →", "Apparatuur & Cases →")}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -3576,66 +2080,14 @@ const AboutSection = () => {
   );
 };
 
-// --- Contact & Direct Booking Section ---
+// --- 03 · Restrained Darkroom Closing Contact (#contact) ---
 
-const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defaultSubject?: string) => void }) => {
-  const { lang, t } = useLanguage();
-  const shootOptions = [
-    {
-      id: "brand-film",
-      label: t("Brand Commercial (€1,800+)", "品牌商业广告 (€1,800+)", "Bedrijfsfilm (€1.800+)"),
-    },
-    {
-      id: "rai-expo",
-      label: t("RAI Expo · IBC / Money20/20 (€950+)", "RAI 展会 · IBC / GreenTech (€950+)", "RAI Beurs · IBC / Money20/20 (€950+)"),
-    },
-    {
-      id: "social-reels",
-      label: t("Horeca / TikTok & Reels (€850+)", "餐饮新店探店 / TikTok (€850+)", "Horeca / TikTok Reels (€850+)"),
-    },
-    {
-      id: "ecommerce-product",
-      label: t("Bol.com / Shopify Product Video (€850+)", "Bol.com / 独立站产品视频 (€850+)", "Bol.com / Productvideo (€850+)"),
-    },
-    {
-      id: "surprise-proposal",
-      label: t("Surprise Proposal / Couple Reel (€550+)", "阿姆斯特丹求婚 / 情侣短片 (€550+)", "Verrassingsaanzoek / Koppel (€550+)"),
-    },
-    {
-      id: "crew-hire",
-      label: t("Local Fixer / B-Roll Crew (€500+/4h)", "本地代采 / B-Roll 纯拍 (€500+/半天)", "Lokale Fixer / B-Roll (€500+/4u)"),
-    },
-    {
-      id: "ai-video",
-      label: t("AI Commercial Video & Concept Film (€850+)", "AI 商业视频与概念短片 (€850+)", "AI Commerciële Video (€850+)"),
-    },
-    {
-      id: "europe-usa-shoot",
-      label: t("Pan-Europe & USA Shoot (CH/FR/UK/HU/US)", "全欧洲及美国拍摄 (瑞士/法/英/匈/美)", "Europa & VS Productie (CH/FR/VK/HU/VS)"),
-    },
-    {
-      id: "china-fixer",
-      label: t("Filming in China (Gear & Association Fixer)", "欧美团队赴华拍摄 (器材/制片/影视协会)", "Filmen in China (Crew & Vergunningen)"),
-    },
-    {
-      id: "crowdfunding-b2b",
-      label: t("Kickstarter / China–EU B2B & AI Remix (€1,800+)", "Kickstarter 众筹 / 中欧双端背书 / AI换季 (€1,800+)", "Kickstarter / Dual-Site B2B & AI (€1.800+)"),
-    },
-    {
-      id: "executive-ip",
-      label: t("2h Executive Travel IP / EU Entry Pack (€950+)", "高管赴欧2h IP包 / 荷兰落地视觉包 (€950+)", "2u Executive IP / NL Vestigingspakket (€950+)"),
-    },
-    {
-      id: "microdrama-broll",
-      label: t("EU Micro-Drama / Variety & B-Roll Sub (€500+)", "出海微短剧欧洲承制 / B-Roll 代采订阅 (€500+)", "EU Micro-Drama / Remote B-Roll Abonnement"),
-    },
-    {
-      id: "video-rescue",
-      label: t("24h Emergency Crew €1,000+ / Edit €1,100+ (2× Rate)", "24h 影视急救：补拍 €1,000+ / 剪辑 €1,100+（2 倍）", "24u Spoed Crew €1.000+ / Montage €1.100+ (2×)"),
-    },
-  ];
-
-  const [selectedShoot, setSelectedShoot] = useState<string>(shootOptions[0].label);
+const Contact = ({
+  onOpenContact,
+}: {
+  onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
+}) => {
+  const { t } = useLanguage();
   const [copiedField, setCopiedField] = useState<"email" | "wechat" | null>(null);
 
   const handleCopy = (value: string, field: "email" | "wechat") => {
@@ -3645,159 +2097,119 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
   };
 
   return (
-    <section id="contact" className="py-24 md:py-36 px-6 md:px-12 bg-[#F6F4EF] border-b border-[#141413]/10">
-      <div className="max-w-4xl mx-auto text-center">
-        <EditorialBlock>
-          <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-4">
-            {t("Book Your Shoot", "档期确认与拍摄咨询", "Boek Je Productie")}
+    <section
+      id="contact"
+      className="py-24 md:py-36 px-6 md:px-12 bg-[#0B0B0A] text-[#F2F0EA] border-b border-white/10"
+    >
+      <div className="max-w-5xl mx-auto">
+        <EditorialBlock className="mb-12 max-w-2xl">
+          <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#E54B2B] block mb-3">
+            03 / {t("BOOKING & INQUIRIES", "档期确认与联络", "BOEKING & CONTACT")}
           </span>
-          <h2 className="text-4xl md:text-6xl font-serif text-[#141413] mb-6 text-balance">
-            {lang === "zh" ? (
-              <>
-                获取拍摄档期与<span className="italic font-normal"> 24 小时报价</span>
-              </>
-            ) : lang === "nl" ? (
-              <>
-                Check Beschikbaarheid &amp; <span className="italic font-normal">Offerte</span>
-              </>
-            ) : (
-              <>
-                Check Shoot Availability &amp; <span className="italic font-normal">Quote</span>
-              </>
-            )}
+          <h2 className="text-4xl md:text-6xl font-display font-semibold tracking-tight text-white mb-5 leading-[1.03]">
+            {t("Start a Production.", "开启项目制片与档期确认。", "Start Een Productie.")}
           </h2>
-          <p className="text-base md:text-xl text-[#141413]/70 font-light max-w-2xl mx-auto mb-12">
+          <p className="text-sm md:text-base text-[#F2F0EA]/65 font-light leading-relaxed">
             {t(
-              "Pick your production format below to email our Amsterdam producers directly, reach us on WhatsApp or WeChat, or submit a brief.",
-              "选择您的拍摄需求类型后，请优先发送邮件至 info@yeah-amsterdam.nl 对接阿姆斯特丹制片团队，也可通过 WhatsApp、微信或在线简报联系。",
-              "Kies hieronder uw gewenste videoformaat om direct te e-mailen naar onze Amsterdamse producers, of neem contact op via WhatsApp of WeChat."
+              "Quotes and shoot availability confirmed within 24 business hours (CET). Please email us first for commercial briefs, or message directly on WhatsApp or WeChat.",
+              "阿姆斯特丹时间 (CET) 工作日 24 小时内确认档期与正式报价。欢迎优先通过邮件发送需求简报，或使用 WhatsApp 与微信直接沟通。",
+              "Offerte en beschikbaarheid binnen 24 kantooruren (CET). Mail ons bij voorkeur voor projectbriefings, of stuur direct een bericht via WhatsApp."
             )}
           </p>
         </EditorialBlock>
 
-        <EditorialBlock delay={0.1} className="bg-white border border-[#141413]/12 p-6 md:p-8 rounded-sm text-left max-w-3xl mx-auto mb-10 shadow-[0_16px_40px_rgba(20,20,19,0.05)]">
-          <label className="text-xs font-mono uppercase tracking-widest text-[#141413]/60 block mb-3">
-            {t("What Are You Planning to Film?", "您计划拍摄的项目类型：", "Wat Wil Je Laten Filmen?")}
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-            {shootOptions.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setSelectedShoot(opt.label)}
-                className={cn(
-                  "relative p-3.5 text-left text-xs font-mono uppercase tracking-wider border transition-colors flex items-center justify-between cursor-pointer z-10",
-                  selectedShoot === opt.label
-                    ? "text-[#F6F4EF] border-[#141413] font-medium"
-                    : opt.id === "video-rescue"
-                    ? "bg-[#D94E28]/8 text-[#141413] border-[#D94E28]/35 hover:border-[#D94E28]"
-                    : "bg-[#F6F4EF] text-[#141413]/75 border-[#141413]/12 hover:border-[#D94E28] hover:text-[#141413]"
-                )}
-              >
-                {selectedShoot === opt.label && (
-                  <motion.span
-                    layoutId="contact-practice-bg"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 bg-[#141413] -z-10"
-                  />
-                )}
-                <span className="inline-flex items-center gap-2">
-                  {opt.id === "video-rescue" && <Zap size={13} className="text-[#D94E28] fill-current shrink-0" />}
-                  <span>{opt.label}</span>
-                </span>
-                {selectedShoot === opt.label && <CheckCircle2 size={14} className="text-[#D94E28]" />}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 py-4 border-y border-[#141413]/10 mb-6">
-            <a
-              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Shoot Inquiry: ${selectedShoot}`)}`}
-              onClick={() => handleCopy("info@yeah-amsterdam.nl", "email")}
-              className="p-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#D94E28]/35 hover:border-[#D94E28] rounded-sm transition-colors flex items-center justify-between gap-2 text-left cursor-pointer"
-              title={t("Email or copy address", "点击写邮件或复制邮箱", "Mail of kopieer e-mailadres")}
-            >
-              <div className="min-w-0">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-0.5">
-                  {t("Email · Preferred", "优先 · 官方邮箱", "E-mail · Voorkeur")}
-                </span>
-                <span className="text-xs font-mono font-semibold text-[#141413] truncate block">
-                  {copiedField === "email" ? t("Copied!", "已复制！", "Gekopieerd!") : "info@yeah-amsterdam.nl"}
-                </span>
-              </div>
-              {copiedField === "email" ? (
-                <Check size={15} className="text-[#D94E28] shrink-0" />
-              ) : (
-                <Mail size={15} className="text-[#D94E28] shrink-0" />
-              )}
-            </a>
-
-            <a
-              href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                `Hi YEAH Agency, I would like to inquire about: ${selectedShoot}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex items-center justify-between gap-2 group"
-            >
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-0.5">
-                  {t("WhatsApp Direct", "WhatsApp 直连", "Direct WhatsApp")}
-                </span>
-                <span className="text-xs font-mono font-semibold text-[#141413]">+31 06 13939949</span>
-              </div>
-              <MessageCircle size={15} className="text-[#D94E28] shrink-0" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => handleCopy("yyx9534", "wechat")}
-              className="p-3.5 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/12 hover:border-[#D94E28] rounded-sm transition-colors flex items-center justify-between gap-2 text-left cursor-pointer"
-              title={t("Click to copy WeChat ID", "点击复制微信号", "Klik om WeChat-ID te kopiëren")}
-            >
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#141413]/60 block mb-0.5">
-                  WeChat · 微信
-                </span>
-                <span className="text-xs font-mono font-semibold text-[#141413]">
-                  {copiedField === "wechat" ? t("Copied: yyx9534", "已复制: yyx9534", "Gekopieerd: yyx9534") : "yyx9534"}
-                </span>
-              </div>
-              {copiedField === "wechat" ? (
-                <Check size={15} className="text-[#D94E28] shrink-0" />
-              ) : (
-                <Copy size={14} className="text-[#141413]/45 shrink-0" />
-              )}
-            </button>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#141413]/70">
-              <ShieldCheck size={14} className="text-[#D94E28]" />
-              <span>{t("KVK-nummer: 76958663 · Official 21% BTW Invoice", "KVK 商会注册号：76958663 · 正规 21% BTW 发票", "KVK-nummer: 76958663 · Officiële 21% BTW Factuur")}</span>
+        {/* Strict User Priority Order: 1. Email -> 2. WhatsApp -> 3. WeChat */}
+        <div className="grid grid-cols-1 md:grid-cols-3 border-y border-white/12 divide-y md:divide-y-0 md:divide-x divide-white/12 mb-10">
+          <a
+            href="mailto:info@yeah-amsterdam.nl"
+            onClick={() => handleCopy("info@yeah-amsterdam.nl", "email")}
+            className="py-7 md:pr-6 flex items-center justify-between gap-4 group hover:bg-white/[0.02] transition-colors"
+          >
+            <div className="min-w-0">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#E54B2B] block mb-1.5">
+                01 · {t("Email (Preferred)", "优先联系 · 官方邮箱", "01 · E-mail (Voorkeur)")}
+              </span>
+              <span className="text-sm md:text-base font-mono text-white group-hover:text-[#E54B2B] transition-colors truncate block select-all">
+                {copiedField === "email" ? t("Copied!", "已复制！", "Gekopieerd!") : "info@yeah-amsterdam.nl"}
+              </span>
             </div>
+            {copiedField === "email" ? (
+              <Check size={16} className="text-[#E54B2B] shrink-0" />
+            ) : (
+              <Mail size={16} className="text-[#E54B2B] shrink-0" />
+            )}
+          </a>
 
+          <a
+            href="https://wa.me/31613939949"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-7 md:px-6 flex items-center justify-between gap-4 group hover:bg-white/[0.02] transition-colors"
+          >
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#F2F0EA]/55 block mb-1.5">
+                02 · {t("WhatsApp Direct", "WhatsApp 直连", "02 · WhatsApp Direct")}
+              </span>
+              <span className="text-sm md:text-base font-mono text-white group-hover:text-[#E54B2B] transition-colors block">
+                +31 06 13939949
+              </span>
+            </div>
+            <MessageCircle size={16} className="text-[#E54B2B] shrink-0" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => handleCopy("yyx9534", "wechat")}
+            className="py-7 md:pl-6 flex items-center justify-between gap-4 text-left group hover:bg-white/[0.02] transition-colors cursor-pointer"
+          >
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#F2F0EA]/55 block mb-1.5">
+                03 · WeChat · 微信
+              </span>
+              <span className="text-sm md:text-base font-mono text-white group-hover:text-[#E54B2B] transition-colors block">
+                {copiedField === "wechat" ? t("Copied: yyx9534", "已复制: yyx9534", "Gekopieerd: yyx9534") : "yyx9534"}
+              </span>
+            </div>
+            {copiedField === "wechat" ? (
+              <Check size={16} className="text-[#E54B2B] shrink-0" />
+            ) : (
+              <Copy size={15} className="text-[#F2F0EA]/55 shrink-0" />
+            )}
+          </button>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="flex flex-wrap items-center gap-4">
             <MagneticWrapper>
-              <button 
+              <button
                 type="button"
-                onClick={() => onOpenContact?.("video-production", selectedShoot)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 bg-[#D94E28] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#141413] transition-colors font-medium cursor-pointer"
+                onClick={() => onOpenContact?.("video-production")}
+                className="inline-flex items-center gap-3 px-6 py-3.5 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer"
               >
-                {t("Send Production Brief", "提交拍摄需求简报", "Verstuur Briefing")} <ArrowRight size={14} />
+                <span>{t("Send Production Brief", "填写在线需求简报", "Verstuur Briefing")}</span>
+                <ArrowRight size={14} />
               </button>
             </MagneticWrapper>
-          </div>
-        </EditorialBlock>
 
-        <EditorialBlock delay={0.16}>
-          <p className="text-xs font-mono text-[#141413]/50 tracking-wider">
-            {t(
-              "Quotes and shoot availability confirmed within 24 business hours (CET).",
-              "阿姆斯特丹时间 (CET) 工作日 24 小时内确认拍摄档期与正式报价。",
-              "Offerte en beschikbaarheid bevestigd binnen 24 kantooruren (CET)."
-            )}
-          </p>
-        </EditorialBlock>
+            <Link
+              to="/rates"
+              className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/5 hover:bg-white/15 border border-white/15 text-[#F2F0EA] font-mono text-xs uppercase tracking-widest transition-colors"
+            >
+              <span>{t("Rates & Playbooks", "透明报价表与手册", "Tarieven & Draaiboeken")}</span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-[#F2F0EA]/55">
+            <ShieldCheck size={14} className="text-[#E54B2B]" />
+            <span>
+              {t(
+                "KVK-nummer: 76958663 · Official 21% BTW Invoice",
+                "KVK 商会注册号：76958663 · 荷兰正规 21% BTW 发票",
+                "KVK-nummer: 76958663 · Officiële 21% BTW Factuur"
+              )}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -3808,16 +2220,43 @@ const Contact = ({ onOpenContact }: { onOpenContact?: (practiceId?: string, defa
 const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
   const { t } = useLanguage();
   const { realm, hostRealm } = useDomainRealm();
+  const location = useLocation();
   const homePath = getRealmHomePath(realm, hostRealm);
+  const isDarkStudio =
+    realm === "studio" &&
+    (location.pathname === "/" ||
+      location.pathname.startsWith("/rates") ||
+      location.pathname.startsWith("/playbooks"));
+
+  const headingCls = isDarkStudio ? "text-white" : "text-[#141413]";
+  const accentCls = isDarkStudio ? "text-[#E54B2B]" : "text-[#D94E28]";
+  const hoverAccentCls = isDarkStudio ? "hover:text-[#E54B2B]" : "hover:text-[#D94E28]";
+  const mutedBodyCls = isDarkStudio ? "text-[#F2F0EA]/65" : "text-[#141413]/70";
+  const linkValueCls = isDarkStudio ? "text-[#F2F0EA]" : "text-[#141413]";
+  const borderCls = isDarkStudio ? "border-white/10" : "border-[#141413]/12";
 
   return (
-    <footer className="py-16 px-6 md:px-12 bg-[#ECE8DF] text-[#141413]/75 border-t border-[#141413]/12">
+    <footer
+      className={cn(
+        "py-16 px-6 md:px-12 border-t",
+        isDarkStudio
+          ? "bg-[#0B0B0A] text-[#F2F0EA]/70 border-white/10"
+          : "bg-[#ECE8DF] text-[#141413]/75 border-[#141413]/12"
+      )}
+    >
       <EditorialBlock className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#141413]/12">
+        <div className={cn("grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b", borderCls)}>
           
           <div className="md:col-span-5">
-            <span className="text-2xl font-serif text-[#141413] tracking-widest uppercase block mb-3">YEAH</span>
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#D94E28] mb-6">
+            <span
+              className={cn(
+                "text-2xl tracking-widest uppercase block mb-3",
+                isDarkStudio ? "font-display font-semibold text-white" : "font-serif text-[#141413]"
+              )}
+            >
+              YEAH
+            </span>
+            <p className={cn("text-xs font-mono uppercase tracking-[0.2em] mb-6", accentCls)}>
               {realm === "advisory"
                 ? t("Corporate & Regulatory Advisory · Amsterdam", "荷兰企业落地与合规咨询 · 阿姆斯特丹", "Zakelijk & Juridisch Advies · Amsterdam")
                 : realm === "tech"
@@ -3826,7 +2265,7 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                 ? t("Wedding Cinema & Photography · Amsterdam & Europe", "阿姆斯特丹与欧洲目的地婚礼电影", "Trouwfilms & Bruidsfotografie · Amsterdam")
                 : t("Commercial Video Production Studio · Amsterdam", "阿姆斯特丹商业影视制片工作室 · 荷兰", "Commerciële Videoproductie Studio · Amsterdam")}
             </p>
-            <p className="text-xs text-[#141413]/70 leading-relaxed max-w-sm font-light mb-4">
+            <p className={cn("text-xs leading-relaxed max-w-sm font-light mb-4", mutedBodyCls)}>
               {realm === "advisory"
                 ? t(
                     "Amsterdam corporate advisory assisting international firms with Dutch Branch Office (Bijkantoor) & BV formation, IND Kennismigrant visas (~21 days), and EU New Energy Battery / EPR compliance.",
@@ -3851,13 +2290,13 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                     "Videoproductiestudio in Amsterdam voor merkfilms, RAI Amsterdam beurs-aftermovies, B2B klantinterviews en social media campagnes door heel Europa."
                   )}
             </p>
-            <p className="text-xs font-mono text-[#141413]/80">
+            <p className={cn("text-xs font-mono", isDarkStudio ? "text-[#F2F0EA]/75" : "text-[#141413]/80")}>
               KVK-nummer: 76958663
             </p>
           </div>
 
           <div className="md:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#141413] block mb-4 font-medium">
+            <span className={cn("text-xs font-mono uppercase tracking-widest block mb-4 font-medium", headingCls)}>
               {realm === "advisory"
                 ? t("Advisory Dossiers & Guides", "企业咨询专项与指南", "Advies & Gidsen")
                 : realm === "tech"
@@ -3866,26 +2305,26 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                 ? t("Collections & Destinations", "婚礼套系与拍摄地", "Pakketten & Locaties")
                 : t("Studio & Rate Cards", "视频制片业务与报价指南", "Studio & Tarieven")}
             </span>
-            <ul className="space-y-2 text-xs font-mono text-[#141413]/70">
+            <ul className={cn("space-y-2 text-xs font-mono", mutedBodyCls)}>
               {realm === "advisory" ? (
                 <>
                   <li>
-                    <Link to={homePath} className="hover:text-[#D94E28] transition-colors">
+                    <Link to={homePath} className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Corporate Advisory Overview", "荷兰企业咨询服务总览", "Overzicht Bedrijfsadvies")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/dutch-branch-office-formation" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/dutch-branch-office-formation" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Dutch Branch Office & BV Setup Guide", "荷兰开分公司与 BV 设立全指南", "Gids Bijkantoor & BV Oprichting")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/dutch-epr-packaging-weee-compliance" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/dutch-epr-packaging-weee-compliance" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("EU New Energy Battery & EPR Compliance", "欧盟新能源电池与荷兰 EPR 合规", "EU Batterij & EPR Compliance")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/netherlands-personnel-dispatch-kennismigrant" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/netherlands-personnel-dispatch-kennismigrant" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("IND Kennismigrant Visas & EOR Dispatch", "高技术移民工签与合规派遣指南", "Kennismigrant & EOR Gids")}
                     </Link>
                   </li>
@@ -3893,12 +2332,12 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
               ) : realm === "tech" ? (
                 <>
                   <li>
-                    <Link to={homePath} className="hover:text-[#D94E28] transition-colors">
+                    <Link to={homePath} className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Technology & Enterprise Systems", "企业软件与技术架构总览", "Technologie & Systemen")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/driveviewer-ios-enterprise-software-amsterdam" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/driveviewer-ios-enterprise-software-amsterdam" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("DriveViewer iOS & GDPR Cloud Dossier", "DriveViewer iOS 与 GDPR 云白皮书", "DriveViewer & GDPR Cloud Dossier")}
                     </Link>
                   </li>
@@ -3906,22 +2345,22 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
               ) : realm === "wedding" ? (
                 <>
                   <li>
-                    <Link to={homePath} className="hover:text-[#D94E28] transition-colors">
+                    <Link to={homePath} className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Wedding Cinema Showcase", "婚礼电影展示主页", "Trouwfilms Overzicht")}
                     </Link>
                   </li>
                   <li>
-                    <a href="#collections" className="hover:text-[#D94E28] transition-colors">
+                    <a href="#collections" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Photography & Cinema Collections", "婚礼摄影与电影套系", "Trouwpakketten")}
                     </a>
                   </li>
                   <li>
-                    <a href="#locations" className="hover:text-[#D94E28] transition-colors">
+                    <a href="#locations" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Castles, Canals & European Locations", "荷兰古堡与欧洲旅拍取景地", "Kastelen & Europese Locaties")}
                     </a>
                   </li>
                   <li>
-                    <a href="#wedding-faq" className="hover:text-[#D94E28] transition-colors">
+                    <a href="#wedding-faq" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Wedding Planning FAQ", "备婚常见问题解答", "Veelgestelde Vragen")}
                     </a>
                   </li>
@@ -3929,47 +2368,52 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
               ) : (
                 <>
                   <li>
-                    <Link to="/services/creative-agency" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/rates" className={cn(hoverAccentCls, "transition-colors")}>
+                      {t("Transparent Rates & Field Playbooks", "商业报价表、避坑备忘与应急指南", "Tarieven & Draaiboeken")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/services/creative-agency" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Full Commercial Film Portfolio", "全部商业视频作品案例", "Volledig Videoportfolio")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/videoproductie-amsterdam" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/videoproductie-amsterdam" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Videoproductie Amsterdam (NL Rates)", "阿姆斯特丹视频拍摄报价页 (NL)", "Videoproductie Amsterdam Tarieven")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/video-production-amsterdam" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/video-production-amsterdam" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Commercial Video Production Guide (EN)", "商业视频制片全指南 (EN)", "Video Production Guide (EN)")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/netherlands-video-production-zh" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/netherlands-video-production-zh" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Netherlands Production Guide (中文)", "荷兰影视与展会拍摄实操指南 (中文)", "Nederland Productiegids (ZH)")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/europe-usa-video-production" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/europe-usa-video-production" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Pan-Europe & USA Filming Crew (CH/FR/UK/HU/US)", "全欧洲与美国拍摄指南 (瑞士/法/英/匈/美)", "Europa & VS Videoproductie Gids")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/china-film-production-fixer" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/china-film-production-fixer" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Filming in China · EU/US Fixer & Associations", "欧美团队来华拍摄协拍 · 影视协会合作", "Filmen in China · Crew & Verenigingen")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/crowdfunding-b2b-video-europe-china" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/crowdfunding-b2b-video-europe-china" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Kickstarter Hardware & China–EU B2B Films", "Kickstarter 众筹 & 中欧双端背书片", "Kickstarter & China–EU B2B Video")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/executive-ip-microdrama-europe-production" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/executive-ip-microdrama-europe-production" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Executive Travel IP & EU Micro-Drama Co-Prod", "高管赴欧IP包 & 海外微短剧欧洲承制", "Executive IP & Micro-Drama Europa")}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/guides/wedding-photography-amsterdam" className="hover:text-[#D94E28] transition-colors">
+                    <Link to="/guides/wedding-photography-amsterdam" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Destination Wedding Films Archive", "欧洲目的地婚礼电影专档", "Trouwfilms & Bruidsfotografie")}
                     </Link>
                   </li>
@@ -3979,16 +2423,16 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
           </div>
 
           <div className="md:col-span-3">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#141413] block mb-4 font-medium">
+            <span className={cn("text-xs font-mono uppercase tracking-widest block mb-4 font-medium", headingCls)}>
               {t("Direct Contact", "直接联系", "Direct Contact")}
             </span>
-            <div className="space-y-2 text-xs font-mono text-[#141413]/75">
+            <div className={cn("space-y-2 text-xs font-mono", isDarkStudio ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
               <p>{t("Amsterdam, The Netherlands", "荷兰阿姆斯特丹", "Amsterdam, Nederland")}</p>
               <p>
                 {t("Email (Preferred):", "优先邮箱:", "E-mail:")}{" "}
                 <a
                   href="mailto:info@yeah-amsterdam.nl"
-                  className="text-[#141413] font-medium hover:text-[#D94E28] underline underline-offset-4 select-all transition-colors"
+                  className={cn(linkValueCls, "font-medium", hoverAccentCls, "underline underline-offset-4 select-all transition-colors")}
                 >
                   info@yeah-amsterdam.nl
                 </a>
@@ -3999,18 +2443,18 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   href="https://wa.me/31613939949"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4"
+                  className={cn(linkValueCls, hoverAccentCls, "underline underline-offset-4 transition-colors")}
                 >
                   +31 06 13939949
                 </a>
               </p>
-              <p>{t("WeChat:", "微信:", "WeChat:")} <span className="text-[#141413] select-all">yyx9534</span></p>
+              <p>{t("WeChat:", "微信:", "WeChat:")} <span className={cn(linkValueCls, "select-all")}>yyx9534</span></p>
               {onOpenContact && (
                 <div className="pt-2">
                   <button
                     type="button"
                     onClick={() => onOpenContact()}
-                    className="text-xs text-[#D94E28] hover:text-[#141413] underline underline-offset-4 cursor-pointer"
+                    className={cn("text-xs underline underline-offset-4 cursor-pointer transition-colors", accentCls, isDarkStudio ? "hover:text-white" : "hover:text-[#141413]")}
                   >
                     {t("Send Online Brief →", "提交在线需求 →", "Stuur Online Briefing →")}
                   </button>
@@ -4022,41 +2466,41 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
 
         {/* Quiet Archived Links Shown Only on Main Studio Domain for SEO Continuity */}
         {realm === "studio" && (
-          <div className="py-6 border-b border-[#141413]/10 flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono text-[#141413]/55">
+          <div className={cn("py-6 border-b flex flex-wrap items-center justify-between gap-4 text-[11px] font-mono", isDarkStudio ? "border-white/10 text-[#F2F0EA]/50" : "border-[#141413]/10 text-[#141413]/55")}>
             <span className="uppercase tracking-wider">
               {t("Sister Corporate & Tech Advisory:", "关联企业合规与技术子页：", "Overige Zakelijke Divisies:")}
             </span>
             <div className="flex flex-wrap gap-x-5 gap-y-2">
-              <Link to="/services/business-consulting" className="hover:text-[#D94E28] transition-colors">
+              <Link to="/services/business-consulting" className={cn(hoverAccentCls, "transition-colors")}>
                 {t("Dutch Corporate Consulting", "荷兰企业落地咨询", "Bedrijfsadvies NL")}
               </Link>
-              <Link to="/guides/dutch-branch-office-formation" className="hover:text-[#D94E28] transition-colors">
+              <Link to="/guides/dutch-branch-office-formation" className={cn(hoverAccentCls, "transition-colors")}>
                 {t("Branch Office & BV", "荷兰分公司设立", "Bijkantoor & BV")}
               </Link>
-              <Link to="/guides/dutch-epr-packaging-weee-compliance" className="hover:text-[#D94E28] transition-colors">
+              <Link to="/guides/dutch-epr-packaging-weee-compliance" className={cn(hoverAccentCls, "transition-colors")}>
                 {t("Battery & EPR Compliance", "EPR 包装与电池合规", "Batterij & EPR Compliance")}
               </Link>
-              <Link to="/guides/netherlands-personnel-dispatch-kennismigrant" className="hover:text-[#D94E28] transition-colors">
+              <Link to="/guides/netherlands-personnel-dispatch-kennismigrant" className={cn(hoverAccentCls, "transition-colors")}>
                 {t("IND Kennismigrant", "高技术移民派遣", "Kennismigrant Visum")}
               </Link>
-              <Link to="/services/custom-it-services" className="hover:text-[#D94E28] transition-colors">
+              <Link to="/services/custom-it-services" className={cn(hoverAccentCls, "transition-colors")}>
                 {t("Enterprise IT & DriveViewer", "企业技术与 DriveViewer", "IT & DriveViewer")}
               </Link>
             </div>
           </div>
         )}
 
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-widest text-[#141413]/55">
+        <div className={cn("pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono uppercase tracking-widest", isDarkStudio ? "text-[#F2F0EA]/50" : "text-[#141413]/55")}>
           <div>
             © {new Date().getFullYear()} YEAH Agency Amsterdam · Amsterdam, Noord-Holland (Ring A10 Studio Hub).
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <span>KVK-nummer: 76958663</span>
             <span>{t("Official 21% BTW Invoice (VAT ID on Proposal)", "21% BTW 增值税发票（报价单及发票列明税号）", "Officiële 21% BTW Factuur (BTW-ID op Factuur)")}</span>
-            <Link to="/privacy-policy" className="text-[#141413]/75 hover:text-[#D94E28] underline underline-offset-4 transition-colors">
+            <Link to="/privacy-policy" className={cn(isDarkStudio ? "text-[#F2F0EA]/70" : "text-[#141413]/75", hoverAccentCls, "underline underline-offset-4 transition-colors")}>
               {t("Privacy Policy (GDPR / AVG)", "隐私政策 (GDPR)", "Privacyverklaring (AVG)")}
             </Link>
-            <Link to="/terms" className="text-[#141413]/75 hover:text-[#D94E28] underline underline-offset-4 transition-colors">
+            <Link to="/terms" className={cn(isDarkStudio ? "text-[#F2F0EA]/70" : "text-[#141413]/75", hoverAccentCls, "underline underline-offset-4 transition-colors")}>
               {t("Terms & Conditions", "商业拍摄条款", "Algemene Voorwaarden")}
             </Link>
           </div>
@@ -5211,175 +3655,7 @@ const ServicePage = ({
   );
 };
 
-// --- Verifiable Agency Proof & Fast Production Guarantees (Real Facts, Zero Fluff) ---
-
-const VerifiedTrustSection = () => {
-  const { lang, t } = useLanguage();
-  const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
-  const playableCases = CASE_STUDIES.filter((c) =>
-    Boolean(c.embedUrl || c.galleryImages?.length)
-  ).map((c) => getLocalizedCase(c, lang));
-
-  const realProductionChips = [
-    { id: "case-aspadz-fatbike", label: "Aspadz Fatbike · Amsterdam Ad" },
-    { id: "case-event-rai-amsterdam", label: "Amsterdam RAI · Expo Film" },
-    { id: "case-ai-motorsport-blue", label: "AI Case 01 · Motorsport (6 Shots)" },
-    { id: "case-ai-winter-festival", label: "AI Case 02 · Festival (1-1 to 1-5)" },
-    { id: "case-hanshow-budapest", label: "Hanshow · Budapest B2B" },
-    { id: "case-ymoas-pet-commercial", label: "Ymoas · D2C Product Spot" },
-    { id: "case-eindhoven-ramen", label: "Eindhoven Ramen · Culinary" },
-  ];
-
-  return (
-    <section className="py-16 md:py-20 px-6 md:px-12 bg-white border-b border-[#141413]/10">
-      <div className="max-w-7xl mx-auto">
-        <EditorialBlock className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-2">
-              {t("Verifiable Studio Credentials", "正规备案与交付保障", "Controleerbare Zekerheden")}
-            </span>
-            <h2 className="text-2xl md:text-4xl font-serif text-[#141413]">
-              {t(
-                "Registered in Amsterdam Since 2020 — Every Film Playable Inline",
-                "2020 年起荷兰正规注册直营 — 全站商业作品在线点播核验",
-                "Sinds 2020 Geregistreerd in Amsterdam — Elk Project Direct Afspeelbaar"
-              )}
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-auto">
-            <a
-              href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(
-                t(
-                  "Shoot Availability Inquiry — YEAH Agency Amsterdam",
-                  "咨询荷兰商业拍摄档期 — YEAH Agency Amsterdam",
-                  "Aanvraag Beschikbaarheid — YEAH Agency Amsterdam"
-                )
-              )}`}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#D94E28] hover:bg-[#141413] text-white font-mono text-xs uppercase tracking-widest transition-colors shrink-0"
-            >
-              <Mail size={13} />
-              <span>{t("Email Availability", "邮件咨询拍摄档期", "Mail Beschikbaarheid")}</span>
-            </a>
-            <a
-              href={`https://wa.me/31613939949?text=${encodeURIComponent(
-                t(
-                  "Hi YEAH Agency, I saw your portfolio online and want to discuss a shoot in the Netherlands.",
-                  "你好 YEAH Agency，我在官网看到了你们的公开案例，想咨询荷兰商业拍摄档期。",
-                  "Hallo YEAH Agency, ik zag jullie werk online en wil graag een videoproductie bespreken."
-                )
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-3 bg-[#F6F4EF] hover:bg-[#ECE8DF] border border-[#141413]/15 text-[#141413] font-mono text-xs uppercase tracking-widest transition-colors shrink-0"
-            >
-              <MessageCircle size={13} className="text-[#D94E28]" />
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </EditorialBlock>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
-              01 · {t("KvK Registered", "荷兰商会官方备案", "KvK Geregistreerd")}
-            </span>
-            <h3 className="text-base font-serif text-[#141413] mb-1.5">
-              KVK-nummer: 76958663
-            </h3>
-            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
-              {t(
-                "Active Dutch entity since 2020 issuing official 21% BTW invoices for European B2B clients.",
-                "自 2020 年在阿姆斯特丹正规注册运营，可开具荷兰正规 21% BTW 企业发票。",
-                "Sinds 2020 actief als Nederlandse onderneming met officiële B2B-facturatie (21% BTW)."
-              )}
-            </p>
-          </div>
-
-          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
-              02 · {t("In-House Crew", "本地直营摄制组", "Eigen Filmteam")}
-            </span>
-            <h3 className="text-base font-serif text-[#141413] mb-1.5">
-              {t("Zero Middleman Markup", "无外包差价 · Ring A10 免车费", "Geen Tussenpersonen")}
-            </h3>
-            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
-              {t(
-                "Direct access to our Amsterdam crew & cinema kit. €0 travel within Ring A10 (€0.23–0.35/km outside).",
-                "直接与阿姆斯特丹主创摄影师对接拍摄，环线 Ring A10 内免交通费。",
-                "Direct contact met onze eigen cameraman & editor. €0 reiskosten binnen Amsterdam Ring A10."
-              )}
-            </p>
-          </div>
-
-          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
-              03 · {t("Written Terms", "明确交付保障", "Vaste Garanties")}
-            </span>
-            <h3 className="text-base font-serif text-[#141413] mb-1.5">
-              {t("7-Day Delivery & 2 Revisions", "7 天交片 · 含 2 轮修改", "7 Werkdagen & 2 Revisies")}
-            </h3>
-            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
-              {t(
-                "Every video package includes 2 revision rounds, commercial music licensing, and 48h rush cut option for expos.",
-                "每个视频套餐均含 2 轮免费修改与商用音乐版权；展会客户可选 48 小时加急回放。",
-                "Elk pakket bevat 2 revisierondes, muzieklicentie en optionele 48-uurs spoedlevering voor events."
-              )}
-            </p>
-          </div>
-
-          <div className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
-              04 · {t("Public Portfolio", "公开成片直验", "Publiek Bewijs")}
-            </span>
-            <h3 className="text-base font-serif text-[#141413] mb-1.5">
-              {t("YouTube & Vimeo Master Links", "YouTube / Vimeo 全片直验", "YouTube & Vimeo Masters")}
-            </h3>
-            <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
-              {t(
-                "Commercial spots, RAI Amsterdam expo films, and multi-cam European productions playable inline below.",
-                "品牌商业广告、阿姆斯特丹 RAI 展会回顾片及欧洲跨国访谈页内可直接点击核验。",
-                "Commercials, RAI Amsterdam aftermovies en Europese producties direct hieronder afspeelbaar."
-              )}
-            </p>
-          </div>
-        </div>
-
-        {/* Click-to-Verify Real Published Productions Bar */}
-        <div className="p-5 bg-[#161514] text-[#F6F4EF] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#F6F4EF]/75 shrink-0">
-            {t("Click Any Commercial Film to Watch:", "点击下方商业项目直接播放核验:", "Klik op een Film om Direct te Bekijken:")}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {realProductionChips.map((chip) => {
-              const found = playableCases.find((c) => c.id === chip.id);
-              if (!found) return null;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => setActiveVideoCase(found)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-[#D94E28] text-white text-[11px] font-mono transition-colors cursor-pointer"
-                >
-                  <Play size={10} className="fill-current text-[#D94E28]" />
-                  <span>{chip.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <CaseVideoPlayerModal
-        activeCase={activeVideoCase}
-        playableCases={playableCases}
-        onSelectCase={setActiveVideoCase}
-        onClose={() => setActiveVideoCase(null)}
-      />
-    </section>
-  );
-};
-
-// --- Home Page Composition ---
+// --- Home Page Composition (Darkroom Cinema Direction A) ---
 
 const HomePage = ({
   onOpenContact,
@@ -5396,13 +3672,10 @@ const HomePage = ({
   });
 
   return (
-    <div>
-      <Hero onOpenContact={() => onOpenContact?.("video-production")} />
-      <InteractiveShowcaseReel />
-      <VerifiedTrustSection />
-      <StudioProofSection onOpenContact={onOpenContact} />
-      <DivisionPortals onOpenContact={onOpenContact} onOpenCalc={onOpenCalc} />
-      <AboutSection />
+    <div className="bg-[#0B0B0A] text-[#F2F0EA]">
+      <Hero />
+      <SelectedWorksWall />
+      <StudioEthosAndDisciplines onOpenCalc={onOpenCalc} />
       <Contact onOpenContact={onOpenContact} />
     </div>
   );
@@ -5444,6 +3717,24 @@ const AnimatedRoutes = ({
       >
         <Routes location={location}>
           <Route path="/" element={renderRootPage()} />
+          <Route
+            path="/rates"
+            element={
+              <RatesPlaybooksPage
+                onOpenContact={onOpenContact}
+                onOpenCalc={() => openCalcWithCategory("video")}
+              />
+            }
+          />
+          <Route
+            path="/playbooks"
+            element={
+              <RatesPlaybooksPage
+                onOpenContact={onOpenContact}
+                onOpenCalc={() => openCalcWithCategory("video")}
+              />
+            }
+          />
           <Route path="/services/video-production" element={<ServicePage defaultId="creative-agency" onOpenContact={onOpenContact} />} />
           <Route path="/services/enterprise-it" element={<ServicePage defaultId="custom-it-services" onOpenContact={onOpenContact} />} />
           <Route path="/services/:id" element={<ServicePage onOpenContact={onOpenContact} />} />
@@ -5590,6 +3881,12 @@ const AnimatedRoutes = ({
 const RealmAppContent = () => {
   const { t } = useLanguage();
   const { realm } = useDomainRealm();
+  const location = useLocation();
+  const isDarkStudio =
+    realm === "studio" &&
+    (location.pathname === "/" ||
+      location.pathname.startsWith("/rates") ||
+      location.pathname.startsWith("/playbooks"));
   const realmDefaultCalc = getDefaultCalculatorCategoryForRealm(realm);
   const realmDefaultPractice = getDefaultPracticeForRealm(realm);
 
@@ -5633,10 +3930,16 @@ const RealmAppContent = () => {
   };
 
   return (
-    <div className="relative min-h-screen font-sans selection:bg-[#D94E28] selection:text-white bg-[#F6F4EF] text-[#141413]">
+    <div
+      className={cn(
+        "relative min-h-screen font-sans selection:text-white",
+        isDarkStudio
+          ? "bg-[#0B0B0A] text-[#F2F0EA] selection:bg-[#E54B2B]"
+          : "bg-[#F6F4EF] text-[#141413] selection:bg-[#D94E28]"
+      )}
+    >
       <div className="grain" />
       <ScrollProgressHairline />
-      <AgencyCustomCursor />
       <Navbar 
         onOpenSearch={() => setIsSearchOpen(true)}
         onOpenCalc={() => openCalcWithCategory()}
@@ -5650,43 +3953,45 @@ const RealmAppContent = () => {
       </main>
       <Footer onOpenContact={() => openContactWithPractice()} />
 
-      {/* Floating Quick Utility Dock */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-2 border border-[#141413]/15 rounded-full shadow-[0_12px_32px_rgba(20,20,19,0.12)] no-print">
-        <button 
-          onClick={() => setIsSearchOpen(true)}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F6F4EF] hover:bg-[#ECE8DF] text-[#141413] text-xs font-mono transition-all cursor-pointer"
-          title={t("Search (Cmd+K)", "检索 (Cmd+K)", "Zoeken (Cmd+K)")}
-        >
-          <Search size={13} className="text-[#141413]/65" />
-          <span className="hidden sm:inline">{t("Search", "搜索", "Zoeken")}</span>
-          <kbd className="hidden md:inline px-1 py-0.2 bg-white border border-[#141413]/10 rounded text-[9px] text-[#141413]/60">⌘K</kbd>
-        </button>
-        <button 
-          onClick={() => openCalcWithCategory()}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D94E28] hover:bg-[#141413] text-white text-xs font-mono transition-all cursor-pointer"
-          title={t("Scope & Budget Estimator", "方案与预算测算", "Prijscalculator")}
-        >
-          <Calculator size={13} />
-          <span className="font-medium">{t("Estimator", "测算", "Calculator")}</span>
-        </button>
-        <button 
-          onClick={() => openContactWithPractice()}
-          className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#141413] text-[#141413] hover:text-white transition-all flex items-center justify-center cursor-pointer"
-          title={t("Email & Online Inquiry (info@yeah-amsterdam.nl)", "邮箱及在线咨询 (info@yeah-amsterdam.nl)", "E-mail & Online Contact (info@yeah-amsterdam.nl)")}
-        >
-          <Mail size={13} />
-        </button>
-        <a
-          href="https://wa.me/31613939949"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackSiteEvent("WhatsApp Click", { source: "floating_dock", realm })}
-          className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-all flex items-center justify-center"
-          title={t("Chat on WhatsApp (+31 06 13939949)", "WhatsApp 沟通 (+31 06 13939949)", "Chat via WhatsApp (+31 06 13939949)")}
-        >
-          <MessageCircle size={13} />
-        </a>
-      </div>
+      {/* Floating Quick Utility Dock (Hidden on Darkroom Studio routes to keep cinema frame pure) */}
+      {!isDarkStudio && (
+        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3 py-2 border border-[#141413]/15 rounded-full shadow-[0_12px_32px_rgba(20,20,19,0.12)] no-print">
+          <button 
+            onClick={() => setIsSearchOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F6F4EF] hover:bg-[#ECE8DF] text-[#141413] text-xs font-mono transition-all cursor-pointer"
+            title={t("Search (Cmd+K)", "检索 (Cmd+K)", "Zoeken (Cmd+K)")}
+          >
+            <Search size={13} className="text-[#141413]/65" />
+            <span className="hidden sm:inline">{t("Search", "搜索", "Zoeken")}</span>
+            <kbd className="hidden md:inline px-1 py-0.2 bg-white border border-[#141413]/10 rounded text-[9px] text-[#141413]/60">⌘K</kbd>
+          </button>
+          <button 
+            onClick={() => openCalcWithCategory()}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D94E28] hover:bg-[#141413] text-white text-xs font-mono transition-all cursor-pointer"
+            title={t("Scope & Budget Estimator", "方案与预算测算", "Prijscalculator")}
+          >
+            <Calculator size={13} />
+            <span className="font-medium">{t("Estimator", "测算", "Calculator")}</span>
+          </button>
+          <button 
+            onClick={() => openContactWithPractice()}
+            className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#141413] text-[#141413] hover:text-white transition-all flex items-center justify-center cursor-pointer"
+            title={t("Email & Online Inquiry (info@yeah-amsterdam.nl)", "邮箱及在线咨询 (info@yeah-amsterdam.nl)", "E-mail & Online Contact (info@yeah-amsterdam.nl)")}
+          >
+            <Mail size={13} />
+          </button>
+          <a
+            href="https://wa.me/31613939949"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackSiteEvent("WhatsApp Click", { source: "floating_dock", realm })}
+            className="p-1.5 rounded-full bg-[#141413]/5 hover:bg-[#D94E28] text-[#141413] hover:text-white transition-all flex items-center justify-center"
+            title={t("Chat on WhatsApp (+31 06 13939949)", "WhatsApp 沟通 (+31 06 13939949)", "Chat via WhatsApp (+31 06 13939949)")}
+          >
+            <MessageCircle size={13} />
+          </a>
+        </div>
+      )}
 
       {/* Global Modals Scoped Automatically to Active Realm */}
       <EstimateCalculatorModal 
