@@ -25,7 +25,7 @@ import {
   Maximize2,
   Layers
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { BrowserRouter as Router, Routes, Route, Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { cn } from "@/src/lib/utils";
@@ -804,9 +804,7 @@ const Navbar = ({
     location.pathname.startsWith("/rates") ||
     location.pathname.startsWith("/playbooks");
 
-  const isDarkStudio =
-    realm === "studio" &&
-    (location.pathname === "/" || isRatesRoute);
+  const isDarkStudio = realm === "studio";
 
   const realmSubtitle =
     realm === "advisory"
@@ -973,7 +971,7 @@ const Navbar = ({
               className={cn(
                 "relative transition-colors py-1.5 whitespace-nowrap shrink-0",
                 isPortfolioRoute
-                  ? "text-[#D94E28] font-medium"
+                  ? "text-[#E54B2B] font-medium"
                   : isDarkStudio
                   ? "text-[#F2F0EA]/70 hover:text-white"
                   : "text-[#141413]/70 hover:text-[#141413]"
@@ -984,7 +982,7 @@ const Navbar = ({
                 <motion.span
                   layoutId="nav-active-bar"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D94E28]"
+                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#E54B2B]"
                 />
               )}
             </Link>
@@ -993,7 +991,7 @@ const Navbar = ({
               className={cn(
                 "relative transition-colors py-1.5 whitespace-nowrap shrink-0",
                 isGuideRoute
-                  ? "text-[#D94E28] font-medium"
+                  ? "text-[#E54B2B] font-medium"
                   : isDarkStudio
                   ? "text-[#F2F0EA]/70 hover:text-white"
                   : "text-[#141413]/70 hover:text-[#141413]"
@@ -1004,7 +1002,7 @@ const Navbar = ({
                 <motion.span
                   layoutId="nav-active-bar"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#D94E28]"
+                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#E54B2B]"
                 />
               )}
             </Link>
@@ -1288,6 +1286,10 @@ const toHeroSilentBackdropUrl = (rawUrl?: string): string | null => {
   if (/player\.vimeo\.com\/video\//i.test(canonical)) {
     return `${canonical}?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1`;
   }
+  const ytMatch = canonical.match(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{6,})/i);
+  if (ytMatch) {
+    return `${canonical}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytMatch[1]}&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+  }
   return null;
 };
 
@@ -1304,6 +1306,8 @@ const Hero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlayingInline, setIsPlayingInline] = useState(false);
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
+  const [isBackdropReady, setIsBackdropReady] = useState(false);
+  const backdropTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (isPlayingInline || activeVideoCase || heroCases.length === 0) return;
@@ -1316,6 +1320,20 @@ const Hero = () => {
 
   const activeFilm = heroCases[activeIndex] || heroCases[0];
   const silentBackdropUrl = toHeroSilentBackdropUrl(activeFilm?.embedUrl);
+
+  useEffect(() => {
+    if (backdropTimerRef.current) {
+      window.clearTimeout(backdropTimerRef.current);
+      backdropTimerRef.current = null;
+    }
+    setIsBackdropReady(false);
+    return () => {
+      if (backdropTimerRef.current) {
+        window.clearTimeout(backdropTimerRef.current);
+        backdropTimerRef.current = null;
+      }
+    };
+  }, [activeFilm?.id]);
 
   const shortFilmLabels = [
     t("Aspadz TVC", "Aspadz 商业广告", "Aspadz Spot"),
@@ -1344,7 +1362,10 @@ const Hero = () => {
                   alt={`${activeFilm.title} — YEAH Agency Amsterdam`}
                   fetchPriority={activeIndex === 0 ? "high" : "auto"}
                   decoding="async"
-                  className="w-full h-full object-cover scale-[1.03] brightness-[0.68] contrast-[1.06]"
+                  className={cn(
+                    "w-full h-full object-cover scale-[1.03] brightness-[0.72] contrast-[1.04] transition-opacity duration-500",
+                    silentBackdropUrl && isBackdropReady ? "opacity-100 md:opacity-0" : "opacity-100"
+                  )}
                   referrerPolicy="no-referrer"
                 />
                 {silentBackdropUrl && (
@@ -1353,12 +1374,21 @@ const Hero = () => {
                     title={`${activeFilm.title} ambient loop`}
                     allow="autoplay; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
-                    className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[125vw] h-[125vh] min-w-full min-h-full opacity-80 border-0 pointer-events-none"
+                    onLoad={() => {
+                      if (backdropTimerRef.current) window.clearTimeout(backdropTimerRef.current);
+                      backdropTimerRef.current = window.setTimeout(() => {
+                        setIsBackdropReady(true);
+                      }, 250);
+                    }}
+                    className={cn(
+                      "hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100%,178vh)] h-[max(100%,56.25vw)] min-w-full min-h-full border-0 pointer-events-none transition-opacity duration-500",
+                      isBackdropReady ? "opacity-100" : "opacity-0"
+                    )}
                   />
                 )}
               </motion.div>
             </AnimatePresence>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/45 to-[#0B0B0A]/75" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-transparent to-[#0B0B0A]/35" />
           </div>
         )}
 
@@ -2220,13 +2250,8 @@ const Contact = ({
 const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
   const { t } = useLanguage();
   const { realm, hostRealm } = useDomainRealm();
-  const location = useLocation();
   const homePath = getRealmHomePath(realm, hostRealm);
-  const isDarkStudio =
-    realm === "studio" &&
-    (location.pathname === "/" ||
-      location.pathname.startsWith("/rates") ||
-      location.pathname.startsWith("/playbooks"));
+  const isDarkStudio = realm === "studio";
 
   const headingCls = isDarkStudio ? "text-white" : "text-[#141413]";
   const accentCls = isDarkStudio ? "text-[#E54B2B]" : "text-[#D94E28]";
@@ -2514,21 +2539,23 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
 
 const SubpageFAQSection = ({ service }: { service: ServiceDefinition }) => {
   const { lang, t } = useLanguage();
+  const { realm } = useDomainRealm();
+  const isDark = realm === "studio";
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   if (!service.faqs || service.faqs.length === 0) return null;
 
   return (
-    <div className="py-20 border-b border-[#141413]/12">
+    <div className={cn("py-20 border-b", isDark ? "border-white/10" : "border-[#141413]/12")}>
       <div className="max-w-2xl mb-12">
-        <div className="inline-flex items-center gap-2 text-[#D94E28] text-[11px] font-mono uppercase tracking-widest mb-3">
+        <div className={cn("inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest mb-3", isDark ? "text-[#E54B2B]" : "text-[#D94E28]")}>
           <HelpCircle size={12} />
           <span>{t("Practice Guide & FAQ", "业务指南与常见问题", "Praktijkgids & Veelgestelde Vragen")}</span>
         </div>
-        <h2 className="text-3xl md:text-4xl font-serif text-[#141413]">
+        <h2 className={cn("text-3xl md:text-4xl", isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]")}>
           {t("Frequently Answered Questions", "客户常见问题解答", "Veelgestelde Vragen")}
         </h2>
-        <p className="text-xs font-mono text-[#141413]/55 uppercase tracking-wider mt-2">
+        <p className={cn("text-xs font-mono uppercase tracking-wider mt-2", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
           {lang === "zh"
             ? `关于「${service.title}」的核心执行与交付说明`
             : lang === "nl"
@@ -2543,20 +2570,31 @@ const SubpageFAQSection = ({ service }: { service: ServiceDefinition }) => {
           return (
             <div 
               key={idx}
-              className="bg-white border border-[#141413]/12 transition-all overflow-hidden"
+              className={cn(
+                "border transition-all overflow-hidden",
+                isDark ? "bg-[#131311] border-white/12" : "bg-white border-[#141413]/12"
+              )}
             >
               <button 
                 onClick={() => setOpenIdx(isOpen ? null : idx)}
                 className="w-full p-6 text-left flex items-center justify-between gap-4 group cursor-pointer"
               >
-                <span className="text-base font-serif text-[#141413] group-hover:text-[#D94E28] transition-colors">
+                <span
+                  className={cn(
+                    "text-base transition-colors",
+                    isDark
+                      ? "font-display font-medium text-white group-hover:text-[#E54B2B]"
+                      : "font-serif text-[#141413] group-hover:text-[#D94E28]"
+                  )}
+                >
                   {faq.q}
                 </span>
                 <ChevronDown 
                   size={16} 
                   className={cn(
-                    "text-[#141413]/50 transition-transform shrink-0",
-                    isOpen && "rotate-180 text-[#D94E28]"
+                    "transition-transform shrink-0",
+                    isDark ? "text-[#F2F0EA]/50" : "text-[#141413]/50",
+                    isOpen && (isDark ? "rotate-180 text-[#E54B2B]" : "rotate-180 text-[#D94E28]")
                   )} 
                 />
               </button>
@@ -2568,7 +2606,12 @@ const SubpageFAQSection = ({ service }: { service: ServiceDefinition }) => {
                     exit={{ height: 0, opacity: 0 }}
                     className="overflow-hidden"
                   >
-                    <p className="px-6 pb-6 text-sm text-[#141413]/75 font-light leading-relaxed border-t border-[#141413]/8 pt-4">
+                    <p
+                      className={cn(
+                        "px-6 pb-6 text-sm font-light leading-relaxed border-t pt-4",
+                        isDark ? "text-[#F2F0EA]/75 border-white/10" : "text-[#141413]/75 border-[#141413]/8"
+                      )}
+                    >
                       {faq.a}
                     </p>
                   </motion.div>
@@ -2594,7 +2637,11 @@ const ServicePage = ({
   const params = useParams();
   const navigate = useNavigate();
   const { lang, t } = useLanguage();
-  const { isIsolated } = useDomainRealm();
+  const { realm, isIsolated } = useDomainRealm();
+  const isDark = realm === "studio";
+  const accentText = isDark ? "text-[#E54B2B]" : "text-[#D94E28]";
+  const borderCls = isDark ? "border-white/10" : "border-[#141413]/12";
+  const surfaceCls = isDark ? "bg-[#131311] border border-white/12" : "bg-white border border-[#141413]/12";
   const id = defaultId || params.id;
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
   const [activeVideoFrame, setActiveVideoFrame] = useState<number>(0);
@@ -2698,76 +2745,104 @@ const ServicePage = ({
   const otherLocalizedServices = SERVICES.filter((s) => s.id !== id).map((s) => getLocalizedService(s, lang));
 
   return (
-    <div className="pt-32 pb-28 px-6 md:px-12 bg-[#F6F4EF] min-h-screen text-[#141413]">
+    <div
+      className={cn(
+        "pt-32 pb-28 px-6 md:px-12 min-h-screen",
+        isDark ? "bg-[#0B0B0A] text-[#F2F0EA]" : "bg-[#F6F4EF] text-[#141413]"
+      )}
+    >
       <div className="max-w-7xl mx-auto">
         
         {/* Navigation Breadcrumb (Standalone realms keep focus without linking out) */}
         <EditorialBlock className="mb-10 flex items-center justify-between">
           {isIsolated ? (
-            <div className="text-xs font-mono uppercase tracking-widest text-[#141413]/55">
+            <div className={cn("text-xs font-mono uppercase tracking-widest", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
               Amsterdam, The Netherlands · Est. 2020
             </div>
           ) : (
             <Link 
               to="/" 
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#141413]/60 hover:text-[#D94E28] transition-colors"
+              className={cn(
+                "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest transition-colors",
+                isDark ? "text-[#F2F0EA]/60 hover:text-[#E54B2B]" : "text-[#141413]/60 hover:text-[#D94E28]"
+              )}
             >
               <ArrowLeft size={14} /> {t("Back to Studio Home", "返回影视工作室首页", "Terug naar Studio")}
             </Link>
           )}
-          <div className="text-xs font-mono text-[#141413]/50 uppercase tracking-widest tabular-nums">
+          <div className={cn("text-xs font-mono uppercase tracking-widest tabular-nums", isDark ? "text-[#F2F0EA]/50" : "text-[#141413]/50")}>
             KVK-nummer: 76958663
           </div>
         </EditorialBlock>
 
         {/* Subpage Hero */}
-        <EditorialBlock delay={0.05} className="pb-16 border-b border-[#141413]/12">
-          <div className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] mb-5">
+        <EditorialBlock delay={0.05} className={cn("pb-16 border-b", borderCls)}>
+          <div className={cn("text-[11px] font-mono uppercase tracking-[0.28em] mb-5", accentText)}>
             {service.badge}
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif text-[#141413] mb-6 leading-tight max-w-4xl text-balance">
+          <h1
+            className={cn(
+              "text-4xl sm:text-6xl md:text-7xl mb-6 leading-tight max-w-4xl text-balance",
+              isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]"
+            )}
+          >
             {service.title}
           </h1>
 
           {service.subBrand && (
-            <p className="text-sm md:text-base font-mono text-[#141413]/55 uppercase tracking-widest mb-6">
+            <p className={cn("text-sm md:text-base font-mono uppercase tracking-widest mb-6", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
               {service.subBrand}
             </p>
           )}
 
-          <p className="text-lg md:text-2xl text-[#141413]/80 font-light max-w-3xl leading-relaxed mb-10">
+          <p className={cn("text-lg md:text-2xl font-light max-w-3xl leading-relaxed mb-10", isDark ? "text-[#F2F0EA]/80" : "text-[#141413]/80")}>
             {service.tagline}
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-[#141413]/12 items-start">
+          <div className={cn("grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t items-start", borderCls)}>
             <div className="lg:col-span-8">
-              <p className="text-base text-[#141413]/75 font-light leading-relaxed">
+              <p className={cn("text-base font-light leading-relaxed", isDark ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
                 {service.longOverview}
               </p>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-3">
+              <a
+                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry: ${rawService.title}`)}`}
+                className={cn(
+                  "w-full inline-flex items-center justify-center gap-2 py-4 px-6 font-mono text-xs uppercase tracking-widest transition-colors select-all font-medium",
+                  isDark
+                    ? "bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A]"
+                    : "bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white"
+                )}
+              >
+                <Mail size={13} />
+                <span>info@yeah-amsterdam.nl</span>
+              </a>
               <button
                 type="button"
                 onClick={() => onOpenContact?.(service.id, t(`Inquiry for ${service.title}`, `咨询：${service.title}`, `Aanvraag voor ${service.title}`))}
-                className="w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[#141413] text-[#F6F4EF] font-mono text-xs uppercase tracking-widest hover:bg-[#D94E28] hover:text-white transition-colors font-medium cursor-pointer"
+                className={cn(
+                  "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 font-mono text-xs uppercase tracking-widest border transition-colors font-medium cursor-pointer",
+                  isDark
+                    ? "bg-[#131311] hover:bg-white/10 text-[#F2F0EA] border-white/15"
+                    : "bg-white hover:bg-[#ECE8DF] text-[#141413] border-[#D94E28]/35"
+                )}
               >
                 {t("Inquire With Practice Partners", "联系该板块合伙人", "Neem Contact Op met Partners")} <ArrowRight size={14} />
               </button>
               <a
-                href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry: ${rawService.title}`)}`}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs tracking-wider border border-[#D94E28]/35 transition-colors select-all font-medium"
-              >
-                <Mail size={13} className="text-[#D94E28]" />
-                <span>info@yeah-amsterdam.nl</span>
-              </a>
-              <a
                 href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding ${rawService.title}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs uppercase tracking-wider border border-[#141413]/15 transition-colors"
+                className={cn(
+                  "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 font-mono text-xs uppercase tracking-wider border transition-colors",
+                  isDark
+                    ? "bg-[#131311] hover:bg-white/10 text-[#F2F0EA] border-white/15"
+                    : "bg-white hover:bg-[#ECE8DF] text-[#141413] border-[#141413]/15"
+                )}
               >
-                <MessageCircle size={13} className="text-[#D94E28]" />
+                <MessageCircle size={13} className={accentText} />
                 <span>WhatsApp +31 06 13939949</span>
               </a>
               {service.externalUrl && (
@@ -2775,7 +2850,12 @@ const ServicePage = ({
                   href={service.externalUrl.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-white hover:bg-[#ECE8DF] text-[#141413] font-mono text-xs uppercase tracking-wider border border-[#141413]/15 transition-colors"
+                  className={cn(
+                    "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 font-mono text-xs uppercase tracking-wider border transition-colors",
+                    isDark
+                      ? "bg-[#131311] hover:bg-white/10 text-[#F2F0EA] border-white/15"
+                      : "bg-white hover:bg-[#ECE8DF] text-[#141413] border-[#141413]/15"
+                  )}
                 >
                   <span>{service.externalUrl.label}</span>
                   <ExternalLink size={13} />
@@ -2786,7 +2866,12 @@ const ServicePage = ({
                   href={service.pdfUrl.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 bg-[#D94E28]/10 hover:bg-[#D94E28] text-[#D94E28] hover:text-white font-mono text-xs uppercase tracking-wider border border-[#D94E28]/30 transition-all font-medium"
+                  className={cn(
+                    "w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 font-mono text-xs uppercase tracking-wider border transition-all font-medium",
+                    isDark
+                      ? "bg-[#E54B2B]/15 hover:bg-[#E54B2B] text-[#E54B2B] hover:text-white border-[#E54B2B]/35"
+                      : "bg-[#D94E28]/10 hover:bg-[#D94E28] text-[#D94E28] hover:text-white border-[#D94E28]/30"
+                  )}
                 >
                   <FileText size={14} />
                   <span>{service.pdfUrl.label}</span>
@@ -2804,12 +2889,20 @@ const ServicePage = ({
           whileInView="visible"
           exit="exit"
           viewport={{ once: false, amount: "some" }}
-          className="py-12 border-b border-[#141413]/12 grid grid-cols-1 sm:grid-cols-3 gap-8"
+          className={cn("py-12 border-b grid grid-cols-1 sm:grid-cols-3 gap-8", borderCls)}
         >
           {service.metrics.map((m, idx) => (
-            <motion.div key={idx} variants={editorialCardVariants} className="bg-white border border-[#141413]/10 p-6">
-              <span className="text-3xl md:text-4xl font-serif text-[#141413] block mb-1 tabular-nums">{m.value}</span>
-              <span className="text-xs font-mono text-[#141413]/55 uppercase tracking-wider block">{m.label}</span>
+            <motion.div
+              key={idx}
+              variants={editorialCardVariants}
+              className={cn("border p-6", isDark ? "bg-[#131311] border-white/10" : "bg-white border-[#141413]/10")}
+            >
+              <span className={cn("text-3xl md:text-4xl block mb-1 tabular-nums", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
+                {m.value}
+              </span>
+              <span className={cn("text-xs font-mono uppercase tracking-wider block", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
+                {m.label}
+              </span>
             </motion.div>
           ))}
         </motion.div>
@@ -2966,8 +3059,8 @@ const ServicePage = ({
 
         {/* Featured Spotlight (Warm Obsidian Contrast Showcase Frame) */}
         {service.featuredSpotlight && (
-          <EditorialBlock className="py-20 border-b border-[#141413]/12">
-            <div className="bg-[#161514] text-[#F6F4EF] p-8 md:p-12 overflow-hidden">
+          <EditorialBlock className={cn("py-20 border-b", borderCls)}>
+            <div className={cn("p-8 md:p-12 overflow-hidden", isDark ? "bg-[#131311] border border-white/12 text-[#F2F0EA]" : "bg-[#161514] text-[#F6F4EF]")}>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7">
                   <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#D94E28] block mb-2">
@@ -3062,17 +3155,17 @@ const ServicePage = ({
         )}
 
         {/* Dedicated Case Studies for this Practice (Placed ahead of Scope & Methodology) */}
-        <div className="py-20 border-b border-[#141413]/12">
+        <div className={cn("py-20 border-b", borderCls)}>
           <EditorialBlock className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
-              <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
+              <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-3", accentText)}>
                 {t("Case History", "精选案例实录", "Caseoverzicht")}
               </span>
-              <h2 className="text-3xl md:text-4xl font-serif text-[#141413]">
+              <h2 className={cn("text-3xl md:text-4xl", isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]")}>
                 {t("Documented Case Studies", "代表性案例与作品展示", "Gedocumenteerde Cases")}
               </h2>
             </div>
-            <p className="text-xs font-mono text-[#141413]/55 uppercase tracking-wider">
+            <p className={cn("text-xs font-mono uppercase tracking-wider", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
               {lang === "zh"
                 ? `${relatedCases.length} 个已核验交付案例`
                 : lang === "nl"
@@ -3093,9 +3186,9 @@ const ServicePage = ({
             )}
           >
             {relatedCases.map((cs) => (
-              <motion.div key={cs.id} variants={editorialCardVariants} className="bg-white border border-[#141413]/12 overflow-hidden flex flex-col justify-between group">
+              <motion.div key={cs.id} variants={editorialCardVariants} className={cn("overflow-hidden flex flex-col justify-between group", surfaceCls)}>
                 <div>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#ECE8DF]">
+                  <div className={cn("relative aspect-[16/10] overflow-hidden", isDark ? "bg-[#0B0B0A]" : "bg-[#ECE8DF]")}>
                     {cs.pdfLink ? (
                       <a 
                         href={cs.pdfLink.url} 
@@ -3113,7 +3206,7 @@ const ServicePage = ({
                           className="w-full h-full object-cover saturate-[1.06] group-hover/img:scale-105 transition-all duration-700"
                           referrerPolicy="no-referrer"
                         />
-                        <div className="absolute bottom-3 right-3 z-10 bg-[#F6F4EF]/95 backdrop-blur-md px-2.5 py-1 text-[#141413] text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 group-hover/img:bg-[#D94E28] group-hover/img:text-white transition-colors">
+                        <div className={cn("absolute bottom-3 right-3 z-10 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 transition-colors", isDark ? "bg-[#0B0B0A]/90 text-[#F2F0EA] border border-white/15 group-hover/img:bg-[#E54B2B] group-hover/img:text-white" : "bg-[#F6F4EF]/95 text-[#141413] group-hover/img:bg-[#D94E28] group-hover/img:text-white")}>
                           <FileText size={11} />
                           <span>{t("PDF Monograph ↗", "PDF 手册 ↗", "PDF Monografie ↗")}</span>
                         </div>
@@ -3137,9 +3230,16 @@ const ServicePage = ({
                           className="w-full h-full object-cover saturate-[1.06] group-hover/play:scale-105 transition-transform duration-700"
                           referrerPolicy="no-referrer"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/75 via-[#141413]/15 to-transparent group-hover/play:from-[#141413]/60 transition-colors" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/80 via-[#0B0B0A]/20 to-transparent group-hover/play:from-[#0B0B0A]/60 transition-colors" />
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="w-14 h-14 rounded-full bg-[#F6F4EF]/95 text-[#141413] group-hover/play:bg-[#D94E28] group-hover/play:text-white group-hover/play:scale-110 transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.4)] flex items-center justify-center">
+                          <span
+                            className={cn(
+                              "w-14 h-14 rounded-full transition-all duration-300 shadow-[0_12px_32px_rgba(0,0,0,0.45)] flex items-center justify-center group-hover/play:scale-110",
+                              isDark
+                                ? "bg-[#0B0B0A]/90 border border-white/25 text-white group-hover/play:bg-[#E54B2B] group-hover/play:border-[#E54B2B]"
+                                : "bg-[#F6F4EF]/95 text-[#141413] group-hover/play:bg-[#D94E28] group-hover/play:text-white"
+                            )}
+                          >
                             {cs.embedUrl ? (
                               <Play size={20} className="ml-0.5 fill-current" />
                             ) : (
@@ -3147,7 +3247,14 @@ const ServicePage = ({
                             )}
                           </span>
                         </div>
-                        <div className="absolute bottom-3 right-3 z-10 bg-[#141413]/90 backdrop-blur-md px-3 py-1.5 text-[#F6F4EF] text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 group-hover/play:bg-[#D94E28] transition-colors">
+                        <div
+                          className={cn(
+                            "absolute bottom-3 right-3 z-10 backdrop-blur-md px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 transition-colors",
+                            isDark
+                              ? "bg-[#0B0B0A]/90 border border-white/15 text-[#F2F0EA] group-hover/play:bg-[#E54B2B] group-hover/play:border-[#E54B2B]"
+                              : "bg-[#141413]/90 text-[#F6F4EF] group-hover/play:bg-[#D94E28]"
+                          )}
+                        >
                           {cs.embedUrl ? (
                             <>
                               <Play size={10} className="fill-current" />
@@ -3178,13 +3285,20 @@ const ServicePage = ({
                       />
                     )}
                     <div className="absolute top-4 left-4 z-10 pointer-events-none">
-                      <span className="text-[10px] font-mono uppercase tracking-widest bg-[#F6F4EF]/95 px-3 py-1 text-[#141413]">
+                      <span
+                        className={cn(
+                          "text-[10px] font-mono uppercase tracking-widest px-3 py-1",
+                          isDark
+                            ? "bg-[#0B0B0A]/90 border border-white/15 text-[#F2F0EA]"
+                            : "bg-[#F6F4EF]/95 text-[#141413]"
+                        )}
+                      >
                         {cs.tag}
                       </span>
                     </div>
                   </div>
                   {!cs.embedUrl && cs.galleryImages && cs.galleryImages.length > 0 && (
-                    <div className="px-4 py-2.5 bg-[#161514] border-b border-[#141413]/12 flex items-center gap-2 overflow-x-auto">
+                    <div className={cn("px-4 py-2.5 border-b flex items-center gap-2 overflow-x-auto", isDark ? "bg-[#0B0B0A] border-white/10" : "bg-[#161514] border-[#141413]/12")}>
                       {cs.galleryImages.map((frame, fIdx) => (
                         <button
                           key={frame.src}
@@ -3193,7 +3307,10 @@ const ServicePage = ({
                             setActiveVideoFrame(fIdx);
                             setActiveVideoCase(cs);
                           }}
-                          className="relative shrink-0 w-16 aspect-video overflow-hidden border border-white/20 hover:border-[#D94E28] transition-colors cursor-pointer"
+                          className={cn(
+                            "relative shrink-0 w-16 aspect-video overflow-hidden border transition-colors cursor-pointer",
+                            isDark ? "border-white/20 hover:border-[#E54B2B]" : "border-white/20 hover:border-[#D94E28]"
+                          )}
                           title={frame.caption || frame.label}
                         >
                           <img
@@ -3201,7 +3318,7 @@ const ServicePage = ({
                             alt={frame.label || `Frame ${fIdx + 1}`}
                             className="w-full h-full object-cover"
                           />
-                          <span className="absolute bottom-0 left-0 right-0 bg-[#141413]/85 text-[8px] font-mono text-white px-1 truncate">
+                          <span className="absolute bottom-0 left-0 right-0 bg-[#0B0B0A]/85 text-[8px] font-mono text-white px-1 truncate">
                             {String(fIdx + 1).padStart(2, "0")}
                           </span>
                         </button>
@@ -3210,48 +3327,53 @@ const ServicePage = ({
                   )}
 
                   <div className="p-8">
-                    <span className="text-[11px] font-mono text-[#D94E28] uppercase tracking-wider block mb-2">
+                    <span className={cn("text-[11px] font-mono uppercase tracking-wider block mb-2", accentText)}>
                       {cs.clientCategory}
                     </span>
-                    <h3 className="text-2xl font-serif text-[#141413] mb-4 italic">
+                    <h3
+                      className={cn(
+                        "text-2xl mb-4",
+                        isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413] italic"
+                      )}
+                    >
                       {cs.title}
                     </h3>
-                    <p className="text-sm text-[#141413]/75 font-light leading-relaxed mb-6">
+                    <p className={cn("text-sm font-light leading-relaxed mb-6", isDark ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
                       {cs.summary}
                     </p>
 
-                    <div className="space-y-4 pt-4 border-t border-[#141413]/10 text-xs">
+                    <div className={cn("space-y-4 pt-4 border-t text-xs", borderCls)}>
                       <div>
-                        <strong className="text-[#141413] font-mono uppercase tracking-wider block mb-1">
+                        <strong className={cn("font-mono uppercase tracking-wider block mb-1", isDark ? "text-white" : "text-[#141413]")}>
                           {t("Challenge:", "项目难点：", "Uitdaging:")}
                         </strong>
-                        <p className="text-[#141413]/70 font-light">{cs.challenge}</p>
+                        <p className={cn("font-light", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>{cs.challenge}</p>
                       </div>
                       <div>
-                        <strong className="text-[#141413] font-mono uppercase tracking-wider block mb-1">
+                        <strong className={cn("font-mono uppercase tracking-wider block mb-1", isDark ? "text-white" : "text-[#141413]")}>
                           {t("Strategic Solution:", "执行方案：", "Oplossing:")}
                         </strong>
-                        <p className="text-[#141413]/70 font-light">{cs.solution}</p>
+                        <p className={cn("font-light", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>{cs.solution}</p>
                       </div>
                       <div>
-                        <strong className="text-[#141413] font-mono uppercase tracking-wider block mb-2">
+                        <strong className={cn("font-mono uppercase tracking-wider block mb-2", isDark ? "text-white" : "text-[#141413]")}>
                           {t("Key Scope & Deliverables:", "核心交付内容：", "Scope & Oplevering:")}
                         </strong>
-                        <ul className="space-y-1 text-[#141413]/70">
+                        <ul className={cn("space-y-1", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>
                           {cs.deliverables.map((d, dIdx) => (
                             <li key={dIdx} className="flex items-start gap-2">
-                              <span className="text-[#D94E28]">•</span>
+                              <span className={accentText}>•</span>
                               <span>{d}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
                       {cs.seoKeywords && cs.seoKeywords.length > 0 && (
-                        <div className="pt-3 border-t border-[#141413]/8">
-                          <strong className="text-[#141413]/60 font-mono text-[10px] uppercase tracking-wider block mb-1">
+                        <div className={cn("pt-3 border-t", isDark ? "border-white/10" : "border-[#141413]/8")}>
+                          <strong className={cn("font-mono text-[10px] uppercase tracking-wider block mb-1", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/60")}>
                             {t("Specialty & Regional Focus:", "领域与地域覆盖：", "Specialisatie & Regio:")}
                           </strong>
-                          <p className="text-[11px] text-[#141413]/65 font-light leading-relaxed">
+                          <p className={cn("text-[11px] font-light leading-relaxed", isDark ? "text-[#F2F0EA]/60" : "text-[#141413]/65")}>
                             {cs.seoKeywords.join(" · ")}
                           </p>
                         </div>
@@ -3261,11 +3383,11 @@ const ServicePage = ({
                 </div>
 
                 <div className="p-8 pt-0 space-y-4">
-                  <div className="p-4 bg-[#F6F4EF] border border-[#141413]/10 rounded-sm">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#D94E28] flex items-center gap-1.5 mb-1">
+                  <div className={cn("p-4 border", isDark ? "bg-[#0B0B0A] border-white/10" : "bg-[#F6F4EF] border-[#141413]/10 rounded-sm")}>
+                    <span className={cn("text-[10px] font-mono uppercase tracking-widest flex items-center gap-1.5 mb-1", accentText)}>
                       <CheckCircle2 size={12} /> {t("Results & Measured Impact", "最终成果与量化表现", "Resultaat & Impact")}
                     </span>
-                    <p className="text-xs text-[#141413]/80 font-light">{cs.outcome}</p>
+                    <p className={cn("text-xs font-light", isDark ? "text-[#F2F0EA]/80" : "text-[#141413]/80")}>{cs.outcome}</p>
                   </div>
 
                   {(cs.embedUrl || cs.galleryImages?.length || cs.externalLink) && (
@@ -3277,7 +3399,12 @@ const ServicePage = ({
                             setActiveVideoFrame(0);
                             setActiveVideoCase(cs);
                           }}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors font-medium cursor-pointer"
+                          className={cn(
+                            "inline-flex items-center justify-center gap-2 px-5 py-3 font-mono text-xs uppercase tracking-wider transition-colors font-medium cursor-pointer",
+                            isDark
+                              ? "bg-[#E54B2B] text-white hover:bg-white hover:text-[#0B0B0A]"
+                              : "bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white"
+                          )}
                         >
                           {cs.embedUrl ? (
                             <>
@@ -3298,7 +3425,10 @@ const ServicePage = ({
                           href={cs.externalLink.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-xs font-mono text-[#141413]/75 hover:text-[#D94E28] transition-colors uppercase tracking-wider py-2"
+                          className={cn(
+                            "inline-flex items-center gap-2 text-xs font-mono transition-colors uppercase tracking-wider py-2",
+                            isDark ? "text-[#F2F0EA]/75 hover:text-[#E54B2B]" : "text-[#141413]/75 hover:text-[#D94E28]"
+                          )}
                         >
                           <span>{cs.externalLink.label}</span>
                           <ExternalLink size={12} />
@@ -3312,7 +3442,12 @@ const ServicePage = ({
                       href={cs.pdfLink.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 bg-[#141413] text-[#F6F4EF] font-mono text-xs uppercase tracking-wider hover:bg-[#D94E28] hover:text-white transition-colors font-medium"
+                      className={cn(
+                        "inline-flex items-center justify-center gap-2 w-full py-3 px-4 font-mono text-xs uppercase tracking-wider transition-colors font-medium",
+                        isDark
+                          ? "bg-[#E54B2B] text-white hover:bg-white hover:text-[#0B0B0A]"
+                          : "bg-[#141413] text-[#F6F4EF] hover:bg-[#D94E28] hover:text-white"
+                      )}
                     >
                       <FileText size={14} />
                       <span>{cs.pdfLink.label}</span>
@@ -3327,20 +3462,25 @@ const ServicePage = ({
 
         {/* Transparent Investment & Starting Rate Card (when available for practice) */}
         {service.rateCard && (
-          <div className="py-20 border-b border-[#141413]/12">
+          <div className={cn("py-20 border-b", borderCls)}>
             <EditorialBlock className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
               <div className="max-w-2xl">
-                <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
+                <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-3", accentText)}>
                   {service.rateCard.eyebrow}
                 </span>
-                <h2 className="text-3xl md:text-4xl font-serif text-[#141413] mb-3">
+                <h2 className={cn("text-3xl md:text-4xl mb-3", isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]")}>
                   {service.rateCard.title}
                 </h2>
-                <p className="text-sm text-[#141413]/75 font-light leading-relaxed">
+                <p className={cn("text-sm font-light leading-relaxed", isDark ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
                   {service.rateCard.subtitle}
                 </p>
               </div>
-              <div className="px-4 py-2.5 bg-[#ECE8DF] border border-[#141413]/15 text-[11px] font-mono uppercase tracking-wider text-[#141413] shrink-0">
+              <div
+                className={cn(
+                  "px-4 py-2.5 border text-[11px] font-mono uppercase tracking-wider shrink-0",
+                  isDark ? "bg-[#131311] border-white/15 text-[#F2F0EA]" : "bg-[#ECE8DF] border-[#141413]/15 text-[#141413]"
+                )}
+              >
                 {service.rateCard.taxNote}
               </div>
             </EditorialBlock>
@@ -3358,22 +3498,28 @@ const ServicePage = ({
                 <motion.div
                   key={idx}
                   variants={editorialCardVariants}
-                  className="bg-white border border-[#141413]/12 hover:border-[#D94E28]/60 transition-colors p-7 flex flex-col justify-between gap-6"
+                  className={cn(
+                    "transition-colors p-7 flex flex-col justify-between gap-6",
+                    surfaceCls,
+                    isDark ? "hover:border-[#E54B2B]/70" : "hover:border-[#D94E28]/60"
+                  )}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <span className="text-xs font-mono text-[#D94E28] uppercase tracking-wider">
+                      <span className={cn("text-xs font-mono uppercase tracking-wider", accentText)}>
                         0{idx + 1} · {t("Project Package", "项目制套餐", "Projectpakket")}
                       </span>
-                      <span className="text-[10px] font-mono text-[#141413]/55 uppercase tracking-wider">
+                      <span className={cn("text-[10px] font-mono uppercase tracking-wider", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
                         {tier.vatNote}
                       </span>
                     </div>
-                    <h3 className="text-xl font-serif text-[#141413] mb-3">{tier.category}</h3>
-                    <div className="text-2xl md:text-3xl font-serif text-[#D94E28] tabular-nums mb-4">
+                    <h3 className={cn("text-xl mb-3", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
+                      {tier.category}
+                    </h3>
+                    <div className={cn("text-2xl md:text-3xl tabular-nums mb-4", isDark ? "font-display font-semibold text-[#E54B2B]" : "font-serif text-[#D94E28]")}>
                       {tier.price}
                     </div>
-                    <p className="text-xs text-[#141413]/75 leading-relaxed font-light border-t border-[#141413]/10 pt-4">
+                    <p className={cn("text-xs leading-relaxed font-light border-t pt-4", borderCls, isDark ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
                       {tier.deliverables}
                     </p>
                   </div>
@@ -3385,7 +3531,12 @@ const ServicePage = ({
                         `${tier.category} (${tier.price} ${tier.vatNote})`
                       )
                     }
-                    className="w-full py-3 px-4 bg-[#F6F4EF] hover:bg-[#141413] text-[#141413] hover:text-[#F6F4EF] border border-[#141413]/15 font-mono text-[11px] uppercase tracking-widest transition-colors flex items-center justify-between cursor-pointer"
+                    className={cn(
+                      "w-full py-3 px-4 border font-mono text-[11px] uppercase tracking-widest transition-colors flex items-center justify-between cursor-pointer",
+                      isDark
+                        ? "bg-[#0B0B0A] hover:bg-[#E54B2B] text-[#F2F0EA] hover:text-white border-white/15"
+                        : "bg-[#F6F4EF] hover:bg-[#141413] text-[#141413] hover:text-[#F6F4EF] border-[#141413]/15"
+                    )}
                   >
                     <span>{t("Request Quote for This Scope", "咨询该档位定制报价", "Vraag Offerte voor Dit Pakket")}</span>
                     <ArrowRight size={13} />
@@ -3397,50 +3548,69 @@ const ServicePage = ({
             {/* Standard Deliverable Guarantees + Ring A10 Travel Policy */}
             <EditorialBlock className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
               {service.rateCard.includedGuarantees.map((g, gIdx) => (
-                <div key={gIdx} className="p-5 bg-[#F6F4EF] border border-[#141413]/12">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#141413] font-medium mb-1.5">
-                    <CheckCircle2 size={14} className="text-[#D94E28] shrink-0" />
+                <div
+                  key={gIdx}
+                  className={cn(
+                    "p-5 border",
+                    isDark ? "bg-[#131311] border-white/10" : "bg-[#F6F4EF] border-[#141413]/12"
+                  )}
+                >
+                  <div className={cn("flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-medium mb-1.5", isDark ? "text-white" : "text-[#141413]")}>
+                    <CheckCircle2 size={14} className={cn(accentText, "shrink-0")} />
                     <span>{g.title}</span>
                   </div>
-                  <p className="text-xs text-[#141413]/70 font-light leading-relaxed">{g.detail}</p>
+                  <p className={cn("text-xs font-light leading-relaxed", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>{g.detail}</p>
                 </div>
               ))}
-              <div className="p-5 bg-[#161514] text-[#F6F4EF] border border-[#141413]">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D94E28] font-medium mb-1.5">
+              <div
+                className={cn(
+                  "p-5 border",
+                  isDark ? "bg-[#131311] border-[#E54B2B]/40 text-[#F2F0EA]" : "bg-[#161514] text-[#F6F4EF] border-[#141413]"
+                )}
+              >
+                <div className={cn("flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-medium mb-1.5", accentText)}>
                   <ShieldCheck size={14} className="shrink-0" />
                   <span>{service.rateCard.travelPolicy.label}</span>
                 </div>
-                <p className="text-xs text-[#F6F4EF]/80 font-light leading-relaxed">
+                <p className="text-xs text-[#F2F0EA]/80 font-light leading-relaxed">
                   {service.rateCard.travelPolicy.detail}
                 </p>
               </div>
             </EditorialBlock>
 
             {/* Shoot-Only Crew & Post-Production Day Rates */}
-            <EditorialBlock className="bg-white border border-[#141413]/12 p-7 md:p-8">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#141413]/10 mb-6">
+            <EditorialBlock className={cn("p-7 md:p-8", surfaceCls)}>
+              <div className={cn("flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b mb-6", borderCls)}>
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-1.5">
+                  <span className={cn("text-[11px] font-mono uppercase tracking-[0.28em] block mb-1.5", accentText)}>
                     {t("Agency & Production Fixer Benchmarks", "代理商协同与纯拍摄基准", "Richtprijzen voor Bureaus & Alleen Filmen")}
                   </span>
-                  <h3 className="text-2xl font-serif text-[#141413]">{service.rateCard.dayRatesTitle}</h3>
+                  <h3 className={cn("text-2xl", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
+                    {service.rateCard.dayRatesTitle}
+                  </h3>
                 </div>
-                <p className="text-xs text-[#141413]/65 font-light max-w-md">
+                <p className={cn("text-xs font-light max-w-md", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
                   {service.rateCard.dayRatesSubtitle}
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {service.rateCard.dayRates.map((dr, drIdx) => (
-                  <div key={drIdx} className="p-5 bg-[#F6F4EF]/75 border border-[#141413]/10 flex flex-col justify-between">
+                  <div
+                    key={drIdx}
+                    className={cn(
+                      "p-5 border flex flex-col justify-between",
+                      isDark ? "bg-[#0B0B0A] border-white/10" : "bg-[#F6F4EF]/75 border-[#141413]/10"
+                    )}
+                  >
                     <div>
-                      <div className="text-xs font-mono uppercase tracking-wider text-[#141413]/65 mb-2">
+                      <div className={cn("text-xs font-mono uppercase tracking-wider mb-2", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
                         {dr.label}
                       </div>
-                      <div className="text-xl font-serif text-[#141413] tabular-nums mb-2">
+                      <div className={cn("text-xl tabular-nums mb-2", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
                         {dr.rate}
                       </div>
                     </div>
-                    <p className="text-xs text-[#141413]/70 font-light leading-relaxed">
+                    <p className={cn("text-xs font-light leading-relaxed", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>
                       {dr.detail}
                     </p>
                   </div>
@@ -3451,12 +3621,12 @@ const ServicePage = ({
         )}
 
         {/* Scope of Practice & Capabilities */}
-        <div className="py-20 border-b border-[#141413]/12">
+        <div className={cn("py-20 border-b", borderCls)}>
           <EditorialBlock className="max-w-2xl mb-12">
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
+            <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-3", accentText)}>
               {t("Service Architecture", "核心服务矩阵", "Dienstarchitectuur")}
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif text-[#141413]">
+            <h2 className={cn("text-3xl md:text-4xl", isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]")}>
               {t("Full Scope of Deliverables", "完整服务范围与交付清单", "Volledig Pakket & Oplevering")}
             </h2>
           </EditorialBlock>
@@ -3470,11 +3640,15 @@ const ServicePage = ({
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {service.scopeList.map((item, idx) => (
-              <motion.div key={idx} variants={editorialCardVariants} className="p-8 bg-white border border-[#141413]/12 flex flex-col justify-between">
+              <motion.div key={idx} variants={editorialCardVariants} className={cn("p-8 flex flex-col justify-between", surfaceCls)}>
                 <div>
-                  <span className="text-xs font-mono text-[#D94E28] block mb-4">0{idx + 1}</span>
-                  <h3 className="text-lg font-serif text-[#141413] mb-3">{item.title}</h3>
-                  <p className="text-xs text-[#141413]/70 leading-relaxed font-light">{item.desc}</p>
+                  <span className={cn("text-xs font-mono block mb-4", accentText)}>0{idx + 1}</span>
+                  <h3 className={cn("text-lg mb-3", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
+                    {item.title}
+                  </h3>
+                  <p className={cn("text-xs leading-relaxed font-light", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>
+                    {item.desc}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -3482,12 +3656,12 @@ const ServicePage = ({
         </div>
 
         {/* Methodology Roadmap */}
-        <div className="py-20 border-b border-[#141413]/12">
+        <div className={cn("py-20 border-b", borderCls)}>
           <EditorialBlock className="max-w-2xl mb-12">
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
+            <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-3", accentText)}>
               {t("Working Process", "工作方法论", "Werkwijze")}
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif text-[#141413]">
+            <h2 className={cn("text-3xl md:text-4xl", isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]")}>
               {t("Methodology & Execution Pipeline", "标准执行流与交付管线", "Methodiek & Proces")}
             </h2>
           </EditorialBlock>
@@ -3501,10 +3675,16 @@ const ServicePage = ({
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {service.methodologySteps.map((step, idx) => (
-              <motion.div key={idx} variants={editorialCardVariants} className="p-6 bg-white border border-[#141413]/12">
-                <span className="text-2xl font-serif text-[#D94E28] block mb-2 tabular-nums">{step.step}</span>
-                <h4 className="text-sm font-mono uppercase tracking-wider text-[#141413] font-medium mb-3">{step.title}</h4>
-                <p className="text-xs text-[#141413]/70 font-light leading-relaxed">{step.desc}</p>
+              <motion.div key={idx} variants={editorialCardVariants} className={cn("p-6", surfaceCls)}>
+                <span className={cn("text-2xl block mb-2 tabular-nums", accentText, isDark ? "font-display font-semibold" : "font-serif")}>
+                  {step.step}
+                </span>
+                <h4 className={cn("text-sm font-mono uppercase tracking-wider font-medium mb-3", isDark ? "text-white" : "text-[#141413]")}>
+                  {step.title}
+                </h4>
+                <p className={cn("text-xs font-light leading-relaxed", isDark ? "text-[#F2F0EA]/70" : "text-[#141413]/70")}>
+                  {step.desc}
+                </p>
               </motion.div>
             ))}
           </motion.div>
@@ -3518,10 +3698,10 @@ const ServicePage = ({
         {/* Related Authoritative Practice Dossiers (Topic-Cluster Internal Links) */}
         {DETAILED_GUIDES.some((g) => g.relatedPracticeId === service.id) && (
           <EditorialBlock className="pt-16 pb-4">
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#D94E28] block mb-3">
+            <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-3", accentText)}>
               {t("Practice Dossiers & Field Manuals", "专业实操指南与深度手册", "Praktijkdossiers & Handboeken")}
             </span>
-            <h2 className="text-2xl md:text-3xl font-serif text-[#141413] mb-6">
+            <h2 className={cn("text-2xl md:text-3xl mb-6", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
               {lang === "zh"
                 ? `${service.title} · 深度实操指南`
                 : lang === "nl"
@@ -3533,20 +3713,38 @@ const ServicePage = ({
                 <Link
                   key={guideItem.slug}
                   to={`/guides/${guideItem.slug}`}
-                  className="p-6 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-all group flex flex-col justify-between"
+                  className={cn(
+                    "p-6 transition-all group flex flex-col justify-between",
+                    surfaceCls,
+                    isDark ? "hover:border-[#E54B2B]" : "hover:border-[#D94E28]"
+                  )}
                 >
                   <div>
-                    <div className="text-[10px] font-mono text-[#D94E28] uppercase tracking-wider mb-2">
+                    <div className={cn("text-[10px] font-mono uppercase tracking-wider mb-2", accentText)}>
                       {guideItem.readTime}
                     </div>
-                    <h3 className="font-serif text-lg text-[#141413] group-hover:text-[#D94E28] transition-colors mb-2 leading-snug">
+                    <h3
+                      className={cn(
+                        "text-lg transition-colors mb-2 leading-snug",
+                        isDark
+                          ? "font-display font-medium text-white group-hover:text-[#E54B2B]"
+                          : "font-serif text-[#141413] group-hover:text-[#D94E28]"
+                      )}
+                    >
                       {guideItem.title}
                     </h3>
-                    <p className="text-xs text-[#141413]/65 font-light line-clamp-2">
+                    <p className={cn("text-xs font-light line-clamp-2", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
                       {guideItem.subtitle}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#141413]/8 flex items-center justify-between text-xs font-mono text-[#141413]/60 group-hover:text-[#D94E28]">
+                  <div
+                    className={cn(
+                      "mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono transition-colors",
+                      isDark
+                        ? "border-white/10 text-[#F2F0EA]/60 group-hover:text-[#E54B2B]"
+                        : "border-[#141413]/8 text-[#141413]/60 group-hover:text-[#D94E28]"
+                    )}
+                  >
                     <span>{t("Read Full Dossier", "阅读完整指南", "Lees Volledig Dossier")}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -3557,29 +3755,34 @@ const ServicePage = ({
         )}
 
         {/* Practice Direct Inquire Banner */}
-        <EditorialBlock className="mt-16 p-8 md:p-12 bg-[#161514] text-[#F6F4EF] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <EditorialBlock
+          className={cn(
+            "mt-16 p-8 md:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6",
+            isDark ? "bg-[#131311] border border-white/12 text-[#F2F0EA]" : "bg-[#161514] text-[#F6F4EF]"
+          )}
+        >
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#D94E28] block mb-2">
+            <span className={cn("text-[10px] font-mono uppercase tracking-[0.3em] block mb-2", accentText)}>
               {t("Dedicated Practice Inquiry · KVK-nummer: 76958663", "专项业务直连 · KVK 商会注册号：76958663", "Directe Praktijkaanvraag · KVK-nummer: 76958663")}
             </span>
-            <h3 className="text-2xl md:text-3xl font-serif text-white mb-2">
+            <h3 className={cn("text-2xl md:text-3xl text-white mb-2", isDark ? "font-display font-semibold" : "font-serif")}>
               {lang === "zh"
                 ? `立即与「板块 ${service.number}：${service.title}」团队开启合作`
                 : lang === "nl"
                 ? `Start een Samenwerking met Discipline ${service.number}`
                 : `Initiate an Engagement with Practice ${service.number}`}
             </h3>
-            <p className="text-xs text-[#F6F4EF]/70 font-light max-w-xl mb-3">
+            <p className="text-xs text-[#F2F0EA]/70 font-light max-w-xl mb-3">
               {t(
                 "Direct consultation with our senior practice partners in Amsterdam primarily via email (info@yeah-amsterdam.nl) or online brief, as well as WhatsApp (+31 06 13939949) or WeChat (yyx9534).",
                 "优先推荐通过官方邮箱 (info@yeah-amsterdam.nl) 或在线需求表联系阿姆斯特丹业务团队，也可通过 WhatsApp (+31 06 13939949) 或微信 (yyx9534) 对接。",
                 "Direct contact met onze Amsterdamse partners bij voorkeur via e-mail (info@yeah-amsterdam.nl) of het aanvraagformulier, of via WhatsApp (+31 06 13939949) en WeChat (yyx9534)."
               )}
             </p>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/75">
-              <span>{t("Email (Preferred):", "优先邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="select-all text-white underline underline-offset-4 hover:text-[#D94E28]">info@yeah-amsterdam.nl</a></span>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F2F0EA]/75">
+              <span>{t("Email (Preferred):", "优先邮箱:", "E-mail:")} <a href="mailto:info@yeah-amsterdam.nl" className="select-all text-white underline underline-offset-4 hover:text-[#E54B2B]">info@yeah-amsterdam.nl</a></span>
               <span>·</span>
-              <span>WhatsApp: <a href="https://wa.me/31613939949" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#D94E28]">+31 06 13939949</a></span>
+              <span>WhatsApp: <a href="https://wa.me/31613939949" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#E54B2B]">+31 06 13939949</a></span>
               <span>·</span>
               <span>WeChat: <span className="select-all">yyx9534</span></span>
             </div>
@@ -3587,7 +3790,10 @@ const ServicePage = ({
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
               href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(`Inquiry for Practice ${rawService.number}: ${rawService.title}`)}`}
-              className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-[#D94E28] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#F6F4EF] hover:text-[#141413] transition-colors font-medium shrink-0"
+              className={cn(
+                "inline-flex items-center justify-center gap-3 px-6 py-4 text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium shrink-0",
+                isDark ? "bg-[#E54B2B] hover:bg-white hover:text-[#0B0B0A]" : "bg-[#D94E28] hover:bg-[#F6F4EF] hover:text-[#141413]"
+              )}
             >
               <Mail size={14} /> {t("Email Directly", "发送邮件", "Stuur E-mail")}
             </a>
@@ -3612,7 +3818,7 @@ const ServicePage = ({
         {/* Cross-Practice Navigation Hidden in Standalone Realms */}
         {!isIsolated && (
           <EditorialBlock className="pt-20">
-            <span className="text-xs font-mono uppercase tracking-[0.35em] text-[#141413]/55 block mb-6">
+            <span className={cn("text-xs font-mono uppercase tracking-[0.35em] block mb-6", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
               {t("Other Specialist Teams", "关联专业顾问板块", "Overige Specialistische Teams")}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -3620,18 +3826,35 @@ const ServicePage = ({
                 <Link 
                   key={s.id} 
                   to={`/services/${s.id}`}
-                  className="p-6 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-all group flex flex-col justify-between"
+                  className={cn(
+                    "p-6 transition-all group flex flex-col justify-between",
+                    surfaceCls,
+                    isDark ? "hover:border-[#E54B2B]" : "hover:border-[#D94E28]"
+                  )}
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs font-mono text-[#D94E28] mb-2">
+                    <div className={cn("flex items-center justify-between text-xs font-mono mb-2", accentText)}>
                       <span>{s.badge}</span>
-                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform text-[#141413]/45 group-hover:text-[#D94E28]" />
+                      <ArrowRight
+                        size={14}
+                        className={cn(
+                          "group-hover:translate-x-1 transition-transform",
+                          isDark ? "text-[#F2F0EA]/45 group-hover:text-[#E54B2B]" : "text-[#141413]/45 group-hover:text-[#D94E28]"
+                        )}
+                      />
                     </div>
-                    <h4 className="font-serif text-lg text-[#141413] group-hover:italic transition-all">{s.title}</h4>
+                    <h4
+                      className={cn(
+                        "text-lg transition-all",
+                        isDark ? "font-display font-medium text-white group-hover:text-[#E54B2B]" : "font-serif text-[#141413] group-hover:italic"
+                      )}
+                    >
+                      {s.title}
+                    </h4>
                     {s.subBrand && (
-                      <p className="text-[11px] font-mono text-[#141413]/55 mt-1">{s.subBrand}</p>
+                      <p className={cn("text-[11px] font-mono mt-1", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>{s.subBrand}</p>
                     )}
-                    <p className="text-xs text-[#141413]/65 font-light mt-2 line-clamp-2">{s.tagline}</p>
+                    <p className={cn("text-xs font-light mt-2 line-clamp-2", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>{s.tagline}</p>
                   </div>
                 </Link>
               ))}
@@ -3881,12 +4104,7 @@ const AnimatedRoutes = ({
 const RealmAppContent = () => {
   const { t } = useLanguage();
   const { realm } = useDomainRealm();
-  const location = useLocation();
-  const isDarkStudio =
-    realm === "studio" &&
-    (location.pathname === "/" ||
-      location.pathname.startsWith("/rates") ||
-      location.pathname.startsWith("/playbooks"));
+  const isDarkStudio = realm === "studio";
   const realmDefaultCalc = getDefaultCalculatorCategoryForRealm(realm);
   const realmDefaultPractice = getDefaultPracticeForRealm(realm);
 

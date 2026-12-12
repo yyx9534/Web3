@@ -1,29 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  ExternalLink, 
-  Mail, 
-  Clock, 
-  Calendar, 
-  CheckCircle2, 
-  HelpCircle, 
-  ChevronDown, 
-  BookOpen, 
-  Share2, 
-  Sparkles,
-  Building2,
-  Film,
-  Camera,
+import {
+  ArrowLeft,
+  ArrowRight,
+  Mail,
+  Clock,
+  Calendar,
+  CheckCircle2,
+  ChevronDown,
+  Share2,
   Printer,
   Calculator,
-  Download,
   MessageCircle,
   Copy,
-  Check
+  Check,
 } from "lucide-react";
+import { cn } from "@/src/lib/utils";
 import { DETAILED_GUIDES, DetailedGuide } from "./guidesData";
 import {
   CHINA_FIXER_LOCALE_LIST,
@@ -44,7 +37,7 @@ import {
   isDiscreetNicheSlug,
 } from "./domainRealm";
 
-export const GuidePage: React.FC<{ 
+export const GuidePage: React.FC<{
   defaultSlug?: string;
   chinaLocale?: ChinaFixerLocaleCode;
   onOpenCalculator?: (cat?: "consulting" | "video" | "wedding" | "software") => void;
@@ -78,6 +71,7 @@ export const GuidePage: React.FC<{
     : undefined;
   const { t } = useLanguage();
   const { realm, hostRealm } = useDomainRealm();
+  const isDark = realm === "studio";
   const realmHomePath = getRealmHomePath(realm, hostRealm);
   const allowedGuideSlugs = getGuideSlugsForRealm(realm);
   const currentIsDiscreet = isDiscreetNicheSlug(guide?.slug);
@@ -229,15 +223,27 @@ export const GuidePage: React.FC<{
     setTimeout(() => setWechatCopied(false), 2200);
   };
 
+  const accentText = isDark ? "text-[#E54B2B]" : "text-[#D94E28]";
+  const borderColor = isDark ? "border-white/10" : "border-[#141413]/12";
+  const cardSurface = isDark ? "bg-[#131311] border border-white/10" : "bg-white border border-[#141413]/12";
+
   return (
-    <div className="pt-28 md:pt-36 pb-28 px-6 md:px-12 bg-[#F6F4EF] min-h-screen text-[#141413]">
+    <div
+      className={cn(
+        "pt-28 md:pt-36 pb-28 px-6 md:px-12 min-h-screen",
+        isDark ? "bg-[#0B0B0A] text-[#F2F0EA]" : "bg-[#F6F4EF] text-[#141413]"
+      )}
+    >
       <div className="max-w-5xl mx-auto">
         
         {/* Navigation & Breadcrumb */}
-        <EditorialBlock className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#141413]/12 pb-6">
-          <Link 
-            to={realmHomePath} 
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#141413]/60 hover:text-[#D94E28] transition-colors"
+        <EditorialBlock className={cn("mb-10 flex flex-wrap items-center justify-between gap-4 border-b pb-6", borderColor)}>
+          <Link
+            to={realmHomePath}
+            className={cn(
+              "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest transition-colors",
+              isDark ? "text-[#F2F0EA]/60 hover:text-[#E54B2B]" : "text-[#141413]/60 hover:text-[#D94E28]"
+            )}
           >
             <ArrowLeft size={14} />{" "}
             {realm === "advisory"
@@ -248,14 +254,19 @@ export const GuidePage: React.FC<{
               ? t("Back to Wedding Cinema", "返回婚礼影像首页", "Terug naar Trouwfilms")
               : t("Back to Studio Home", "返回影视工作室首页", "Terug naar Studio")}
           </Link>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono text-[#141413]/65 no-print">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[#D94E28] mr-2">
+          <div className={cn("flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono no-print", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
+            <span className={cn("hidden sm:inline-flex items-center gap-1.5 mr-2", accentText)}>
               {guide.category}
             </span>
             {guide.slug !== "memorial-legacy-video-will-amsterdam" && (
               <button
                 onClick={() => onOpenCalculator?.(getCalcCategory())}
-                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D94E28] hover:bg-[#141413] text-white transition-colors rounded-sm cursor-pointer"
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0",
+                  isDark
+                    ? "bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-medium"
+                    : "bg-[#D94E28] hover:bg-[#141413] text-white rounded-sm"
+                )}
                 title={t("Estimate Project Scope & Timeline", "测算预算与周期", "Bereken Projectindicatie")}
               >
                 <Calculator size={12} />
@@ -264,7 +275,12 @@ export const GuidePage: React.FC<{
             )}
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#ECE8DF] text-[#141413] border border-[#141413]/15 transition-colors rounded-sm cursor-pointer"
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1.5 border transition-colors cursor-pointer whitespace-nowrap shrink-0",
+                isDark
+                  ? "bg-[#131311] hover:bg-white/10 text-[#F2F0EA] border-white/15"
+                  : "bg-white hover:bg-[#ECE8DF] text-[#141413] border-[#141413]/15 rounded-sm"
+              )}
               title={t("Save or Print as PDF", "保存/打印为 PDF 备忘录", "Opslaan als PDF")}
             >
               <Printer size={12} />
@@ -272,7 +288,12 @@ export const GuidePage: React.FC<{
             </button>
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#ECE8DF] text-[#141413] border border-[#141413]/15 transition-colors rounded-sm cursor-pointer"
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1.5 border transition-colors cursor-pointer whitespace-nowrap shrink-0",
+                isDark
+                  ? "bg-[#131311] hover:bg-white/10 text-[#F2F0EA] border-white/15"
+                  : "bg-white hover:bg-[#ECE8DF] text-[#141413] border-[#141413]/15 rounded-sm"
+              )}
               title={t("Copy share link", "复制分享链接", "Deellink kopiëren")}
             >
               <Share2 size={12} />
@@ -284,8 +305,8 @@ export const GuidePage: React.FC<{
         {/* Header Kicker, Title, Summary & Meta Stats */}
         <EditorialBlock delay={0.05}>
           {guide.slug === "china-film-production-fixer" && (
-            <div className="mb-5 p-3 bg-white border border-[#141413]/12 flex flex-wrap items-center gap-2 text-[11px] font-mono no-print">
-              <span className="text-[#141413]/55 uppercase tracking-wider mr-1">
+            <div className={cn("mb-5 p-3 flex flex-wrap items-center gap-2 text-[11px] font-mono no-print", cardSurface)}>
+              <span className={cn("uppercase tracking-wider mr-1", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
                 {t("Producer Languages:", "国际制片语言版本：", "Productietalen:")}
               </span>
               {CHINA_FIXER_LOCALE_LIST.map((loc) => {
@@ -295,11 +316,16 @@ export const GuidePage: React.FC<{
                     key={loc.code}
                     to={loc.routePath}
                     hrefLang={loc.hreflang}
-                    className={`px-2.5 py-1 border transition-colors ${
+                    className={cn(
+                      "px-2.5 py-1 border transition-colors",
                       active
-                        ? "bg-[#D94E28] border-[#D94E28] text-white"
+                        ? isDark
+                          ? "bg-[#E54B2B] border-[#E54B2B] text-white"
+                          : "bg-[#D94E28] border-[#D94E28] text-white"
+                        : isDark
+                        ? "bg-[#0B0B0A] border-white/12 text-[#F2F0EA]/75 hover:border-[#E54B2B] hover:text-white"
                         : "bg-[#F6F4EF] border-[#141413]/12 text-[#141413]/75 hover:border-[#D94E28] hover:text-[#D94E28]"
-                    }`}
+                    )}
                   >
                     {loc.label} · {loc.nativeName}
                   </Link>
@@ -309,55 +335,72 @@ export const GuidePage: React.FC<{
           )}
 
           <div className="mb-4">
-            <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#D94E28]">
+            <span className={cn("text-[11px] font-mono uppercase tracking-[0.25em]", accentText)}>
               {guide.badge}
             </span>
           </div>
 
           {/* Article Title */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#141413] mb-6 leading-[1.2] tracking-tight text-balance">
+          <h1
+            className={cn(
+              "text-3xl sm:text-4xl md:text-5xl mb-6 leading-[1.15] tracking-tight text-balance",
+              isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]"
+            )}
+          >
             {guide.title}
           </h1>
 
           {/* Subtitle / Executive Summary */}
-          <p className="text-base sm:text-lg md:text-xl text-[#141413]/75 font-light leading-relaxed mb-8 max-w-4xl">
+          <p className={cn("text-base sm:text-lg md:text-xl font-light leading-relaxed mb-8 max-w-4xl", isDark ? "text-[#F2F0EA]/75" : "text-[#141413]/75")}>
             {guide.subtitle}
           </p>
 
           {/* Meta Stats Row */}
-          <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#141413]/60 mb-10 pb-8 border-b border-[#141413]/12">
+          <div className={cn("flex flex-wrap items-center gap-6 text-xs font-mono mb-10 pb-8 border-b", borderColor, isDark ? "text-[#F2F0EA]/60" : "text-[#141413]/60")}>
             <span className="inline-flex items-center gap-1.5">
-              <Clock size={14} className="text-[#D94E28]" /> {guide.readTime}
+              <Clock size={14} className={accentText} /> {guide.readTime}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar size={14} className="text-[#D94E28]" /> {guide.updatedDate}
+              <Calendar size={14} className={accentText} /> {guide.updatedDate}
             </span>
             <a
               href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
-              className="inline-flex items-center gap-1.5 text-[#141413] hover:text-[#D94E28] underline underline-offset-4 transition-colors select-all"
+              className={cn(
+                "inline-flex items-center gap-1.5 underline underline-offset-4 transition-colors select-all",
+                isDark ? "text-[#F2F0EA] hover:text-[#E54B2B]" : "text-[#141413] hover:text-[#D94E28]"
+              )}
             >
-              <Mail size={14} className="text-[#D94E28]" /> info@yeah-amsterdam.nl
+              <Mail size={14} className={accentText} /> info@yeah-amsterdam.nl
             </a>
             <span>
-              {t("Practice Lead:", "归属部门：", "Vakgebied:")} <Link to={`/services/${guide.relatedPracticeId}`} className="text-[#141413] hover:text-[#D94E28] underline underline-offset-4 ml-1">{guide.relatedPracticeName}</Link>
+              {t("Practice Lead:", "归属部门：", "Vakgebied:")}{" "}
+              <Link
+                to={`/services/${guide.relatedPracticeId}`}
+                className={cn(
+                  "underline underline-offset-4 ml-1 transition-colors",
+                  isDark ? "text-[#F2F0EA] hover:text-[#E54B2B]" : "text-[#141413] hover:text-[#D94E28]"
+                )}
+              >
+                {guide.relatedPracticeName}
+              </Link>
             </span>
           </div>
         </EditorialBlock>
 
-        {/* Hero Visual Banner with Key Metrics Overlay (Full Color Editorial Photo) */}
-        <EditorialBlock delay={0.08} className="relative mb-14 overflow-hidden border border-[#141413]/12 bg-white shadow-sm">
-          <div className="relative aspect-[21/9] sm:aspect-[21/8] overflow-hidden">
-            <img 
-              src={guide.heroImage} 
+        {/* Hero Visual Banner with Key Metrics Strip */}
+        <EditorialBlock delay={0.08} className={cn("relative mb-14 overflow-hidden", cardSurface)}>
+          <div className="relative aspect-[21/9] sm:aspect-[21/8] overflow-hidden bg-[#0B0B0A]">
+            <img
+              src={guide.heroImage}
               alt={guide.title}
               className="w-full h-full object-cover"
               loading="lazy"
               referrerPolicy="no-referrer"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/45 via-transparent to-transparent" />
+            <div className={cn("absolute inset-0 bg-gradient-to-t via-transparent to-transparent", isDark ? "from-[#0B0B0A]/80" : "from-[#141413]/45")} />
           </div>
 
-          <div className="p-6 md:p-8 bg-white border-t border-[#141413]/10">
+          <div className={cn("p-6 md:p-8 border-t", borderColor, isDark ? "bg-[#131311]" : "bg-white")}>
             <motion.div
               variants={editorialStaggerContainer}
               initial="hidden"
@@ -367,9 +410,20 @@ export const GuidePage: React.FC<{
               className="grid grid-cols-2 sm:grid-cols-4 gap-4"
             >
               {guide.highlights.map((h, i) => (
-                <motion.div key={i} variants={editorialCardVariants} className="p-3 bg-[#F6F4EF] border border-[#141413]/8">
-                  <div className="text-[10px] font-mono text-[#141413]/55 uppercase tracking-wider mb-1">{h.label}</div>
-                  <div className="text-xs md:text-sm font-medium text-[#141413]">{h.value}</div>
+                <motion.div
+                  key={i}
+                  variants={editorialCardVariants}
+                  className={cn(
+                    "p-3 border",
+                    isDark ? "bg-[#0B0B0A] border-white/10" : "bg-[#F6F4EF] border-[#141413]/8"
+                  )}
+                >
+                  <div className={cn("text-[10px] font-mono uppercase tracking-wider mb-1", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
+                    {h.label}
+                  </div>
+                  <div className={cn("text-xs md:text-sm font-medium tabular-nums", isDark ? "text-white" : "text-[#141413]")}>
+                    {h.value}
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -378,7 +432,7 @@ export const GuidePage: React.FC<{
 
         {/* Introduction */}
         <EditorialBlock className="max-w-none mb-16">
-          <div className="p-6 md:p-8 bg-white border border-[#141413]/12 leading-relaxed text-sm md:text-base text-[#141413]/85 font-light">
+          <div className={cn("p-6 md:p-8 leading-relaxed text-sm md:text-base font-light", cardSurface, isDark ? "text-[#F2F0EA]/85" : "text-[#141413]/85")}>
             <p className="mb-0">{guide.introduction}</p>
           </div>
         </EditorialBlock>
@@ -386,17 +440,22 @@ export const GuidePage: React.FC<{
         {/* Content Sections */}
         <div className="space-y-16">
           {guide.sections.map((section, sIdx) => (
-            <EditorialSection key={sIdx} className="scroll-mt-28 border-b border-[#141413]/12 pb-12">
-              <h2 className="text-2xl sm:text-3xl font-serif text-[#141413] mb-2 leading-snug">
+            <EditorialSection key={sIdx} className={cn("scroll-mt-28 border-b pb-12", borderColor)}>
+              <h2
+                className={cn(
+                  "text-2xl sm:text-3xl mb-2 leading-snug",
+                  isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif text-[#141413]"
+                )}
+              >
                 {section.title}
               </h2>
               {section.subtitle && (
-                <p className="text-xs font-mono uppercase tracking-wider text-[#D94E28] mb-6">
+                <p className={cn("text-xs font-mono uppercase tracking-wider mb-6", accentText)}>
                   {section.subtitle}
                 </p>
               )}
 
-              <p className="text-sm md:text-base text-[#141413]/80 font-light leading-relaxed mb-6">
+              <p className={cn("text-sm md:text-base font-light leading-relaxed mb-6", isDark ? "text-[#F2F0EA]/80" : "text-[#141413]/80")}>
                 {section.content}
               </p>
 
@@ -404,8 +463,8 @@ export const GuidePage: React.FC<{
               {section.bulletPoints && section.bulletPoints.length > 0 && (
                 <ul className="space-y-3 mb-6 pl-2">
                   {section.bulletPoints.map((bp, bpIdx) => (
-                    <li key={bpIdx} className="flex items-start gap-3 text-sm text-[#141413]/85 font-light">
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#D94E28] mt-2 shrink-0" />
+                    <li key={bpIdx} className={cn("flex items-start gap-3 text-sm font-light", isDark ? "text-[#F2F0EA]/85" : "text-[#141413]/85")}>
+                      <span className={cn("inline-block w-1.5 h-1.5 mt-2 shrink-0", isDark ? "bg-[#E54B2B]" : "rounded-full bg-[#D94E28]")} />
                       <span className="leading-relaxed">{bp}</span>
                     </li>
                   ))}
@@ -414,20 +473,27 @@ export const GuidePage: React.FC<{
 
               {/* Table Data */}
               {section.tableData && (
-                <div className="my-8 overflow-x-auto border border-[#141413]/15 bg-white">
-                  <table className="w-full text-left border-collapse text-xs md:text-sm">
+                <div className={cn("my-8 overflow-x-auto border", isDark ? "border-white/15 bg-[#131311]" : "border-[#141413]/15 bg-white")}>
+                  <table className="w-full text-left border-collapse text-xs md:text-sm tabular-nums">
                     <thead>
-                      <tr className="border-b border-[#141413]/15 bg-[#ECE8DF] text-[#141413] font-mono uppercase tracking-wider">
+                      <tr className={cn("border-b font-mono uppercase tracking-wider", isDark ? "border-white/15 bg-white/[0.04] text-white" : "border-[#141413]/15 bg-[#ECE8DF] text-[#141413]")}>
                         {section.tableData.headers.map((h, hIdx) => (
                           <th key={hIdx} className="p-4 font-semibold">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#141413]/8 font-light text-[#141413]/80">
+                    <tbody className={cn("divide-y font-light", isDark ? "divide-white/10 text-[#F2F0EA]/80" : "divide-[#141413]/8 text-[#141413]/80")}>
                       {section.tableData.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="hover:bg-[#F6F4EF] transition-colors">
+                        <tr key={rIdx} className={cn("transition-colors", isDark ? "hover:bg-white/[0.03]" : "hover:bg-[#F6F4EF]")}>
                           {row.map((cell, cIdx) => (
-                            <td key={cIdx} className={cIdx === 0 ? "p-4 font-medium text-[#141413] font-mono text-xs" : "p-4"}>
+                            <td
+                              key={cIdx}
+                              className={
+                                cIdx === 0
+                                  ? cn("p-4 font-medium font-mono text-xs", isDark ? "text-white" : "text-[#141413]")
+                                  : "p-4"
+                              }
+                            >
                               {cell}
                             </td>
                           ))}
@@ -440,8 +506,15 @@ export const GuidePage: React.FC<{
 
               {/* Callout Box */}
               {section.calloutBox && (
-                <div className="my-6 p-5 border border-[#D94E28]/30 bg-[#D94E28]/5 text-[#141413] text-xs md:text-sm leading-relaxed rounded-sm flex items-start gap-3">
-                  <CheckCircle2 size={16} className="text-[#D94E28] mt-0.5 shrink-0" />
+                <div
+                  className={cn(
+                    "my-6 p-5 border text-xs md:text-sm leading-relaxed flex items-start gap-3",
+                    isDark
+                      ? "border-[#E54B2B]/35 bg-[#E54B2B]/[0.08] text-[#F2F0EA]"
+                      : "border-[#D94E28]/30 bg-[#D94E28]/5 text-[#141413] rounded-sm"
+                  )}
+                >
+                  <CheckCircle2 size={16} className={cn(accentText, "mt-0.5 shrink-0")} />
                   <div>{section.calloutBox.text}</div>
                 </div>
               )}
@@ -451,12 +524,12 @@ export const GuidePage: React.FC<{
 
         {/* FAQ Accordion Section */}
         {guide.faqs && guide.faqs.length > 0 && (
-          <EditorialBlock className="py-14 border-b border-[#141413]/12">
+          <EditorialBlock className={cn("py-14 border-b", borderColor)}>
             <div className="mb-8">
-              <span className="text-[11px] font-mono text-[#D94E28] uppercase tracking-widest block mb-2">
+              <span className={cn("text-[11px] font-mono uppercase tracking-widest block mb-2", accentText)}>
                 {t("Frequently Addressed Inquiries", "核心问题解答", "Veelgestelde Vragen")}
               </span>
-              <h3 className="text-2xl sm:text-3xl font-serif text-[#141413]">
+              <h3 className={cn("text-2xl sm:text-3xl", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
                 {t("Detailed Practice FAQ", "实操常见问题 FAQ", "Praktische FAQ")}
               </h3>
             </div>
@@ -465,17 +538,28 @@ export const GuidePage: React.FC<{
               {guide.faqs.map((faq, fIdx) => {
                 const isOpen = openFaqIdx === fIdx;
                 return (
-                  <div key={fIdx} className="border border-[#141413]/12 bg-white overflow-hidden">
+                  <div key={fIdx} className={cn("overflow-hidden", cardSurface)}>
                     <button
                       onClick={() => setOpenFaqIdx(isOpen ? null : fIdx)}
                       className="w-full p-5 text-left flex items-center justify-between gap-4 group cursor-pointer"
                     >
-                      <span className="text-sm md:text-base font-serif text-[#141413] group-hover:text-[#D94E28] transition-colors">
+                      <span
+                        className={cn(
+                          "text-sm md:text-base transition-colors",
+                          isDark
+                            ? "font-display font-medium text-white group-hover:text-[#E54B2B]"
+                            : "font-serif text-[#141413] group-hover:text-[#D94E28]"
+                        )}
+                      >
                         {faq.q}
                       </span>
-                      <ChevronDown 
-                        size={16} 
-                        className={`text-[#141413]/50 transition-transform shrink-0 ${isOpen ? "rotate-180 text-[#D94E28]" : ""}`}
+                      <ChevronDown
+                        size={16}
+                        className={cn(
+                          "transition-transform shrink-0",
+                          isDark ? "text-[#F2F0EA]/50" : "text-[#141413]/50",
+                          isOpen && (isDark ? "rotate-180 text-[#E54B2B]" : "rotate-180 text-[#D94E28]")
+                        )}
                       />
                     </button>
                     <AnimatePresence>
@@ -486,7 +570,7 @@ export const GuidePage: React.FC<{
                           exit={{ height: 0, opacity: 0 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-5 pb-5 pt-3 text-xs md:text-sm text-[#141413]/75 font-light leading-relaxed border-t border-[#141413]/8">
+                          <div className={cn("px-5 pb-5 pt-3 text-xs md:text-sm font-light leading-relaxed border-t", isDark ? "text-[#F2F0EA]/75 border-white/10" : "text-[#141413]/75 border-[#141413]/8")}>
                             {faq.a}
                           </div>
                         </motion.div>
@@ -499,17 +583,22 @@ export const GuidePage: React.FC<{
           </EditorialBlock>
         )}
 
-        {/* Engagement CTA Banner (Warm Obsidian Editorial Contrast Block) */}
-        <EditorialBlock className="mt-14 p-8 md:p-12 bg-[#161514] text-[#F6F4EF] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        {/* Engagement CTA Banner */}
+        <EditorialBlock
+          className={cn(
+            "mt-14 p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8",
+            isDark ? "bg-[#131311] border border-white/12 text-[#F2F0EA]" : "bg-[#161514] text-[#F6F4EF]"
+          )}
+        >
           <div className="max-w-xl">
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-[#D94E28] block mb-2">
+            <span className={cn("text-[10px] font-mono uppercase tracking-[0.3em] block mb-2", isDark ? "text-[#E54B2B]" : "text-[#D94E28]")}>
               {t(
                 "Operational Liaison in Amsterdam · KVK-nummer: 76958663",
                 "阿姆斯特丹本地执行团队 · KVK-nummer: 76958663",
                 "Operationeel Team in Amsterdam · KVK-nummer: 76958663"
               )}
             </span>
-            <h4 className="text-2xl md:text-3xl font-serif text-white mb-2">
+            <h4 className={cn("text-2xl md:text-3xl text-white mb-2", isDark ? "font-display font-semibold" : "font-serif")}>
               {guide.slug === "memorial-legacy-video-will-amsterdam"
                 ? t(
                     "If You Would Rather Just Stay Present",
@@ -518,7 +607,7 @@ export const GuidePage: React.FC<{
                   )
                 : t("Ready to Initiate Your Engagement?", "准备开启您的荷兰项目或拍摄计划？", "Klaar om Uw Project in Amsterdam te Starten?")}
             </h4>
-            <p className="text-xs text-[#F6F4EF]/75 font-light leading-relaxed mb-3">
+            <p className="text-xs text-[#F2F0EA]/75 font-light leading-relaxed mb-3">
               {guide.slug === "memorial-legacy-video-will-amsterdam"
                 ? t(
                     "Send a quiet note to info@yeah-amsterdam.nl whenever you are ready—no rushed calls or sales follow-ups. WhatsApp (+31 06 13939949) and WeChat (yyx9534) are also checked discreetly.",
@@ -531,10 +620,10 @@ export const GuidePage: React.FC<{
                     "Neem bij voorkeur contact op via e-mail (info@yeah-amsterdam.nl) of het formulier, of gebruik WhatsApp (+31 06 13939949) of WeChat (yyx9534)."
                   )}
             </p>
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F6F4EF]/70">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#F2F0EA]/70">
               <a
                 href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
-                className="select-all text-white underline underline-offset-4 hover:text-[#D94E28] transition-colors font-medium"
+                className="select-all text-white underline underline-offset-4 hover:text-[#E54B2B] transition-colors font-medium"
               >
                 {t("Email (Preferred):", "优先邮箱:", "E-mail:")} info@yeah-amsterdam.nl
               </a>
@@ -543,7 +632,7 @@ export const GuidePage: React.FC<{
                 href={`https://wa.me/31613939949?text=${encodeURIComponent(`Hello YEAH Agency Amsterdam, I have an inquiry regarding: ${guide.title}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#D94E28] transition-colors"
+                className="hover:text-[#E54B2B] transition-colors"
               >
                 WhatsApp: +31 06 13939949
               </a>
@@ -551,9 +640,9 @@ export const GuidePage: React.FC<{
               <button
                 type="button"
                 onClick={handleCopyWechat}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-sm transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
               >
-                {wechatCopied ? <Check size={12} className="text-[#D94E28]" /> : <Copy size={12} />}
+                {wechatCopied ? <Check size={12} className="text-[#E54B2B]" /> : <Copy size={12} />}
                 <span>{wechatCopied ? t("WeChat Copied: yyx9534", "微信已复制: yyx9534", "WeChat gekopieerd: yyx9534") : t("WeChat: yyx9534", "微信号: yyx9534", "WeChat: yyx9534")}</span>
               </button>
             </div>
@@ -561,7 +650,10 @@ export const GuidePage: React.FC<{
           <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0 no-print">
             <a
               href={`mailto:info@yeah-amsterdam.nl?subject=${encodeURIComponent(guide.title)}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#D94E28] hover:bg-[#e55b35] text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap"
+              className={cn(
+                "inline-flex items-center justify-center gap-2 px-5 py-3.5 text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium whitespace-nowrap",
+                isDark ? "bg-[#E54B2B] hover:bg-white hover:text-[#0B0B0A]" : "bg-[#D94E28] hover:bg-[#e55b35]"
+              )}
             >
               <Mail size={14} />
               <span>{t("Email Directly", "发送邮件咨询", "Stuur E-mail")}</span>
@@ -574,13 +666,13 @@ export const GuidePage: React.FC<{
                   `Engagement Inquiry regarding ${guide.title}`
                 )
               }
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F6F4EF] text-[#141413] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-[#F2F0EA] text-[#0B0B0A] font-mono text-xs uppercase tracking-widest hover:bg-white transition-colors font-medium whitespace-nowrap cursor-pointer"
             >
-              <Calculator size={14} className="text-[#D94E28]" />
+              <Calculator size={14} className={accentText} />
               <span>{t("Online Inquiry", "在线提交需求", "Online Aanvraag")}</span>
             </button>
             {guide.slug !== "memorial-legacy-video-will-amsterdam" && (
-              <button 
+              <button
                 type="button"
                 onClick={() => onOpenCalculator?.(getCalcCategory())}
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 text-white font-mono text-xs uppercase tracking-widest border border-white/15 transition-colors font-medium cursor-pointer whitespace-nowrap"
@@ -603,28 +695,46 @@ export const GuidePage: React.FC<{
         {/* Explore Other Guides (Strictly Scoped to Active Realm) */}
         {relatedRealmGuides.length > 0 && (
           <EditorialBlock className="pt-20">
-            <span className="text-xs font-mono uppercase tracking-[0.3em] text-[#141413]/55 block mb-6">
+            <span className={cn("text-xs font-mono uppercase tracking-[0.3em] block mb-6", isDark ? "text-[#F2F0EA]/55" : "text-[#141413]/55")}>
               {t("Related Guides & Resources", "同领域相关实操指南", "Gerelateerde Gidsen & Dossiers")}
             </span>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {relatedRealmGuides.map((other) => (
-                <Link 
+                <Link
                   key={other.slug}
                   to={`/guides/${other.slug}`}
-                  className="p-6 bg-white border border-[#141413]/12 hover:border-[#D94E28] transition-all group flex flex-col justify-between"
+                  className={cn(
+                    "p-6 transition-all group flex flex-col justify-between",
+                    cardSurface,
+                    isDark ? "hover:border-[#E54B2B]" : "hover:border-[#D94E28]"
+                  )}
                 >
                   <div>
-                    <div className="text-[10px] font-mono text-[#D94E28] uppercase tracking-wider mb-2">
+                    <div className={cn("text-[10px] font-mono uppercase tracking-wider mb-2", accentText)}>
                       {other.category}
                     </div>
-                    <h5 className="font-serif text-lg text-[#141413] group-hover:italic transition-all mb-2 leading-snug">
+                    <h5
+                      className={cn(
+                        "text-lg transition-all mb-2 leading-snug",
+                        isDark
+                          ? "font-display font-medium text-white group-hover:text-[#E54B2B]"
+                          : "font-serif text-[#141413] group-hover:italic"
+                      )}
+                    >
                       {other.title}
                     </h5>
-                    <p className="text-xs text-[#141413]/65 font-light line-clamp-2">
+                    <p className={cn("text-xs font-light line-clamp-2", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
                       {other.subtitle}
                     </p>
                   </div>
-                  <div className="mt-4 pt-4 border-t border-[#141413]/8 flex items-center justify-between text-xs font-mono text-[#141413]/60 group-hover:text-[#D94E28]">
+                  <div
+                    className={cn(
+                      "mt-4 pt-4 border-t flex items-center justify-between text-xs font-mono transition-colors",
+                      isDark
+                        ? "border-white/10 text-[#F2F0EA]/60 group-hover:text-[#E54B2B]"
+                        : "border-[#141413]/8 text-[#141413]/60 group-hover:text-[#D94E28]"
+                    )}
+                  >
                     <span>{other.readTime}</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>

@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ShieldCheck, FileText, Scale, Lock, Clock, MessageCircle, Mail } from "lucide-react";
+import { cn } from "@/src/lib/utils";
 import { useLanguage } from "./i18n";
+import { useDomainRealm } from "./domainRealm";
 
 export type LegalDocType = "privacy" | "terms";
 
@@ -12,6 +14,8 @@ interface LegalPageProps {
 
 export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => {
   const { lang, t } = useLanguage();
+  const { realm } = useDomainRealm();
+  const isDark = realm === "studio";
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -188,13 +192,24 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
 
   const sections = type === "privacy" ? privacySections : termsSections;
 
+  const accentText = isDark ? "text-[#E54B2B]" : "text-[#D94E28]";
+  const borderCls = isDark ? "border-white/10" : "border-[#141413]/12";
+
   return (
-    <div className="min-h-screen bg-[#F6F4EF] text-[#141413] pt-28 pb-24 px-6 md:px-12">
+    <div
+      className={cn(
+        "min-h-screen pt-28 pb-24 px-6 md:px-12",
+        isDark ? "bg-[#0B0B0A] text-[#F2F0EA]" : "bg-[#F6F4EF] text-[#141413]"
+      )}
+    >
       <div className="max-w-4xl mx-auto">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#141413]/12 mb-10">
+        <div className={cn("flex flex-wrap items-center justify-between gap-4 pb-8 border-b mb-10", borderCls)}>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#141413]/65 hover:text-[#D94E28] transition-colors"
+            className={cn(
+              "inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest transition-colors",
+              isDark ? "text-[#F2F0EA]/65 hover:text-[#E54B2B]" : "text-[#141413]/65 hover:text-[#D94E28]"
+            )}
           >
             <ArrowLeft size={13} />
             <span>{t("Back to Studio Overview", "返回工作室主页", "Terug naar Overzicht")}</span>
@@ -203,21 +218,31 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
           <div className="flex items-center gap-2">
             <Link
               to="/privacy-policy"
-              className={`px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors ${
+              className={cn(
+                "px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors",
                 type === "privacy"
-                  ? "bg-[#141413] text-[#F6F4EF] border-[#141413]"
+                  ? isDark
+                    ? "bg-[#E54B2B] text-white border-[#E54B2B]"
+                    : "bg-[#141413] text-[#F6F4EF] border-[#141413]"
+                  : isDark
+                  ? "bg-[#131311] text-[#F2F0EA]/75 border-white/15 hover:border-[#E54B2B]"
                   : "bg-white text-[#141413]/75 border-[#141413]/15 hover:border-[#D94E28]"
-              }`}
+              )}
             >
               {t("Privacy (GDPR / AVG)", "隐私政策 (GDPR)", "Privacyverklaring")}
             </Link>
             <Link
               to="/terms"
-              className={`px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors ${
+              className={cn(
+                "px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors",
                 type === "terms"
-                  ? "bg-[#141413] text-[#F6F4EF] border-[#141413]"
+                  ? isDark
+                    ? "bg-[#E54B2B] text-white border-[#E54B2B]"
+                    : "bg-[#141413] text-[#F6F4EF] border-[#141413]"
+                  : isDark
+                  ? "bg-[#131311] text-[#F2F0EA]/75 border-white/15 hover:border-[#E54B2B]"
                   : "bg-white text-[#141413]/75 border-[#141413]/15 hover:border-[#D94E28]"
-              }`}
+              )}
             >
               {t("Terms & Conditions", "商业条款 (Algemene Voorwaarden)", "Algemene Voorwaarden")}
             </Link>
@@ -226,7 +251,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
 
         {/* Header */}
         <div className="mb-12">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-[#D94E28] mb-3">
+          <div className={cn("inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] mb-3", accentText)}>
             {type === "privacy" ? <Lock size={13} /> : <Scale size={13} />}
             <span>
               {type === "privacy"
@@ -235,23 +260,28 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif font-normal text-[#141413] leading-tight mb-4">
+          <h1
+            className={cn(
+              "text-3xl sm:text-5xl leading-tight mb-4",
+              isDark ? "font-display font-semibold tracking-tight text-white" : "font-serif font-normal text-[#141413]"
+            )}
+          >
             {type === "privacy"
               ? t("Privacy Policy & Confidentiality Notice", "隐私政策与客户数据保密声明", "Privacyverklaring & Geheimhouding")
               : t("Terms & Conditions (Algemene Voorwaarden)", "商业制片服务通用条款与交付协议", "Algemene Voorwaarden")}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#141413]/65 pt-2">
+          <div className={cn("flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono pt-2", isDark ? "text-[#F2F0EA]/65" : "text-[#141413]/65")}>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={13} className="text-[#D94E28]" />
+              <ShieldCheck size={13} className={accentText} />
               YEAH Agency Amsterdam · KVK-nummer: 76958663
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <FileText size={13} className="text-[#D94E28]" />
+              <FileText size={13} className={accentText} />
               {t("21% BTW Invoicing · Amsterdam, NL", "21% BTW 正规发票 · 荷兰阿姆斯特丹", "21% BTW Facturatie · Amsterdam, NL")}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock size={13} className="text-[#D94E28]" />
+              <Clock size={13} className={accentText} />
               {t("Effective: December 2026", "生效更新：2026 年 12 月", "Bijgewerkt: december 2026")}
             </span>
           </div>
@@ -262,15 +292,18 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
           {sections.map((sec) => (
             <section
               key={sec.num}
-              className="bg-white border border-[#141413]/12 p-6 sm:p-8"
+              className={cn(
+                "border p-6 sm:p-8",
+                isDark ? "bg-[#131311] border-white/10" : "bg-white border-[#141413]/12"
+              )}
             >
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#D94E28] mb-2">
+              <div className={cn("text-[11px] font-mono uppercase tracking-widest mb-2", accentText)}>
                 {t("Article", "条款", "Artikel")} {sec.num}
               </div>
-              <h2 className="text-xl sm:text-2xl font-serif text-[#141413] mb-3">
+              <h2 className={cn("text-xl sm:text-2xl mb-3", isDark ? "font-display font-semibold text-white" : "font-serif text-[#141413]")}>
                 {sec.title}
               </h2>
-              <p className="text-sm text-[#141413]/80 font-light leading-relaxed">
+              <p className={cn("text-sm font-light leading-relaxed", isDark ? "text-[#F2F0EA]/80" : "text-[#141413]/80")}>
                 {sec.body}
               </p>
             </section>
@@ -278,12 +311,17 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
         </div>
 
         {/* Bottom Corporate Contact Card */}
-        <div className="bg-[#161514] text-[#F6F4EF] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div
+          className={cn(
+            "p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6",
+            isDark ? "bg-[#131311] border border-white/12 text-[#F2F0EA]" : "bg-[#161514] text-[#F6F4EF]"
+          )}
+        >
           <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D94E28] block mb-1.5">
+            <span className={cn("text-[11px] font-mono uppercase tracking-widest block mb-1.5", accentText)}>
               {t("Corporate Compliance Desk", "法务与企业合规对接", "Juridisch & Zakelijk Contact")}
             </span>
-            <p className="text-sm text-[#F6F4EF]/85 font-light max-w-xl">
+            <p className="text-sm text-[#F2F0EA]/85 font-light max-w-xl">
               {t(
                 "Need a countersigned NDA, formal PDF quote with our full street address & EU VAT (BTW) number, or vendor onboarding packet? Contact our Amsterdam desk directly.",
                 "如需签署双语 NDA 保密协议、开具带完整街道地址与欧盟 BTW 税号的正式 PDF 报价单或供应商准入资料，请直接联系我们。",
@@ -294,7 +332,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="mailto:info@yeah-amsterdam.nl"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D94E28] hover:bg-white hover:text-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors"
+              className={cn(
+                "inline-flex items-center gap-2 px-4 py-2.5 text-white font-mono text-xs uppercase tracking-wider transition-colors",
+                isDark ? "bg-[#E54B2B] hover:bg-white hover:text-[#0B0B0A]" : "bg-[#D94E28] hover:bg-white hover:text-[#141413]"
+              )}
             >
               <Mail size={13} /> info@yeah-amsterdam.nl
             </a>
@@ -307,7 +348,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
                     type === "privacy" ? "NDA / GDPR Privacy Request" : "Formal Quote & B2B Terms Request"
                   )
                 }
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white hover:text-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white hover:text-[#0B0B0A] text-white font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
               >
                 <Mail size={13} /> {t("Request Packet", "索取书面文件", "Document Aanvragen")}
               </button>
@@ -316,7 +357,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type, onOpenContact }) => 
               href="https://wa.me/31613939949"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white hover:text-[#141413] text-white font-mono text-xs uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white hover:text-[#0B0B0A] text-white font-mono text-xs uppercase tracking-wider transition-colors"
             >
               <MessageCircle size={13} /> WhatsApp
             </a>
