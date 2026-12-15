@@ -930,6 +930,114 @@ function runPrerender() {
     });
   }
 
+  // Dedicated Transparent Rates & European Field Playbooks Route (/rates & /playbooks)
+  const ratesCanonical = `${BASE_ORIGIN}/rates`;
+  const ratesTitle = "Video Production Rates Amsterdam & Expo Playbooks | From €500 — YEAH";
+  const ratesDesc =
+    "Transparent Amsterdam video rates (excl. 21% BTW): Brand Commercials €1,800+, RAI Expo Aftermovies €950+, Horeca Reels €850+, Local Crew €500/4h, 24h Rescue Triage & GDPR Memo.";
+  const ratesFaqs = [
+    {
+      q: "How can an exhibitor film 2 months of LinkedIn buyer proof in 90 minutes at Amsterdam RAI or Hannover Messe?",
+      a: "Instead of shutting down your booth for a full day, follow our 5-question interview blueprint across 3 overseas buyers right at your stand (90 minutes total filming). You walk away with 1 flagship expo aftermovie plus 3 client endorsement cuts ready for 8 weeks of LinkedIn distribution.",
+    },
+    {
+      q: "What are the EU GDPR portrait rules and wireless microphone RF rules when filming at European trade shows?",
+      a: "Never film readable attendee name badges, confidential NDA prototypes, or screen specs without written consent. Keep sharp focus tight on signed booth staff/interviewees (f/2.0–f/2.8) so passing crowd stays legally unidentifiable. In NL/DE/ES halls, avoid congested 2.4 GHz Wi-Fi bands—use EU-legal 470–694 MHz UHF or 32-bit float bodypacks.",
+    },
+    {
+      q: "How do I know if damaged footage can be rescued in 24 hours instead of re-shooting?",
+      a: "Check 3 thresholds: (1) If voices are not clipped at 0 dBFS, AI spectral separation cleans heavy hall echo; (2) 10-bit LOG (S-Log3 / C-Log / LogC) safely recovers +2 to +3 stops overexposure; (3) If your event ends in 12 hours, capture the lead's 30s thesis, 1 buyer quote, and 1 wide + product macro shot first.",
+    },
+  ];
+  for (const rPath of ["rates", "playbooks"]) {
+    routes.push({
+      routePath: rPath,
+      canonicalUrl: ratesCanonical,
+      lang: "en",
+      title: ratesTitle,
+      description: ratesDesc,
+      keywords:
+        "video production cost Amsterdam, Amsterdam RAI videographer rates, 90 minute trade show video blueprint, EU GDPR exhibition filming rules, 24h video rescue Amsterdam, local camera crew Amsterdam €500, AI commercial video pricing Netherlands",
+      ogType: "website",
+      ogImage:
+        "https://i.vimeocdn.com/video/2010646482-5398af13c453aaad0f98b8c5bc813c10f1a9bca1ca8d715547e036055189cba6-d_1280?region=us",
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "YEAH Agency Amsterdam", item: `${BASE_ORIGIN}/` },
+              { "@type": "ListItem", position: 2, name: "Rates & Playbooks", item: ratesCanonical },
+            ],
+          },
+          {
+            "@type": "Service",
+            name: "YEAH Agency Amsterdam — Production Rates & European Expo Playbooks",
+            url: ratesCanonical,
+            description: ratesDesc,
+            provider: {
+              "@type": "Organization",
+              name: "YEAH Agency Amsterdam",
+              url: `${BASE_ORIGIN}/`,
+              email: "info@yeah-amsterdam.nl",
+              telephone: "+31613939949",
+              identifier: { "@type": "PropertyValue", name: "KVK-nummer", value: "76958663" },
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Amsterdam Commercial Video & Crew Packages (excl. 21% BTW)",
+              itemListElement: [
+                { "@type": "Offer", name: "Brand Commercial & Product Film", price: "1800", priceCurrency: "EUR", url: ratesCanonical },
+                { "@type": "Offer", name: "Amsterdam RAI & European Expo Aftermovie", price: "950", priceCurrency: "EUR", url: ratesCanonical },
+                { "@type": "Offer", name: "Horeca, Bol.com & Social Reels Batch", price: "850", priceCurrency: "EUR", url: ratesCanonical },
+                { "@type": "Offer", name: "Local Fixer & Bilingual Camera Crew (4h)", price: "500", priceCurrency: "EUR", url: ratesCanonical },
+                { "@type": "Offer", name: "AI Commercial Concept Video", price: "850", priceCurrency: "EUR", url: ratesCanonical },
+                { "@type": "Offer", name: "24h Emergency Crew / Broken Footage Rescue", price: "1000", priceCurrency: "EUR", url: ratesCanonical },
+              ],
+            },
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: ratesFaqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      },
+      semanticBodyHtml: `
+      ${renderSiteHeaderNav()}
+      <main style="padding: 28px 24px; background: #0B0B0A; color: #F2F0EA; max-width: 980px; margin: 0 auto;">
+        <article>
+          <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: #E54B2B;">RATES, PRODUCTION FORMATS &amp; EUROPEAN FIELD PLAYBOOKS · KVK 76958663</p>
+          <h1>Production Rates &amp; European Shoot Playbooks</h1>
+          <p>${escapeHtml(ratesDesc)}</p>
+          <h2>Core Production Packages (Excl. 21% BTW · €0 Travel Ring A10)</h2>
+          <ul>
+            <li><strong>Brand Commercial &amp; Product Film: From €1,800</strong> — Script, storyboard, 1 full-day 4K/6K cinema crew + lighting, 60–120s master + 2 vertical cutdowns, DaVinci Resolve grade, 7-day delivery.</li>
+            <li><strong>Amsterdam RAI &amp; European Expo Aftermovie: From €950</strong> — Half-day or full-day booth &amp; buyer interview coverage (IBC, GreenTech, Money20/20, PLMA, Interclean, Hannover Messe, MWC), optional 48h rush delivery.</li>
+            <li><strong>Social Reels, Horeca &amp; Bol.com Product Batch: From €850</strong> — 4h storefront or studio shoot delivering 3–5 edited vertical Reels or e-commerce product demos.</li>
+            <li><strong>Local Fixer &amp; Bilingual Camera Crew Hire: €500 / 4h · €850 / 8h</strong> — Senior EN/NL/ZH cameraman in Amsterdam with same-day raw 4K upload.</li>
+            <li><strong>24h Emergency Video Rescue (2× Rush): €1,000+ Crew / €1,100+ Edit Recovery</strong> — Last-minute shoot replacement or overnight salvage of noisy audio &amp; LOG footage.</li>
+          </ul>
+          <h2>90-Minute European Expo Shoot Blueprint &amp; GDPR / RF Compliance</h2>
+          <p>Capture 3 buyer endorsement interviews in 90 minutes using 5 scripted questions for 2 months of LinkedIn proof, while avoiding EU GDPR attendee-badge exposure and 2.4 GHz convention hall Wi-Fi interference.</p>
+          <h2>3-Minute Emergency Rescue Self-Diagnostic</h2>
+          <ul>
+            <li><strong>Audio Echo &amp; Noise Limit:</strong> Voices unclipped below 0 dBFS can be isolated with AI spectral repair; total audio loss pairs existing B-roll with a clean 10-minute smartphone voiceover.</li>
+            <li><strong>10-Bit LOG Overexposure:</strong> S-Log3 / C-Log / LogC tolerates +2 to +3 stops highlight recovery.</li>
+            <li><strong>Last 12h Shoot Priority:</strong> Shoot Lead's 30s thesis, 1 overseas buyer quote, and 1 wide booth + product macro first.</li>
+          </ul>
+          <h2>Frequently Asked Questions</h2>
+          ${ratesFaqs.map((f) => `<section><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></section>`).join("\n          ")}
+          <p>Direct Booking: Email <a href="mailto:info@yeah-amsterdam.nl">info@yeah-amsterdam.nl</a> · WhatsApp <a href="https://wa.me/31613939949">+31 06 13939949</a> · WeChat: yyx9534 · KVK-nummer: 76958663</p>
+        </article>
+      </main>`,
+    });
+  }
+
   for (const route of routes) {
     const cleanRel = route.routePath.replace(/^\/+|\/+$/g, "");
     const html = renderHtmlForRoute(baseHtml, route);

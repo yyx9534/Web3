@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -42,6 +42,45 @@ export const RatesPlaybooksPage = ({
   } | null>(null);
   const [activeExpoTab, setActiveExpoTab] = useState<"blueprint" | "gdpr">("blueprint");
   const [copiedBlueprint, setCopiedBlueprint] = useState(false);
+
+  useEffect(() => {
+    const title = t(
+      "Video Production Rates Amsterdam & Expo Playbooks | From €500 — YEAH",
+      "阿姆斯特丹视频制片透明报价表与欧洲参展/急救实战手册 — YEAH Agency",
+      "Videoproductie Tarieven Amsterdam & Beursdraaiboeken | Vanaf €500 — YEAH"
+    );
+    const description = t(
+      "Transparent Amsterdam video rates (excl. 21% BTW): Brand Commercials €1,800+, RAI Expo Aftermovies €950+, Horeca Reels €850+, Local Crew €500/4h, 24h Rescue Triage & GDPR Memo.",
+      "阿姆斯特丹商业影视全透明起步价（不含 21% BTW）：品牌广告 €1,800+、RAI 展会 €950+、探店/电商短视频 €850+、本地代采 €500 起，含欧洲参展 90 分钟清单与 3 分钟废片自检。",
+      "Transparante vanaf-prijzen in Amsterdam (excl. 21% BTW): Merkfilms €1.800+, RAI Beursvideo €950+, Horeca Reels €850+, Lokale Crew €500/4u en 24u Spoedcheck."
+    );
+    const canonicalUrl = "https://yeah-amsterdam.nl/rates";
+
+    document.title = title;
+    const setMetaTag = (attrName: "name" | "property", attrValue: string, content: string) => {
+      let tag = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attrName, attrValue);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute("content", content);
+    };
+    setMetaTag("name", "description", description);
+    setMetaTag("property", "og:title", title);
+    setMetaTag("property", "og:description", description);
+    setMetaTag("property", "og:url", canonicalUrl);
+    setMetaTag("name", "twitter:title", title);
+    setMetaTag("name", "twitter:description", description);
+
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if (!linkCanonical) {
+      linkCanonical = document.createElement("link");
+      linkCanonical.setAttribute("rel", "canonical");
+      document.head.appendChild(linkCanonical);
+    }
+    linkCanonical.setAttribute("href", canonicalUrl);
+  }, [lang, t]);
 
   const rawMotorsportCase = VIDEO_PRODUCTION_CASES.find(
     (c) => c.id === "case-ai-motorsport-blue"

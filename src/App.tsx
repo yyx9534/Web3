@@ -757,10 +757,22 @@ const usePageSEO = ({
 // --- Scroll To Top On Navigation ---
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace("#", "");
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        window.scrollTo(0, 0);
+      }, 120);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -1293,7 +1305,11 @@ const toHeroSilentBackdropUrl = (rawUrl?: string): string | null => {
   return null;
 };
 
-const Hero = () => {
+const Hero = ({
+  onOpenContact,
+}: {
+  onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
+}) => {
   const { lang, t } = useLanguage();
   const heroCases = HERO_CASE_IDS
     .map((id) => VIDEO_PRODUCTION_CASES.find((c) => c.id === id))
@@ -1541,33 +1557,98 @@ const Hero = () => {
                       <button
                         type="button"
                         onClick={() => setIsPlayingInline(true)}
-                        className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-2.5 px-5 py-3.5 bg-[#E54B2B] hover:bg-white text-white hover:text-[#0B0B0A] font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
                       >
                         <Play size={13} className="fill-current" />
-                        <span>{t("Watch Showreel", "播放导演作品集", "Bekijk Showreel")}</span>
+                        <span>{t("Watch Reel", "播放作品集", "Bekijk Reel")}</span>
                       </button>
                     )}
-                    <a
-                      href="#work"
-                      className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-mono text-xs uppercase tracking-widest transition-colors whitespace-nowrap"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenContact?.(
+                          "video-production",
+                          t(
+                            "Check Shoot Date & Fixed Quote",
+                            "查询拍摄档期与固定报价",
+                            "Beschikbaarheid & Offerte Aanvragen"
+                          )
+                        )
+                      }
+                      className="inline-flex items-center gap-2 px-5 py-3.5 bg-white text-[#0B0B0A] hover:bg-[#E54B2B] hover:text-white font-mono text-xs uppercase tracking-widest transition-colors font-medium cursor-pointer whitespace-nowrap"
                     >
-                      <span>{t("Selected Works ↓", "精选作品 ↓", "Portfolio ↓")}</span>
-                    </a>
+                      <span>{t("Check Date & Quote", "查档期与报价", "Check Datum")}</span>
+                      <ArrowRight size={13} />
+                    </button>
                   </div>
 
-                  <Link
-                    to="/rates"
-                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F2F0EA]/65 hover:text-[#E54B2B] transition-colors"
-                  >
-                    <span>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono uppercase tracking-[0.2em]">
+                    <a
+                      href="#work"
+                      className="text-[#F2F0EA]/75 hover:text-white transition-colors"
+                    >
+                      {t("Selected Works ↓", "精选作品 ↓", "Portfolio ↓")}
+                    </a>
+                    <Link
+                      to="/rates"
+                      className="text-[#E54B2B] hover:text-white transition-colors"
+                    >
                       {t(
-                        "Transparent Rates & Expo Playbooks →",
-                        "查看透明报价表与参展急救手册 →",
-                        "Tarieven & Beursdraaiboek →"
+                        "Rates & Expo Playbooks →",
+                        "透明报价与实战手册 →",
+                        "Tarieven & Draaiboeken →"
                       )}
-                    </span>
-                  </Link>
+                    </Link>
+                  </div>
                 </div>
+              </div>
+
+              {/* 3-Column High-Intent Playbook Entry Strip */}
+              <div className="mt-8 pt-5 border-t border-white/12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                <Link
+                  to="/rates#expo-field-playbook"
+                  className="group flex items-center justify-between gap-3 border-l-2 border-[#E54B2B] pl-3.5 py-1 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E54B2B] block">
+                      01 · {t("RAI & EU Expos", "欧洲展会 · RAI", "RAI & Europese Beurzen")}
+                    </span>
+                    <span className="text-xs font-light text-[#F2F0EA]/80 group-hover:text-white transition-colors truncate block">
+                      {t("90-Min Booth Blueprint & GDPR Memo", "90 分钟 5 问素材清单与 GDPR 备忘", "90-Min Blueprint & AVG/GDPR Gids")}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={14} className="text-[#F2F0EA]/45 group-hover:text-[#E54B2B] shrink-0 transition-colors" />
+                </Link>
+
+                <Link
+                  to="/rates#rescue-triage"
+                  className="group flex items-center justify-between gap-3 border-l-2 border-white/25 hover:border-[#E54B2B] pl-3.5 py-1 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#F2F0EA]/60 group-hover:text-[#E54B2B] transition-colors block">
+                      02 · {t("24h Shoot Rescue", "24h 突发救场", "24u Spoedservice")}
+                    </span>
+                    <span className="text-xs font-light text-[#F2F0EA]/80 group-hover:text-white transition-colors truncate block">
+                      {t("3-Min Broken Footage & Audio Triage", "3 分钟判断废片/噪音能否保住", "3-Minuten Materiaal Zelfcheck")}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={14} className="text-[#F2F0EA]/45 group-hover:text-[#E54B2B] shrink-0 transition-colors" />
+                </Link>
+
+                <Link
+                  to="/guides/wedding-photography-amsterdam"
+                  className="group flex items-center justify-between gap-3 border-l-2 border-white/25 hover:border-[#E54B2B] pl-3.5 py-1 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#F2F0EA]/60 group-hover:text-[#E54B2B] transition-colors block">
+                      03 · {t("Proposals & Stadhuis", "领证与求婚跟拍", "Aanzoek & Trouwfilm")}
+                    </span>
+                    <span className="text-xs font-light text-[#F2F0EA]/80 group-hover:text-white transition-colors truncate block">
+                      {t("Zero-Crowd Canal Map & Rain Plan B", "领证零人潮避坑图与雨天室内 B 计划", "Stadhuis Gids & Regen Back-up")}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={14} className="text-[#F2F0EA]/45 group-hover:text-[#E54B2B] shrink-0 transition-colors" />
+                </Link>
               </div>
             </div>
           </>
@@ -2103,6 +2184,50 @@ const StudioEthosAndDisciplines = ({
                 {t("Full Equipment Kit & Case Studies →", "查看全部器材清单与长文案例 →", "Apparatuur & Cases →")}
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* Verified Productions & 3-Step Zero-Friction Booking SLA */}
+        <div className="mt-16 pt-10 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-5">
+            <span className="text-[10px] font-mono uppercase tracking-[0.26em] text-[#E54B2B] block mb-2.5">
+              {t("Verified Productions · Documented Archive", "已交付真实制片记录 · 全部可点开核验成片", "Geverifieerde Producties")}
+            </span>
+            <p className="text-xs font-mono text-[#F2F0EA]/80 leading-relaxed">
+              Aspadz Fatbike Amsterdam · Amsterdam RAI · Hanshow Europe (Budapest) · Ymoas D2C · Eindhoven Ramen · Woerden Wedding · Tram Dating
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {[
+              {
+                step: "01",
+                title: t("24h CET Date & Quote", "24 小时确认档期与固定报价", "Binnen 24u Vaste Offerte"),
+                desc: t("Email or WhatsApp your brief; receive locked pricing excl. 21% BTW.", "发送需求后 1 个工作日内确认排期与含交付清单报价。", "Direct heldere prijsopgave en beschikbaarheid."),
+              },
+              {
+                step: "02",
+                title: t("Call Sheet & Permits", "确认脚本、通告单与许可", "Draaiboek & Vergunning"),
+                desc: t("EN/NL/ZH prep, RAI/municipal permits & RDW drone clearances.", "三语协同筹备，统筹阿姆斯特丹市政及展会许可。", "NL/EN/ZH voorbereiding, locatie & RDW-drone."),
+              },
+              {
+                step: "03",
+                title: t("48h–7d Master + BTW", "48h 极速 / 7 日交付与正规发票", "48u–7d Levering + BTW"),
+                desc: t("2 revisions, commercial music license & official KvK invoice.", "含 2 轮免费修改、商用配乐授权与荷兰 KvK 发票。", "2 revisies, muzieklicentie & officiële KVK-factuur."),
+              },
+            ].map((item) => (
+              <div key={item.step} className="border-t border-white/15 pt-3">
+                <span className="text-[10px] font-mono text-[#E54B2B] block mb-1">
+                  STEP {item.step}
+                </span>
+                <div className="text-sm font-display font-medium text-white mb-1">
+                  {item.title}
+                </div>
+                <p className="text-xs text-[#F2F0EA]/60 font-light leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -3888,15 +4013,19 @@ const HomePage = ({
   onOpenCalc?: () => void;
 }) => {
   usePageSEO({
-    title: "YEAH Agency | Video Agency & Production Company Amsterdam",
-    description: "High-end video agency & production company in Amsterdam (KVK 76958663): Business comms, YouTube series, RAI expos €950+, commercials €1,800+ & 24h rescue.",
-    keywords: "Video Agency Amsterdam, Video Production Company Amsterdam, Video Production Agency Amsterdam, Video Content Production Company Amsterdam, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, High-End Video Productie Studio, YEAH Agency, YEAH Agency Amsterdam, Video Production Europe, Camera Crew Switzerland France UK Hungary USA, Filming in China Fixer EU US Brands, AI Commercial Video Amsterdam, Videoproductie Amsterdam, RAI Amsterdam IBC Money20/20 Videographer, Emergency Camera Crew 24h, EPR Registratie Nederland",
-    canonicalUrl: "https://yeah-amsterdam.nl/"
+    title: "YEAH Agency | Commercial Video Production Amsterdam",
+    description:
+      "Commercial film & video production studio in Amsterdam (KVK 76958663): brand films (€1,800+), RAI trade expos (€950+), AI cinema & 24h rescue. EN/NL/ZH crew.",
+    keywords:
+      "Video Agency Amsterdam, Video Production Company Amsterdam, Commercial Film Production Netherlands, Videoproductie Amsterdam, Amsterdam RAI Videographer, Business Comms Video Production Amsterdam, YouTube Agency Amsterdam, AI Commercial Video Production, 24h Emergency Camera Crew Amsterdam, Local Fixer Camera Crew Amsterdam, China Film Fixer, KVK 76958663",
+    canonicalUrl: "https://yeah-amsterdam.nl/",
+    ogImage:
+      "https://i.vimeocdn.com/video/2010646482-5398af13c453aaad0f98b8c5bc813c10f1a9bca1ca8d715547e036055189cba6-d_1280?region=us",
   });
 
   return (
     <div className="bg-[#0B0B0A] text-[#F2F0EA]">
-      <Hero />
+      <Hero onOpenContact={onOpenContact} />
       <SelectedWorksWall />
       <StudioEthosAndDisciplines onOpenCalc={onOpenCalc} />
       <Contact onOpenContact={onOpenContact} />
