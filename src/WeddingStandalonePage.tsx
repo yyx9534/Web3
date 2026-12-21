@@ -166,10 +166,10 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
       ? "Trouwfotograaf Amsterdam | Bruidsfotografie & 4K Trouwfilm (€550+) — YEAH"
       : isChineseRoute
       ? zhGuide?.metaTitle ||
-        "荷兰婚礼摄影与跟拍 | 阿姆斯特丹市政厅领证、求婚与城堡婚礼 (€550+) — YEAH"
+        "荷兰婚礼拍摄 | 阿姆斯特丹领证跟拍、求婚、婚纱与 4K 婚礼电影 (€550+) — YEAH"
       : t(
           "Wedding Photographer & Videographer Amsterdam | From €550 · Stadhuis, Proposals & Castles — YEAH",
-          "阿姆斯特丹婚礼摄影与 4K 婚礼电影 | 市政厅领证 · 秘密求婚 · 城堡旅拍 €550 起 — YEAH",
+          "荷兰婚礼拍摄 | 阿姆斯特丹领证跟拍、求婚、婚纱与 4K 婚礼电影 (€550+) — YEAH",
           "Trouwfotograaf Amsterdam | Bruidsfotografie & 4K Trouwfilm (€550+) — YEAH"
         );
     const desc = isDutchRoute
@@ -254,7 +254,7 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
         {
           "@type": "ProfessionalService",
           name: isChineseRoute
-            ? "YEAH Agency Amsterdam — 荷兰婚礼摄影与 4K 婚礼电影"
+            ? "YEAH Agency Amsterdam — 荷兰婚礼拍摄与 4K 婚礼电影"
             : isDutchRoute
             ? "YEAH Trouwfilm & Bruidsfotografie Amsterdam"
             : "YEAH Wedding Cinema Amsterdam",
@@ -639,14 +639,14 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
               <span className="text-[11px] font-mono uppercase tracking-[0.28em] text-[#D94E28] block mb-4">
                 {t(
                   "YEAH Wedding Cinema · Trouwfotograaf Amsterdam · From €550",
-                  "YEAH 荷兰与欧洲婚礼电影 · 透明报价 €550 起 · 次日出预览",
+                  "荷兰婚礼拍摄 · 中文摄影与 4K 婚礼电影 · €550 起 · 次日预览",
                   "YEAH Trouwfilm & Bruidsfotografie · Amsterdam · Vanaf €550"
                 )}
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif text-[#141413] leading-[1.08] tracking-tight mb-6 text-balance">
                 {lang === "zh" ? (
                   <>
-                    阿姆斯特丹与欧洲 <span className="italic text-[#D94E28] font-normal">目的地婚礼电影</span> 与纪实摄影。
+                    荷兰婚礼拍摄：<span className="italic text-[#D94E28] font-normal">阿姆斯特丹领证</span>、求婚与 4K 婚礼电影。
                   </>
                 ) : lang === "nl" ? (
                   <>
@@ -661,7 +661,7 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
               <p className="text-base md:text-lg text-[#141413]/75 font-light leading-relaxed mb-6 max-w-xl">
                 {t(
                   "Bilingual (EN / NL / 中文) editorial storytelling for Amsterdam Stadhuis weddings, surprise canal proposals, Kasteel De Haar estates, and European destinations — delivered with 15 next-day preview stills and transparent upfront rates.",
-                  "专注阿姆斯特丹市政厅领证、运河秘密求婚、德哈尔城堡庄园婚礼与欧洲跨国旅拍。中/英/荷三语团队全程陪伴，拍完次日交付 15 张精修预览，明码标价不含隐形消费。",
+                  "专注荷兰全境婚礼拍摄、阿姆斯特丹市政厅领证跟拍、运河秘密求婚、德哈尔城堡庄园婚礼与婚纱旅拍（覆盖鹿特丹、海牙、乌得勒支、埃因霍温与羊角村）。中/粤/英/荷四语团队，拍完次日交付 15 张精修预览，明码标价不含隐形消费。",
                   "Tweetalige (NL / EN / 中文) bruidsfotografie en 4K trouwfilms voor Stadhuis Amsterdam, verrassingsaanzoeken, Kasteel De Haar en Europa — met transparante prijzen en binnen 24 uur 15 previewfoto's."
                 )}
               </p>

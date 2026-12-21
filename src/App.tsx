@@ -2516,7 +2516,7 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   </li>
                   <li>
                     <Link to="/guides/netherlands-wedding-photography-zh" className={cn(hoverAccentCls, "transition-colors")}>
-                      {t("Chinese Wedding Guide (荷兰婚礼)", "荷兰婚礼与领证全攻略 (中文)", "Chinese Bruidsgids (荷兰婚礼)")}
+                      {t("Chinese Wedding Guide (荷兰婚礼拍摄)", "荷兰婚礼拍摄与领证全攻略 (中文)", "Chinese Bruidsgids (荷兰婚礼拍摄)")}
                     </Link>
                   </li>
                 </>
@@ -2574,7 +2574,7 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   </li>
                   <li>
                     <Link to="/guides/netherlands-wedding-photography-zh" className={cn(hoverAccentCls, "transition-colors")}>
-                      {t("Netherlands Wedding Guide (中文)", "荷兰婚礼摄影与领证攻略 (中文)", "Nederlandse Bruiloftsgids (中文)")}
+                      {t("Netherlands Wedding Guide (荷兰婚礼拍摄)", "荷兰婚礼拍摄与领证攻略 (中文)", "Nederlandse Bruiloftsgids (荷兰婚礼拍摄)")}
                     </Link>
                   </li>
                 </>

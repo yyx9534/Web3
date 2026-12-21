@@ -427,6 +427,71 @@ const buildGuideRoute = (
         },
         mainEntityOfPage: guide.canonicalUrl,
       },
+      ...(guide.slug === "netherlands-wedding-photography-zh"
+        ? [
+            {
+              "@type": "ProfessionalService",
+              name: "YEAH Agency Amsterdam — 荷兰婚礼拍摄与 4K 婚礼电影",
+              url: guide.canonicalUrl,
+              inLanguage: "zh-CN",
+              description: guide.metaDescription,
+              email: "info@yeah-amsterdam.nl",
+              telephone: "+31613939949",
+              priceRange: "€550 - €3,400+",
+              areaServed: [
+                "Netherlands",
+                "Amsterdam",
+                "Rotterdam",
+                "The Hague",
+                "Utrecht",
+                "Kasteel De Haar",
+                "Eindhoven",
+                "Haarlem",
+                "Leiden",
+                "Delft",
+                "Keukenhof",
+                "Giethoorn",
+                "Paris",
+                "Lake Como",
+                "Swiss Alps",
+              ],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "荷兰婚礼拍摄、市政厅领证与秘密求婚套餐",
+                itemListElement: [
+                  {
+                    "@type": "Offer",
+                    name: "阿姆斯特丹秘密求婚与运河情侣短片拍摄 (2–3h)",
+                    price: "550",
+                    priceCurrency: "EUR",
+                    url: guide.canonicalUrl,
+                  },
+                  {
+                    "@type": "Offer",
+                    name: "阿姆斯特丹市政厅领证与运河 Elopement 拍摄 (4–6h)",
+                    price: "950",
+                    priceCurrency: "EUR",
+                    url: guide.canonicalUrl,
+                  },
+                  {
+                    "@type": "Offer",
+                    name: "荷兰德哈尔城堡与庄园全天婚礼拍摄 + 4K 电影 (10–12h)",
+                    price: "2200",
+                    priceCurrency: "EUR",
+                    url: guide.canonicalUrl,
+                  },
+                  {
+                    "@type": "Offer",
+                    name: "欧洲跨国多日目的地婚礼拍摄 (2–3 天)",
+                    price: "3400",
+                    priceCurrency: "EUR",
+                    url: guide.canonicalUrl,
+                  },
+                ],
+              },
+            },
+          ]
+        : []),
       ...(guide.faqs.length > 0
         ? [
             {
@@ -606,6 +671,27 @@ ${CHINA_FIXER_LOCALE_LIST.map(
     out,
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="${escapeHtml(route.canonicalUrl)}" />`
+  );
+  const ogLocale =
+    route.lang === "zh-CN"
+      ? "zh_CN"
+      : route.lang === "nl"
+      ? "nl_NL"
+      : route.lang === "fr"
+      ? "fr_FR"
+      : route.lang === "de"
+      ? "de_DE"
+      : route.lang === "es"
+      ? "es_ES"
+      : route.lang === "ja"
+      ? "ja_JP"
+      : route.lang === "ko"
+      ? "ko_KR"
+      : "en_US";
+  out = replaceOrInjectTag(
+    out,
+    /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:locale" content="${ogLocale}" />`
   );
   out = replaceOrInjectTag(
     out,
