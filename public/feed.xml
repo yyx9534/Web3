@@ -5,7 +5,7 @@
     <link>https://yeah-amsterdam.nl/</link>
     <description>Structured practice dossiers, Dutch corporate formation &amp; EPR briefings, YEAH Agency commercial cinema productions, destination wedding guides, and DriveViewer iOS engineering updates from YEAH Agency Amsterdam (KVK-nummer: 76958663).</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 24 Nov 2026 12:00:00 +0100</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0100</lastBuildDate>
     <atom:link href="https://yeah-amsterdam.nl/feed.xml" rel="self" type="application/rss+xml" />
 
     <item>
@@ -105,6 +105,24 @@
       <pubDate>Fri, 04 Dec 2026 13:30:00 +0100</pubDate>
       <description>Last-minute camera crew dispatch across Amsterdam &amp; RAI (€1,000+ / 4h, €1,700+ / 8h excl. BTW) and 24-hour bad-footage rescue editing (€1,100+ excl. BTW): repairing echoing interview audio, mismatched LOG colors, shaky shots, and stalled edits.</description>
       <category>24h Emergency Rescue</category>
+    </item>
+
+    <item>
+      <title>荷兰婚礼摄影与跟拍指南 | 阿姆斯特丹市政厅领证、秘密求婚、古堡婚礼与雨天备选全攻略</title>
+      <link>https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh</link>
+      <guid>https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh</guid>
+      <pubDate>Mon, 21 Dec 2026 10:00:00 +0100</pubDate>
+      <description>荷兰中文婚礼摄影与 4K 婚礼电影团队（YEAH Agency Amsterdam）：阿姆斯特丹市政厅领证、运河秘密求婚（€550 起）、Elopement（€950 起）、德哈尔城堡全天婚礼（€2,200 起），含次日 15 张精修预览、零人潮避坑点位图与雨天 B 计划清单。</description>
+      <category>Wedding Photography</category>
+    </item>
+
+    <item>
+      <title>Transparent Studio Rates, 90-Min Expo Blueprint &amp; 24h Rescue Triage — YEAH Agency Amsterdam</title>
+      <link>https://yeah-amsterdam.nl/rates</link>
+      <guid>https://yeah-amsterdam.nl/rates</guid>
+      <pubDate>Mon, 21 Dec 2026 10:30:00 +0100</pubDate>
+      <description>Transparent B2B video production pricing in Amsterdam (€1,800+ Brand Commercials, €950+ RAI &amp; EU Expos, €850+ Horeca/Bol.com Reels, €500/4h Local Fixer, 2× 24h Rescue), plus the 90-Minute Expo Interview Blueprint and 3-Minute Footage Triage.</description>
+      <category>Rates &amp; Playbooks</category>
     </item>
   </channel>
 </rss>

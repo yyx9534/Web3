@@ -2514,6 +2514,11 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                       {t("Wedding Planning FAQ", "备婚常见问题解答", "Veelgestelde Vragen")}
                     </a>
                   </li>
+                  <li>
+                    <Link to="/guides/netherlands-wedding-photography-zh" className={cn(hoverAccentCls, "transition-colors")}>
+                      {t("Chinese Wedding Guide (荷兰婚礼)", "荷兰婚礼与领证全攻略 (中文)", "Chinese Bruidsgids (荷兰婚礼)")}
+                    </Link>
+                  </li>
                 </>
               ) : (
                 <>
@@ -2565,6 +2570,11 @@ const Footer = ({ onOpenContact }: { onOpenContact?: () => void }) => {
                   <li>
                     <Link to="/guides/wedding-photography-amsterdam" className={cn(hoverAccentCls, "transition-colors")}>
                       {t("Destination Wedding Films Archive", "欧洲目的地婚礼电影专档", "Trouwfilms & Bruidsfotografie")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/netherlands-wedding-photography-zh" className={cn(hoverAccentCls, "transition-colors")}>
+                      {t("Netherlands Wedding Guide (中文)", "荷兰婚礼摄影与领证攻略 (中文)", "Nederlandse Bruiloftsgids (中文)")}
                     </Link>
                   </li>
                 </>
@@ -4205,6 +4215,14 @@ const AnimatedRoutes = ({
           <Route 
             path="/bruidsfotograaf-amsterdam" 
             element={<WeddingStandalonePage defaultDutch onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/guides/netherlands-wedding-photography-zh" 
+            element={<WeddingStandalonePage defaultLang="zh" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
+          />
+          <Route 
+            path="/helan-hunli-sheying" 
+            element={<WeddingStandalonePage defaultLang="zh" onOpenCalculator={openCalcWithCategory} onOpenContact={onOpenContact} />} 
           />
           <Route
             path="/privacy-policy"

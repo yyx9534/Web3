@@ -218,7 +218,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
     <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/trouwfotograaf-amsterdam" />
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -227,7 +229,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
     <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
     <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/trouwfotograaf-amsterdam" />
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://yeah-amsterdam.nl/trouwfotograaf-amsterdam" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh" />
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>

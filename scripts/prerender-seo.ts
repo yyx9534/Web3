@@ -562,12 +562,16 @@ const renderHtmlForRoute = (baseHtml: string, route: PrerenderRoute): string => 
   } else if (
     route.canonicalUrl.endsWith("/guides/wedding-photography-amsterdam") ||
     route.canonicalUrl.endsWith("/trouwfotograaf-amsterdam") ||
-    route.canonicalUrl.endsWith("/wedding-photography")
+    route.canonicalUrl.endsWith("/wedding-photography") ||
+    route.canonicalUrl.endsWith("/guides/netherlands-wedding-photography-zh") ||
+    route.canonicalUrl.endsWith("/helan-hunli-sheying")
   ) {
     hreflangBlock = `<!-- Paired Wedding Alternate Links -->
     <link rel="alternate" hreflang="x-default" href="${BASE_ORIGIN}/guides/wedding-photography-amsterdam" />
     <link rel="alternate" hreflang="en" href="${BASE_ORIGIN}/guides/wedding-photography-amsterdam" />
-    <link rel="alternate" hreflang="nl" href="${BASE_ORIGIN}/trouwfotograaf-amsterdam" />`;
+    <link rel="alternate" hreflang="nl" href="${BASE_ORIGIN}/trouwfotograaf-amsterdam" />
+    <link rel="alternate" hreflang="zh-Hans" href="${BASE_ORIGIN}/guides/netherlands-wedding-photography-zh" />
+    <link rel="alternate" hreflang="zh-CN" href="${BASE_ORIGIN}/guides/netherlands-wedding-photography-zh" />`;
   } else if (
     CHINA_FIXER_LOCALE_LIST.some((loc) => loc.canonicalUrl === route.canonicalUrl)
   ) {
@@ -658,6 +662,7 @@ function runPrerender() {
     "dutch-branch-office-formation": ["dutch-branch-office"],
     "video-production-amsterdam": ["video-production-amsterdam"],
     "wedding-photography-amsterdam": ["wedding-photography"],
+    "netherlands-wedding-photography-zh": ["helan-hunli-sheying"],
     "emergency-video-rescue-amsterdam": [
       "emergency-video-rescue",
       "spoed-videograaf-amsterdam",

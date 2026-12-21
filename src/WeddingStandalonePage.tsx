@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useLocation } from "react-router-dom";
 import {
@@ -50,6 +50,7 @@ interface WeddingStandalonePageProps {
   onOpenCalculator?: (cat?: "consulting" | "video" | "wedding" | "software") => void;
   onOpenContact?: (practiceId?: string, defaultSubject?: string) => void;
   defaultDutch?: boolean;
+  defaultLang?: "en" | "nl" | "zh";
 }
 
 interface GalleryScene {
@@ -66,22 +67,40 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
   onOpenCalculator,
   onOpenContact,
   defaultDutch = false,
+  defaultLang,
 }) => {
   const { lang: appLang, setLang, t } = useLanguage();
   const location = useLocation();
+  const pathnameLower = location.pathname.toLowerCase();
   const isDutchRoute =
     defaultDutch ||
-    location.pathname.toLowerCase().includes("trouwfotograaf") ||
-    location.pathname.toLowerCase().includes("bruidsfotograaf");
+    defaultLang === "nl" ||
+    pathnameLower.includes("trouwfotograaf") ||
+    pathnameLower.includes("bruidsfotograaf");
+  const isChineseRoute =
+    defaultLang === "zh" ||
+    pathnameLower.includes("netherlands-wedding-photography-zh") ||
+    pathnameLower.includes("helan-hunli");
 
-  // Ensure visitors landing directly on the Dutch route get Dutch copy on first load unless they explicitly switched language
+  const initLangPathRef = useRef<string | null>(null);
+  // Ensure visitors landing directly on localized NL/ZH routes get matching copy on first load unless they explicitly picked ?lang= or switched manually
   useEffect(() => {
-    if (isDutchRoute && appLang !== "nl" && typeof window !== "undefined" && !window.location.search.includes("lang=")) {
+    if (initLangPathRef.current === location.pathname) return;
+    initLangPathRef.current = location.pathname;
+    if (typeof window !== "undefined" && window.location.search.includes("lang=")) return;
+    if (isChineseRoute && appLang !== "zh") {
+      setLang("zh");
+    } else if (isDutchRoute && appLang !== "nl") {
       setLang("nl");
     }
-  }, [isDutchRoute, appLang, setLang]);
+  }, [location.pathname, isDutchRoute, isChineseRoute, appLang, setLang]);
 
-  const lang = isDutchRoute && appLang === "en" ? "nl" : appLang;
+  const lang =
+    isChineseRoute && appLang === "en" && initLangPathRef.current !== location.pathname
+      ? "zh"
+      : isDutchRoute && appLang === "en" && initLangPathRef.current !== location.pathname
+      ? "nl"
+      : appLang;
 
   const [activeVideoCase, setActiveVideoCase] = useState<CaseStudy | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -89,9 +108,13 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeFieldTab, setActiveFieldTab] = useState<"crowd-free" | "rain-plan">("crowd-free");
 
-  const guide = DETAILED_GUIDES.find(
+  const enGuide = DETAILED_GUIDES.find(
     (g) => g.slug === "wedding-photography-amsterdam"
   );
+  const zhGuide = DETAILED_GUIDES.find(
+    (g) => g.slug === "netherlands-wedding-photography-zh"
+  );
+  const guide = isChineseRoute ? zhGuide || enGuide : enGuide;
   const rawWeddingCase = VIDEO_PRODUCTION_CASES.find(
     (c) => c.id === "case-wedding-woerden"
   );
@@ -127,39 +150,23 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
     lang === "nl"
       ? nlFaqs
       : lang === "zh"
-      ? [
-          {
-            q: "阿姆斯特丹婚礼跟拍、市政厅领证与秘密求婚如何收费？",
-            a: "全透明起步价（不含 21% BTW）：阿姆斯特丹秘密求婚 / 情侣运河短片 €550 起（2–3 小时）；市政厅（Stadhuis）领证 / 运河私密 Elopement 摄影+短视频 €950 起（4–6 小时）；全天荷兰城堡与庄园双机位摄影+4K 电影 €2,200 起（10–12 小时）；欧洲跨国多日旅拍 €3,400 起。阿姆斯特丹 Ring A10 环线内免交通费。",
-          },
-          {
-            q: "支持 1–2 小时阿姆斯特丹市政厅（Stadhuis）注册领证或游船短跟拍吗？",
-            a: "完全支持！我们经常拍摄 Stopera / Amstel 1 市政厅宣誓与之后的运河包船香槟庆祝。领证+运河半日套系 €950 起（含 250+ 精修照片 + 120 中画幅胶片 + 4K 预告片），轻量 2 小时领证短拍 €550 起，次日即出 15 张抢先看大片。",
-          },
-          {
-            q: "秘密求婚拍摄如何确保不被伴侣提前发现？",
-            a: "拍摄前我们会通过邮件/WhatsApp/微信发送精确的运河拱桥定位与自然站位指引。摄影师提前隐蔽在人群与街角中，用长焦与隐藏式无线收音完整记录单膝下跪与感动落泪瞬间，随后再无缝衔接 45 分钟轻松自然的情侣街拍，48 小时内交付竖屏求婚 Reels 短片。",
-          },
-          {
-            q: "荷兰下雨怎么办？可以免费改期或室内备选吗？",
-            a: "户外旅拍与求婚套餐支持同周内免费根据天气微调档期；婚礼当天我们随车配备拍照极佳的透明长柄雨伞，并预先规划阿姆斯特丹博物馆拱廊（Rijksmuseum Passage）、百年运河酒店庭院或玻璃温室花房作为雨天 B 计划。",
-          },
-          {
-            q: "多久能拿到成片？团队可以说普通话、粤语、英语和荷兰语吗？",
-            a: "所有套系均承诺拍完次日（24 小时内）交付 15 张抢先看精修照片用于发朋友圈/IG，全套精修相册约 10 天内交付（全天婚礼约 3 周）。摄影与导演团队精通普通话、粤语、英语及荷兰语，能轻松照顾长辈与跨国宾客体验。",
-          },
-        ]
-      : guide?.faqs || [];
+      ? zhGuide?.faqs || enGuide?.faqs || []
+      : enGuide?.faqs || [];
 
   useEffect(() => {
     if (!guide) return;
 
     const canonicalUrl = isDutchRoute
       ? "https://yeah-amsterdam.nl/trouwfotograaf-amsterdam"
-      : guide.canonicalUrl;
+      : isChineseRoute
+      ? "https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh"
+      : enGuide?.canonicalUrl || guide.canonicalUrl;
 
     const title = isDutchRoute
       ? "Trouwfotograaf Amsterdam | Bruidsfotografie & 4K Trouwfilm (€550+) — YEAH"
+      : isChineseRoute
+      ? zhGuide?.metaTitle ||
+        "荷兰婚礼摄影与跟拍 | 阿姆斯特丹市政厅领证、求婚与城堡婚礼 (€550+) — YEAH"
       : t(
           "Wedding Photographer & Videographer Amsterdam | From €550 · Stadhuis, Proposals & Castles — YEAH",
           "阿姆斯特丹婚礼摄影与 4K 婚礼电影 | 市政厅领证 · 秘密求婚 · 城堡旅拍 €550 起 — YEAH",
@@ -167,9 +174,13 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
         );
     const desc = isDutchRoute
       ? "Trouwfotograaf en trouwfilm in Amsterdam vanaf €550 (excl. BTW). Stadhuis ceremonie, geheim aanzoek (€550+), elopement (€950+) en hele trouwdag (€2.200+). Binnen 24 uur 15 previewfoto's."
+      : isChineseRoute
+      ? zhGuide?.metaDescription || guide.metaDescription
       : guide.metaDescription;
+    const inLanguage = isDutchRoute ? "nl" : isChineseRoute ? "zh-CN" : "en";
 
     document.title = title;
+    document.documentElement.lang = inLanguage;
 
     const setMetaTag = (
       attrName: "name" | "property",
@@ -204,12 +215,50 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
     }
     linkCanonical.setAttribute("href", canonicalUrl);
 
+    const pairedAlternates: Array<{ hreflang: string; href: string }> = [
+      {
+        hreflang: "x-default",
+        href: "https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam",
+      },
+      {
+        hreflang: "en",
+        href: "https://yeah-amsterdam.nl/guides/wedding-photography-amsterdam",
+      },
+      {
+        hreflang: "nl",
+        href: "https://yeah-amsterdam.nl/trouwfotograaf-amsterdam",
+      },
+      {
+        hreflang: "zh-Hans",
+        href: "https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh",
+      },
+      {
+        hreflang: "zh-CN",
+        href: "https://yeah-amsterdam.nl/guides/netherlands-wedding-photography-zh",
+      },
+    ];
+    document
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((node) => node.remove());
+    pairedAlternates.forEach(({ hreflang, href }) => {
+      const link = document.createElement("link");
+      link.setAttribute("rel", "alternate");
+      link.setAttribute("hreflang", hreflang);
+      link.setAttribute("href", href);
+      document.head.appendChild(link);
+    });
+
     const weddingSchema = {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "ProfessionalService",
-          name: "YEAH Wedding Cinema Amsterdam",
+          name: isChineseRoute
+            ? "YEAH Agency Amsterdam — 荷兰婚礼摄影与 4K 婚礼电影"
+            : isDutchRoute
+            ? "YEAH Trouwfilm & Bruidsfotografie Amsterdam"
+            : "YEAH Wedding Cinema Amsterdam",
+          inLanguage,
           url: canonicalUrl,
           description: desc,
           email: "info@yeah-amsterdam.nl",
@@ -288,7 +337,7 @@ export const WeddingStandalonePage: React.FC<WeddingStandalonePageProps> = ({
     if (!existingScript) {
       document.head.appendChild(script);
     }
-  }, [guide, isDutchRoute, lang, t, activeFaqs]);
+  }, [guide, enGuide, zhGuide, isDutchRoute, isChineseRoute, lang, t, activeFaqs]);
 
   // Close Lightbox on Escape & support Arrow keys
   useEffect(() => {

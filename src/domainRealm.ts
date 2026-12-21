@@ -11,7 +11,10 @@ const ADVISORY_SLUGS = [
 
 const TECH_SLUGS = ["driveviewer-ios-enterprise-software-amsterdam"];
 
-const WEDDING_SLUGS = ["wedding-photography-amsterdam"];
+const WEDDING_SLUGS = [
+  "wedding-photography-amsterdam",
+  "netherlands-wedding-photography-zh",
+];
 
 export const DISCREET_NICHE_SLUGS = [
   "memorial-legacy-video-will-amsterdam",
@@ -84,6 +87,7 @@ export const getRouteRealm = (pathname: string): DomainRealm | null => {
     path.startsWith("/wedding-photography") ||
     path.startsWith("/trouwfotograaf-amsterdam") ||
     path.startsWith("/bruidsfotograaf-amsterdam") ||
+    path.startsWith("/helan-hunli") ||
     WEDDING_SLUGS.some((slug) => path.includes(slug))
   ) {
     return "wedding";
